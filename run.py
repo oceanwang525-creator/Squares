@@ -1,0 +1,434 @@
+from pathlib import Path
+import sys,os,json,hashlib,time,secrets,subprocess,shutil,msvcrt,threading,math,traceback
+ROOT=Path(__file__).resolve().parent
+DATA=ROOT/'.public-merge-inputs'
+sys.path[:0]=[str(DATA),str(ROOT),str(ROOT/'.cert-runtime'),str(ROOT/'.optimization-deps')]
+from score_union import *
+from long_ipm import polish_seed,extent
+from merge_contact_opt import contacts
+import long_ipm,ipm_slow
+long_ipm.step=ipm_slow.step
+import merge_cycle
+from scipy.optimize import linprog
+import scipy
+import ctypes,concurrent.futures as futures
+
+def parallelism():
+    if os.environ.get('SQUARES_WORKERS'):
+        return max(1,min(61,int(os.environ['SQUARES_WORKERS'])))
+    memory=(ctypes.c_ulonglong*8)()
+    memory[0]=ctypes.sizeof(memory)
+    if not ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(memory)):return 1
+    return max(1,min(61,(os.cpu_count() or 2)*3//4,(memory[2]-1200*1024**2)//(650*1024**2)))
+
+workers=parallelism()
+
+def cpu_batch(args):
+    nonce,small,p=args
+    path=DATA/f'run-{nonce}.jsonl'
+    cmd=[str(ROOT/'runtime/node.exe'),str(DATA/'cpu.cjs'),str(p),str(path),str(nonce)]
+    subprocess.run(cmd+(['1','1'] if small else ['16','12']),check=True,cwd=ROOT)
+    entries={}
+    try:
+        for line in path.read_text().splitlines():
+            row=json.loads(line)
+            if row['n'] not in entries or row['cost']<entries[row['n']]['cost']:entries[row['n']]=row
+        return [(v['cost'],np.array(v['p']).reshape(-1,3)) for v in entries.values() if v['cost']<.78]
+    finally:
+        path.unlink(missing_ok=True)
+
+def solve_one(job):
+    if (ROOT/'STOP.txt').exists():return None
+    return polish_seed(job)
+
+for m in (pd,np,scipy,mp):
+    assert Path(m.__file__).resolve().is_relative_to(ROOT),m.__file__
+
+OUTPUT=ROOT/'results'
+OUTPUT.mkdir(exist_ok=True)
+start='optimized-22.068443400467453.csv'
+seed='optimized-22.067486159019166.csv'
+
+def scores(p):return [D(v) for v in json.loads(p.with_suffix('.json').read_text())['scores']]
+def best():
+    return min((p for p in ROOT.glob('optimized-*.csv') if p.with_suffix('.json').exists() and p.name<=seed),key=lambda p:max(scores(p)))
+
+def verified(p):
+    h=hashlib.sha256((ROOT/'contribution_checkout/poc/baseline/poc/src/squares/_official_metric.py').read_bytes()).hexdigest()[:12]+'-'+mp.__version__
+    cache={}
+    for f in [ROOT/('merge-metric-'+h+'.jsonl'),DATA/('checked-'+h+'.jsonl')]:
+        cache.update(json.loads(line) for line in f.read_text().splitlines() if line.strip())
+    meta=json.loads(p.with_suffix('.json').read_text())
+    assert hashlib.sha256(p.read_bytes()).hexdigest()==meta['sha256']
+    raw=p.read_text(encoding='utf8')
+    for mode,expected in zip((raw,transport(raw)),scores(p)):
+        groups=split(mode)
+        assert len(groups)==1000
+        assert sum(D(cache[key(g)])/D(n).sqrt()-1 for n,g in enumerate(groups,1))==expected
+        for i in (1,25):
+            assert judge((i,groups[i-1]))[1] is not None
+    print('Verified 1000 x 2:',p.name,*scores(p),flush=True)
+
+def milestone(p):
+    log=OUTPUT/'history.json'
+    history=json.loads(log.read_text()) if log.exists() else [start]
+    base=ROOT/history[-1]
+    delta=min(a-b for a,b in zip(scores(base),scores(p)))
+    target_val=D(os.environ.get('SQUARES_TARGET','22.05'))
+    done=max(scores(p))<=target_val
+    print('Gain since last milestone:',delta,flush=True)
+    if base!=p and (done or delta>=D('.001')):
+        verified(p)
+        target=OUTPUT/p.name
+        if not target.exists():
+            with target.open('xb') as f:f.write(p.read_bytes())
+        assert target.read_bytes()==p.read_bytes()
+        history.append(p.name)
+        temp=log.with_suffix('.tmp')
+        temp.write_text(json.dumps(history))
+        os.replace(temp,log)
+        print('Saved:',target,flush=True)
+    return done
+
+def write_eligible_csv(n,arr,tag):
+    out=DATA/f'eligible-cycle-{tag}-{n}.csv'
+    tmp=out.with_suffix('.tmp')
+    with tmp.open('w',newline='') as f:
+        w=csv.writer(f)
+        w.writerow(['id','n','square_id','x','y','angle'])
+        w.writerows([n*(n-1)//2+k,n,k,*row] for k,row in enumerate(arr.tolist()))
+    os.replace(tmp,out)
+    return out
+
+def count_tilts(arr):
+    ang=np.abs(((arr[:,2]+np.pi/4)%(np.pi/2))-np.pi/4)
+    return int(np.sum(ang>0.01))
+
+def load_incumbents(p):
+    df=pd.read_csv(p)
+    gs={};Ls={};tilts={}
+    for n,g in df.groupby('n'):
+        arr=g[['x','y','angle']].to_numpy().copy()
+        n_int=int(n)
+        gs[n_int]=arr
+        Ls[n_int]=float(extent(arr))
+        tilts[n_int]=count_tilts(arr)
+    return gs,Ls,tilts
+
+def run_cpu_only(p):
+    """Fallback CPU-only synchronous mode."""
+    from self_learner import SelfLearner
+    learner=SelfLearner(ROOT,DATA)
+    gs,Ls,tilts=load_incumbents(p)
+    while not (ROOT/'STOP.txt').exists() and not milestone(p):
+        try:
+            learner.write_cpu_targets(Ls,tilts)
+            nonce=secrets.randbits(31)
+            with futures.ThreadPoolExecutor(max_workers=workers) as pool:
+                raw=[item for batch in pool.map(cpu_batch,[(nonce+i,False,p) for i in range(workers)]) for item in batch]
+            by_n={}
+            for cost,q in raw:by_n.setdefault(len(q),[]).append((cost,q))
+            picked=[]
+            for n_val,items in by_n.items():
+                items.sort(key=lambda x:x[0])
+                picked.append(items[0])
+            picked.sort(key=lambda x:x[0])
+            jobs=[q for _,q in picked[:64]]
+            wrote=0
+            if jobs:
+                with futures.ProcessPoolExecutor(max_workers=min(workers,len(jobs))) as pool:
+                    results=list(pool.map(solve_one,[('cpu',q,Ls[len(q)],.024) for q in jobs]))
+                for i,res in enumerate(results):
+                    if res is None:continue
+                    _,n_val,arr,gain=res
+                    if arr is None or gain<1e-11 or extent(arr)>=Ls[n_val]-1e-11:continue
+                    Ls[n_val]=float(extent(arr));gs[n_val]=arr;tilts[n_val]=count_tilts(arr)
+                    write_eligible_csv(n_val,arr,f'cpu{nonce}-{i}')
+                    print(n_val,'gain',gain,flush=True)
+                    wrote+=1
+            if wrote>0:
+                merge_cycle.main()
+                p=best()
+                if milestone(p):break
+        except Exception as exc:
+            print('CPU cycle error (retrying in 5s):',exc,flush=True)
+            traceback.print_exc()
+            time.sleep(5)
+    return p
+
+def run_async_self_learning(p,use_cpu_search=True):
+    """Full asynchronous self-learning GPU-FIRE + CPU-FIRE + Priority LP + L-Shell Cascade + Async Merge."""
+    from self_learner import SelfLearner,build_l_shell_lift
+    from gpu_engine import GPUEngine
+    from periodic_grow import build_periodic_donor_bank
+
+    learner=SelfLearner(ROOT,DATA)
+    gpu=GPUEngine(DATA/'packing_gpu_fire.cu')
+    gs,Ls,tilts=load_incumbents(p)
+    learner.write_cpu_targets(Ls,tilts)
+    try:
+        t_pg=time.monotonic()
+        periodic_bank=build_periodic_donor_bank(gs,Ls,learner.leader_ref,max_per_group=2)
+        print(f'Periodic cross-shell crystal bank ready in {time.monotonic()-t_pg:.1f}s ({len(periodic_bank)} groups covered)',flush=True)
+    except Exception as exc:
+        print('Periodic bank init warning:',exc,flush=True)
+        periodic_bank={}
+
+    state_lock=threading.Lock()
+    stop_event=threading.Event()
+    current_best=[p]
+    pending_merges=[0]
+    lp_workers=max(4,min(6,workers//3))
+    cpu_workers=max(2,min(16,workers-lp_workers)) if use_cpu_search else 0
+    max_inflight=lp_workers*2
+    inflight={}  # future -> (n, op, reg, params, r64)
+
+    print(f'Self-Learning Async Engine v9 (R&D #15) ready: SingleWave-B256 Prefix3x3 Warp-SA + Dinic-31x CM-König + Verlet-FP32 AnisoCrush + Mixed-FastFP64 VarL + NoCrossover-IPM LP + {lp_workers} LP + {cpu_workers} CPU-FIRE',flush=True)
+    print(learner.telemetry_summary(Ls),flush=True)
+
+    lp_pool=futures.ProcessPoolExecutor(max_workers=lp_workers)
+
+    def submit_lp(n_val,q_arr,op,reg,params,bucket_key,trust=0.014):
+        with state_lock:
+            if len(inflight)>=max_inflight or stop_event.is_set():
+                return False
+            L_cur=Ls[n_val]
+            fut=lp_pool.submit(solve_one,(op,q_arr,L_cur,trust))
+            inflight[fut]=(n_val,op,reg,params,bucket_key)
+            return True
+
+    def drain_lp():
+        done_items=[]
+        with state_lock:
+            done_futs=[f for f in list(inflight) if f.done()]
+            for f in done_futs:
+                meta=inflight.pop(f)
+                done_items.append((f,meta))
+        for f,(n_val,op,reg,params,bucket_key) in done_items:
+            try:
+                res=f.result()
+            except Exception as exc:
+                print(f'LP error n={n_val} ({op}):',exc,flush=True)
+                continue
+            if res is None:continue
+            _,n_res,arr,gain=res
+            with state_lock:
+                real_gain=0.0
+                if arr is not None:
+                    new_L=float(extent(arr))
+                    if new_L<Ls[n_res]-1e-11:
+                        real_gain=(Ls[n_res]-new_L)/math.sqrt(n_res)
+                        dL=Ls[n_res]-new_L
+                        old_arr=gs[n_res].copy()
+                        Ls[n_res]=new_L;gs[n_res]=arr;tilts[n_res]=count_tilts(arr)
+                        tag=f'learn{secrets.randbits(28)}-{op[:6]}'
+                        write_eligible_csv(n_res,arr,tag)
+                        pending_merges[0]+=1
+                        learner.shift_elites_on_win(n_res,old_arr,arr,dL)
+                        learner.enqueue_causal(n_res,Ls,tilts,dL=dL)
+                        print(f'>>> WIN n={n_res} ({op}, {bucket_key}) dL={dL:.6f} gain={real_gain:.9f} new_L={new_L:.7f}',flush=True)
+
+                        # Instant recursive L-shell cascade: n -> n + 2*floor(L) + 1
+                        cur_n,cur_arr,cur_L=n_res,arr,new_L
+                        while True:
+                            k_sh=int(math.floor(cur_L))
+                            n_up=cur_n+2*k_sh+1
+                            if n_up>1000 or n_up not in Ls:break
+                            lifted=build_l_shell_lift(cur_arr,cur_L)
+                            g_up=contacts(lifted)[4].min(initial=0.0)
+                            if g_up<0.0:
+                                lifted[:,:2]*=(1.0+1e-12)/(1.0+g_up)
+                            L_up=float(extent(lifted))
+                            if L_up<Ls[n_up]-1e-10:
+                                cg=(Ls[n_up]-L_up)/math.sqrt(n_up)
+                                dL_up=Ls[n_up]-L_up
+                                old_up=gs[n_up].copy()
+                                Ls[n_up]=L_up;gs[n_up]=lifted;tilts[n_up]=count_tilts(lifted)
+                                write_eligible_csv(n_up,lifted,f'cascade{secrets.randbits(24)}')
+                                pending_merges[0]+=1
+                                learner.shift_elites_on_win(n_up,old_up,lifted,dL_up)
+                                learner.enqueue_causal(n_up,Ls,tilts,dL=dL_up)
+                                print(f'>>> CASCADE L-SHELL {cur_n}->{n_up} dL={cg*math.sqrt(n_up):.6f} gain={cg:.9f} new_L={L_up:.7f}',flush=True)
+                                cur_n,cur_arr,cur_L=n_up,lifted,L_up
+                            else:
+                                if L_up<Ls[n_up]+0.002:
+                                    learner.update_elites(n_up,[(float(L_up-Ls[n_up]),lifted)])
+                                break
+                learner.record_lp_result(n_res,op,reg,params,bucket_key,real_gain)
+
+    def cpu_search_loop():
+        while not stop_event.is_set() and not (ROOT/'STOP.txt').exists():
+            try:
+                with state_lock:
+                    src_p=current_best[0]
+                nonce=secrets.randbits(31)
+                with futures.ThreadPoolExecutor(max_workers=cpu_workers) as cpool:
+                    raw=[item for batch in cpool.map(cpu_batch,[(nonce+i,False,src_p) for i in range(cpu_workers)]) for item in batch]
+                if stop_event.is_set() or (ROOT/'STOP.txt').exists():break
+                by_n={}
+                for cost,q in raw:by_n.setdefault(len(q),[]).append((cost,q))
+                picked=[]
+                for n_val,items in by_n.items():
+                    items.sort(key=lambda x:x[0])
+                    picked.append(items[0])
+                picked.sort(key=lambda x:x[0])
+                for cost,q in picked[:12]:
+                    if stop_event.is_set():break
+                    submit_lp(len(q),q,'cpu_fire','cpu',None,'cpu',trust=0.020)
+            except Exception as exc:
+                print('CPU search thread warning (retrying in 5s):',exc,flush=True)
+                time.sleep(5)
+
+    def merge_loop():
+        last_merge=time.monotonic()
+        while not stop_event.is_set():
+            time.sleep(5)
+            if (ROOT/'STOP.txt').exists():
+                stop_event.set()
+                break
+            do_merge=False
+            with state_lock:
+                if pending_merges[0]>0 and (time.monotonic()-last_merge>=45.0 or pending_merges[0]>=5):
+                    do_merge=True
+                    pending_merges[0]=0
+            if do_merge:
+                try:
+                    merge_cycle.main()
+                    new_p=best()
+                    done=milestone(new_p)
+                    with state_lock:
+                        current_best[0]=new_p
+                        learner.write_cpu_targets(Ls,tilts)
+                    last_merge=time.monotonic()
+                    if done:
+                        stop_event.set()
+                        break
+                except Exception as exc:
+                    print('Merge thread warning:',exc,flush=True)
+                    traceback.print_exc()
+
+    threads=[]
+    if cpu_workers>0:
+        t_cpu=threading.Thread(target=cpu_search_loop,name='cpu_search',daemon=True)
+        t_cpu.start();threads.append(t_cpu)
+    t_merge=threading.Thread(target=merge_loop,name='merge_cert',daemon=True)
+    t_merge.start();threads.append(t_merge)
+
+    try:
+        while not stop_event.is_set() and not (ROOT/'STOP.txt').exists():
+            try:
+                drain_lp()
+                with state_lock:
+                    n,op,params,reg=learner.select_episode(Ls,tilts)
+                    is_konig=op in ('konig_crush','memetic_konig_bhpt')
+                    snap_keys=range(max(50,n-5),min(1000,n+6)+1) if is_konig else (n-1,n,n+1)
+                    gs_snap={k:gs[k].copy() for k in snap_keys if k in gs}
+                    Ls_snap={k:Ls[k] for k in snap_keys if k in Ls}
+                    elites=learner.load_elites(n)
+                    nbr_elites=[]
+                    cross_donors=[]
+                    if is_konig:
+                        for p_arr in periodic_bank.get(n,()):
+                            cross_donors.append(p_arr.copy())
+                        for m_el in range(max(50,n-4),min(1000,n+5)+1):
+                            if m_el!=n:
+                                for _,eq in learner.load_elites(m_el)[:2]:
+                                    nbr_elites.append(eq)
+                        k_sh=int(math.floor(Ls[n])); S_sh=n-k_sh*k_sh
+                        for dk in (1,2):
+                            km=k_sh+dk
+                            if km<=31:
+                                for dS in range(-2,3):
+                                    mc=km*km+S_sh+dS
+                                    if mc in gs and (Ls[mc]-dk)<Ls[n]+0.015:
+                                        cross_donors.append(gs[mc].copy())
+                        if k_sh-1>=10:
+                            for dS in (-1,0,1):
+                                mc=(k_sh-1)**2+S_sh+dS
+                                if mc in gs and (Ls[mc]+1)<Ls[n]+0.018:
+                                    cross_donors.append(build_l_shell_lift(gs[mc],Ls[mc]))
+                    inc_tilts_n=tilts[n]
+
+                best_dL,inc_inf,best_inf,best_dist,top_cands,new_elites,elapsed=gpu.run_episode(
+                    n,op,params,gs_snap,Ls_snap,elites,ROOT/'STOP.txt',nbr_elites=nbr_elites,cross_donors=cross_donors
+                )
+
+                passing_cands=[]
+                n_binc=0
+                with state_lock:
+                    if new_elites:
+                        learner.update_elites(n,new_elites)
+                    for dL_c,q_cand,inf_c,dist_c,gap_c in top_cands:
+                        ok_c,bk_c=learner.should_polish_varL(dL_c,inf_c,inc_inf,dist_c,Ls[n],reg=reg,cand_tilts=count_tilts(q_cand),inc_tilts=inc_tilts_n)
+                        if ok_c:
+                            if bk_c=='beat_inc':
+                                if n_binc>=1:continue
+                                n_binc+=1
+                            passing_cands.append((dL_c,q_cand,inf_c,dist_c,gap_c,bk_c))
+                    passed=bool(passing_cands)
+                    learner.record_gpu_episode(n,op,reg,params,best_dL,inc_inf,best_inf,best_dist,elapsed,passed)
+                    ep=learner.state['episodes']
+                    if passed or best_dL>-0.00025 or ep%5==0:
+                        print(f'ep={ep} n={n:4d} op={op:20s} ({elapsed:.1f}s) dL={best_dL:+.6f} inc_dL={Ls[n]-inc_inf:+.6f} d4={best_dist:.3f} gate={len(passing_cands)}/{len(top_cands)}',flush=True)
+                    if ep%20==0:
+                        learner.write_cpu_targets(Ls,tilts)
+                        print(learner.telemetry_summary(Ls),flush=True)
+
+                for dL_c,q_cand,inf_c,dist_c,gap_c,bk_c in passing_cands:
+                    t_lp=0.009 if gap_c>-1e-5 else 0.013
+                    submit_lp(n,q_cand,op,reg,params,bk_c,trust=t_lp)
+                drain_lp()
+            except Exception as exc:
+                print('GPU episode error (retrying in 5s):',exc,flush=True)
+                traceback.print_exc()
+                time.sleep(5)
+    finally:
+        stop_event.set()
+        # Drain finished/running LP work gracefully
+        lp_pool.shutdown(wait=True)
+        drain_lp()
+        learner.save(force=True)
+        if pending_merges[0]>0:
+            try:
+                merge_cycle.main()
+                current_best[0]=best()
+                milestone(current_best[0])
+            except Exception as exc:
+                print('Final merge warning:',exc,flush=True)
+    return current_best[0]
+
+def run(mode):
+    print('Parallel workers:',workers,flush=True)
+    p=best()
+    verified(p)
+    if mode=='test':
+        assert linprog([1.],bounds=[(2.,3.)],method='highs-ipm').success
+        cpu_batch((secrets.randbits(31),True,p))
+        print('CPU and Node OK',flush=True)
+        return
+    if mode=='merge':
+        merge_cycle.main()
+        verified(best())
+        milestone(best())
+        return
+    if milestone(p):
+        print('Already reached target! Best:',p.name,flush=True)
+        return
+    if mode=='cpu':
+        p=run_cpu_only(p)
+    elif mode=='gpu':
+        p=run_async_self_learning(p,use_cpu_search=False)
+    else:
+        try:
+            p=run_async_self_learning(p,use_cpu_search=True)
+        except Exception as exc:
+            print('GPU engine startup failed, falling back to CPU:',exc,flush=True)
+            traceback.print_exc()
+            p=run_cpu_only(p)
+    print('Stopped. Best:',p.name,flush=True)
+
+if __name__=='__main__':
+    with (ROOT/'run.lock').open('a+b') as lock:
+        lock.seek(0)
+        msvcrt.locking(lock.fileno(),msvcrt.LK_NBLCK,1)
+        run(sys.argv[1])

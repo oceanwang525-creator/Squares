@@ -1,0 +1,20 @@
+# Whitelist: ignore everything, then allow code, docs and the best result only
+/*
+!/.gitignore
+!/README.txt
+!/rd_evolution_log.md
+!/run.py
+!/certify_main_union.py
+!/merge_contact_opt.py
+!/*.cmd
+!/Squares.code-workspace
+!/optimized-22.066993028825036.csv
+!/optimized-22.066993028825036.json
+!/app/
+!/contribution_checkout/
+
+# Inside allowed folders
+__pycache__/
+*.pyc
+*.log
+*.lock
