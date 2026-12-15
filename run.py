@@ -183,10 +183,12 @@ def run_async_self_learning(p,use_cpu_search=True):
     max_inflight=lp_workers*2
     inflight={}  # future -> (n, op, reg, params, r64)
 
-    print(f'Self-Learning Async Engine v9 (R&D #15) ready: SingleWave-B256 Prefix3x3 Warp-SA + Dinic-31x CM-König + Verlet-FP32 AnisoCrush + Mixed-FastFP64 VarL + NoCrossover-IPM LP + {lp_workers} LP + {cpu_workers} CPU-FIRE',flush=True)
+    print(f'Self-Learning Async Engine v9.2 (R&D #22) ready: Radial-D4 + Async-Prefetch Dinic-31x CM-König + SingleWave-B256 Prefix3x3 Warp-SA + Verlet-FP32 AnisoCrush + Mixed-FastFP64 VarL + NoCrossover-IPM LP + {lp_workers} LP + {cpu_workers} CPU-FIRE',flush=True)
     print(learner.telemetry_summary(Ls),flush=True)
 
     lp_pool=futures.ProcessPoolExecutor(max_workers=lp_workers)
+    prefetch_pool=futures.ThreadPoolExecutor(max_workers=1)
+    urgent_gen=[0]
 
     def submit_lp(n_val,q_arr,op,reg,params,bucket_key,trust=0.014):
         with state_lock:
@@ -216,7 +218,7 @@ def run_async_self_learning(p,use_cpu_search=True):
                 real_gain=0.0
                 if arr is not None:
                     new_L=float(extent(arr))
-                    if new_L<Ls[n_res]-1e-11:
+                    if new_L<Ls[n_res]-1e-8:
                         real_gain=(Ls[n_res]-new_L)/math.sqrt(n_res)
                         dL=Ls[n_res]-new_L
                         old_arr=gs[n_res].copy()
@@ -226,6 +228,7 @@ def run_async_self_learning(p,use_cpu_search=True):
                         pending_merges[0]+=1
                         learner.shift_elites_on_win(n_res,old_arr,arr,dL)
                         learner.enqueue_causal(n_res,Ls,tilts,dL=dL)
+                        urgent_gen[0]+=1
                         print(f'>>> WIN n={n_res} ({op}, {bucket_key}) dL={dL:.6f} gain={real_gain:.9f} new_L={new_L:.7f}',flush=True)
 
                         # Instant recursive L-shell cascade: n -> n + 2*floor(L) + 1
@@ -314,43 +317,77 @@ def run_async_self_learning(p,use_cpu_search=True):
     t_merge=threading.Thread(target=merge_loop,name='merge_cert',daemon=True)
     t_merge.start();threads.append(t_merge)
 
+    def build_ep_job_locked(exclude_n=None):
+        n_j,op_j,params_j,reg_j=learner.select_episode(Ls,tilts,exclude_n=exclude_n)
+        is_konig=op_j in ('konig_crush','memetic_konig_bhpt')
+        snap_keys=range(max(50,n_j-5),min(1000,n_j+6)+1) if is_konig else (n_j-1,n_j,n_j+1)
+        gs_snap={k:gs[k].copy() for k in snap_keys if k in gs}
+        Ls_snap={k:Ls[k] for k in snap_keys if k in Ls}
+        elites=learner.load_elites(n_j)
+        nbr_elites=[]
+        cross_donors=[]
+        if is_konig:
+            for p_arr in periodic_bank.get(n_j,()):
+                cross_donors.append(p_arr.copy())
+            for m_el in range(max(50,n_j-4),min(1000,n_j+5)+1):
+                if m_el!=n_j:
+                    for _,eq in learner.load_elites(m_el)[:2]:
+                        nbr_elites.append(eq)
+            k_sh=int(math.floor(Ls[n_j])); S_sh=n_j-k_sh*k_sh
+            for dk in (1,2):
+                km=k_sh+dk
+                if km<=31:
+                    for dS in range(-2,3):
+                        mc=km*km+S_sh+dS
+                        if mc in gs and (Ls[mc]-dk)<Ls[n_j]+0.015:
+                            cross_donors.append(gs[mc].copy())
+            if k_sh-1>=10:
+                for dS in (-1,0,1):
+                    mc=(k_sh-1)**2+S_sh+dS
+                    if mc in gs and (Ls[mc]+1)<Ls[n_j]+0.018:
+                        cross_donors.append(build_l_shell_lift(gs[mc],Ls[mc]))
+        return (n_j,op_j,params_j,reg_j,gs_snap,Ls_snap,elites,nbr_elites,cross_donors,tilts[n_j],Ls[n_j],urgent_gen[0])
+
+    def launch_prefetch(exclude_n=None):
+        with state_lock:
+            job=build_ep_job_locked(exclude_n=exclude_n)
+        if job[1] in ('konig_crush','memetic_konig_bhpt'):
+            fut=prefetch_pool.submit(gpu.prepare_konig_hybrids,job[0],job[4],job[5],job[6],job[7],job[8])
+        else:
+            fut=None
+        return (job,fut)
+
+    next_pref=None
     try:
         while not stop_event.is_set() and not (ROOT/'STOP.txt').exists():
             try:
                 drain_lp()
-                with state_lock:
-                    n,op,params,reg=learner.select_episode(Ls,tilts)
-                    is_konig=op in ('konig_crush','memetic_konig_bhpt')
-                    snap_keys=range(max(50,n-5),min(1000,n+6)+1) if is_konig else (n-1,n,n+1)
-                    gs_snap={k:gs[k].copy() for k in snap_keys if k in gs}
-                    Ls_snap={k:Ls[k] for k in snap_keys if k in Ls}
-                    elites=learner.load_elites(n)
-                    nbr_elites=[]
-                    cross_donors=[]
-                    if is_konig:
-                        for p_arr in periodic_bank.get(n,()):
-                            cross_donors.append(p_arr.copy())
-                        for m_el in range(max(50,n-4),min(1000,n+5)+1):
-                            if m_el!=n:
-                                for _,eq in learner.load_elites(m_el)[:2]:
-                                    nbr_elites.append(eq)
-                        k_sh=int(math.floor(Ls[n])); S_sh=n-k_sh*k_sh
-                        for dk in (1,2):
-                            km=k_sh+dk
-                            if km<=31:
-                                for dS in range(-2,3):
-                                    mc=km*km+S_sh+dS
-                                    if mc in gs and (Ls[mc]-dk)<Ls[n]+0.015:
-                                        cross_donors.append(gs[mc].copy())
-                        if k_sh-1>=10:
-                            for dS in (-1,0,1):
-                                mc=(k_sh-1)**2+S_sh+dS
-                                if mc in gs and (Ls[mc]+1)<Ls[n]+0.018:
-                                    cross_donors.append(build_l_shell_lift(gs[mc],Ls[mc]))
-                    inc_tilts_n=tilts[n]
+                use_pref=None
+                if next_pref is not None:
+                    p_job,p_fut=next_pref
+                    next_pref=None
+                    with state_lock:
+                        stale=(p_job[11]!=urgent_gen[0]) or (abs(Ls[p_job[0]]-p_job[10])>1e-11)
+                    if not stale:
+                        use_pref=(p_job,p_fut)
+
+                if use_pref is not None:
+                    job,p_fut=use_pref
+                    pre_hybrids=p_fut.result() if p_fut is not None else None
+                else:
+                    with state_lock:
+                        job=build_ep_job_locked(exclude_n=None)
+                    pre_hybrids=None
+
+                n,op,params,reg,gs_snap,Ls_snap,elites,nbr_elites,cross_donors,inc_tilts_n,_,_=job
+
+                # Overlap NEXT episode's CPU Phase-1 König with THIS episode's GPU Phase-2/Phase-3!
+                if not stop_event.is_set() and not (ROOT/'STOP.txt').exists():
+                    next_pref=launch_prefetch(exclude_n=n)
 
                 best_dL,inc_inf,best_inf,best_dist,top_cands,new_elites,elapsed=gpu.run_episode(
-                    n,op,params,gs_snap,Ls_snap,elites,ROOT/'STOP.txt',nbr_elites=nbr_elites,cross_donors=cross_donors
+                    n,op,params,gs_snap,Ls_snap,elites,ROOT/'STOP.txt',
+                    nbr_elites=nbr_elites,cross_donors=cross_donors,pre_hybrids=pre_hybrids
                 )
 
                 passing_cands=[]
@@ -384,6 +421,7 @@ def run_async_self_learning(p,use_cpu_search=True):
                 time.sleep(5)
     finally:
         stop_event.set()
+        prefetch_pool.shutdown(wait=True)
         # Drain finished/running LP work gracefully
         lp_pool.shutdown(wait=True)
         drain_lp()

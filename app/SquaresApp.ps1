@@ -169,10 +169,10 @@ function Save-AppSettings([string]$mode, [string]$target) {
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <TextBlock Text="Squares 离线求解器" FontSize="22" FontWeight="Bold" Foreground="#F0F6FC"/>
                     <Border Background="#1F6FEB" CornerRadius="5" Padding="7,2" Margin="10,4,0,2" VerticalAlignment="Center">
-                        <TextBlock Text="v9 · 100% 离线" FontSize="11" FontWeight="SemiBold" Foreground="#FFFFFF"/>
+                        <TextBlock Text="v9.2 · 100% 离线" FontSize="11" FontWeight="SemiBold" Foreground="#FFFFFF"/>
                     </Border>
                 </StackPanel>
-                <TextBlock Text="2D 网格加速 + 2×2 核翻转 Warp-SA + 周期晶体扩增 König + ROI 调度 + 免交叉 LP  |  无需联网，随时一键启停"
+                <TextBlock Text="Radial-D4 + 异步预取 König + 单波 B256 Warp-SA + Verlet-FP32 压缩 + 免交叉 LP  |  无需联网，随时一键启停"
                            FontSize="12" Foreground="#8B949E" Margin="0,3,0,0"/>
             </StackPanel>
             <Border x:Name="StatusBadge" Grid.Column="1" Background="#162A22" BorderBrush="#238636" BorderThickness="1"
