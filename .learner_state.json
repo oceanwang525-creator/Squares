@@ -1,0 +1,6280 @@
+{
+ "schema_version": 5,
+ "episodes": 5088,
+ "total_gain": 0.00039134869935937957,
+ "legacy_gain": 0.00023248848234989192,
+ "varL_buckets": {
+  "beat_Ln": [
+   33,
+   17
+  ],
+  "beat_inc": [
+   221,
+   1
+  ],
+  "near_dist": [
+   20,
+   0
+  ]
+ },
+ "op_stats": {
+  "orth_or_45": {
+   "konig_crush": {
+    "trials": 29,
+    "gpu_sec": 142.33199999999488,
+    "hits": 19,
+    "novel_eps": 29,
+    "lp_sent": 32,
+    "lp_wins": 0,
+    "real_gain": 0.0,
+    "dense_ema": 0.42161178806337235,
+    "gain_rate_ema": 0.0
+   },
+   "memetic_konig_bhpt": {
+    "trials": 9,
+    "gpu_sec": 80.96899999999732,
+    "hits": 5,
+    "novel_eps": 9,
+    "lp_sent": 7,
+    "lp_wins": 0,
+    "real_gain": 0.0,
+    "dense_ema": 0.2972709395585572,
+    "gain_rate_ema": 0.0
+   },
+   "fp64_bhpt_crush": {
+    "trials": 0,
+    "gpu_sec": 0.0,
+    "hits": 0,
+    "novel_eps": 0,
+    "lp_sent": 0,
+    "lp_wins": 0,
+    "real_gain": 0.0,
+    "dense_ema": 0.08,
+    "gain_rate_ema": 0.0
+   },
+   "fp64_keystone_crush": {
+    "trials": 1,
+    "gpu_sec": 22.078999999997905,
+    "hits": 0,
+    "novel_eps": 0,
+    "lp_sent": 0,
+    "lp_wins": 0,
+    "real_gain": 0.0,
+    "dense_ema": 0.0736,
+    "gain_rate_ema": 0.0
+   },
+   "grain_flip_anneal": {
+    "trials": 0,
+    "gpu_sec": 0.0,
+    "hits": 0,
+    "novel_eps": 0,
+    "lp_sent": 0,
+    "lp_wins": 0,
+    "real_gain": 0.0,
+    "dense_ema": 0.08,
+    "gain_rate_ema": 0.0
+   },
+   "insert1_niche": {
+    "trials": 31,
+    "gpu_sec": 108.09500000000116,
+    "hits": 0,
+    "novel_eps": 31,
+    "lp_sent": 0,
+    "lp_wins": 0,
+    "real_gain": 0.0,
+    "dense_ema": 0.03786959776308632,
+    "gain_rate_ema": 0.0
+   },
+   "sa_epitaxial_crush": {
+    "trials": 26,
+    "gpu_sec": 135.89100000000326,
+    "hits": 17,
+    "novel_eps": 23,
+    "lp_sent": 17,
+    "lp_wins": 0,
+    "real_gain": 0.0,
+    "dense_ema": 0.4251108268142163,
+    "gain_rate_ema": 0.0
+   }
+  },
+  "n_300_500": {
+   "konig_crush": {
+    "trials": 325,
+    "gpu_sec": 1279.0939999997208,
+    "hits": 6,
+    "novel_eps": 319,
+    "lp_sent": 6,
+    "lp_wins": 0,
+    "real_gain": 0.0,
+    "dense_ema": 0.4040885795806563,
+    "gain_rate_ema": 0.0
+   },
+   "memetic_konig_bhpt": {
+    "trials": 181,
+    "gpu_sec": 1046.1149999998452,
+    "hits": 8,
+    "novel_eps": 178,
+    "lp_sent": 8,
+    "lp_wins": 0,
+    "real_gain": 0.0,
+    "dense_ema": 0.4231018539075225,
+    "gain_rate_ema": 0.0
+   },
+   "fp64_bhpt_crush": {
+    "trials": 14,
+    "gpu_sec": 102.46900000001187,
+    "hits": 0,
+    "novel_eps": 10,
+    "lp_sent": 0,
+    "lp_wins": 0,
+    "real_gain": 0.0,
+    "dense_ema": 0.299626016505067,
+    "gain_rate_ema": 0.0
+   },
+   "fp64_keystone_crush": {
+    "trials": 16,
+    "gpu_sec": 79.34300000003714,
+    "hits": 0,
+    "novel_eps": 12,
+    "lp_sent": 0,
+    "lp_wins": 0,
+    "real_gain": 0.0,
+    "dense_ema": 0.25999693526111867,
+    "gain_rate_ema": 0.0
+   },
+   "grain_flip_anneal": {
+    "trials": 2,
+    "gpu_sec": 3.3589999999967404,
+    "hits": 0,
+    "novel_eps": 1,
+    "lp_sent": 0,
+    "lp_wins": 0,
+    "real_gain": 0.0,
+    "dense_ema": 0.15240815580277034,
+    "gain_rate_ema": 0.0
+   },
+   "insert1_niche": {
+    "trials": 3,
+    "gpu_sec": 5.2810000000026776,
+    "hits": 0,
+    "novel_eps": 3,
+    "lp_sent": 0,
+    "lp_wins": 0,
+    "real_gain": 0.0,
+    "dense_ema": 0.06229504000000001,
+    "gain_rate_ema": 0.0
+   },
+   "sa_epitaxial_crush": {
+    "trials": 443,
+    "gpu_sec": 1341.2370000000665,
+    "hits": 28,
+    "novel_eps": 379,
+    "lp_sent": 29,
+    "lp_wins": 1,
+    "real_gain": 1.6111806538504673e-05,
+    "dense_ema": 0.34685720895186134,
+    "gain_rate_ema": 5.221895728441286e-07
+   }
+  },
+  "n_500_750": {
+   "konig_crush": {
+    "trials": 577,
+    "gpu_sec": 3307.166000000041,
+    "hits": 18,
+    "novel_eps": 560,
+    "lp_sent": 19,
+    "lp_wins": 2,
+    "real_gain": 2.966177680773114e-06,
+    "dense_ema": 0.44001986457876635,
+    "gain_rate_ema": 3.523877389121708e-08
+   },
+   "memetic_konig_bhpt": {
+    "trials": 337,
+    "gpu_sec": 3043.6570000001084,
+    "hits": 17,
+    "novel_eps": 330,
+    "lp_sent": 19,
+    "lp_wins": 2,
+    "real_gain": 1.788096850944712e-07,
+    "dense_ema": 0.44609939678053073,
+    "gain_rate_ema": 1.7580277904667038e-09
+   },
+   "fp64_bhpt_crush": {
+    "trials": 41,
+    "gpu_sec": 542.0899999999674,
+    "hits": 2,
+    "novel_eps": 34,
+    "lp_sent": 2,
+    "lp_wins": 0,
+    "real_gain": 0.0,
+    "dense_ema": 0.37185307735536954,
+    "gain_rate_ema": 0.0
+   },
+   "fp64_keystone_crush": {
+    "trials": 24,
+    "gpu_sec": 191.7949999999837,
+    "hits": 0,
+    "novel_eps": 10,
+    "lp_sent": 0,
+    "lp_wins": 0,
+    "real_gain": 0.0,
+    "dense_ema": 0.2264914013830501,
+    "gain_rate_ema": 0.0
+   },
+   "grain_flip_anneal": {
+    "trials": 8,
+    "gpu_sec": 37.51599999998871,
+    "hits": 0,
+    "novel_eps": 2,
+    "lp_sent": 0,
+    "lp_wins": 0,
+    "real_gain": 0.0,
+    "dense_ema": 0.1323895593106279,
+    "gain_rate_ema": 0.0
+   },
+   "insert1_niche": {
+    "trials": 4,
+    "gpu_sec": 19.921000000016647,
+    "hits": 0,
+    "novel_eps": 4,
+    "lp_sent": 0,
+    "lp_wins": 0,
+    "real_gain": 0.0,
+    "dense_ema": 0.05731143680000001,
+    "gain_rate_ema": 0.0
+   },
+   "sa_epitaxial_crush": {
+    "trials": 694,
+    "gpu_sec": 3277.3709999997955,
+    "hits": 18,
+    "novel_eps": 611,
+    "lp_sent": 19,
+    "lp_wins": 3,
+    "real_gain": 8.510498170049368e-06,
+    "dense_ema": 0.41050247139543616,
+    "gain_rate_ema": 1.1654458763141642e-07
+   }
+  },
+  "n_750_1000": {
+   "konig_crush": {
+    "trials": 816,
+    "gpu_sec": 8372.78600000024,
+    "hits": 30,
+    "novel_eps": 794,
+    "lp_sent": 36,
+    "lp_wins": 5,
+    "real_gain": 8.543917718424871e-05,
+    "dense_ema": 0.4490857281432567,
+    "gain_rate_ema": 2.825836631765061e-07
+   },
+   "memetic_konig_bhpt": {
+    "trials": 397,
+    "gpu_sec": 6065.983999999982,
+    "hits": 17,
+    "novel_eps": 383,
+    "lp_sent": 21,
+    "lp_wins": 2,
+    "real_gain": 7.050373377615917e-06,
+    "dense_ema": 0.4449751312682863,
+    "gain_rate_ema": 4.6259486929270344e-08
+   },
+   "fp64_bhpt_crush": {
+    "trials": 47,
+    "gpu_sec": 881.8319999999076,
+    "hits": 1,
+    "novel_eps": 28,
+    "lp_sent": 1,
+    "lp_wins": 0,
+    "real_gain": 0.0,
+    "dense_ema": 0.20483184369148966,
+    "gain_rate_ema": 0.0
+   },
+   "fp64_keystone_crush": {
+    "trials": 28,
+    "gpu_sec": 319.0319999999774,
+    "hits": 0,
+    "novel_eps": 12,
+    "lp_sent": 0,
+    "lp_wins": 0,
+    "real_gain": 0.0,
+    "dense_ema": 0.11688326436052068,
+    "gain_rate_ema": 0.0
+   },
+   "grain_flip_anneal": {
+    "trials": 11,
+    "gpu_sec": 44.0339999999851,
+    "hits": 0,
+    "novel_eps": 4,
+    "lp_sent": 0,
+    "lp_wins": 0,
+    "real_gain": 0.0,
+    "dense_ema": 0.12439505082532101,
+    "gain_rate_ema": 0.0
+   },
+   "insert1_niche": {
+    "trials": 5,
+    "gpu_sec": 22.82600000000093,
+    "hits": 0,
+    "novel_eps": 5,
+    "lp_sent": 0,
+    "lp_wins": 0,
+    "real_gain": 0.0,
+    "dense_ema": 0.05272652185600001,
+    "gain_rate_ema": 0.0
+   },
+   "sa_epitaxial_crush": {
+    "trials": 940,
+    "gpu_sec": 6046.177999999985,
+    "hits": 38,
+    "novel_eps": 855,
+    "lp_sent": 42,
+    "lp_wins": 3,
+    "real_gain": 3.4650954688601186e-05,
+    "dense_ema": 0.3909639251942969,
+    "gain_rate_ema": 2.9902711699803533e-07
+   }
+  },
+  "n_small": {
+   "konig_crush": {
+    "trials": 24,
+    "gpu_sec": 81.72099999996135,
+    "hits": 5,
+    "novel_eps": 23,
+    "lp_sent": 5,
+    "lp_wins": 0,
+    "real_gain": 0.0,
+    "dense_ema": 0.4568967391550482,
+    "gain_rate_ema": 0.0
+   },
+   "memetic_konig_bhpt": {
+    "trials": 18,
+    "gpu_sec": 69.90700000000652,
+    "hits": 5,
+    "novel_eps": 18,
+    "lp_sent": 5,
+    "lp_wins": 0,
+    "real_gain": 0.0,
+    "dense_ema": 0.4386363477171494,
+    "gain_rate_ema": 0.0
+   },
+   "fp64_bhpt_crush": {
+    "trials": 4,
+    "gpu_sec": 18.422000000005937,
+    "hits": 0,
+    "novel_eps": 4,
+    "lp_sent": 0,
+    "lp_wins": 0,
+    "real_gain": 0.0,
+    "dense_ema": 0.3114206491562366,
+    "gain_rate_ema": 0.0
+   },
+   "fp64_keystone_crush": {
+    "trials": 4,
+    "gpu_sec": 11.156000000002678,
+    "hits": 0,
+    "novel_eps": 2,
+    "lp_sent": 0,
+    "lp_wins": 0,
+    "real_gain": 0.0,
+    "dense_ema": 0.2518553660136188,
+    "gain_rate_ema": 0.0
+   },
+   "grain_flip_anneal": {
+    "trials": 1,
+    "gpu_sec": 2.7339999999967404,
+    "hits": 0,
+    "novel_eps": 0,
+    "lp_sent": 0,
+    "lp_wins": 0,
+    "real_gain": 0.0,
+    "dense_ema": 0.12880000000000003,
+    "gain_rate_ema": 0.0
+   },
+   "insert1_niche": {
+    "trials": 0,
+    "gpu_sec": 0.0,
+    "hits": 0,
+    "novel_eps": 0,
+    "lp_sent": 0,
+    "lp_wins": 0,
+    "real_gain": 0.0,
+    "dense_ema": 0.08,
+    "gain_rate_ema": 0.0
+   },
+   "sa_epitaxial_crush": {
+    "trials": 28,
+    "gpu_sec": 65.40700000003562,
+    "hits": 6,
+    "novel_eps": 24,
+    "lp_sent": 6,
+    "lp_wins": 0,
+    "real_gain": 0.0,
+    "dense_ema": 0.4100758847066898,
+    "gain_rate_ema": 0.0
+   }
+  }
+ },
+ "params": {
+  "konig_crush": {
+   "scale": {
+    "mean": 1.0008948897897114,
+    "std": 0.12431250582284856
+   },
+   "rad": {
+    "mean": 1.1375268057355723,
+    "std": 0.10953912185449219
+   },
+   "breathe": {
+    "mean": 0.03921884877091537,
+    "std": 0.009481534515232953
+   },
+   "delta": {
+    "mean": 0.8961012963820438,
+    "std": 0.10318722772342497
+   }
+  },
+  "memetic_konig_bhpt": {
+   "scale": {
+    "mean": 1.2173183970452877,
+    "std": 0.12113376079910351
+   },
+   "rad": {
+    "mean": 0.9855917142070907,
+    "std": 0.10538528636900146
+   },
+   "breathe": {
+    "mean": 0.04513124421774959,
+    "std": 0.009127077265083178
+   },
+   "delta": {
+    "mean": 1.0099535928746057,
+    "std": 0.1144348926475851
+   }
+  },
+  "fp64_bhpt_crush": {
+   "scale": {
+    "mean": 0.9864748182870321,
+    "std": 0.14173974818287033
+   },
+   "rad": {
+    "mean": 1.0129222698682177,
+    "std": 0.14200422269868218
+   },
+   "breathe": {
+    "mean": 0.0371270880684357,
+    "std": 0.007996270880684357
+   },
+   "delta": {
+    "mean": 0.9729511641726574,
+    "std": 0.14477441791367135
+   }
+  },
+  "fp64_keystone_crush": {
+   "scale": {
+    "mean": 1.0,
+    "std": 0.15
+   },
+   "rad": {
+    "mean": 1.0,
+    "std": 0.15
+   },
+   "breathe": {
+    "mean": 0.032,
+    "std": 0.008
+   },
+   "delta": {
+    "mean": 1.0,
+    "std": 0.15
+   }
+  },
+  "grain_flip_anneal": {
+   "scale": {
+    "mean": 1.0,
+    "std": 0.15
+   },
+   "rad": {
+    "mean": 1.0,
+    "std": 0.15
+   },
+   "breathe": {
+    "mean": 0.038,
+    "std": 0.008
+   },
+   "delta": {
+    "mean": 1.0,
+    "std": 0.15
+   }
+  },
+  "insert1_niche": {
+   "scale": {
+    "mean": 1.0,
+    "std": 0.15
+   },
+   "rad": {
+    "mean": 1.0,
+    "std": 0.15
+   },
+   "breathe": {
+    "mean": 0.042,
+    "std": 0.008
+   },
+   "delta": {
+    "mean": 1.0,
+    "std": 0.15
+   }
+  },
+  "sa_epitaxial_crush": {
+   "scale": {
+    "mean": 1.1085279553169247,
+    "std": 0.1322970922935459
+   },
+   "rad": {
+    "mean": 0.9256625235665582,
+    "std": 0.14652435886278495
+   },
+   "breathe": {
+    "mean": 0.03074682727422749,
+    "std": 0.008073024480229191
+   },
+   "delta": {
+    "mean": 1.038976565427365,
+    "std": 0.102808607130714
+   }
+  }
+ },
+ "n_stats": {
+  "105": {
+   "trials": 2,
+   "dense_ema": 0.13952954238121215,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 433,
+   "op_dry": {
+    "memetic_konig_bhpt": 1
+   }
+  },
+  "106": {
+   "trials": 2,
+   "dense_ema": 0.13930233358661862,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 748,
+   "op_dry": {
+    "memetic_konig_bhpt": 1
+   }
+  },
+  "107": {
+   "trials": 2,
+   "dense_ema": 0.13999199598195908,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 397,
+   "op_dry": {
+    "memetic_konig_bhpt": 1
+   }
+  },
+  "108": {
+   "trials": 2,
+   "dense_ema": 0.13980095094542777,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 596,
+   "op_dry": {
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "109": {
+   "trials": 2,
+   "dense_ema": 0.04000000000000001,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 563,
+   "op_dry": {
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "110": {
+   "trials": 2,
+   "dense_ema": 0.04000000000000001,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 680,
+   "op_dry": {
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "122": {
+   "trials": 2,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "123": {
+   "trials": 1,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "124": {
+   "trials": 1,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "126": {
+   "trials": 1,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "127": {
+   "trials": 2,
+   "dense_ema": 0.13839529086864688,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 724,
+   "op_dry": {
+    "konig_crush": 1
+   }
+  },
+  "128": {
+   "trials": 4,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "129": {
+   "trials": 1,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "130": {
+   "trials": 1,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "131": {
+   "trials": 4,
+   "dense_ema": 0.13981213294475425,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 623,
+   "op_dry": {
+    "konig_crush": 1
+   }
+  },
+  "132": {
+   "trials": 1,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "145": {
+   "trials": 1,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "146": {
+   "trials": 2,
+   "dense_ema": 0.13997417759696937,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 694,
+   "op_dry": {
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "147": {
+   "trials": 2,
+   "dense_ema": 0.13935123401935876,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 361,
+   "op_dry": {
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "148": {
+   "trials": 1,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "150": {
+   "trials": 2,
+   "dense_ema": 0.13999052653058366,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 398,
+   "op_dry": {
+    "fp64_keystone_crush": 1
+   }
+  },
+  "151": {
+   "trials": 2,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "152": {
+   "trials": 2,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "153": {
+   "trials": 2,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "154": {
+   "trials": 1,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "155": {
+   "trials": 1,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "156": {
+   "trials": 2,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "157": {
+   "trials": 1,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "170": {
+   "trials": 2,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "171": {
+   "trials": 1,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "172": {
+   "trials": 2,
+   "dense_ema": 0.13931424835653006,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 711,
+   "op_dry": {
+    "memetic_konig_bhpt": 1
+   }
+  },
+  "173": {
+   "trials": 1,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "175": {
+   "trials": 2,
+   "dense_ema": 0.13934351130000586,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 786,
+   "op_dry": {
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "176": {
+   "trials": 1,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "177": {
+   "trials": 2,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "178": {
+   "trials": 1,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "179": {
+   "trials": 1,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "180": {
+   "trials": 2,
+   "dense_ema": 0.04000000000000001,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 138,
+   "op_dry": {
+    "konig_crush": 1
+   }
+  },
+  "181": {
+   "trials": 1,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "182": {
+   "trials": 1,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "197": {
+   "trials": 3,
+   "dense_ema": 0.13999112014981152,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 624,
+   "op_dry": {
+    "konig_crush": 1
+   }
+  },
+  "198": {
+   "trials": 2,
+   "dense_ema": 0.13998925467388965,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 642,
+   "op_dry": {
+    "memetic_konig_bhpt": 1
+   }
+  },
+  "199": {
+   "trials": 40,
+   "dense_ema": 0.45899848168126717,
+   "real_gain": 0.0,
+   "dry": 22,
+   "last_ep": 5080,
+   "op_dry": {
+    "sa_epitaxial_crush": 6,
+    "konig_crush": 10,
+    "memetic_konig_bhpt": 4
+   }
+  },
+  "200": {
+   "trials": 2,
+   "dense_ema": 0.13955238824744798,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 414,
+   "op_dry": {
+    "fp64_bhpt_crush": 1
+   }
+  },
+  "202": {
+   "trials": 2,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "203": {
+   "trials": 2,
+   "dense_ema": 0.139992801207623,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 625,
+   "op_dry": {
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "204": {
+   "trials": 3,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "205": {
+   "trials": 2,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "206": {
+   "trials": 4,
+   "dense_ema": 0.2112131600608403,
+   "real_gain": 0.0,
+   "dry": 2,
+   "last_ep": 533,
+   "op_dry": {
+    "konig_crush": 1,
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "207": {
+   "trials": 2,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "208": {
+   "trials": 1,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "209": {
+   "trials": 2,
+   "dense_ema": 0.04000000000000001,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 177,
+   "op_dry": {
+    "fp64_bhpt_crush": 1
+   }
+  },
+  "210": {
+   "trials": 1,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "211": {
+   "trials": 2,
+   "dense_ema": 0.13877842852047395,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 90,
+   "op_dry": {
+    "fp64_bhpt_crush": 1
+   }
+  },
+  "226": {
+   "trials": 1,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "227": {
+   "trials": 3,
+   "dense_ema": 0.21089427254249343,
+   "real_gain": 0.0,
+   "dry": 2,
+   "last_ep": 707,
+   "op_dry": {
+    "memetic_konig_bhpt": 1,
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "228": {
+   "trials": 2,
+   "dense_ema": 0.1399411094444568,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 438,
+   "op_dry": {
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "229": {
+   "trials": 1,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "230": {
+   "trials": 1,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "232": {
+   "trials": 17,
+   "dense_ema": 0.4104265717601937,
+   "real_gain": 0.0,
+   "dry": 15,
+   "last_ep": 5084,
+   "op_dry": {
+    "memetic_konig_bhpt": 4,
+    "fp64_bhpt_crush": 1,
+    "sa_epitaxial_crush": 6,
+    "konig_crush": 4
+   }
+  },
+  "233": {
+   "trials": 2,
+   "dense_ema": 0.1399893593602233,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 675,
+   "op_dry": {
+    "konig_crush": 1
+   }
+  },
+  "234": {
+   "trials": 2,
+   "dense_ema": 0.13833748831049955,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 589,
+   "op_dry": {
+    "memetic_konig_bhpt": 1
+   }
+  },
+  "235": {
+   "trials": 2,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "236": {
+   "trials": 2,
+   "dense_ema": 0.13984979698952615,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 330,
+   "op_dry": {
+    "konig_crush": 1
+   }
+  },
+  "237": {
+   "trials": 5,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "238": {
+   "trials": 1,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "239": {
+   "trials": 2,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "240": {
+   "trials": 1,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "241": {
+   "trials": 1,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "257": {
+   "trials": 2,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "258": {
+   "trials": 2,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "259": {
+   "trials": 3,
+   "dense_ema": 0.13998171066728504,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 526,
+   "op_dry": {
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "260": {
+   "trials": 2,
+   "dense_ema": 0.1379959058042193,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 304,
+   "op_dry": {
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "261": {
+   "trials": 2,
+   "dense_ema": 0.139679522634762,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 771,
+   "op_dry": {
+    "konig_crush": 1
+   }
+  },
+  "262": {
+   "trials": 2,
+   "dense_ema": 0.04000000000000001,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 242,
+   "op_dry": {
+    "konig_crush": 1
+   }
+  },
+  "263": {
+   "trials": 2,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "264": {
+   "trials": 2,
+   "dense_ema": 0.13245256974026812,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 369,
+   "op_dry": {
+    "fp64_keystone_crush": 1
+   }
+  },
+  "265": {
+   "trials": 2,
+   "dense_ema": 0.04000000000000001,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 283,
+   "op_dry": {
+    "grain_flip_anneal": 1
+   }
+  },
+  "266": {
+   "trials": 2,
+   "dense_ema": 0.13939258873708307,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 407,
+   "op_dry": {
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "267": {
+   "trials": 3,
+   "dense_ema": 0.04000000000000001,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 390,
+   "op_dry": {
+    "fp64_keystone_crush": 1
+   }
+  },
+  "268": {
+   "trials": 2,
+   "dense_ema": 0.13998612129884871,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 327,
+   "op_dry": {
+    "memetic_konig_bhpt": 1
+   }
+  },
+  "269": {
+   "trials": 3,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "270": {
+   "trials": 2,
+   "dense_ema": 0.13833824378026038,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 213,
+   "op_dry": {
+    "konig_crush": 1
+   }
+  },
+  "271": {
+   "trials": 2,
+   "dense_ema": 0.04000000000000001,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 324,
+   "op_dry": {
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "272": {
+   "trials": 1,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "273": {
+   "trials": 2,
+   "dense_ema": 0.04000000000000001,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 834,
+   "op_dry": {
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "290": {
+   "trials": 2,
+   "dense_ema": 0.1399954336997732,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 751,
+   "op_dry": {
+    "memetic_konig_bhpt": 1
+   }
+  },
+  "291": {
+   "trials": 2,
+   "dense_ema": 0.13999538496690359,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 813,
+   "op_dry": {
+    "memetic_konig_bhpt": 1
+   }
+  },
+  "292": {
+   "trials": 3,
+   "dense_ema": 0.13985071976175514,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 594,
+   "op_dry": {
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "293": {
+   "trials": 1,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "294": {
+   "trials": 1,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "295": {
+   "trials": 3,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "297": {
+   "trials": 1,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "298": {
+   "trials": 2,
+   "dense_ema": 0.04000000000000001,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 764,
+   "op_dry": {
+    "fp64_keystone_crush": 1
+   }
+  },
+  "299": {
+   "trials": 1,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "300": {
+   "trials": 2,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "301": {
+   "trials": 2,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "302": {
+   "trials": 2,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "303": {
+   "trials": 68,
+   "dense_ema": 0.3405178524987358,
+   "real_gain": 0.0,
+   "dry": 55,
+   "last_ep": 5075,
+   "op_dry": {
+    "sa_epitaxial_crush": 20,
+    "memetic_konig_bhpt": 6,
+    "konig_crush": 17
+   }
+  },
+  "304": {
+   "trials": 50,
+   "dense_ema": 0.4934853620251246,
+   "real_gain": 0.0,
+   "dry": 28,
+   "last_ep": 4879,
+   "op_dry": {
+    "konig_crush": 8,
+    "sa_epitaxial_crush": 10,
+    "memetic_konig_bhpt": 7
+   }
+  },
+  "305": {
+   "trials": 2,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "306": {
+   "trials": 2,
+   "dense_ema": 0.1390189480148691,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 847,
+   "op_dry": {
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "307": {
+   "trials": 2,
+   "dense_ema": 0.13105672120721287,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 611,
+   "op_dry": {
+    "konig_crush": 1
+   }
+  },
+  "308": {
+   "trials": 1,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "325": {
+   "trials": 2,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "326": {
+   "trials": 4,
+   "dense_ema": 0.13999447418908006,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 690,
+   "op_dry": {
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "327": {
+   "trials": 8,
+   "dense_ema": 0.13993218637831897,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 610,
+   "op_dry": {
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "328": {
+   "trials": 1,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "329": {
+   "trials": 2,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "330": {
+   "trials": 4,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "332": {
+   "trials": 2,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "333": {
+   "trials": 2,
+   "dense_ema": 0.1389785570123265,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 638,
+   "op_dry": {
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "334": {
+   "trials": 39,
+   "dense_ema": 0.4768484047931822,
+   "real_gain": 0.0,
+   "dry": 32,
+   "last_ep": 4877,
+   "op_dry": {
+    "konig_crush": 13,
+    "memetic_konig_bhpt": 4,
+    "sa_epitaxial_crush": 14
+   }
+  },
+  "335": {
+   "trials": 2,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "336": {
+   "trials": 3,
+   "dense_ema": 0.20012243754950187,
+   "real_gain": 0.0,
+   "dry": 2,
+   "last_ep": 737,
+   "op_dry": {
+    "konig_crush": 1,
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "337": {
+   "trials": 3,
+   "dense_ema": 0.13845343206435665,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 639,
+   "op_dry": {
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "338": {
+   "trials": 45,
+   "dense_ema": 0.15285088429194815,
+   "real_gain": 0.0,
+   "dry": 36,
+   "last_ep": 5059,
+   "op_dry": {
+    "sa_epitaxial_crush": 17,
+    "fp64_bhpt_crush": 1,
+    "memetic_konig_bhpt": 5,
+    "konig_crush": 12
+   }
+  },
+  "339": {
+   "trials": 16,
+   "dense_ema": 0.2793761034868062,
+   "real_gain": 0.0,
+   "dry": 13,
+   "last_ep": 4586,
+   "op_dry": {
+    "fp64_bhpt_crush": 1,
+    "konig_crush": 7,
+    "sa_epitaxial_crush": 4,
+    "memetic_konig_bhpt": 1
+   }
+  },
+  "340": {
+   "trials": 2,
+   "dense_ema": 0.04000000000000001,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 339,
+   "op_dry": {
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "341": {
+   "trials": 67,
+   "dense_ema": 0.3229788689055815,
+   "real_gain": 0.0,
+   "dry": 47,
+   "last_ep": 5028,
+   "op_dry": {
+    "sa_epitaxial_crush": 19,
+    "konig_crush": 15,
+    "memetic_konig_bhpt": 8
+   }
+  },
+  "342": {
+   "trials": 25,
+   "dense_ema": 0.4821487955379401,
+   "real_gain": 0.0,
+   "dry": 23,
+   "last_ep": 5053,
+   "op_dry": {
+    "memetic_konig_bhpt": 4,
+    "fp64_keystone_crush": 1,
+    "konig_crush": 7,
+    "sa_epitaxial_crush": 11
+   }
+  },
+  "343": {
+   "trials": 5,
+   "dense_ema": 0.2102357202107153,
+   "real_gain": 0.0,
+   "dry": 2,
+   "last_ep": 415,
+   "op_dry": {
+    "memetic_konig_bhpt": 1,
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "344": {
+   "trials": 1,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "362": {
+   "trials": 2,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "363": {
+   "trials": 3,
+   "dense_ema": 0.13999427234816572,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 792,
+   "op_dry": {
+    "memetic_konig_bhpt": 1
+   }
+  },
+  "364": {
+   "trials": 2,
+   "dense_ema": 0.13995792077722713,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 734,
+   "op_dry": {
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "365": {
+   "trials": 18,
+   "dense_ema": 0.355268457564921,
+   "real_gain": 0.0,
+   "dry": 11,
+   "last_ep": 4716,
+   "op_dry": {
+    "sa_epitaxial_crush": 6,
+    "konig_crush": 4,
+    "memetic_konig_bhpt": 1
+   }
+  },
+  "366": {
+   "trials": 2,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "367": {
+   "trials": 5,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "368": {
+   "trials": 1,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "370": {
+   "trials": 38,
+   "dense_ema": 0.4168635625182026,
+   "real_gain": 0.0,
+   "dry": 21,
+   "last_ep": 4872,
+   "op_dry": {
+    "sa_epitaxial_crush": 11,
+    "memetic_konig_bhpt": 2,
+    "konig_crush": 6
+   }
+  },
+  "371": {
+   "trials": 48,
+   "dense_ema": 0.41851346703268627,
+   "real_gain": 0.0,
+   "dry": 34,
+   "last_ep": 5027,
+   "op_dry": {
+    "memetic_konig_bhpt": 7,
+    "sa_epitaxial_crush": 17,
+    "fp64_bhpt_crush": 1,
+    "konig_crush": 8
+   }
+  },
+  "372": {
+   "trials": 4,
+   "dense_ema": 0.12263229799585815,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 772,
+   "op_dry": {
+    "konig_crush": 1,
+    "fp64_bhpt_crush": 1,
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "373": {
+   "trials": 55,
+   "dense_ema": 0.42749983488891674,
+   "real_gain": 0.0,
+   "dry": 32,
+   "last_ep": 5050,
+   "op_dry": {
+    "sa_epitaxial_crush": 13,
+    "memetic_konig_bhpt": 7,
+    "konig_crush": 10
+   }
+  },
+  "374": {
+   "trials": 2,
+   "dense_ema": 0.11319028323516933,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 100,
+   "op_dry": {
+    "fp64_keystone_crush": 1
+   }
+  },
+  "375": {
+   "trials": 56,
+   "dense_ema": 0.3926124121612313,
+   "real_gain": 0.0,
+   "dry": 34,
+   "last_ep": 5078,
+   "op_dry": {
+    "konig_crush": 12,
+    "fp64_bhpt_crush": 1,
+    "memetic_konig_bhpt": 6,
+    "sa_epitaxial_crush": 12
+   }
+  },
+  "376": {
+   "trials": 3,
+   "dense_ema": 0.13691561383633835,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 822,
+   "op_dry": {
+    "konig_crush": 1
+   }
+  },
+  "377": {
+   "trials": 14,
+   "dense_ema": 0.22527287657494444,
+   "real_gain": 0.0,
+   "dry": 12,
+   "last_ep": 5009,
+   "op_dry": {
+    "memetic_konig_bhpt": 2,
+    "konig_crush": 5,
+    "fp64_keystone_crush": 1,
+    "sa_epitaxial_crush": 4
+   }
+  },
+  "378": {
+   "trials": 28,
+   "dense_ema": 0.44039316943071866,
+   "real_gain": 0.0,
+   "dry": 26,
+   "last_ep": 5081,
+   "op_dry": {
+    "memetic_konig_bhpt": 7,
+    "fp64_bhpt_crush": 2,
+    "insert1_niche": 1,
+    "fp64_keystone_crush": 1,
+    "sa_epitaxial_crush": 7,
+    "konig_crush": 8
+   }
+  },
+  "379": {
+   "trials": 3,
+   "dense_ema": 0.13788181734879565,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 376,
+   "op_dry": {
+    "konig_crush": 1
+   }
+  },
+  "380": {
+   "trials": 9,
+   "dense_ema": 0.10198889916187388,
+   "real_gain": 1.6111806538504673e-05,
+   "dry": 5,
+   "last_ep": 375,
+   "op_dry": {
+    "memetic_konig_bhpt": 2,
+    "sa_epitaxial_crush": 1,
+    "konig_crush": 1,
+    "fp64_bhpt_crush": 1,
+    "fp64_keystone_crush": 1
+   }
+  },
+  "381": {
+   "trials": 20,
+   "dense_ema": 0.4001442715220319,
+   "real_gain": 0.0,
+   "dry": 13,
+   "last_ep": 4442,
+   "op_dry": {
+    "fp64_keystone_crush": 1,
+    "konig_crush": 3,
+    "sa_epitaxial_crush": 6,
+    "memetic_konig_bhpt": 3
+   }
+  },
+  "382": {
+   "trials": 13,
+   "dense_ema": 0.4483307515589019,
+   "real_gain": 0.0,
+   "dry": 11,
+   "last_ep": 4673,
+   "op_dry": {
+    "fp64_bhpt_crush": 1,
+    "konig_crush": 3,
+    "memetic_konig_bhpt": 2,
+    "fp64_keystone_crush": 1,
+    "sa_epitaxial_crush": 4
+   }
+  },
+  "401": {
+   "trials": 67,
+   "dense_ema": 0.4669994743163444,
+   "real_gain": 0.0,
+   "dry": 51,
+   "last_ep": 5085,
+   "op_dry": {
+    "sa_epitaxial_crush": 21,
+    "konig_crush": 13,
+    "memetic_konig_bhpt": 8
+   }
+  },
+  "402": {
+   "trials": 2,
+   "dense_ema": 0.13999400565749617,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 420,
+   "op_dry": {
+    "konig_crush": 1
+   }
+  },
+  "403": {
+   "trials": 2,
+   "dense_ema": 0.13946866916230213,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 666,
+   "op_dry": {
+    "konig_crush": 1
+   }
+  },
+  "404": {
+   "trials": 3,
+   "dense_ema": 0.1399212511134772,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 636,
+   "op_dry": {
+    "memetic_konig_bhpt": 1
+   }
+  },
+  "405": {
+   "trials": 24,
+   "dense_ema": 0.4000996203250954,
+   "real_gain": 0.0,
+   "dry": 22,
+   "last_ep": 4761,
+   "op_dry": {
+    "konig_crush": 6,
+    "grain_flip_anneal": 1,
+    "fp64_keystone_crush": 1,
+    "sa_epitaxial_crush": 10,
+    "memetic_konig_bhpt": 4
+   }
+  },
+  "406": {
+   "trials": 2,
+   "dense_ema": 0.1398510158079057,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 807,
+   "op_dry": {
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "407": {
+   "trials": 8,
+   "dense_ema": 0.09572115565246078,
+   "real_gain": 0.0,
+   "dry": 2,
+   "last_ep": 811,
+   "op_dry": {
+    "konig_crush": 1,
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "409": {
+   "trials": 26,
+   "dense_ema": 0.48090976950586684,
+   "real_gain": 0.0,
+   "dry": 16,
+   "last_ep": 4987,
+   "op_dry": {
+    "memetic_konig_bhpt": 3,
+    "sa_epitaxial_crush": 7,
+    "konig_crush": 5
+   }
+  },
+  "410": {
+   "trials": 41,
+   "dense_ema": 0.276855147320959,
+   "real_gain": 0.0,
+   "dry": 22,
+   "last_ep": 5017,
+   "op_dry": {
+    "sa_epitaxial_crush": 11,
+    "memetic_konig_bhpt": 3,
+    "konig_crush": 6
+   }
+  },
+  "411": {
+   "trials": 49,
+   "dense_ema": 0.4949728030157593,
+   "real_gain": 0.0,
+   "dry": 27,
+   "last_ep": 4788,
+   "op_dry": {
+    "sa_epitaxial_crush": 11,
+    "konig_crush": 9,
+    "memetic_konig_bhpt": 4
+   }
+  },
+  "412": {
+   "trials": 22,
+   "dense_ema": 0.4278539356328946,
+   "real_gain": 0.0,
+   "dry": 15,
+   "last_ep": 4933,
+   "op_dry": {
+    "sa_epitaxial_crush": 5,
+    "konig_crush": 6,
+    "memetic_konig_bhpt": 3
+   }
+  },
+  "413": {
+   "trials": 35,
+   "dense_ema": 0.4517353065307608,
+   "real_gain": 0.0,
+   "dry": 20,
+   "last_ep": 5021,
+   "op_dry": {
+    "sa_epitaxial_crush": 9,
+    "konig_crush": 5,
+    "memetic_konig_bhpt": 4
+   }
+  },
+  "414": {
+   "trials": 2,
+   "dense_ema": 0.1369606025524982,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 740,
+   "op_dry": {
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "415": {
+   "trials": 2,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "416": {
+   "trials": 48,
+   "dense_ema": 0.41418094793866544,
+   "real_gain": 0.0,
+   "dry": 27,
+   "last_ep": 4991,
+   "op_dry": {
+    "sa_epitaxial_crush": 13,
+    "konig_crush": 7,
+    "memetic_konig_bhpt": 5
+   }
+  },
+  "417": {
+   "trials": 49,
+   "dense_ema": 0.3964214063774858,
+   "real_gain": 0.0,
+   "dry": 28,
+   "last_ep": 5076,
+   "op_dry": {
+    "sa_epitaxial_crush": 10,
+    "memetic_konig_bhpt": 5,
+    "konig_crush": 11
+   }
+  },
+  "418": {
+   "trials": 2,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "419": {
+   "trials": 26,
+   "dense_ema": 0.46507788207039924,
+   "real_gain": 0.0,
+   "dry": 22,
+   "last_ep": 4926,
+   "op_dry": {
+    "fp64_keystone_crush": 1,
+    "konig_crush": 9,
+    "sa_epitaxial_crush": 8,
+    "memetic_konig_bhpt": 4
+   }
+  },
+  "420": {
+   "trials": 1,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "421": {
+   "trials": 20,
+   "dense_ema": 0.3719807953866833,
+   "real_gain": 0.0,
+   "dry": 14,
+   "last_ep": 4426,
+   "op_dry": {
+    "konig_crush": 5,
+    "memetic_konig_bhpt": 2,
+    "sa_epitaxial_crush": 7
+   }
+  },
+  "422": {
+   "trials": 5,
+   "dense_ema": 0.13851672399338774,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 618,
+   "op_dry": {
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "423": {
+   "trials": 2,
+   "dense_ema": 0.04000000000000001,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 756,
+   "op_dry": {
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "442": {
+   "trials": 5,
+   "dense_ema": 0.13239186093339764,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 658,
+   "op_dry": {
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "443": {
+   "trials": 2,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "444": {
+   "trials": 3,
+   "dense_ema": 0.13975725903193317,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 539,
+   "op_dry": {
+    "konig_crush": 1
+   }
+  },
+  "445": {
+   "trials": 1,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "446": {
+   "trials": 1,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "447": {
+   "trials": 2,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "448": {
+   "trials": 44,
+   "dense_ema": 0.3946096910578635,
+   "real_gain": 0.0,
+   "dry": 23,
+   "last_ep": 5052,
+   "op_dry": {
+    "sa_epitaxial_crush": 11,
+    "konig_crush": 7,
+    "memetic_konig_bhpt": 3
+   }
+  },
+  "450": {
+   "trials": 13,
+   "dense_ema": 0.3391408152697205,
+   "real_gain": 0.0,
+   "dry": 12,
+   "last_ep": 4884,
+   "op_dry": {
+    "fp64_keystone_crush": 1,
+    "insert1_niche": 1,
+    "memetic_konig_bhpt": 2,
+    "sa_epitaxial_crush": 6,
+    "konig_crush": 2
+   }
+  },
+  "451": {
+   "trials": 1,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "452": {
+   "trials": 4,
+   "dense_ema": 0.18064056275586554,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 391,
+   "op_dry": {
+    "fp64_bhpt_crush": 1,
+    "fp64_keystone_crush": 1,
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "453": {
+   "trials": 2,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "454": {
+   "trials": 5,
+   "dense_ema": 0.12240116418728511,
+   "real_gain": 0.0,
+   "dry": 2,
+   "last_ep": 755,
+   "op_dry": {
+    "insert1_niche": 1,
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "455": {
+   "trials": 31,
+   "dense_ema": 0.48107043159085927,
+   "real_gain": 0.0,
+   "dry": 19,
+   "last_ep": 5071,
+   "op_dry": {
+    "konig_crush": 6,
+    "sa_epitaxial_crush": 10,
+    "memetic_konig_bhpt": 2
+   }
+  },
+  "456": {
+   "trials": 6,
+   "dense_ema": 0.2475193386383251,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 827,
+   "op_dry": {
+    "memetic_konig_bhpt": 1,
+    "fp64_keystone_crush": 1,
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "457": {
+   "trials": 28,
+   "dense_ema": 0.4470043291276113,
+   "real_gain": 0.0,
+   "dry": 22,
+   "last_ep": 4931,
+   "op_dry": {
+    "memetic_konig_bhpt": 3,
+    "grain_flip_anneal": 1,
+    "fp64_bhpt_crush": 1,
+    "konig_crush": 6,
+    "sa_epitaxial_crush": 11
+   }
+  },
+  "458": {
+   "trials": 46,
+   "dense_ema": 0.4812038529655491,
+   "real_gain": 0.0,
+   "dry": 24,
+   "last_ep": 4897,
+   "op_dry": {
+    "sa_epitaxial_crush": 11,
+    "memetic_konig_bhpt": 5,
+    "konig_crush": 5
+   }
+  },
+  "459": {
+   "trials": 43,
+   "dense_ema": 0.41397146899730985,
+   "real_gain": 0.0,
+   "dry": 31,
+   "last_ep": 5001,
+   "op_dry": {
+    "sa_epitaxial_crush": 14,
+    "memetic_konig_bhpt": 4,
+    "konig_crush": 12
+   }
+  },
+  "460": {
+   "trials": 2,
+   "dense_ema": 0.13629414758188044,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 656,
+   "op_dry": {
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "461": {
+   "trials": 62,
+   "dense_ema": 0.39629134160127455,
+   "real_gain": 0.0,
+   "dry": 39,
+   "last_ep": 5033,
+   "op_dry": {
+    "sa_epitaxial_crush": 15,
+    "konig_crush": 15,
+    "memetic_konig_bhpt": 7
+   }
+  },
+  "462": {
+   "trials": 35,
+   "dense_ema": 0.41846714592012435,
+   "real_gain": 0.0,
+   "dry": 28,
+   "last_ep": 4935,
+   "op_dry": {
+    "konig_crush": 8,
+    "sa_epitaxial_crush": 12,
+    "memetic_konig_bhpt": 7
+   }
+  },
+  "463": {
+   "trials": 2,
+   "dense_ema": 0.04000000000000001,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 582,
+   "op_dry": {
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "464": {
+   "trials": 1,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "465": {
+   "trials": 4,
+   "dense_ema": 0.18746943963389523,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 592,
+   "op_dry": {
+    "memetic_konig_bhpt": 1,
+    "fp64_keystone_crush": 1,
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "485": {
+   "trials": 4,
+   "dense_ema": 0.13959291183399808,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 687,
+   "op_dry": {
+    "memetic_konig_bhpt": 1,
+    "fp64_bhpt_crush": 1,
+    "fp64_keystone_crush": 1
+   }
+  },
+  "486": {
+   "trials": 2,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "487": {
+   "trials": 2,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "488": {
+   "trials": 2,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "489": {
+   "trials": 2,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "490": {
+   "trials": 13,
+   "dense_ema": 0.32840604338403134,
+   "real_gain": 0.0,
+   "dry": 12,
+   "last_ep": 4711,
+   "op_dry": {
+    "konig_crush": 3,
+    "fp64_keystone_crush": 1,
+    "sa_epitaxial_crush": 4,
+    "memetic_konig_bhpt": 4
+   }
+  },
+  "491": {
+   "trials": 2,
+   "dense_ema": 0.1348474669106228,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": 561,
+   "op_dry": {
+    "konig_crush": 1
+   }
+  },
+  "492": {
+   "trials": 37,
+   "dense_ema": 0.316793250834132,
+   "real_gain": 0.0,
+   "dry": 21,
+   "last_ep": 5061,
+   "op_dry": {
+    "sa_epitaxial_crush": 8,
+    "memetic_konig_bhpt": 4,
+    "konig_crush": 7
+   }
+  },
+  "494": {
+   "trials": 5,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "495": {
+   "trials": 18,
+   "dense_ema": 0.4733739898721521,
+   "real_gain": 0.0,
+   "dry": 15,
+   "last_ep": 4703,
+   "op_dry": {
+    "konig_crush": 5,
+    "fp64_bhpt_crush": 1,
+    "memetic_konig_bhpt": 4,
+    "sa_epitaxial_crush": 5
+   }
+  },
+  "496": {
+   "trials": 4,
+   "dense_ema": 0.20820543070027642,
+   "real_gain": 0.0,
+   "dry": 2,
+   "last_ep": 525,
+   "op_dry": {
+    "memetic_konig_bhpt": 1,
+    "fp64_keystone_crush": 1
+   }
+  },
+  "497": {
+   "trials": 2,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "498": {
+   "trials": 1,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "499": {
+   "trials": 69,
+   "dense_ema": 0.265796657809841,
+   "real_gain": 0.0,
+   "dry": 55,
+   "last_ep": 5011,
+   "op_dry": {
+    "fp64_bhpt_crush": 1,
+    "sa_epitaxial_crush": 25,
+    "memetic_konig_bhpt": 10,
+    "konig_crush": 18
+   }
+  },
+  "500": {
+   "trials": 5,
+   "dense_ema": 0.15581539252061063,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 4041,
+   "op_dry": {
+    "memetic_konig_bhpt": 1,
+    "konig_crush": 1,
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "501": {
+   "trials": 8,
+   "dense_ema": 0.2607150504852605,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 4542,
+   "op_dry": {
+    "sa_epitaxial_crush": 1,
+    "konig_crush": 1,
+    "memetic_konig_bhpt": 1
+   }
+  },
+  "502": {
+   "trials": 51,
+   "dense_ema": 0.383380495620095,
+   "real_gain": 0.0,
+   "dry": 29,
+   "last_ep": 5041,
+   "op_dry": {
+    "sa_epitaxial_crush": 13,
+    "konig_crush": 11,
+    "memetic_konig_bhpt": 2
+   }
+  },
+  "503": {
+   "trials": 6,
+   "dense_ema": 0.19456966486109106,
+   "real_gain": 0.0,
+   "dry": 2,
+   "last_ep": 808,
+   "op_dry": {
+    "memetic_konig_bhpt": 1,
+    "fp64_bhpt_crush": 1
+   }
+  },
+  "504": {
+   "trials": 20,
+   "dense_ema": 0.31609130404058583,
+   "real_gain": 0.0,
+   "dry": 13,
+   "last_ep": 4900,
+   "op_dry": {
+    "memetic_konig_bhpt": 3,
+    "fp64_bhpt_crush": 1,
+    "sa_epitaxial_crush": 6,
+    "konig_crush": 3
+   }
+  },
+  "505": {
+   "trials": 5,
+   "dense_ema": 0.241975750596907,
+   "real_gain": 0.0,
+   "dry": 4,
+   "last_ep": 3759,
+   "op_dry": {
+    "konig_crush": 1,
+    "grain_flip_anneal": 1,
+    "fp64_keystone_crush": 1,
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "506": {
+   "trials": 7,
+   "dense_ema": 0.08701044867183369,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 4583,
+   "op_dry": {
+    "sa_epitaxial_crush": 1,
+    "memetic_konig_bhpt": 1,
+    "konig_crush": 1
+   }
+  },
+  "507": {
+   "trials": 6,
+   "dense_ema": 0.2557066552464332,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 3504,
+   "op_dry": {
+    "sa_epitaxial_crush": 1,
+    "konig_crush": 2
+   }
+  },
+  "508": {
+   "trials": 9,
+   "dense_ema": 0.2613747644945839,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 2754,
+   "op_dry": {
+    "memetic_konig_bhpt": 1,
+    "sa_epitaxial_crush": 1,
+    "konig_crush": 1
+   }
+  },
+  "509": {
+   "trials": 8,
+   "dense_ema": 0.3115803983339325,
+   "real_gain": 1.7879917341123386e-11,
+   "dry": 4,
+   "last_ep": 3965,
+   "op_dry": {
+    "memetic_konig_bhpt": 1,
+    "sa_epitaxial_crush": 2,
+    "konig_crush": 1
+   }
+  },
+  "510": {
+   "trials": 12,
+   "dense_ema": 0.3066882616486334,
+   "real_gain": 0.0,
+   "dry": 11,
+   "last_ep": 4370,
+   "op_dry": {
+    "konig_crush": 2,
+    "memetic_konig_bhpt": 4,
+    "sa_epitaxial_crush": 5
+   }
+  },
+  "530": {
+   "trials": 60,
+   "dense_ema": 0.42879007066440344,
+   "real_gain": 0.0,
+   "dry": 42,
+   "last_ep": 4990,
+   "op_dry": {
+    "konig_crush": 15,
+    "sa_epitaxial_crush": 14,
+    "memetic_konig_bhpt": 6
+   }
+  },
+  "531": {
+   "trials": 9,
+   "dense_ema": 0.26955749827562014,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 3617,
+   "op_dry": {
+    "memetic_konig_bhpt": 1,
+    "sa_epitaxial_crush": 2
+   }
+  },
+  "532": {
+   "trials": 4,
+   "dense_ema": 0.025600000000000008,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 3441,
+   "op_dry": {
+    "fp64_bhpt_crush": 1,
+    "fp64_keystone_crush": 1,
+    "konig_crush": 1
+   }
+  },
+  "533": {
+   "trials": 5,
+   "dense_ema": 0.31523931914550435,
+   "real_gain": 0.0,
+   "dry": 4,
+   "last_ep": 4533,
+   "op_dry": {
+    "memetic_konig_bhpt": 1,
+    "fp64_bhpt_crush": 1,
+    "konig_crush": 1,
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "534": {
+   "trials": 6,
+   "dense_ema": 0.16920248429819865,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 4419,
+   "op_dry": {
+    "memetic_konig_bhpt": 1,
+    "konig_crush": 1,
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "535": {
+   "trials": 6,
+   "dense_ema": 0.28531043493484476,
+   "real_gain": 0.0,
+   "dry": 4,
+   "last_ep": 3430,
+   "op_dry": {
+    "fp64_bhpt_crush": 1,
+    "konig_crush": 2,
+    "memetic_konig_bhpt": 1
+   }
+  },
+  "536": {
+   "trials": 6,
+   "dense_ema": 0.2519193979637925,
+   "real_gain": 0.0,
+   "dry": 4,
+   "last_ep": 4495,
+   "op_dry": {
+    "sa_epitaxial_crush": 1,
+    "memetic_konig_bhpt": 1,
+    "konig_crush": 2
+   }
+  },
+  "537": {
+   "trials": 5,
+   "dense_ema": 0.23985947986821612,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 3785,
+   "op_dry": {
+    "sa_epitaxial_crush": 2,
+    "fp64_bhpt_crush": 1
+   }
+  },
+  "538": {
+   "trials": 22,
+   "dense_ema": 0.4670464330353735,
+   "real_gain": 0.0,
+   "dry": 13,
+   "last_ep": 4332,
+   "op_dry": {
+    "fp64_bhpt_crush": 1,
+    "sa_epitaxial_crush": 6,
+    "memetic_konig_bhpt": 1,
+    "konig_crush": 4
+   }
+  },
+  "539": {
+   "trials": 48,
+   "dense_ema": 0.45820570851482256,
+   "real_gain": 0.0,
+   "dry": 26,
+   "last_ep": 4745,
+   "op_dry": {
+    "memetic_konig_bhpt": 4,
+    "sa_epitaxial_crush": 12,
+    "konig_crush": 7
+   }
+  },
+  "540": {
+   "trials": 5,
+   "dense_ema": 0.23197685756235098,
+   "real_gain": 0.0,
+   "dry": 4,
+   "last_ep": 4281,
+   "op_dry": {
+    "konig_crush": 2,
+    "sa_epitaxial_crush": 1,
+    "memetic_konig_bhpt": 1
+   }
+  },
+  "541": {
+   "trials": 5,
+   "dense_ema": 0.2409630498150905,
+   "real_gain": 0.0,
+   "dry": 4,
+   "last_ep": 795,
+   "op_dry": {
+    "fp64_bhpt_crush": 1,
+    "fp64_keystone_crush": 1,
+    "konig_crush": 1,
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "542": {
+   "trials": 19,
+   "dense_ema": 0.33738001865140277,
+   "real_gain": 0.0,
+   "dry": 12,
+   "last_ep": 4134,
+   "op_dry": {
+    "konig_crush": 4,
+    "memetic_konig_bhpt": 2,
+    "sa_epitaxial_crush": 5
+   }
+  },
+  "543": {
+   "trials": 5,
+   "dense_ema": 0.15605022991866485,
+   "real_gain": 0.0,
+   "dry": 4,
+   "last_ep": 4074,
+   "op_dry": {
+    "sa_epitaxial_crush": 2,
+    "memetic_konig_bhpt": 1,
+    "konig_crush": 1
+   }
+  },
+  "544": {
+   "trials": 5,
+   "dense_ema": 0.2573959299270011,
+   "real_gain": 0.0,
+   "dry": 4,
+   "last_ep": 3935,
+   "op_dry": {
+    "memetic_konig_bhpt": 1,
+    "fp64_bhpt_crush": 1,
+    "konig_crush": 1,
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "545": {
+   "trials": 9,
+   "dense_ema": 0.263859425776176,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 4064,
+   "op_dry": {
+    "sa_epitaxial_crush": 2,
+    "konig_crush": 1
+   }
+  },
+  "546": {
+   "trials": 6,
+   "dense_ema": 0.2865799505857842,
+   "real_gain": 0.0,
+   "dry": 4,
+   "last_ep": 4340,
+   "op_dry": {
+    "memetic_konig_bhpt": 1,
+    "sa_epitaxial_crush": 1,
+    "konig_crush": 2
+   }
+  },
+  "547": {
+   "trials": 24,
+   "dense_ema": 0.42264207500584994,
+   "real_gain": 0.0,
+   "dry": 22,
+   "last_ep": 4758,
+   "op_dry": {
+    "memetic_konig_bhpt": 5,
+    "fp64_keystone_crush": 1,
+    "konig_crush": 6,
+    "sa_epitaxial_crush": 9,
+    "fp64_bhpt_crush": 1
+   }
+  },
+  "548": {
+   "trials": 8,
+   "dense_ema": 0.24747253903952143,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 3745,
+   "op_dry": {
+    "sa_epitaxial_crush": 2,
+    "konig_crush": 1
+   }
+  },
+  "549": {
+   "trials": 4,
+   "dense_ema": 0.16807035216353838,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 741,
+   "op_dry": {
+    "konig_crush": 1,
+    "fp64_keystone_crush": 1,
+    "fp64_bhpt_crush": 1
+   }
+  },
+  "550": {
+   "trials": 7,
+   "dense_ema": 0.3038416327403436,
+   "real_gain": 0.0,
+   "dry": 4,
+   "last_ep": 4612,
+   "op_dry": {
+    "fp64_keystone_crush": 1,
+    "sa_epitaxial_crush": 3
+   }
+  },
+  "551": {
+   "trials": 26,
+   "dense_ema": 0.47585542032489975,
+   "real_gain": 0.0,
+   "dry": 19,
+   "last_ep": 4712,
+   "op_dry": {
+    "memetic_konig_bhpt": 3,
+    "konig_crush": 8,
+    "sa_epitaxial_crush": 8
+   }
+  },
+  "552": {
+   "trials": 39,
+   "dense_ema": 0.46029138944558434,
+   "real_gain": 0.0,
+   "dry": 24,
+   "last_ep": 4948,
+   "op_dry": {
+    "fp64_bhpt_crush": 1,
+    "sa_epitaxial_crush": 7,
+    "memetic_konig_bhpt": 4,
+    "konig_crush": 10
+   }
+  },
+  "553": {
+   "trials": 54,
+   "dense_ema": 0.4382183723286166,
+   "real_gain": 0.0,
+   "dry": 33,
+   "last_ep": 4916,
+   "op_dry": {
+    "memetic_konig_bhpt": 5,
+    "sa_epitaxial_crush": 11,
+    "konig_crush": 13
+   }
+  },
+  "554": {
+   "trials": 5,
+   "dense_ema": 0.2024333854821386,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 3212,
+   "op_dry": {
+    "sa_epitaxial_crush": 2,
+    "memetic_konig_bhpt": 1
+   }
+  },
+  "555": {
+   "trials": 20,
+   "dense_ema": 0.46267552896690767,
+   "real_gain": 0.0,
+   "dry": 17,
+   "last_ep": 4928,
+   "op_dry": {
+    "fp64_keystone_crush": 1,
+    "fp64_bhpt_crush": 1,
+    "konig_crush": 5,
+    "sa_epitaxial_crush": 7,
+    "memetic_konig_bhpt": 3
+   }
+  },
+  "556": {
+   "trials": 26,
+   "dense_ema": 0.4737477409489903,
+   "real_gain": 0.0,
+   "dry": 19,
+   "last_ep": 4862,
+   "op_dry": {
+    "fp64_keystone_crush": 1,
+    "sa_epitaxial_crush": 7,
+    "konig_crush": 7,
+    "memetic_konig_bhpt": 4
+   }
+  },
+  "577": {
+   "trials": 19,
+   "dense_ema": 0.43718170435478443,
+   "real_gain": 0.0,
+   "dry": 12,
+   "last_ep": 4682,
+   "op_dry": {
+    "konig_crush": 4,
+    "sa_epitaxial_crush": 5,
+    "memetic_konig_bhpt": 2
+   }
+  },
+  "578": {
+   "trials": 15,
+   "dense_ema": 0.4395674677051174,
+   "real_gain": 0.0,
+   "dry": 9,
+   "last_ep": 4354,
+   "op_dry": {
+    "fp64_bhpt_crush": 1,
+    "sa_epitaxial_crush": 2,
+    "konig_crush": 3,
+    "memetic_konig_bhpt": 3
+   }
+  },
+  "579": {
+   "trials": 9,
+   "dense_ema": 0.11147639670783892,
+   "real_gain": 0.0,
+   "dry": 2,
+   "last_ep": 2929,
+   "op_dry": {
+    "memetic_konig_bhpt": 1,
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "580": {
+   "trials": 4,
+   "dense_ema": 0.2694782496378525,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 1660,
+   "op_dry": {
+    "konig_crush": 1,
+    "sa_epitaxial_crush": 1,
+    "memetic_konig_bhpt": 1
+   }
+  },
+  "581": {
+   "trials": 38,
+   "dense_ema": 0.4909559815804777,
+   "real_gain": 0.0,
+   "dry": 21,
+   "last_ep": 4949,
+   "op_dry": {
+    "sa_epitaxial_crush": 10,
+    "konig_crush": 7,
+    "memetic_konig_bhpt": 2
+   }
+  },
+  "582": {
+   "trials": 65,
+   "dense_ema": 0.48497497013576196,
+   "real_gain": 0.0,
+   "dry": 49,
+   "last_ep": 5077,
+   "op_dry": {
+    "sa_epitaxial_crush": 18,
+    "konig_crush": 14,
+    "memetic_konig_bhpt": 8
+   }
+  },
+  "583": {
+   "trials": 4,
+   "dense_ema": 0.26384548012163667,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 573,
+   "op_dry": {
+    "grain_flip_anneal": 1,
+    "konig_crush": 1,
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "584": {
+   "trials": 6,
+   "dense_ema": 0.2592748092954453,
+   "real_gain": 0.0,
+   "dry": 4,
+   "last_ep": 5020,
+   "op_dry": {
+    "fp64_keystone_crush": 1,
+    "konig_crush": 2,
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "585": {
+   "trials": 56,
+   "dense_ema": 0.45464154442241533,
+   "real_gain": 0.0,
+   "dry": 42,
+   "last_ep": 5069,
+   "op_dry": {
+    "memetic_konig_bhpt": 10,
+    "fp64_bhpt_crush": 1,
+    "sa_epitaxial_crush": 17,
+    "konig_crush": 13
+   }
+  },
+  "587": {
+   "trials": 48,
+   "dense_ema": 0.3701134543374597,
+   "real_gain": 0.0,
+   "dry": 34,
+   "last_ep": 5049,
+   "op_dry": {
+    "memetic_konig_bhpt": 7,
+    "sa_epitaxial_crush": 14,
+    "konig_crush": 11
+   }
+  },
+  "588": {
+   "trials": 7,
+   "dense_ema": 0.2540788832089463,
+   "real_gain": 0.0,
+   "dry": 4,
+   "last_ep": 3755,
+   "op_dry": {
+    "fp64_bhpt_crush": 1,
+    "konig_crush": 1,
+    "memetic_konig_bhpt": 1,
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "589": {
+   "trials": 13,
+   "dense_ema": 0.3529425321066312,
+   "real_gain": 0.0,
+   "dry": 11,
+   "last_ep": 4821,
+   "op_dry": {
+    "fp64_bhpt_crush": 1,
+    "fp64_keystone_crush": 1,
+    "konig_crush": 2,
+    "sa_epitaxial_crush": 6,
+    "memetic_konig_bhpt": 1
+   }
+  },
+  "590": {
+   "trials": 34,
+   "dense_ema": 0.4874426228754821,
+   "real_gain": 0.0,
+   "dry": 23,
+   "last_ep": 5004,
+   "op_dry": {
+    "konig_crush": 8,
+    "sa_epitaxial_crush": 11,
+    "memetic_konig_bhpt": 3
+   }
+  },
+  "591": {
+   "trials": 47,
+   "dense_ema": 0.4546493241592723,
+   "real_gain": 0.0,
+   "dry": 24,
+   "last_ep": 5022,
+   "op_dry": {
+    "sa_epitaxial_crush": 12,
+    "konig_crush": 5,
+    "memetic_konig_bhpt": 5
+   }
+  },
+  "592": {
+   "trials": 21,
+   "dense_ema": 0.43615459503839316,
+   "real_gain": 0.0,
+   "dry": 12,
+   "last_ep": 4333,
+   "op_dry": {
+    "sa_epitaxial_crush": 3,
+    "konig_crush": 6,
+    "memetic_konig_bhpt": 2
+   }
+  },
+  "593": {
+   "trials": 7,
+   "dense_ema": 0.2463829869811209,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 3076,
+   "op_dry": {
+    "sa_epitaxial_crush": 2,
+    "memetic_konig_bhpt": 1
+   }
+  },
+  "594": {
+   "trials": 5,
+   "dense_ema": 0.1209153901174711,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 4641,
+   "op_dry": {
+    "konig_crush": 2,
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "595": {
+   "trials": 4,
+   "dense_ema": 0.16164664088769812,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 1811,
+   "op_dry": {
+    "fp64_bhpt_crush": 1,
+    "sa_epitaxial_crush": 2
+   }
+  },
+  "596": {
+   "trials": 6,
+   "dense_ema": 0.16478294297241522,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 4772,
+   "op_dry": {
+    "memetic_konig_bhpt": 1,
+    "sa_epitaxial_crush": 1,
+    "konig_crush": 1
+   }
+  },
+  "597": {
+   "trials": 6,
+   "dense_ema": 0.16322520252323827,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 2420,
+   "op_dry": {
+    "konig_crush": 2,
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "598": {
+   "trials": 9,
+   "dense_ema": 0.2609085303080015,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 4339,
+   "op_dry": {
+    "konig_crush": 1,
+    "sa_epitaxial_crush": 1,
+    "memetic_konig_bhpt": 1
+   }
+  },
+  "599": {
+   "trials": 5,
+   "dense_ema": 0.24582309976660427,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 4666,
+   "op_dry": {
+    "memetic_konig_bhpt": 1,
+    "sa_epitaxial_crush": 1,
+    "konig_crush": 1
+   }
+  },
+  "600": {
+   "trials": 5,
+   "dense_ema": 0.23895882679032662,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 4361,
+   "op_dry": {
+    "sa_epitaxial_crush": 1,
+    "konig_crush": 2
+   }
+  },
+  "601": {
+   "trials": 46,
+   "dense_ema": 0.38986528180182844,
+   "real_gain": 0.0,
+   "dry": 24,
+   "last_ep": 4980,
+   "op_dry": {
+    "sa_epitaxial_crush": 8,
+    "memetic_konig_bhpt": 3,
+    "konig_crush": 10
+   }
+  },
+  "602": {
+   "trials": 62,
+   "dense_ema": 0.14012760914660588,
+   "real_gain": 0.0,
+   "dry": 42,
+   "last_ep": 4992,
+   "op_dry": {
+    "memetic_konig_bhpt": 6,
+    "sa_epitaxial_crush": 18,
+    "konig_crush": 16
+   }
+  },
+  "603": {
+   "trials": 5,
+   "dense_ema": 0.21287093492213227,
+   "real_gain": 0.0,
+   "dry": 4,
+   "last_ep": 777,
+   "op_dry": {
+    "memetic_konig_bhpt": 2,
+    "konig_crush": 1,
+    "fp64_keystone_crush": 1
+   }
+  },
+  "604": {
+   "trials": 17,
+   "dense_ema": 0.3467475508750528,
+   "real_gain": 0.0,
+   "dry": 13,
+   "last_ep": 4906,
+   "op_dry": {
+    "konig_crush": 3,
+    "memetic_konig_bhpt": 3,
+    "sa_epitaxial_crush": 7
+   }
+  },
+  "626": {
+   "trials": 9,
+   "dense_ema": 0.1981033993456161,
+   "real_gain": 0.0,
+   "dry": 2,
+   "last_ep": 668,
+   "op_dry": {
+    "memetic_konig_bhpt": 1,
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "627": {
+   "trials": 24,
+   "dense_ema": 0.4491380577807307,
+   "real_gain": 0.0,
+   "dry": 22,
+   "last_ep": 4998,
+   "op_dry": {
+    "konig_crush": 7,
+    "memetic_konig_bhpt": 4,
+    "insert1_niche": 1,
+    "sa_epitaxial_crush": 9,
+    "fp64_keystone_crush": 1
+   }
+  },
+  "628": {
+   "trials": 4,
+   "dense_ema": 0.26954366190483914,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 718,
+   "op_dry": {
+    "fp64_keystone_crush": 1,
+    "memetic_konig_bhpt": 1,
+    "konig_crush": 1
+   }
+  },
+  "629": {
+   "trials": 5,
+   "dense_ema": 0.025600000000000008,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 3850,
+   "op_dry": {
+    "fp64_bhpt_crush": 1,
+    "sa_epitaxial_crush": 2
+   }
+  },
+  "630": {
+   "trials": 15,
+   "dense_ema": 0.46870388543846403,
+   "real_gain": 0.0,
+   "dry": 12,
+   "last_ep": 4996,
+   "op_dry": {
+    "konig_crush": 3,
+    "memetic_konig_bhpt": 4,
+    "sa_epitaxial_crush": 5
+   }
+  },
+  "631": {
+   "trials": 9,
+   "dense_ema": 0.21047669579366995,
+   "real_gain": 0.0,
+   "dry": 2,
+   "last_ep": 2881,
+   "op_dry": {
+    "konig_crush": 2
+   }
+  },
+  "632": {
+   "trials": 9,
+   "dense_ema": 0.2601873356271258,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 4444,
+   "op_dry": {
+    "konig_crush": 2,
+    "memetic_konig_bhpt": 1
+   }
+  },
+  "633": {
+   "trials": 9,
+   "dense_ema": 0.2694374857549048,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 4478,
+   "op_dry": {
+    "sa_epitaxial_crush": 1,
+    "konig_crush": 2
+   }
+  },
+  "634": {
+   "trials": 30,
+   "dense_ema": 0.36998841962342904,
+   "real_gain": 0.0,
+   "dry": 27,
+   "last_ep": 5012,
+   "op_dry": {
+    "memetic_konig_bhpt": 4,
+    "konig_crush": 10,
+    "insert1_niche": 1,
+    "sa_epitaxial_crush": 11,
+    "fp64_keystone_crush": 1
+   }
+  },
+  "635": {
+   "trials": 50,
+   "dense_ema": 0.49307029822191245,
+   "real_gain": 0.0,
+   "dry": 29,
+   "last_ep": 4965,
+   "op_dry": {
+    "fp64_keystone_crush": 1,
+    "sa_epitaxial_crush": 11,
+    "memetic_konig_bhpt": 5,
+    "konig_crush": 10
+   }
+  },
+  "636": {
+   "trials": 62,
+   "dense_ema": 0.44511580992891564,
+   "real_gain": 0.0,
+   "dry": 42,
+   "last_ep": 5040,
+   "op_dry": {
+    "konig_crush": 12,
+    "fp64_keystone_crush": 1,
+    "sa_epitaxial_crush": 16,
+    "memetic_konig_bhpt": 8
+   }
+  },
+  "637": {
+   "trials": 57,
+   "dense_ema": 0.4417147776170161,
+   "real_gain": 0.0,
+   "dry": 34,
+   "last_ep": 4896,
+   "op_dry": {
+    "sa_epitaxial_crush": 13,
+    "memetic_konig_bhpt": 7,
+    "konig_crush": 12
+   }
+  },
+  "638": {
+   "trials": 6,
+   "dense_ema": 0.22485740032162985,
+   "real_gain": 0.0,
+   "dry": 4,
+   "last_ep": 4880,
+   "op_dry": {
+    "memetic_konig_bhpt": 1,
+    "sa_epitaxial_crush": 3
+   }
+  },
+  "639": {
+   "trials": 21,
+   "dense_ema": 0.40795776351390073,
+   "real_gain": 0.0,
+   "dry": 14,
+   "last_ep": 5005,
+   "op_dry": {
+    "sa_epitaxial_crush": 8,
+    "memetic_konig_bhpt": 3,
+    "konig_crush": 2
+   }
+  },
+  "640": {
+   "trials": 58,
+   "dense_ema": 0.42192768613526216,
+   "real_gain": 0.0,
+   "dry": 37,
+   "last_ep": 5042,
+   "op_dry": {
+    "konig_crush": 8,
+    "sa_epitaxial_crush": 17,
+    "memetic_konig_bhpt": 8
+   }
+  },
+  "641": {
+   "trials": 5,
+   "dense_ema": 0.15332496721398664,
+   "real_gain": 0.0,
+   "dry": 4,
+   "last_ep": 3456,
+   "op_dry": {
+    "grain_flip_anneal": 1,
+    "memetic_konig_bhpt": 1,
+    "fp64_bhpt_crush": 1,
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "642": {
+   "trials": 26,
+   "dense_ema": 0.29864017221183176,
+   "real_gain": 0.0,
+   "dry": 20,
+   "last_ep": 5079,
+   "op_dry": {
+    "fp64_keystone_crush": 1,
+    "memetic_konig_bhpt": 2,
+    "sa_epitaxial_crush": 10,
+    "konig_crush": 7
+   }
+  },
+  "643": {
+   "trials": 62,
+   "dense_ema": 0.4042050136898441,
+   "real_gain": 0.0,
+   "dry": 40,
+   "last_ep": 5064,
+   "op_dry": {
+    "konig_crush": 15,
+    "fp64_bhpt_crush": 1,
+    "sa_epitaxial_crush": 14,
+    "memetic_konig_bhpt": 7
+   }
+  },
+  "644": {
+   "trials": 34,
+   "dense_ema": 0.3821071169017222,
+   "real_gain": 0.0,
+   "dry": 24,
+   "last_ep": 5057,
+   "op_dry": {
+    "sa_epitaxial_crush": 8,
+    "memetic_konig_bhpt": 5,
+    "konig_crush": 10
+   }
+  },
+  "645": {
+   "trials": 6,
+   "dense_ema": 0.08716705944416052,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 3551,
+   "op_dry": {
+    "memetic_konig_bhpt": 1,
+    "sa_epitaxial_crush": 2
+   }
+  },
+  "646": {
+   "trials": 5,
+   "dense_ema": 0.17615599227757783,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 2673,
+   "op_dry": {
+    "sa_epitaxial_crush": 1,
+    "fp64_keystone_crush": 1,
+    "memetic_konig_bhpt": 1
+   }
+  },
+  "647": {
+   "trials": 7,
+   "dense_ema": 0.24473344705682912,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 3769,
+   "op_dry": {
+    "sa_epitaxial_crush": 2,
+    "konig_crush": 1
+   }
+  },
+  "648": {
+   "trials": 5,
+   "dense_ema": 0.19841268814475732,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 3409,
+   "op_dry": {
+    "grain_flip_anneal": 1,
+    "konig_crush": 1,
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "649": {
+   "trials": 5,
+   "dense_ema": 0.3401300995135219,
+   "real_gain": 0.0,
+   "dry": 4,
+   "last_ep": 4447,
+   "op_dry": {
+    "memetic_konig_bhpt": 1,
+    "sa_epitaxial_crush": 1,
+    "konig_crush": 2
+   }
+  },
+  "650": {
+   "trials": 48,
+   "dense_ema": 0.47941354048177043,
+   "real_gain": 0.0,
+   "dry": 27,
+   "last_ep": 4845,
+   "op_dry": {
+    "sa_epitaxial_crush": 10,
+    "memetic_konig_bhpt": 5,
+    "konig_crush": 8
+   }
+  },
+  "651": {
+   "trials": 6,
+   "dense_ema": 0.24487468700480336,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 4061,
+   "op_dry": {
+    "memetic_konig_bhpt": 2,
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "652": {
+   "trials": 12,
+   "dense_ema": 0.40326190008198953,
+   "real_gain": 0.0,
+   "dry": 11,
+   "last_ep": 4859,
+   "op_dry": {
+    "konig_crush": 5,
+    "fp64_bhpt_crush": 1,
+    "memetic_konig_bhpt": 2,
+    "sa_epitaxial_crush": 3
+   }
+  },
+  "653": {
+   "trials": 57,
+   "dense_ema": 0.35699660376525294,
+   "real_gain": 0.0,
+   "dry": 36,
+   "last_ep": 5070,
+   "op_dry": {
+    "konig_crush": 14,
+    "memetic_konig_bhpt": 6,
+    "sa_epitaxial_crush": 12
+   }
+  },
+  "654": {
+   "trials": 17,
+   "dense_ema": 0.3644647331529145,
+   "real_gain": 0.0,
+   "dry": 15,
+   "last_ep": 5031,
+   "op_dry": {
+    "memetic_konig_bhpt": 2,
+    "konig_crush": 5,
+    "fp64_bhpt_crush": 1,
+    "sa_epitaxial_crush": 7
+   }
+  },
+  "655": {
+   "trials": 20,
+   "dense_ema": 0.3816404446534393,
+   "real_gain": 0.0,
+   "dry": 18,
+   "last_ep": 4639,
+   "op_dry": {
+    "fp64_bhpt_crush": 1,
+    "fp64_keystone_crush": 1,
+    "memetic_konig_bhpt": 5,
+    "konig_crush": 5,
+    "sa_epitaxial_crush": 6
+   }
+  },
+  "677": {
+   "trials": 21,
+   "dense_ema": 0.39953228340801994,
+   "real_gain": 0.0,
+   "dry": 14,
+   "last_ep": 4744,
+   "op_dry": {
+    "konig_crush": 3,
+    "fp64_keystone_crush": 1,
+    "sa_epitaxial_crush": 6,
+    "memetic_konig_bhpt": 4
+   }
+  },
+  "678": {
+   "trials": 20,
+   "dense_ema": 0.34264443212127804,
+   "real_gain": 0.0,
+   "dry": 13,
+   "last_ep": 4409,
+   "op_dry": {
+    "sa_epitaxial_crush": 6,
+    "konig_crush": 5,
+    "memetic_konig_bhpt": 1
+   }
+  },
+  "679": {
+   "trials": 8,
+   "dense_ema": 0.2119860610884639,
+   "real_gain": 0.0,
+   "dry": 2,
+   "last_ep": 2930,
+   "op_dry": {
+    "memetic_konig_bhpt": 1,
+    "konig_crush": 1
+   }
+  },
+  "680": {
+   "trials": 7,
+   "dense_ema": 0.2678544088937076,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 2851,
+   "op_dry": {
+    "memetic_konig_bhpt": 2,
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "681": {
+   "trials": 8,
+   "dense_ema": 0.2112960188417139,
+   "real_gain": 0.0,
+   "dry": 2,
+   "last_ep": 2802,
+   "op_dry": {
+    "konig_crush": 1,
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "682": {
+   "trials": 31,
+   "dense_ema": 0.46785338795931386,
+   "real_gain": 0.0,
+   "dry": 15,
+   "last_ep": 4749,
+   "op_dry": {
+    "konig_crush": 6,
+    "sa_epitaxial_crush": 4,
+    "memetic_konig_bhpt": 3
+   }
+  },
+  "683": {
+   "trials": 15,
+   "dense_ema": 0.41272075778567574,
+   "real_gain": 0.0,
+   "dry": 12,
+   "last_ep": 4944,
+   "op_dry": {
+    "konig_crush": 3,
+    "insert1_niche": 1,
+    "sa_epitaxial_crush": 5,
+    "memetic_konig_bhpt": 3
+   }
+  },
+  "684": {
+   "trials": 4,
+   "dense_ema": 0.19201022478391705,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 1375,
+   "op_dry": {
+    "sa_epitaxial_crush": 1,
+    "fp64_bhpt_crush": 1,
+    "memetic_konig_bhpt": 1
+   }
+  },
+  "685": {
+   "trials": 55,
+   "dense_ema": 0.42205436797367324,
+   "real_gain": 0.0,
+   "dry": 33,
+   "last_ep": 5045,
+   "op_dry": {
+    "sa_epitaxial_crush": 12,
+    "memetic_konig_bhpt": 5,
+    "konig_crush": 13
+   }
+  },
+  "686": {
+   "trials": 5,
+   "dense_ema": 0.2885712112667227,
+   "real_gain": 0.0,
+   "dry": 4,
+   "last_ep": 3412,
+   "op_dry": {
+    "sa_epitaxial_crush": 1,
+    "konig_crush": 2,
+    "memetic_konig_bhpt": 1
+   }
+  },
+  "687": {
+   "trials": 56,
+   "dense_ema": 0.4138342470848073,
+   "real_gain": 0.0,
+   "dry": 34,
+   "last_ep": 4977,
+   "op_dry": {
+    "sa_epitaxial_crush": 13,
+    "konig_crush": 11,
+    "memetic_konig_bhpt": 7
+   }
+  },
+  "688": {
+   "trials": 5,
+   "dense_ema": 0.2695202116766384,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 2759,
+   "op_dry": {
+    "memetic_konig_bhpt": 1,
+    "sa_epitaxial_crush": 1,
+    "konig_crush": 1
+   }
+  },
+  "689": {
+   "trials": 25,
+   "dense_ema": 0.43311561216296246,
+   "real_gain": 0.0,
+   "dry": 13,
+   "last_ep": 4797,
+   "op_dry": {
+    "sa_epitaxial_crush": 4,
+    "memetic_konig_bhpt": 2,
+    "konig_crush": 6
+   }
+  },
+  "690": {
+   "trials": 8,
+   "dense_ema": 0.2535091493703573,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 4373,
+   "op_dry": {
+    "konig_crush": 1,
+    "sa_epitaxial_crush": 2
+   }
+  },
+  "691": {
+   "trials": 6,
+   "dense_ema": 0.24590827515899677,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 4582,
+   "op_dry": {
+    "konig_crush": 1,
+    "sa_epitaxial_crush": 2
+   }
+  },
+  "692": {
+   "trials": 6,
+   "dense_ema": 0.28907434371579077,
+   "real_gain": 0.0,
+   "dry": 5,
+   "last_ep": 4993,
+   "op_dry": {
+    "fp64_bhpt_crush": 1,
+    "sa_epitaxial_crush": 2,
+    "memetic_konig_bhpt": 1,
+    "konig_crush": 1
+   }
+  },
+  "693": {
+   "trials": 6,
+   "dense_ema": 0.24941522164295657,
+   "real_gain": 0.0,
+   "dry": 4,
+   "last_ep": 3822,
+   "op_dry": {
+    "grain_flip_anneal": 1,
+    "memetic_konig_bhpt": 1,
+    "sa_epitaxial_crush": 1,
+    "konig_crush": 1
+   }
+  },
+  "694": {
+   "trials": 13,
+   "dense_ema": 0.3912367220352271,
+   "real_gain": 0.0,
+   "dry": 12,
+   "last_ep": 4890,
+   "op_dry": {
+    "fp64_bhpt_crush": 1,
+    "fp64_keystone_crush": 1,
+    "sa_epitaxial_crush": 3,
+    "memetic_konig_bhpt": 2,
+    "konig_crush": 5
+   }
+  },
+  "695": {
+   "trials": 7,
+   "dense_ema": 0.3027819088646591,
+   "real_gain": 0.0,
+   "dry": 4,
+   "last_ep": 5037,
+   "op_dry": {
+    "memetic_konig_bhpt": 1,
+    "konig_crush": 1,
+    "sa_epitaxial_crush": 2
+   }
+  },
+  "696": {
+   "trials": 5,
+   "dense_ema": 0.19359676094257233,
+   "real_gain": 0.0,
+   "dry": 4,
+   "last_ep": 1869,
+   "op_dry": {
+    "fp64_bhpt_crush": 1,
+    "grain_flip_anneal": 1,
+    "sa_epitaxial_crush": 1,
+    "konig_crush": 1
+   }
+  },
+  "697": {
+   "trials": 45,
+   "dense_ema": 0.42694872312704213,
+   "real_gain": 1.1655485535916952e-05,
+   "dry": 29,
+   "last_ep": 4912,
+   "op_dry": {
+    "memetic_konig_bhpt": 6,
+    "konig_crush": 11,
+    "fp64_bhpt_crush": 1,
+    "sa_epitaxial_crush": 14
+   }
+  },
+  "698": {
+   "trials": 42,
+   "dense_ema": 0.2537313946197705,
+   "real_gain": 0.0,
+   "dry": 33,
+   "last_ep": 4764,
+   "op_dry": {
+    "fp64_bhpt_crush": 1,
+    "konig_crush": 10,
+    "memetic_konig_bhpt": 8,
+    "sa_epitaxial_crush": 13
+   }
+  },
+  "699": {
+   "trials": 5,
+   "dense_ema": 0.2431619293296366,
+   "real_gain": 0.0,
+   "dry": 4,
+   "last_ep": 2654,
+   "op_dry": {
+    "memetic_konig_bhpt": 1,
+    "sa_epitaxial_crush": 2,
+    "konig_crush": 1
+   }
+  },
+  "700": {
+   "trials": 9,
+   "dense_ema": 0.2270120799221196,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 4742,
+   "op_dry": {
+    "memetic_konig_bhpt": 1,
+    "sa_epitaxial_crush": 2
+   }
+  },
+  "701": {
+   "trials": 9,
+   "dense_ema": 0.17906833931282196,
+   "real_gain": 0.0,
+   "dry": 2,
+   "last_ep": 587,
+   "op_dry": {
+    "fp64_bhpt_crush": 1,
+    "memetic_konig_bhpt": 1
+   }
+  },
+  "702": {
+   "trials": 5,
+   "dense_ema": 0.24725893763949902,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 4701,
+   "op_dry": {
+    "fp64_keystone_crush": 1,
+    "memetic_konig_bhpt": 2
+   }
+  },
+  "703": {
+   "trials": 60,
+   "dense_ema": 0.4693114689017573,
+   "real_gain": 0.0,
+   "dry": 39,
+   "last_ep": 4981,
+   "op_dry": {
+    "konig_crush": 13,
+    "sa_epitaxial_crush": 16,
+    "memetic_konig_bhpt": 6
+   }
+  },
+  "704": {
+   "trials": 26,
+   "dense_ema": 0.3821556029285256,
+   "real_gain": 0.0,
+   "dry": 20,
+   "last_ep": 5008,
+   "op_dry": {
+    "konig_crush": 7,
+    "memetic_konig_bhpt": 6,
+    "sa_epitaxial_crush": 7
+   }
+  },
+  "705": {
+   "trials": 20,
+   "dense_ema": 0.41262470226660164,
+   "real_gain": 0.0,
+   "dry": 13,
+   "last_ep": 4710,
+   "op_dry": {
+    "konig_crush": 7,
+    "memetic_konig_bhpt": 2,
+    "sa_epitaxial_crush": 4
+   }
+  },
+  "706": {
+   "trials": 25,
+   "dense_ema": 0.3905588009061107,
+   "real_gain": 7.984948499256857e-06,
+   "dry": 19,
+   "last_ep": 4759,
+   "op_dry": {
+    "konig_crush": 5,
+    "memetic_konig_bhpt": 3,
+    "fp64_bhpt_crush": 1,
+    "sa_epitaxial_crush": 10
+   }
+  },
+  "707": {
+   "trials": 34,
+   "dense_ema": 0.43447097121534617,
+   "real_gain": 0.0,
+   "dry": 27,
+   "last_ep": 5038,
+   "op_dry": {
+    "konig_crush": 9,
+    "fp64_bhpt_crush": 1,
+    "sa_epitaxial_crush": 10,
+    "memetic_konig_bhpt": 7
+   }
+  },
+  "730": {
+   "trials": 7,
+   "dense_ema": 0.2202908173788123,
+   "real_gain": 0.0,
+   "dry": 4,
+   "last_ep": 5083,
+   "op_dry": {
+    "memetic_konig_bhpt": 1,
+    "sa_epitaxial_crush": 2,
+    "konig_crush": 1
+   }
+  },
+  "731": {
+   "trials": 20,
+   "dense_ema": 0.3660199550272527,
+   "real_gain": 0.0,
+   "dry": 13,
+   "last_ep": 5073,
+   "op_dry": {
+    "fp64_bhpt_crush": 1,
+    "konig_crush": 5,
+    "sa_epitaxial_crush": 5,
+    "memetic_konig_bhpt": 2
+   }
+  },
+  "732": {
+   "trials": 9,
+   "dense_ema": 0.21199073005637248,
+   "real_gain": 0.0,
+   "dry": 2,
+   "last_ep": 4927,
+   "op_dry": {
+    "memetic_konig_bhpt": 2
+   }
+  },
+  "733": {
+   "trials": 5,
+   "dense_ema": 0.26812864558009225,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 3834,
+   "op_dry": {
+    "konig_crush": 1,
+    "memetic_konig_bhpt": 1,
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "734": {
+   "trials": 9,
+   "dense_ema": 0.2115939769871593,
+   "real_gain": 0.0,
+   "dry": 2,
+   "last_ep": 3816,
+   "op_dry": {
+    "konig_crush": 1,
+    "memetic_konig_bhpt": 1
+   }
+  },
+  "735": {
+   "trials": 29,
+   "dense_ema": 0.37552243943846164,
+   "real_gain": 0.0,
+   "dry": 18,
+   "last_ep": 5048,
+   "op_dry": {
+    "konig_crush": 4,
+    "fp64_bhpt_crush": 1,
+    "memetic_konig_bhpt": 4,
+    "sa_epitaxial_crush": 8
+   }
+  },
+  "736": {
+   "trials": 25,
+   "dense_ema": 0.4345421373897711,
+   "real_gain": 0.0,
+   "dry": 17,
+   "last_ep": 4850,
+   "op_dry": {
+    "fp64_bhpt_crush": 1,
+    "sa_epitaxial_crush": 7,
+    "konig_crush": 6,
+    "memetic_konig_bhpt": 2
+   }
+  },
+  "737": {
+   "trials": 5,
+   "dense_ema": 0.25674863191347985,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 570,
+   "op_dry": {
+    "fp64_bhpt_crush": 1,
+    "sa_epitaxial_crush": 1,
+    "konig_crush": 1
+   }
+  },
+  "738": {
+   "trials": 26,
+   "dense_ema": 0.4276236884226734,
+   "real_gain": 0.0,
+   "dry": 21,
+   "last_ep": 4968,
+   "op_dry": {
+    "konig_crush": 8,
+    "memetic_konig_bhpt": 4,
+    "fp64_bhpt_crush": 1,
+    "sa_epitaxial_crush": 8
+   }
+  },
+  "739": {
+   "trials": 9,
+   "dense_ema": 0.20513872474111522,
+   "real_gain": 0.0,
+   "dry": 2,
+   "last_ep": 2719,
+   "op_dry": {
+    "memetic_konig_bhpt": 1,
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "740": {
+   "trials": 36,
+   "dense_ema": 0.46512945510830966,
+   "real_gain": 0.0,
+   "dry": 22,
+   "last_ep": 5002,
+   "op_dry": {
+    "sa_epitaxial_crush": 10,
+    "memetic_konig_bhpt": 4,
+    "konig_crush": 6
+   }
+  },
+  "741": {
+   "trials": 9,
+   "dense_ema": 0.19208401315126766,
+   "real_gain": 0.0,
+   "dry": 2,
+   "last_ep": 2365,
+   "op_dry": {
+    "sa_epitaxial_crush": 1,
+    "konig_crush": 1
+   }
+  },
+  "742": {
+   "trials": 9,
+   "dense_ema": 0.29118592833649815,
+   "real_gain": 0.0,
+   "dry": 2,
+   "last_ep": 3368,
+   "op_dry": {
+    "fp64_bhpt_crush": 1,
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "743": {
+   "trials": 6,
+   "dense_ema": 0.2536996086141059,
+   "real_gain": 0.0,
+   "dry": 4,
+   "last_ep": 825,
+   "op_dry": {
+    "konig_crush": 1,
+    "memetic_konig_bhpt": 2,
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "744": {
+   "trials": 9,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 1,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "745": {
+   "trials": 5,
+   "dense_ema": 0.1727051908220439,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 3608,
+   "op_dry": {
+    "fp64_keystone_crush": 1,
+    "grain_flip_anneal": 1,
+    "konig_crush": 1
+   }
+  },
+  "746": {
+   "trials": 5,
+   "dense_ema": 0.2456386551687209,
+   "real_gain": 0.0,
+   "dry": 4,
+   "last_ep": 3277,
+   "op_dry": {
+    "konig_crush": 2,
+    "memetic_konig_bhpt": 1,
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "747": {
+   "trials": 26,
+   "dense_ema": 0.3942422372061112,
+   "real_gain": 0.0,
+   "dry": 20,
+   "last_ep": 5060,
+   "op_dry": {
+    "fp64_bhpt_crush": 1,
+    "fp64_keystone_crush": 1,
+    "sa_epitaxial_crush": 9,
+    "memetic_konig_bhpt": 4,
+    "konig_crush": 5
+   }
+  },
+  "748": {
+   "trials": 43,
+   "dense_ema": 0.395808467681418,
+   "real_gain": 0.0,
+   "dry": 40,
+   "last_ep": 5082,
+   "op_dry": {
+    "konig_crush": 13,
+    "grain_flip_anneal": 1,
+    "insert1_niche": 1,
+    "memetic_konig_bhpt": 7,
+    "sa_epitaxial_crush": 17,
+    "fp64_bhpt_crush": 1
+   }
+  },
+  "749": {
+   "trials": 40,
+   "dense_ema": 0.4220087254546324,
+   "real_gain": 0.0,
+   "dry": 26,
+   "last_ep": 4984,
+   "op_dry": {
+    "sa_epitaxial_crush": 9,
+    "konig_crush": 10,
+    "memetic_konig_bhpt": 6
+   }
+  },
+  "750": {
+   "trials": 9,
+   "dense_ema": 0.14177437738009374,
+   "real_gain": 0.0,
+   "dry": 4,
+   "last_ep": 2644,
+   "op_dry": {
+    "fp64_bhpt_crush": 1,
+    "konig_crush": 2,
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "751": {
+   "trials": 50,
+   "dense_ema": 0.48146675449985643,
+   "real_gain": 0.0,
+   "dry": 33,
+   "last_ep": 4901,
+   "op_dry": {
+    "sa_epitaxial_crush": 14,
+    "memetic_konig_bhpt": 6,
+    "konig_crush": 11
+   }
+  },
+  "752": {
+   "trials": 30,
+   "dense_ema": 0.44386010025544476,
+   "real_gain": 0.0,
+   "dry": 23,
+   "last_ep": 4913,
+   "op_dry": {
+    "fp64_keystone_crush": 1,
+    "sa_epitaxial_crush": 12,
+    "konig_crush": 7,
+    "memetic_konig_bhpt": 3
+   }
+  },
+  "753": {
+   "trials": 42,
+   "dense_ema": 0.3275496652103779,
+   "real_gain": 1.2322994894956618e-09,
+   "dry": 26,
+   "last_ep": 5055,
+   "op_dry": {
+    "memetic_konig_bhpt": 5,
+    "konig_crush": 13,
+    "grain_flip_anneal": 1,
+    "fp64_bhpt_crush": 1,
+    "sa_epitaxial_crush": 18
+   }
+  },
+  "754": {
+   "trials": 18,
+   "dense_ema": 0.23332242399087566,
+   "real_gain": 0.0,
+   "dry": 12,
+   "last_ep": 4752,
+   "op_dry": {
+    "fp64_bhpt_crush": 1,
+    "sa_epitaxial_crush": 5,
+    "konig_crush": 5,
+    "memetic_konig_bhpt": 1
+   }
+  },
+  "755": {
+   "trials": 7,
+   "dense_ema": 0.23722699565180289,
+   "real_gain": 0.0,
+   "dry": 5,
+   "last_ep": 3867,
+   "op_dry": {
+    "memetic_konig_bhpt": 1,
+    "fp64_bhpt_crush": 1,
+    "sa_epitaxial_crush": 2,
+    "konig_crush": 1
+   }
+  },
+  "756": {
+   "trials": 8,
+   "dense_ema": 0.3091141828221787,
+   "real_gain": 0.0,
+   "dry": 6,
+   "last_ep": 4185,
+   "op_dry": {
+    "konig_crush": 1,
+    "fp64_bhpt_crush": 1,
+    "sa_epitaxial_crush": 4
+   }
+  },
+  "757": {
+   "trials": 7,
+   "dense_ema": 0.3030058093839657,
+   "real_gain": 0.0,
+   "dry": 4,
+   "last_ep": 3223,
+   "op_dry": {
+    "memetic_konig_bhpt": 1,
+    "sa_epitaxial_crush": 1,
+    "konig_crush": 2
+   }
+  },
+  "758": {
+   "trials": 53,
+   "dense_ema": 0.36079404922753616,
+   "real_gain": 0.0,
+   "dry": 31,
+   "last_ep": 4922,
+   "op_dry": {
+    "sa_epitaxial_crush": 16,
+    "konig_crush": 8,
+    "memetic_konig_bhpt": 4
+   }
+  },
+  "759": {
+   "trials": 38,
+   "dense_ema": 0.4766097268730498,
+   "real_gain": 0.0,
+   "dry": 35,
+   "last_ep": 5039,
+   "op_dry": {
+    "fp64_keystone_crush": 1,
+    "memetic_konig_bhpt": 5,
+    "grain_flip_anneal": 1,
+    "sa_epitaxial_crush": 17,
+    "konig_crush": 11
+   }
+  },
+  "760": {
+   "trials": 8,
+   "dense_ema": 0.30249390979821933,
+   "real_gain": 0.0,
+   "dry": 6,
+   "last_ep": 5067,
+   "op_dry": {
+    "fp64_bhpt_crush": 1,
+    "konig_crush": 3,
+    "sa_epitaxial_crush": 1,
+    "memetic_konig_bhpt": 1
+   }
+  },
+  "761": {
+   "trials": 15,
+   "dense_ema": 0.4439331486428081,
+   "real_gain": 0.0,
+   "dry": 12,
+   "last_ep": 4786,
+   "op_dry": {
+    "memetic_konig_bhpt": 1,
+    "konig_crush": 5,
+    "fp64_keystone_crush": 1,
+    "sa_epitaxial_crush": 5
+   }
+  },
+  "785": {
+   "trials": 27,
+   "dense_ema": 0.43259160867615304,
+   "real_gain": 0.0,
+   "dry": 24,
+   "last_ep": 4960,
+   "op_dry": {
+    "memetic_konig_bhpt": 3,
+    "grain_flip_anneal": 1,
+    "fp64_keystone_crush": 1,
+    "sa_epitaxial_crush": 12,
+    "konig_crush": 7
+   }
+  },
+  "786": {
+   "trials": 27,
+   "dense_ema": 0.4145977840757542,
+   "real_gain": 0.0,
+   "dry": 25,
+   "last_ep": 4719,
+   "op_dry": {
+    "konig_crush": 11,
+    "grain_flip_anneal": 1,
+    "fp64_bhpt_crush": 1,
+    "memetic_konig_bhpt": 4,
+    "sa_epitaxial_crush": 8
+   }
+  },
+  "787": {
+   "trials": 9,
+   "dense_ema": 0.3156482430690556,
+   "real_gain": 0.0,
+   "dry": 4,
+   "last_ep": 3142,
+   "op_dry": {
+    "sa_epitaxial_crush": 2,
+    "konig_crush": 2
+   }
+  },
+  "788": {
+   "trials": 6,
+   "dense_ema": 0.02048000000000001,
+   "real_gain": 0.0,
+   "dry": 4,
+   "last_ep": 3278,
+   "op_dry": {
+    "konig_crush": 1,
+    "memetic_konig_bhpt": 1,
+    "sa_epitaxial_crush": 2
+   }
+  },
+  "789": {
+   "trials": 58,
+   "dense_ema": 0.49529490131007436,
+   "real_gain": 0.0,
+   "dry": 36,
+   "last_ep": 5058,
+   "op_dry": {
+    "konig_crush": 12,
+    "sa_epitaxial_crush": 16,
+    "memetic_konig_bhpt": 5
+   }
+  },
+  "790": {
+   "trials": 44,
+   "dense_ema": 0.4929835085423996,
+   "real_gain": 0.0,
+   "dry": 22,
+   "last_ep": 5043,
+   "op_dry": {
+    "konig_crush": 6,
+    "memetic_konig_bhpt": 4,
+    "sa_epitaxial_crush": 9
+   }
+  },
+  "791": {
+   "trials": 39,
+   "dense_ema": 0.47615844641364463,
+   "real_gain": 0.0,
+   "dry": 17,
+   "last_ep": 4359,
+   "op_dry": {
+    "memetic_konig_bhpt": 4,
+    "konig_crush": 5,
+    "sa_epitaxial_crush": 5
+   }
+  },
+  "792": {
+   "trials": 68,
+   "dense_ema": 0.4205437571416619,
+   "real_gain": 0.0,
+   "dry": 46,
+   "last_ep": 4955,
+   "op_dry": {
+    "sa_epitaxial_crush": 20,
+    "konig_crush": 14,
+    "memetic_konig_bhpt": 9
+   }
+  },
+  "793": {
+   "trials": 15,
+   "dense_ema": 0.43249988954943414,
+   "real_gain": 0.0,
+   "dry": 13,
+   "last_ep": 4894,
+   "op_dry": {
+    "fp64_keystone_crush": 1,
+    "konig_crush": 5,
+    "sa_epitaxial_crush": 4,
+    "memetic_konig_bhpt": 3
+   }
+  },
+  "794": {
+   "trials": 24,
+   "dense_ema": 0.45081485214656325,
+   "real_gain": 0.0,
+   "dry": 20,
+   "last_ep": 4886,
+   "op_dry": {
+    "insert1_niche": 1,
+    "sa_epitaxial_crush": 8,
+    "memetic_konig_bhpt": 3,
+    "konig_crush": 8
+   }
+  },
+  "795": {
+   "trials": 50,
+   "dense_ema": 0.4680270959070687,
+   "real_gain": 0.0,
+   "dry": 29,
+   "last_ep": 4866,
+   "op_dry": {
+    "sa_epitaxial_crush": 14,
+    "memetic_konig_bhpt": 6,
+    "konig_crush": 7
+   }
+  },
+  "796": {
+   "trials": 51,
+   "dense_ema": 0.4929406988226782,
+   "real_gain": 0.0,
+   "dry": 29,
+   "last_ep": 5032,
+   "op_dry": {
+    "sa_epitaxial_crush": 11,
+    "memetic_konig_bhpt": 5,
+    "konig_crush": 10
+   }
+  },
+  "797": {
+   "trials": 25,
+   "dense_ema": 0.46632424427363045,
+   "real_gain": 0.0,
+   "dry": 19,
+   "last_ep": 4994,
+   "op_dry": {
+    "memetic_konig_bhpt": 4,
+    "sa_epitaxial_crush": 6,
+    "konig_crush": 9
+   }
+  },
+  "798": {
+   "trials": 7,
+   "dense_ema": 0.30600283128544026,
+   "real_gain": 0.0,
+   "dry": 6,
+   "last_ep": 3532,
+   "op_dry": {
+    "sa_epitaxial_crush": 2,
+    "memetic_konig_bhpt": 1,
+    "konig_crush": 3
+   }
+  },
+  "799": {
+   "trials": 11,
+   "dense_ema": 0.32328416108689,
+   "real_gain": 0.0,
+   "dry": 5,
+   "last_ep": 4596,
+   "op_dry": {
+    "memetic_konig_bhpt": 1,
+    "konig_crush": 1,
+    "fp64_bhpt_crush": 1,
+    "sa_epitaxial_crush": 2
+   }
+  },
+  "800": {
+   "trials": 52,
+   "dense_ema": 0.48831061907650125,
+   "real_gain": 0.0,
+   "dry": 29,
+   "last_ep": 5051,
+   "op_dry": {
+    "konig_crush": 9,
+    "sa_epitaxial_crush": 15,
+    "memetic_konig_bhpt": 3
+   }
+  },
+  "801": {
+   "trials": 40,
+   "dense_ema": 0.5125289851491851,
+   "real_gain": 0.0,
+   "dry": 19,
+   "last_ep": 4790,
+   "op_dry": {
+    "memetic_konig_bhpt": 4,
+    "sa_epitaxial_crush": 7,
+    "konig_crush": 5
+   }
+  },
+  "802": {
+   "trials": 36,
+   "dense_ema": 0.32088537386599686,
+   "real_gain": 0.0,
+   "dry": 22,
+   "last_ep": 4842,
+   "op_dry": {
+    "sa_epitaxial_crush": 9,
+    "konig_crush": 8,
+    "memetic_konig_bhpt": 3
+   }
+  },
+  "803": {
+   "trials": 8,
+   "dense_ema": 0.34966780609302156,
+   "real_gain": 0.0,
+   "dry": 7,
+   "last_ep": 3358,
+   "op_dry": {
+    "memetic_konig_bhpt": 1,
+    "konig_crush": 3,
+    "sa_epitaxial_crush": 3
+   }
+  },
+  "804": {
+   "trials": 91,
+   "dense_ema": 0.3854910805037749,
+   "real_gain": 0.0,
+   "dry": 69,
+   "last_ep": 5066,
+   "op_dry": {
+    "konig_crush": 27,
+    "fp64_bhpt_crush": 1,
+    "sa_epitaxial_crush": 27,
+    "memetic_konig_bhpt": 11
+   }
+  },
+  "805": {
+   "trials": 9,
+   "dense_ema": 0.24465629570853498,
+   "real_gain": 0.0,
+   "dry": 4,
+   "last_ep": 2764,
+   "op_dry": {
+    "konig_crush": 1,
+    "fp64_bhpt_crush": 1,
+    "sa_epitaxial_crush": 2
+   }
+  },
+  "806": {
+   "trials": 17,
+   "dense_ema": 0.3153649512017933,
+   "real_gain": 0.0,
+   "dry": 15,
+   "last_ep": 4973,
+   "op_dry": {
+    "konig_crush": 5,
+    "fp64_bhpt_crush": 1,
+    "sa_epitaxial_crush": 6,
+    "memetic_konig_bhpt": 3
+   }
+  },
+  "807": {
+   "trials": 7,
+   "dense_ema": 0.23112540857586672,
+   "real_gain": 0.0,
+   "dry": 6,
+   "last_ep": 3976,
+   "op_dry": {
+    "konig_crush": 2,
+    "memetic_konig_bhpt": 1,
+    "sa_epitaxial_crush": 3
+   }
+  },
+  "808": {
+   "trials": 37,
+   "dense_ema": 0.4517862969987493,
+   "real_gain": 7.423153002497315e-06,
+   "dry": 25,
+   "last_ep": 5068,
+   "op_dry": {
+    "sa_epitaxial_crush": 9,
+    "memetic_konig_bhpt": 6,
+    "konig_crush": 11
+   }
+  },
+  "809": {
+   "trials": 9,
+   "dense_ema": 0.2533599312982898,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 1471,
+   "op_dry": {
+    "konig_crush": 2,
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "810": {
+   "trials": 26,
+   "dense_ema": 0.12903628736321313,
+   "real_gain": 0.00010091044752191642,
+   "dry": 2,
+   "last_ep": 3714,
+   "op_dry": {
+    "sa_epitaxial_crush": 2
+   }
+  },
+  "811": {
+   "trials": 7,
+   "dense_ema": 0.19039204018116962,
+   "real_gain": 0.0,
+   "dry": 5,
+   "last_ep": 5054,
+   "op_dry": {
+    "konig_crush": 2,
+    "sa_epitaxial_crush": 2,
+    "memetic_konig_bhpt": 1
+   }
+  },
+  "812": {
+   "trials": 9,
+   "dense_ema": 0.24033358443805133,
+   "real_gain": 0.0,
+   "dry": 5,
+   "last_ep": 3219,
+   "op_dry": {
+    "konig_crush": 2,
+    "sa_epitaxial_crush": 2,
+    "memetic_konig_bhpt": 1
+   }
+  },
+  "813": {
+   "trials": 9,
+   "dense_ema": 0.2875462729271733,
+   "real_gain": 0.0,
+   "dry": 6,
+   "last_ep": 4547,
+   "op_dry": {
+    "sa_epitaxial_crush": 3,
+    "memetic_konig_bhpt": 1,
+    "konig_crush": 2
+   }
+  },
+  "814": {
+   "trials": 12,
+   "dense_ema": 0.3553946735144656,
+   "real_gain": 0.0,
+   "dry": 10,
+   "last_ep": 4551,
+   "op_dry": {
+    "memetic_konig_bhpt": 3,
+    "sa_epitaxial_crush": 4,
+    "konig_crush": 3
+   }
+  },
+  "815": {
+   "trials": 6,
+   "dense_ema": 0.290750260965488,
+   "real_gain": 0.0,
+   "dry": 4,
+   "last_ep": 3625,
+   "op_dry": {
+    "fp64_keystone_crush": 1,
+    "konig_crush": 1,
+    "sa_epitaxial_crush": 1,
+    "memetic_konig_bhpt": 1
+   }
+  },
+  "816": {
+   "trials": 24,
+   "dense_ema": 0.4215373822347015,
+   "real_gain": 0.0,
+   "dry": 16,
+   "last_ep": 4806,
+   "op_dry": {
+    "sa_epitaxial_crush": 5,
+    "konig_crush": 7,
+    "memetic_konig_bhpt": 3
+   }
+  },
+  "817": {
+   "trials": 7,
+   "dense_ema": 0.2932700966878397,
+   "real_gain": 0.0,
+   "dry": 6,
+   "last_ep": 4562,
+   "op_dry": {
+    "konig_crush": 3,
+    "sa_epitaxial_crush": 2,
+    "memetic_konig_bhpt": 1
+   }
+  },
+  "818": {
+   "trials": 14,
+   "dense_ema": 0.4491408862074777,
+   "real_gain": 0.0,
+   "dry": 12,
+   "last_ep": 4882,
+   "op_dry": {
+    "konig_crush": 5,
+    "fp64_bhpt_crush": 1,
+    "sa_epitaxial_crush": 3,
+    "memetic_konig_bhpt": 3
+   }
+  },
+  "842": {
+   "trials": 14,
+   "dense_ema": 0.34651052927398673,
+   "real_gain": 0.0,
+   "dry": 11,
+   "last_ep": 4477,
+   "op_dry": {
+    "memetic_konig_bhpt": 1,
+    "fp64_bhpt_crush": 1,
+    "sa_epitaxial_crush": 3,
+    "konig_crush": 6
+   }
+  },
+  "843": {
+   "trials": 7,
+   "dense_ema": 0.29229960179661907,
+   "real_gain": 0.0,
+   "dry": 6,
+   "last_ep": 3793,
+   "op_dry": {
+    "fp64_bhpt_crush": 1,
+    "memetic_konig_bhpt": 1,
+    "sa_epitaxial_crush": 3,
+    "konig_crush": 1
+   }
+  },
+  "844": {
+   "trials": 22,
+   "dense_ema": 0.4934689200001542,
+   "real_gain": 0.0,
+   "dry": 19,
+   "last_ep": 4624,
+   "op_dry": {
+    "grain_flip_anneal": 1,
+    "konig_crush": 7,
+    "sa_epitaxial_crush": 8,
+    "memetic_konig_bhpt": 3
+   }
+  },
+  "845": {
+   "trials": 9,
+   "dense_ema": 0.2620355302314945,
+   "real_gain": 0.0,
+   "dry": 4,
+   "last_ep": 4509,
+   "op_dry": {
+    "sa_epitaxial_crush": 1,
+    "konig_crush": 2,
+    "memetic_konig_bhpt": 1
+   }
+  },
+  "846": {
+   "trials": 10,
+   "dense_ema": 0.21191950261382103,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 4540,
+   "op_dry": {
+    "sa_epitaxial_crush": 1,
+    "konig_crush": 1
+   }
+  },
+  "847": {
+   "trials": 33,
+   "dense_ema": 0.47595125133432803,
+   "real_gain": 0.0,
+   "dry": 19,
+   "last_ep": 4855,
+   "op_dry": {
+    "memetic_konig_bhpt": 4,
+    "konig_crush": 6,
+    "sa_epitaxial_crush": 8
+   }
+  },
+  "848": {
+   "trials": 10,
+   "dense_ema": 0.2657779354295644,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 3968,
+   "op_dry": {
+    "sa_epitaxial_crush": 1,
+    "memetic_konig_bhpt": 1,
+    "konig_crush": 1
+   }
+  },
+  "849": {
+   "trials": 24,
+   "dense_ema": 0.3785457763859098,
+   "real_gain": 0.0,
+   "dry": 17,
+   "last_ep": 4804,
+   "op_dry": {
+    "konig_crush": 5,
+    "memetic_konig_bhpt": 3,
+    "sa_epitaxial_crush": 9
+   }
+  },
+  "850": {
+   "trials": 59,
+   "dense_ema": 0.45773862238637447,
+   "real_gain": 6.979034463621957e-06,
+   "dry": 34,
+   "last_ep": 4694,
+   "op_dry": {
+    "sa_epitaxial_crush": 13,
+    "konig_crush": 15,
+    "memetic_konig_bhpt": 6
+   }
+  },
+  "851": {
+   "trials": 9,
+   "dense_ema": 0.37373813071944073,
+   "real_gain": 0.0,
+   "dry": 6,
+   "last_ep": 4696,
+   "op_dry": {
+    "konig_crush": 1,
+    "sa_epitaxial_crush": 4,
+    "memetic_konig_bhpt": 1
+   }
+  },
+  "852": {
+   "trials": 24,
+   "dense_ema": 0.44649627638767164,
+   "real_gain": 0.0,
+   "dry": 17,
+   "last_ep": 4805,
+   "op_dry": {
+    "fp64_bhpt_crush": 1,
+    "sa_epitaxial_crush": 5,
+    "memetic_konig_bhpt": 4,
+    "konig_crush": 7
+   }
+  },
+  "853": {
+   "trials": 62,
+   "dense_ema": 0.48999433691102867,
+   "real_gain": 0.0,
+   "dry": 44,
+   "last_ep": 5024,
+   "op_dry": {
+    "sa_epitaxial_crush": 17,
+    "memetic_konig_bhpt": 4,
+    "konig_crush": 16
+   }
+  },
+  "854": {
+   "trials": 10,
+   "dense_ema": 0.26890706918574925,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 3783,
+   "op_dry": {
+    "konig_crush": 1,
+    "sa_epitaxial_crush": 2
+   }
+  },
+  "855": {
+   "trials": 10,
+   "dense_ema": 0.26259428767654286,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 4125,
+   "op_dry": {
+    "memetic_konig_bhpt": 1,
+    "sa_epitaxial_crush": 1,
+    "konig_crush": 1
+   }
+  },
+  "856": {
+   "trials": 40,
+   "dense_ema": 0.4878739390137766,
+   "real_gain": 0.0,
+   "dry": 33,
+   "last_ep": 5023,
+   "op_dry": {
+    "konig_crush": 11,
+    "fp64_bhpt_crush": 1,
+    "sa_epitaxial_crush": 16,
+    "memetic_konig_bhpt": 5
+   }
+  },
+  "857": {
+   "trials": 6,
+   "dense_ema": 0.3461650844662659,
+   "real_gain": 0.0,
+   "dry": 5,
+   "last_ep": 3709,
+   "op_dry": {
+    "memetic_konig_bhpt": 2,
+    "fp64_bhpt_crush": 1,
+    "konig_crush": 1,
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "858": {
+   "trials": 7,
+   "dense_ema": 0.35982113203991617,
+   "real_gain": 0.0,
+   "dry": 6,
+   "last_ep": 4690,
+   "op_dry": {
+    "konig_crush": 4,
+    "fp64_bhpt_crush": 1,
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "859": {
+   "trials": 58,
+   "dense_ema": 0.42000877164423456,
+   "real_gain": 0.0,
+   "dry": 37,
+   "last_ep": 5019,
+   "op_dry": {
+    "konig_crush": 13,
+    "sa_epitaxial_crush": 15,
+    "memetic_konig_bhpt": 5
+   }
+  },
+  "860": {
+   "trials": 54,
+   "dense_ema": 0.45759636636402246,
+   "real_gain": 0.0,
+   "dry": 32,
+   "last_ep": 4795,
+   "op_dry": {
+    "memetic_konig_bhpt": 7,
+    "sa_epitaxial_crush": 12,
+    "konig_crush": 10
+   }
+  },
+  "861": {
+   "trials": 9,
+   "dense_ema": 0.25318619532740005,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 806,
+   "op_dry": {
+    "memetic_konig_bhpt": 1,
+    "konig_crush": 1,
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "862": {
+   "trials": 7,
+   "dense_ema": 0.3358993974287251,
+   "real_gain": 0.0,
+   "dry": 6,
+   "last_ep": 5036,
+   "op_dry": {
+    "grain_flip_anneal": 1,
+    "sa_epitaxial_crush": 3,
+    "memetic_konig_bhpt": 1,
+    "konig_crush": 1
+   }
+  },
+  "863": {
+   "trials": 55,
+   "dense_ema": 0.461145868073921,
+   "real_gain": 0.0,
+   "dry": 33,
+   "last_ep": 4919,
+   "op_dry": {
+    "konig_crush": 12,
+    "memetic_konig_bhpt": 6,
+    "sa_epitaxial_crush": 12
+   }
+  },
+  "864": {
+   "trials": 7,
+   "dense_ema": 0.3671373264090245,
+   "real_gain": 0.0,
+   "dry": 6,
+   "last_ep": 4204,
+   "op_dry": {
+    "konig_crush": 3,
+    "sa_epitaxial_crush": 2,
+    "memetic_konig_bhpt": 1
+   }
+  },
+  "865": {
+   "trials": 15,
+   "dense_ema": 0.29497526168827043,
+   "real_gain": 0.0,
+   "dry": 13,
+   "last_ep": 4699,
+   "op_dry": {
+    "fp64_keystone_crush": 1,
+    "fp64_bhpt_crush": 1,
+    "sa_epitaxial_crush": 5,
+    "konig_crush": 4,
+    "memetic_konig_bhpt": 2
+   }
+  },
+  "866": {
+   "trials": 16,
+   "dense_ema": 0.4004360536278271,
+   "real_gain": 0.0,
+   "dry": 12,
+   "last_ep": 4570,
+   "op_dry": {
+    "konig_crush": 5,
+    "memetic_konig_bhpt": 2,
+    "fp64_bhpt_crush": 1,
+    "sa_epitaxial_crush": 4
+   }
+  },
+  "867": {
+   "trials": 9,
+   "dense_ema": 0.296494628993348,
+   "real_gain": 0.0,
+   "dry": 4,
+   "last_ep": 4751,
+   "op_dry": {
+    "konig_crush": 2,
+    "sa_epitaxial_crush": 2
+   }
+  },
+  "868": {
+   "trials": 7,
+   "dense_ema": 0.292150575008193,
+   "real_gain": 0.0,
+   "dry": 6,
+   "last_ep": 4203,
+   "op_dry": {
+    "fp64_bhpt_crush": 1,
+    "konig_crush": 1,
+    "sa_epitaxial_crush": 3,
+    "memetic_konig_bhpt": 1
+   }
+  },
+  "869": {
+   "trials": 8,
+   "dense_ema": 0.36335817926034797,
+   "real_gain": 0.0,
+   "dry": 7,
+   "last_ep": 4446,
+   "op_dry": {
+    "memetic_konig_bhpt": 1,
+    "konig_crush": 2,
+    "fp64_keystone_crush": 1,
+    "sa_epitaxial_crush": 3
+   }
+  },
+  "870": {
+   "trials": 8,
+   "dense_ema": 0.2987034462368323,
+   "real_gain": 0.0,
+   "dry": 5,
+   "last_ep": 3373,
+   "op_dry": {
+    "fp64_bhpt_crush": 1,
+    "konig_crush": 1,
+    "sa_epitaxial_crush": 3
+   }
+  },
+  "871": {
+   "trials": 7,
+   "dense_ema": 0.36563047705708573,
+   "real_gain": 0.0,
+   "dry": 6,
+   "last_ep": 4976,
+   "op_dry": {
+    "konig_crush": 2,
+    "sa_epitaxial_crush": 3,
+    "memetic_konig_bhpt": 1
+   }
+  },
+  "872": {
+   "trials": 9,
+   "dense_ema": 0.26734249677806143,
+   "real_gain": 0.0,
+   "dry": 6,
+   "last_ep": 4939,
+   "op_dry": {
+    "memetic_konig_bhpt": 1,
+    "sa_epitaxial_crush": 4,
+    "konig_crush": 1
+   }
+  },
+  "873": {
+   "trials": 22,
+   "dense_ema": 0.3905000230297743,
+   "real_gain": 0.0,
+   "dry": 16,
+   "last_ep": 4856,
+   "op_dry": {
+    "memetic_konig_bhpt": 3,
+    "sa_epitaxial_crush": 5,
+    "konig_crush": 8
+   }
+  },
+  "874": {
+   "trials": 6,
+   "dense_ema": 0.3218904787521564,
+   "real_gain": 0.0,
+   "dry": 5,
+   "last_ep": 4982,
+   "op_dry": {
+    "sa_epitaxial_crush": 1,
+    "memetic_konig_bhpt": 1,
+    "konig_crush": 3
+   }
+  },
+  "875": {
+   "trials": 26,
+   "dense_ema": 0.3893995179629711,
+   "real_gain": 0.0,
+   "dry": 23,
+   "last_ep": 4737,
+   "op_dry": {
+    "grain_flip_anneal": 2,
+    "memetic_konig_bhpt": 3,
+    "konig_crush": 9,
+    "sa_epitaxial_crush": 9
+   }
+  },
+  "876": {
+   "trials": 21,
+   "dense_ema": 0.34297030595361194,
+   "real_gain": 0.0,
+   "dry": 19,
+   "last_ep": 4837,
+   "op_dry": {
+    "memetic_konig_bhpt": 2,
+    "fp64_bhpt_crush": 2,
+    "konig_crush": 7,
+    "sa_epitaxial_crush": 8
+   }
+  },
+  "901": {
+   "trials": 12,
+   "dense_ema": 0.4332177850344654,
+   "real_gain": 0.0,
+   "dry": 11,
+   "last_ep": 4297,
+   "op_dry": {
+    "memetic_konig_bhpt": 1,
+    "konig_crush": 4,
+    "fp64_keystone_crush": 1,
+    "sa_epitaxial_crush": 5
+   }
+  },
+  "902": {
+   "trials": 8,
+   "dense_ema": 0.2620633296529874,
+   "real_gain": 0.0,
+   "dry": 6,
+   "last_ep": 4831,
+   "op_dry": {
+    "memetic_konig_bhpt": 1,
+    "konig_crush": 2,
+    "sa_epitaxial_crush": 3
+   }
+  },
+  "903": {
+   "trials": 26,
+   "dense_ema": 0.4711225106826329,
+   "real_gain": 0.0,
+   "dry": 24,
+   "last_ep": 5074,
+   "op_dry": {
+    "memetic_konig_bhpt": 5,
+    "konig_crush": 6,
+    "fp64_keystone_crush": 1,
+    "fp64_bhpt_crush": 1,
+    "sa_epitaxial_crush": 11
+   }
+  },
+  "904": {
+   "trials": 43,
+   "dense_ema": 0.401160235732843,
+   "real_gain": 0.0,
+   "dry": 22,
+   "last_ep": 4940,
+   "op_dry": {
+    "sa_epitaxial_crush": 10,
+    "konig_crush": 7,
+    "memetic_konig_bhpt": 2
+   }
+  },
+  "905": {
+   "trials": 7,
+   "dense_ema": 0.2995578379543604,
+   "real_gain": 0.0,
+   "dry": 5,
+   "last_ep": 2311,
+   "op_dry": {
+    "konig_crush": 2,
+    "sa_epitaxial_crush": 2,
+    "memetic_konig_bhpt": 1
+   }
+  },
+  "906": {
+   "trials": 9,
+   "dense_ema": 0.13970025248637505,
+   "real_gain": 0.0,
+   "dry": 2,
+   "last_ep": 1891,
+   "op_dry": {
+    "konig_crush": 1
+   }
+  },
+  "907": {
+   "trials": 8,
+   "dense_ema": 0.3709446521949096,
+   "real_gain": 0.0,
+   "dry": 6,
+   "last_ep": 4501,
+   "op_dry": {
+    "memetic_konig_bhpt": 1,
+    "konig_crush": 3,
+    "sa_epitaxial_crush": 2
+   }
+  },
+  "908": {
+   "trials": 9,
+   "dense_ema": 0.20968685253958014,
+   "real_gain": 0.0,
+   "dry": 2,
+   "last_ep": 2357,
+   "op_dry": {
+    "sa_epitaxial_crush": 1,
+    "memetic_konig_bhpt": 1
+   }
+  },
+  "909": {
+   "trials": 21,
+   "dense_ema": 0.4203941320165008,
+   "real_gain": 0.0,
+   "dry": 18,
+   "last_ep": 5062,
+   "op_dry": {
+    "insert1_niche": 1,
+    "memetic_konig_bhpt": 4,
+    "sa_epitaxial_crush": 8,
+    "konig_crush": 5
+   }
+  },
+  "910": {
+   "trials": 22,
+   "dense_ema": 0.2875956402252554,
+   "real_gain": 0.0,
+   "dry": 14,
+   "last_ep": 4914,
+   "op_dry": {
+    "konig_crush": 5,
+    "sa_epitaxial_crush": 6,
+    "memetic_konig_bhpt": 2
+   }
+  },
+  "911": {
+   "trials": 18,
+   "dense_ema": 0.20507700343009017,
+   "real_gain": 6.119504583375504e-05,
+   "dry": 2,
+   "last_ep": 1614,
+   "op_dry": {
+    "memetic_konig_bhpt": 1,
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "912": {
+   "trials": 20,
+   "dense_ema": 0.4175884920448488,
+   "real_gain": 0.0,
+   "dry": 15,
+   "last_ep": 4875,
+   "op_dry": {
+    "memetic_konig_bhpt": 2,
+    "konig_crush": 5,
+    "sa_epitaxial_crush": 8
+   }
+  },
+  "913": {
+   "trials": 62,
+   "dense_ema": 0.4744787313168188,
+   "real_gain": 0.0,
+   "dry": 43,
+   "last_ep": 5026,
+   "op_dry": {
+    "sa_epitaxial_crush": 15,
+    "memetic_konig_bhpt": 7,
+    "konig_crush": 15
+   }
+  },
+  "914": {
+   "trials": 9,
+   "dense_ema": 0.1993879135592963,
+   "real_gain": 0.0,
+   "dry": 7,
+   "last_ep": 4794,
+   "op_dry": {
+    "memetic_konig_bhpt": 2,
+    "fp64_bhpt_crush": 1,
+    "sa_epitaxial_crush": 3,
+    "konig_crush": 1
+   }
+  },
+  "915": {
+   "trials": 25,
+   "dense_ema": 0.3760845697674123,
+   "real_gain": 0.0,
+   "dry": 15,
+   "last_ep": 5029,
+   "op_dry": {
+    "sa_epitaxial_crush": 5,
+    "konig_crush": 5,
+    "memetic_konig_bhpt": 4
+   }
+  },
+  "916": {
+   "trials": 37,
+   "dense_ema": 0.43468826182084386,
+   "real_gain": 0.0,
+   "dry": 18,
+   "last_ep": 4657,
+   "op_dry": {
+    "memetic_konig_bhpt": 2,
+    "sa_epitaxial_crush": 8,
+    "konig_crush": 6
+   }
+  },
+  "917": {
+   "trials": 9,
+   "dense_ema": 0.3474790010361244,
+   "real_gain": 0.0,
+   "dry": 5,
+   "last_ep": 3575,
+   "op_dry": {
+    "konig_crush": 2,
+    "sa_epitaxial_crush": 2,
+    "memetic_konig_bhpt": 1
+   }
+  },
+  "918": {
+   "trials": 43,
+   "dense_ema": 0.2356096794269957,
+   "real_gain": 0.0,
+   "dry": 23,
+   "last_ep": 5087,
+   "op_dry": {
+    "sa_epitaxial_crush": 8,
+    "konig_crush": 7,
+    "memetic_konig_bhpt": 6
+   }
+  },
+  "919": {
+   "trials": 49,
+   "dense_ema": 0.47787320855255,
+   "real_gain": 0.0,
+   "dry": 40,
+   "last_ep": 4964,
+   "op_dry": {
+    "fp64_bhpt_crush": 1,
+    "sa_epitaxial_crush": 18,
+    "memetic_konig_bhpt": 8,
+    "konig_crush": 12
+   }
+  },
+  "920": {
+   "trials": 25,
+   "dense_ema": 0.41230614337653393,
+   "real_gain": 0.0,
+   "dry": 19,
+   "last_ep": 4861,
+   "op_dry": {
+    "konig_crush": 8,
+    "fp64_bhpt_crush": 1,
+    "memetic_konig_bhpt": 3,
+    "sa_epitaxial_crush": 7
+   }
+  },
+  "921": {
+   "trials": 38,
+   "dense_ema": 0.43167859551739474,
+   "real_gain": 0.0,
+   "dry": 22,
+   "last_ep": 4550,
+   "op_dry": {
+    "memetic_konig_bhpt": 3,
+    "sa_epitaxial_crush": 9,
+    "konig_crush": 8
+   }
+  },
+  "922": {
+   "trials": 14,
+   "dense_ema": 0.3904464925598157,
+   "real_gain": 0.0,
+   "dry": 8,
+   "last_ep": 517,
+   "op_dry": {
+    "konig_crush": 8
+   }
+  },
+  "923": {
+   "trials": 73,
+   "dense_ema": 0.04686848881919589,
+   "real_gain": 9.550808970910362e-05,
+   "dry": 17,
+   "last_ep": 4525,
+   "op_dry": {
+    "fp64_keystone_crush": 9,
+    "konig_crush": 12,
+    "memetic_konig_bhpt": 7,
+    "sa_epitaxial_crush": 16,
+    "fp64_bhpt_crush": 7
+   }
+  },
+  "924": {
+   "trials": 57,
+   "dense_ema": 0.31482874936736227,
+   "real_gain": 0.0,
+   "dry": 35,
+   "last_ep": 4989,
+   "op_dry": {
+    "konig_crush": 12,
+    "memetic_konig_bhpt": 7,
+    "sa_epitaxial_crush": 13
+   }
+  },
+  "925": {
+   "trials": 9,
+   "dense_ema": 0.35380173144228894,
+   "real_gain": 0.0,
+   "dry": 6,
+   "last_ep": 4839,
+   "op_dry": {
+    "konig_crush": 4,
+    "sa_epitaxial_crush": 2
+   }
+  },
+  "926": {
+   "trials": 6,
+   "dense_ema": 0.16209118823149296,
+   "real_gain": 0.0,
+   "dry": 4,
+   "last_ep": 3388,
+   "op_dry": {
+    "fp64_keystone_crush": 1,
+    "konig_crush": 1,
+    "sa_epitaxial_crush": 2
+   }
+  },
+  "927": {
+   "trials": 9,
+   "dense_ema": 0.3015808552991284,
+   "real_gain": 0.0,
+   "dry": 4,
+   "last_ep": 2689,
+   "op_dry": {
+    "konig_crush": 2,
+    "sa_epitaxial_crush": 2
+   }
+  },
+  "928": {
+   "trials": 9,
+   "dense_ema": 0.26032492921520456,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 2816,
+   "op_dry": {
+    "konig_crush": 1,
+    "sa_epitaxial_crush": 1,
+    "memetic_konig_bhpt": 1
+   }
+  },
+  "929": {
+   "trials": 8,
+   "dense_ema": 0.31112093692410003,
+   "real_gain": 0.0,
+   "dry": 6,
+   "last_ep": 3615,
+   "op_dry": {
+    "memetic_konig_bhpt": 3,
+    "sa_epitaxial_crush": 1,
+    "konig_crush": 2
+   }
+  },
+  "930": {
+   "trials": 9,
+   "dense_ema": 0.16490608649962463,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 2423,
+   "op_dry": {
+    "memetic_konig_bhpt": 1,
+    "sa_epitaxial_crush": 2
+   }
+  },
+  "931": {
+   "trials": 9,
+   "dense_ema": 0.2938447747581585,
+   "real_gain": 0.0,
+   "dry": 7,
+   "last_ep": 4819,
+   "op_dry": {
+    "konig_crush": 2,
+    "sa_epitaxial_crush": 3,
+    "memetic_konig_bhpt": 2
+   }
+  },
+  "932": {
+   "trials": 10,
+   "dense_ema": 0.19692943301191557,
+   "real_gain": 0.0,
+   "dry": 4,
+   "last_ep": 4511,
+   "op_dry": {
+    "sa_epitaxial_crush": 3,
+    "konig_crush": 1
+   }
+  },
+  "933": {
+   "trials": 8,
+   "dense_ema": 0.32210977432534493,
+   "real_gain": 0.0,
+   "dry": 5,
+   "last_ep": 3092,
+   "op_dry": {
+    "memetic_konig_bhpt": 1,
+    "sa_epitaxial_crush": 3,
+    "konig_crush": 1
+   }
+  },
+  "934": {
+   "trials": 21,
+   "dense_ema": 0.451156351329356,
+   "real_gain": 0.0,
+   "dry": 19,
+   "last_ep": 5000,
+   "op_dry": {
+    "konig_crush": 5,
+    "insert1_niche": 1,
+    "sa_epitaxial_crush": 9,
+    "memetic_konig_bhpt": 4
+   }
+  },
+  "935": {
+   "trials": 9,
+   "dense_ema": 0.2537451425222753,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 1889,
+   "op_dry": {
+    "sa_epitaxial_crush": 1,
+    "konig_crush": 1,
+    "memetic_konig_bhpt": 1
+   }
+  },
+  "936": {
+   "trials": 14,
+   "dense_ema": 0.1660272538678107,
+   "real_gain": 0.0,
+   "dry": 4,
+   "last_ep": 387,
+   "op_dry": {
+    "konig_crush": 3
+   }
+  },
+  "937": {
+   "trials": 85,
+   "dense_ema": 0.3218065862765556,
+   "real_gain": 1.9047417018742207e-06,
+   "dry": 20,
+   "last_ep": 4475,
+   "op_dry": {
+    "konig_crush": 18,
+    "memetic_konig_bhpt": 14,
+    "fp64_bhpt_crush": 3,
+    "fp64_keystone_crush": 3,
+    "sa_epitaxial_crush": 22
+   }
+  },
+  "962": {
+   "trials": 13,
+   "dense_ema": 0.4001706083895594,
+   "real_gain": 0.0,
+   "dry": 10,
+   "last_ep": 4748,
+   "op_dry": {
+    "memetic_konig_bhpt": 2,
+    "konig_crush": 3,
+    "fp64_keystone_crush": 1,
+    "sa_epitaxial_crush": 4
+   }
+  },
+  "963": {
+   "trials": 7,
+   "dense_ema": 0.26536751946191517,
+   "real_gain": 0.0,
+   "dry": 5,
+   "last_ep": 3179,
+   "op_dry": {
+    "memetic_konig_bhpt": 1,
+    "sa_epitaxial_crush": 2,
+    "konig_crush": 2
+   }
+  },
+  "964": {
+   "trials": 6,
+   "dense_ema": 0.34878926099900565,
+   "real_gain": 0.0,
+   "dry": 5,
+   "last_ep": 3291,
+   "op_dry": {
+    "memetic_konig_bhpt": 1,
+    "fp64_bhpt_crush": 1,
+    "sa_epitaxial_crush": 3
+   }
+  },
+  "965": {
+   "trials": 32,
+   "dense_ema": 0.32496507564177574,
+   "real_gain": 0.0,
+   "dry": 21,
+   "last_ep": 4618,
+   "op_dry": {
+    "fp64_bhpt_crush": 1,
+    "memetic_konig_bhpt": 2,
+    "sa_epitaxial_crush": 9,
+    "konig_crush": 8
+   }
+  },
+  "966": {
+   "trials": 42,
+   "dense_ema": 0.49246402320413685,
+   "real_gain": 0.0,
+   "dry": 29,
+   "last_ep": 4941,
+   "op_dry": {
+    "fp64_bhpt_crush": 1,
+    "konig_crush": 12,
+    "memetic_konig_bhpt": 4,
+    "sa_epitaxial_crush": 11
+   }
+  },
+  "967": {
+   "trials": 15,
+   "dense_ema": 0.47242110870035603,
+   "real_gain": 0.0,
+   "dry": 13,
+   "last_ep": 5014,
+   "op_dry": {
+    "fp64_bhpt_crush": 1,
+    "memetic_konig_bhpt": 2,
+    "konig_crush": 4,
+    "sa_epitaxial_crush": 6
+   }
+  },
+  "968": {
+   "trials": 33,
+   "dense_ema": 0.4464814589520481,
+   "real_gain": 0.0,
+   "dry": 19,
+   "last_ep": 4847,
+   "op_dry": {
+    "konig_crush": 6,
+    "memetic_konig_bhpt": 5,
+    "sa_epitaxial_crush": 6
+   }
+  },
+  "969": {
+   "trials": 8,
+   "dense_ema": 0.38274618477862626,
+   "real_gain": 0.0,
+   "dry": 6,
+   "last_ep": 4028,
+   "op_dry": {
+    "memetic_konig_bhpt": 1,
+    "konig_crush": 2,
+    "sa_epitaxial_crush": 3
+   }
+  },
+  "970": {
+   "trials": 56,
+   "dense_ema": 0.4414769712465034,
+   "real_gain": 0.0,
+   "dry": 35,
+   "last_ep": 5088,
+   "op_dry": {
+    "memetic_konig_bhpt": 6,
+    "sa_epitaxial_crush": 13,
+    "konig_crush": 12
+   }
+  },
+  "971": {
+   "trials": 8,
+   "dense_ema": 0.20764807894852286,
+   "real_gain": 0.0,
+   "dry": 5,
+   "last_ep": 4665,
+   "op_dry": {
+    "fp64_bhpt_crush": 1,
+    "sa_epitaxial_crush": 3,
+    "konig_crush": 1
+   }
+  },
+  "972": {
+   "trials": 10,
+   "dense_ema": 0.21251705050931502,
+   "real_gain": 0.0,
+   "dry": 4,
+   "last_ep": 4979,
+   "op_dry": {
+    "memetic_konig_bhpt": 1,
+    "konig_crush": 2,
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "973": {
+   "trials": 7,
+   "dense_ema": 0.27519752630394023,
+   "real_gain": 0.0,
+   "dry": 5,
+   "last_ep": 3401,
+   "op_dry": {
+    "insert1_niche": 1,
+    "sa_epitaxial_crush": 2,
+    "memetic_konig_bhpt": 1,
+    "konig_crush": 1
+   }
+  },
+  "974": {
+   "trials": 8,
+   "dense_ema": 0.22022641299869714,
+   "real_gain": 0.0,
+   "dry": 6,
+   "last_ep": 4827,
+   "op_dry": {
+    "fp64_keystone_crush": 1,
+    "sa_epitaxial_crush": 2,
+    "konig_crush": 3
+   }
+  },
+  "975": {
+   "trials": 27,
+   "dense_ema": 0.44175064263770536,
+   "real_gain": 0.0,
+   "dry": 23,
+   "last_ep": 5034,
+   "op_dry": {
+    "memetic_konig_bhpt": 5,
+    "fp64_bhpt_crush": 1,
+    "insert1_niche": 1,
+    "sa_epitaxial_crush": 8,
+    "konig_crush": 8
+   }
+  },
+  "976": {
+   "trials": 38,
+   "dense_ema": 0.4780699483598728,
+   "real_gain": 0.0,
+   "dry": 28,
+   "last_ep": 5046,
+   "op_dry": {
+    "sa_epitaxial_crush": 11,
+    "konig_crush": 11,
+    "memetic_konig_bhpt": 5
+   }
+  },
+  "977": {
+   "trials": 45,
+   "dense_ema": 0.37785647712698894,
+   "real_gain": 0.0,
+   "dry": 23,
+   "last_ep": 4924,
+   "op_dry": {
+    "sa_epitaxial_crush": 10,
+    "memetic_konig_bhpt": 3,
+    "konig_crush": 7
+   }
+  },
+  "978": {
+   "trials": 17,
+   "dense_ema": 0.05118141028901792,
+   "real_gain": 0.0,
+   "dry": 15,
+   "last_ep": 4904,
+   "op_dry": {
+    "memetic_konig_bhpt": 2,
+    "konig_crush": 6,
+    "sa_epitaxial_crush": 7
+   }
+  },
+  "979": {
+   "trials": 17,
+   "dense_ema": 0.4044418144475572,
+   "real_gain": 0.0,
+   "dry": 10,
+   "last_ep": 5086,
+   "op_dry": {
+    "fp64_bhpt_crush": 1,
+    "konig_crush": 5,
+    "sa_epitaxial_crush": 2,
+    "memetic_konig_bhpt": 2
+   }
+  },
+  "980": {
+   "trials": 10,
+   "dense_ema": 0.20926602492966523,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 4401,
+   "op_dry": {
+    "konig_crush": 1,
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "981": {
+   "trials": 55,
+   "dense_ema": 0.40562069262736683,
+   "real_gain": 0.0,
+   "dry": 40,
+   "last_ep": 4717,
+   "op_dry": {
+    "sa_epitaxial_crush": 16,
+    "konig_crush": 15,
+    "memetic_konig_bhpt": 7
+   }
+  },
+  "982": {
+   "trials": 19,
+   "dense_ema": 0.3993483373110148,
+   "real_gain": 0.0,
+   "dry": 15,
+   "last_ep": 4963,
+   "op_dry": {
+    "fp64_keystone_crush": 1,
+    "konig_crush": 4,
+    "memetic_konig_bhpt": 1,
+    "sa_epitaxial_crush": 9
+   }
+  },
+  "983": {
+   "trials": 9,
+   "dense_ema": 0.18227060278022944,
+   "real_gain": 0.0,
+   "dry": 4,
+   "last_ep": 3248,
+   "op_dry": {
+    "sa_epitaxial_crush": 2,
+    "memetic_konig_bhpt": 1,
+    "konig_crush": 1
+   }
+  },
+  "984": {
+   "trials": 19,
+   "dense_ema": 0.36431699376224025,
+   "real_gain": 2.7227801686103867e-05,
+   "dry": 5,
+   "last_ep": 3539,
+   "op_dry": {
+    "grain_flip_anneal": 1,
+    "konig_crush": 11,
+    "sa_epitaxial_crush": 3,
+    "memetic_konig_bhpt": 1
+   }
+  },
+  "985": {
+   "trials": 18,
+   "dense_ema": 0.40509259856912105,
+   "real_gain": 0.0,
+   "dry": 13,
+   "last_ep": 4621,
+   "op_dry": {
+    "konig_crush": 5,
+    "fp64_keystone_crush": 1,
+    "memetic_konig_bhpt": 3,
+    "sa_epitaxial_crush": 4
+   }
+  },
+  "986": {
+   "trials": 15,
+   "dense_ema": 0.16635913961896318,
+   "real_gain": 0.0,
+   "dry": 14,
+   "last_ep": 4572,
+   "op_dry": {
+    "fp64_keystone_crush": 1,
+    "konig_crush": 6,
+    "grain_flip_anneal": 1,
+    "memetic_konig_bhpt": 1,
+    "sa_epitaxial_crush": 5
+   }
+  },
+  "987": {
+   "trials": 49,
+   "dense_ema": 0.35259535711196904,
+   "real_gain": 0.0,
+   "dry": 28,
+   "last_ep": 4830,
+   "op_dry": {
+    "memetic_konig_bhpt": 6,
+    "sa_epitaxial_crush": 10,
+    "konig_crush": 9
+   }
+  },
+  "988": {
+   "trials": 10,
+   "dense_ema": 0.1973223833281864,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 4143,
+   "op_dry": {
+    "konig_crush": 1,
+    "memetic_konig_bhpt": 1
+   }
+  },
+  "989": {
+   "trials": 60,
+   "dense_ema": 0.40734544757906654,
+   "real_gain": 0.0,
+   "dry": 37,
+   "last_ep": 5072,
+   "op_dry": {
+    "konig_crush": 12,
+    "sa_epitaxial_crush": 15,
+    "memetic_konig_bhpt": 8
+   }
+  },
+  "990": {
+   "trials": 8,
+   "dense_ema": 0.2587703554257449,
+   "real_gain": 0.0,
+   "dry": 6,
+   "last_ep": 5013,
+   "op_dry": {
+    "konig_crush": 1,
+    "fp64_bhpt_crush": 1,
+    "sa_epitaxial_crush": 2,
+    "memetic_konig_bhpt": 2
+   }
+  },
+  "991": {
+   "trials": 7,
+   "dense_ema": 0.31735539365691895,
+   "real_gain": 0.0,
+   "dry": 5,
+   "last_ep": 3477,
+   "op_dry": {
+    "memetic_konig_bhpt": 2,
+    "sa_epitaxial_crush": 1,
+    "konig_crush": 2
+   }
+  },
+  "992": {
+   "trials": 7,
+   "dense_ema": 0.2319223000563706,
+   "real_gain": 0.0,
+   "dry": 6,
+   "last_ep": 3906,
+   "op_dry": {
+    "memetic_konig_bhpt": 1,
+    "konig_crush": 2,
+    "sa_epitaxial_crush": 3
+   }
+  },
+  "993": {
+   "trials": 10,
+   "dense_ema": 0.26218154176068564,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 3629,
+   "op_dry": {
+    "sa_epitaxial_crush": 2,
+    "memetic_konig_bhpt": 1
+   }
+  },
+  "994": {
+   "trials": 9,
+   "dense_ema": 0.31642578671171173,
+   "real_gain": 0.0,
+   "dry": 5,
+   "last_ep": 4201,
+   "op_dry": {
+    "konig_crush": 2,
+    "memetic_konig_bhpt": 2,
+    "sa_epitaxial_crush": 1
+   }
+  },
+  "995": {
+   "trials": 10,
+   "dense_ema": 0.2481236222901001,
+   "real_gain": 0.0,
+   "dry": 3,
+   "last_ep": 5015,
+   "op_dry": {
+    "sa_epitaxial_crush": 1,
+    "konig_crush": 1,
+    "memetic_konig_bhpt": 1
+   }
+  },
+  "996": {
+   "trials": 9,
+   "dense_ema": 0.337580143829297,
+   "real_gain": 0.0,
+   "dry": 6,
+   "last_ep": 4793,
+   "op_dry": {
+    "konig_crush": 2,
+    "sa_epitaxial_crush": 3,
+    "memetic_konig_bhpt": 1
+   }
+  },
+  "997": {
+   "trials": 56,
+   "dense_ema": 0.4317089033198026,
+   "real_gain": 0.0,
+   "dry": 37,
+   "last_ep": 4967,
+   "op_dry": {
+    "memetic_konig_bhpt": 6,
+    "sa_epitaxial_crush": 15,
+    "konig_crush": 10
+   }
+  },
+  "998": {
+   "trials": 20,
+   "dense_ema": 0.41519742856567177,
+   "real_gain": 0.0,
+   "dry": 14,
+   "last_ep": 5044,
+   "op_dry": {
+    "konig_crush": 6,
+    "sa_epitaxial_crush": 6,
+    "memetic_konig_bhpt": 2
+   }
+  },
+  "999": {
+   "trials": 28,
+   "dense_ema": 0.390303491866295,
+   "real_gain": 0.0,
+   "dry": 25,
+   "last_ep": 5056,
+   "op_dry": {
+    "memetic_konig_bhpt": 4,
+    "grain_flip_anneal": 1,
+    "sa_epitaxial_crush": 10,
+    "konig_crush": 10
+   }
+  },
+  "449": {
+   "trials": 53,
+   "dense_ema": 0.4670528607174345,
+   "real_gain": 0.0,
+   "dry": 48,
+   "last_ep": 4985,
+   "op_dry": {
+    "konig_crush": 7,
+    "insert1_niche": 7,
+    "memetic_konig_bhpt": 3,
+    "sa_epitaxial_crush": 11
+   }
+  },
+  "605": {
+   "trials": 34,
+   "dense_ema": 0.33866913752577604,
+   "real_gain": 0.0,
+   "dry": 12,
+   "last_ep": 4917,
+   "op_dry": {
+    "sa_epitaxial_crush": 3,
+    "konig_crush": 3,
+    "insert1_niche": 3
+   }
+  },
+  "762": {
+   "trials": 31,
+   "dense_ema": 0.22425501948929086,
+   "real_gain": 2.5070858753648765e-07,
+   "dry": 22,
+   "last_ep": 4702,
+   "op_dry": {
+    "konig_crush": 8,
+    "memetic_konig_bhpt": 2,
+    "sa_epitaxial_crush": 6,
+    "insert1_niche": 6
+   }
+  },
+  "877": {
+   "trials": 17,
+   "dense_ema": 0.15091924309070384,
+   "real_gain": 0.0,
+   "dry": 13,
+   "last_ep": 4391,
+   "op_dry": {
+    "fp64_keystone_crush": 1,
+    "sa_epitaxial_crush": 3,
+    "memetic_konig_bhpt": 2,
+    "konig_crush": 2,
+    "insert1_niche": 5
+   }
+  },
+  "1000": {
+   "trials": 43,
+   "dense_ema": 0.23822861829108596,
+   "real_gain": 0.0,
+   "dry": 21,
+   "last_ep": 4997,
+   "op_dry": {
+    "sa_epitaxial_crush": 3,
+    "memetic_konig_bhpt": 2,
+    "insert1_niche": 7,
+    "konig_crush": 6
+   }
+  },
+  "763": {
+   "trials": 1,
+   "dense_ema": 0.05,
+   "real_gain": 0.0,
+   "dry": 0,
+   "last_ep": -100,
+   "op_dry": {}
+  },
+  "938": {
+   "trials": 11,
+   "dense_ema": 0.2180447240492729,
+   "real_gain": 0.0,
+   "dry": 6,
+   "last_ep": 388,
+   "op_dry": {
+    "insert1_niche": 3,
+    "konig_crush": 3
+   }
+  }
+ }
+}
