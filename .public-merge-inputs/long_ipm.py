@@ -6,7 +6,8 @@ from scipy.spatial import cKDTree
 def _inflated(q):
     gap=contacts(q)[4].min(initial=0)
     t=q.copy()
-    t[:,:2]*=(1+1e-12)/(1+gap)
+    if gap<0.0:
+        t[:,:2]*=(1+1e-12)/(1+gap)
     return extent(t),gap,t
 
 def _joint_obj_grad(z,rho,eps=1e-7):
@@ -250,4 +251,18 @@ def polish_seed(job):
         last=length
         p=q
         if k>17:trust*=.37
+
+    # Stage 3 (v13 / R&D #32): Sparse Exact-Hessian Primal-Dual Log-Barrier IPM + 0.5ms SOC + Euler Buckling Escape!
+    # Replaces redundant 6.6-11.1s Stage-3 Free-SLP with ~0.3s 2nd-order quadratic convergence to 10^-11!
+    if not stop_flag.exists() and (saved is not None or last<L+0.0012):
+        try:
+            from sqp_ipm_polish import ipm_exact_hessian_polish
+            p_s3=saved.copy() if saved is not None else p.copy()
+            f_ipm,q_ipm=ipm_exact_hessian_polish(p_s3,w_base=0.0,h_base=0.0,max_iters=24,do_buckling=True)
+            if q_ipm is not None and f_ipm<best-1e-11:
+                e_s3,_,t_s3=_inflated(q_ipm)
+                if e_s3<best-1e-11:
+                    saved=t_s3;best=e_s3
+        except Exception:
+            pass
     return name,len(p),saved,(L-best)/np.sqrt(len(p))

@@ -615,3 +615,405 @@ Full per-kernel instrumentation (`scratch/profile_v8.py` & `konig_crush` CPU pro
 ### 3. Official Verification & Production Relaunch
 - `run.py test` PASSED (`Verified 1000 x 2: optimized-22.066846272844652.csv`, `CPU and Node OK`), `PS1_PARSE_ERRORS=0`.
 - Relaunched via `app/worker_runner.py both 22.05` (Desktop App synced, 100% offline, `ThermalGuard` active).
+
+
+---
+
+## R&D Iteration #23 (2026-12-15 23:32) — Live `v9.2` `1.92x` `konig_crush` Speedup Verified (`2,104 eps/h`, `22.0668253`, Zero GPU Disruption)
+
+### 1. Live `v9.2` Production Verification (First 23.5 Minutes: `ep=18,076 -> 18,900`)
+- **Certified Score**: **`22.066825283781402`** (`optimized-22.066825283781402.csv`, **`-0.0000210` new gain** in 23 min; remaining to `22.05`: `-0.016825`).
+  - Two immediate wins on **`n = 456`**: `cpu_fire` (`dL = 0.000235`, `gain = +0.0000110`) followed immediately by `memetic_konig_bhpt` causal follow-up (`dL = 0.000213`, `gain = +0.0000100`, `new_L = 21.8342757`).
+- **Live Throughput Verified (`824` GPU episodes in 23.5 min = `2,104 eps/h`, `+50%` over `v9`'s `1,400 eps/h`)**:
+  - `konig_crush` (`476` eps): median **`2.30s -> 1.20s` (`1.92x` faster live!)**, identical `med_dL = -0.000049`.
+  - `memetic_konig_bhpt` (`145` eps): median **`2.70s -> 1.60s` (`1.69x` faster live!)**, `med_dL = -0.000048`.
+  - `sa_epitaxial_crush` (`178` eps): median `2.80s`, `med_dL = -0.000044`.
+- **Health**: `PID 35252/880` (`both 22.05`), `LOG_GROWTH +4,779B/8s`, RTX 4070 Ti SUPER **`46.9°C / 100% util / 1814 MiB`**, zero errors, zero `0.000000` `cpu_fire` spam.
+
+### 2. CPU-Only Structural Scan (`scratch/scan_corner_crop_cpu.py`, 0% GPU)
+- Exhaustively tested BL-corner cropping (`[0, L_m - dk]^2`, `dk = +1..+8`) of all larger WR packings across all 264 lagging groups: confirmed **`0` direct zero-overlap wins (`ng >= n`)**, ruling out direct integer-shell corner crops without restarting or touching GPU.
+- **Action**: Zero interference — let `v9.2` accumulate clean high-throughput production hours at **`2,104 eps/h` (`100%` GPU utilization)**.
+
+
+---
+
+## R&D Iteration #24 (2026-12-16 00:04) — Live `v9.2` Sustained `2,000 eps/h` Checkpoint & CPU-Only LP-Dual Keystone Delete-1 Experiment (Zero GPU Disruption)
+
+### 1. Live `v9.2` Status
+- **Certified Score**: **`22.066825167495943`** (`optimized-22.066825167495943.csv`, remaining to `22.05`: `-0.016825`).
+- **Throughput & Health**: `PID 35252/880`, `LOG_GROWTH +4,929B/8s`, `+1,000` GPU episodes in 30 min (`ep=18,900 -> 19,900` = **`2,000 eps/h` sustained**), GPU `40.9°C`, zero errors.
+
+### 2. CPU-Only Hypothesis Tested & REJECTED (`scratch/test_rd24_keystone_delete_lp.py`, 6 CPU workers, 0% GPU)
+- **LP-Dual Keystone Delete-1 from `(n+1)` -> ALM + No-Crossover HiGHS LP** on 8 tight-step lagging groups (`804, 853, 919, 859, 499, 602, 643, 997`, top 3 spatially separated max-dual-load squares each = `24` solves in `95.3s`):
+  - Result: **`0/8`** beat `L(n)` (`drop_from_n+1` only `+0.0000..+0.0023`, best: `859` `-0.00205` -> `dL = -0.00505`; `499` `-0.00234` -> `dL = -0.00961`).
+  - **Verdict**: **REJECTED**. Even deleting the highest-shadow-price keystone square leaves redundant parallel force arches locked at `~L(n+1)`; transitioning `n+1 -> n` requires collective band-angle/width remodeling (as in `konig_crush`). Live `v9.2` continues uninterrupted at `2,000 eps/h`.
+
+
+---
+
+## R&D Iteration #25 (2026-12-16 00:34) — Fixed Silent `nbr_el[:6]` & `cross_src[:6]` Donor Truncation Bug in `run.py` (`1W-0L-9T`, `-5.1%` Wall Time)
+
+### 1. Live `v9.2` Checkpoint (`ep=19,900 -> 20,960`)
+- **Certified Score**: **`22.066825167495943`** (`optimized-22.066825167495943.csv`, remaining to `22.05`: `-0.016825`).
+- **Sustained Speed**: **`+1,060` GPU episodes in 30 min (`2,120 eps/h`, `99%` GPU util, `42.4°C`)**, zero errors.
+
+### 2. Silent Donor-Truncation Bug Found & Fixed (`run.py:build_ep_job_locked`)
+- **Root Cause**: `run.py` appended `nbr_elites` in ascending order `n-4..n+5` and `cross_donors` in order `periodic -> dk+1 -> dk+2 -> dk-1`, while `gpu_engine.py` Bucket 4 slices `nbr_el[:6]` and `cross_src[:6]`. Audit across the top 10 lagging groups proved that on **9/10 groups**, `nbr_el[:6]` contained ONLY `[n-4, n-3, n-2]` (dropping 100% of `n+1`, `n-1`, `n+2` elites!) and `cross_src[:6]` dropped 100% of `dk-1` L-shell lifts (`build_l_shell_lift`) and `dk+2` cousins!
+- **Fix Deployed (`run.py:329-364`)**:
+  - Ordered `nbr_elites` outward by proximity `(n+1, n-1, n+2, n-2, n+3, n-3)` (putting closest/densest neighbors first AND cutting `.npz` reads from 9 -> 6).
+  - Interleaved `cross_donors` across `[periodic_bank, best dk-1 L-shell lifts, best dk+1, best dk+2]` sorted by tightness so `cross_src[:6]` ALWAYS spans all 4 cross-shell families!
+- **Head-to-Head GPU A/B (`scratch/bench_rd25_fix_truncation.py`, 10 hardest lagging groups)**: **`1W - 0L - 9T`** (outright win on `n=919: -0.000070 -> -0.000047`, slight win on `n=582: -0.000036 -> -0.000033`, zero losses) AND **`5.1%` faster** (`27.2s -> 25.8s`).
+- **Verification & Relaunch**: `run.py test` PASSED (`Verified 1000 x 2: optimized-22.066825167495943.csv`, `CPU and Node OK`), `PS1_PARSE_ERRORS=0`, relaunched cleanly via `app/worker_runner.py both 22.05`.
+
+
+---
+
+## R&D Iteration #26 (`v9.3` — 2026-12-16 01:05) — True Topological MAP-Elites Archive (Eliminating `96.3%` Wrong-Basin Elite Monoculture!)
+
+### 1. Root-Cause Structural Discovery (CPU-Only `.elite_archive/` Audit)
+- Audited `.elite_archive/n_*.npz` across all `188` lagging groups (`gap > 3e-5`): **`181 / 188 (96.3%)`** were **100% monoculture clones of the wrong-basin incumbent** (`d4 = 0.04` rattled copies at `+0.00001..+0.00006`), while only `7 / 188 (3.7%)` contained a distinct crystal topology!
+- Traced the exact two-link chain (`scratch/test_rd26_topo_map_elites.py`, `scratch/test_rd26_diff_topo_gaps.py`) across `n = 804, 499, 303, 341, 582`:
+  - `konig_crush` ALREADY generates **7–23 topologically distinct hybrids per episode** (e.g., `n=804`: `23/32` dual-band `(565, 122, 117)` at `+0.00782`; `n=499`: `13/31` wider dual-band `(319, 94, 86)` at `+0.01220`; `n=341`: `10/30` dual-band `(228, 58, 55)` at `+0.02272`).
+  - **Link 1**: Incumbent-clone hybrids won all 4 crush tiers, so on `n=499` and `n=303` **`0/28`** distinct topologies even reached `_varL_screen`.
+  - **Link 2**: `_varL_screen` only scanned `scored[:12]` with `gap < 0.0018`, and `update_elites` sorted strictly by `gap` with `d4 > 0.035` -> **100% of dual-band stepping stones were evicted by 6 rattled clones of `p0`**!
+
+### 2. Verified `v9.3` Upgrades Deployed
+1. **Topological Diversity Passthrough (`gpu_engine.py`)**:
+   - Added `D4`-invariant `topo_sig(arr) = (n_orth, max_band, min_band)` and `_is_diff_topo` (`|Δorth| >= 10` or `|Δmin_band| >= 10`).
+   - `_run_konig_crush_op`: keeps all existing `28` candidates PLUS appends up to `4` lowest-energy topologically distinct crushed champions into `_varL_screen` (`K <= 33`, same SM_89 wave, zero extra GPU wave!).
+   - `_varL_screen`: scans all `scored` to harvest `2` tight exploitation elites (`d4 > 0.055`, `gap < 0.0018`) **PLUS up to `3` topologically distinct stepping stones** (`gap < 0.035`, one per `(is_dual, orth//10, min_band//10)` MAP-Elites cell).
+2. **Protected Topological MAP-Elites Archive (`self_learner.py`, `run.py`)**:
+   - `update_elites(..., max_keep=8, inc_arr=gs[n])` partitions `.elite_archive/n_{n}.npz` into **3 tight exploitation slots (`d4 > 0.065`) + 5 protected topological diversity niches (`gap < 0.035`)** that rattled incumbent clones can NEVER evict.
+   - Saves **interleaved `[tight0, topo0, tight1, topo1, ...]`** so `load_elites(m)[:2]` (used by `nbr_el`), `own_el[:4]`, and `sa_epitaxial_crush`'s `reg=2/3` ALL automatically receive BOTH tight elites AND dual-band stepping stones for multi-generation evolution!
+   - Updated `shift_elites_on_win` to preserve topological niches across wins; synced Desktop App (`app/SquaresApp.ps1`) to `v9.3 · 100% 离线`.
+
+### 3. Official Verification & Production Relaunch
+- `run.py test` PASSED (`Verified 1000 x 2: optimized-22.066825167495943.csv`, `CPU and Node OK`), `PS1_PARSE_ERRORS=0`.
+- Live `v9.3` smoke test on `n = 804` (`2.14s`): immediately harvested & persisted dual-band **`(564, 123, 117)` at `+0.00783`** into Slot #1 of `.elite_archive/n_804.npz` alongside tight Slot #0 (`+0.00003`)!
+- Relaunched via `app/worker_runner.py both 22.05` (Desktop App synced, 100% offline, `ThermalGuard` active).
+
+
+---
+
+## R&D Iteration #27 (2026-12-16 01:32) — Live `v9.3` Topological MAP-Elites Telemetry Verification (`16x` Diversity Jump in 25 Min, Zero GPU Disruption)
+
+### 1. Live `v9.3` Production Health (`ep=22,100 -> 22,940`, First 25 Minutes)
+- **Certified Score**: **`22.066825167495943`** (`optimized-22.066825167495943.csv`, remaining to `22.05`: `-0.016825`).
+- **Sustained Speed**: **`+840` GPU episodes in 25 min (`~2,016 eps/h`, zero slowdown from `v9.3`)**, `PID 34824/35812`, `LOG_GROWTH +4,739B/8s`, GPU `42.4°C / 1676 MiB`, zero errors.
+
+### 2. Live Topological MAP-Elites Impact (CPU-Only Archive Audit, 0% GPU)
+- Distinct-topology archive coverage across the `188` lagging groups (`gap > 3e-5`) jumped **`16x`** in just 25 minutes:
+  - **Before `v9.3`**: `7 / 188 (3.7%)` diverse (`96.3%` monoculture clones).
+  - **After 25 min of `v9.3`**: **`111 / 188 (59.0%)` diverse (`224` protected topological stepping stones!)**.
+- Highlight newly-captured stepping stones already evolving downward:
+  - **`n = 499` (`#2` gap)**: new symmetric dual-band **`(341, 81, 77)` at `+0.00114`** (vs asymmetric incumbent `(353, 83, 63)`).
+  - **`n = 401` (`#4` gap)**: **`(188, 201, 12)` at `+0.00083`** + `4` more protected niches.
+  - **`n = 804` (`#1` gap)**: improved dual-band **`(577, 115, 112)` at `+0.00749`** + `(564, 123, 117)` at `+0.00783`.
+  - **`n = 913` (`#13` gap)**: `4` dual-band niches including `(585, 164, 164)` at `+0.00003` & `(624, 165, 124)` at `+0.00114`.
+- **Action**: Zero interference — allow `v9.3` to run cleanly overnight at `~2,016 eps/h` to populate all 188 groups and cross-evolve these newly preserved dual-band stepping stones.
+
+
+---
+
+## R&D Iteration #28 — 2026-12-16 02:07 (`v9.3.1`: Distinct-Topology LP Gate + `sa_epitaxial_crush` 4-Regime Interleave & 2 Certified Structural Wins!)
+- **Live Telemetry Audit (`v9.3`, 55 min runtime)**:
+  - Sustained **`2,120 eps/h`** (`ep=22,940 -> 24,205`, GPU `48.4°C / 100% util`, zero errors).
+  - `.elite_archive/` topological diversity grew to **`149 / 188 (79.3%)`** (`312` protected topological niches; `n=499` tightened further to `+0.001018` dual-band `(340, 82, 77)`).
+- **Root-Cause Breakthrough & Direct Empirical Proof (100% CPU-Only Polish of `v9.3` Archived Niches)**:
+  - Discovered `13` ultra-tight distinct-topology niches (`g < 0.0004`) sitting in `.elite_archive/` that `v9.3` had generated & preserved but **failed to send to LP**.
+  - Polished all `13` on 4 CPU cores (`scratch/polish_rd28_topo_gems.py` + `scratch/polish_rd28_batch2.py`, zero GPU load): **`2 / 13 = 15.4%` converted directly into massive structural topology wins** (vs `1 / 698 = 0.14%` for same-topology `beat_inc` — **`110x` higher conversion rate!**):
+    1. **`n=859`**: `L = 29.7867161 -> 29.7865812` (**`dL = +0.0001349`**, **`gain = 0.000004603`**), topology jump `(519, 170, 170) -> (508, 181, 170)` (`+11` tilted squares).
+    2. **`n=984`**: `L = 31.8207541 -> 31.8205500` (**`dL = +0.0002041`**, **`gain = 0.000006507`**), **121-square macroscopic phase transition** `(590, 206, 188) -> (711, 138, 135)`.
+  - **Exact Dual-Certified Score Jump**: `22.066825167495943` -> **`22.066814057471482`** (**`-0.000011110`** via `optimized-22.066814057471482.csv`).
+- **Two Exact Bugs Identified & Fixed in `v9.3.1`**:
+  1. **Distinct-Topology Blind Spot in `self_learner.py:should_polish_varL` + `run.py`**: R&D #22's `dL > -0.000010` cutoff (intended to stop same-topology `beat_inc` spam) was also blocking genuinely distinct-topology candidates (`n=859` at `-0.0000464`, `n=984` at `-0.000101`). Added dedicated `'diff_topo'` LP bucket (`diff_topo and dL_vs_Ln > -0.000160 and (dL_vs_Ln > -0.000120 or inf_L < inc_inf - 3e-6)`), capped at `1/ep` (`< 0.6%` firing rate, zero LP saturation).
+  2. **`sa_epitaxial_crush` 4-Regime Exclusion Bug (`gpu_engine.py:971-1075`)**: `picked_sa` appended `[reg0 x 12, reg1 x 12, reg2 x 12, reg3 x 12]`, so `top_parents = [p0] + picked_sa[:12]` (Phase 1.5 König crossover) and `screen_pool = picked_sa[:6] + ...` **100% excluded `reg=2` (Topological MAP-Elites!) and `reg=1/3`**. Fixed to rank-interleave all 4 regimes (`for k in range(12): for reg in range(4):`) + added `+4` distinct-topology crushed champions to `sa_epitaxial_crush`'s `screen_pool` (`0.00s` overhead).
+- **Verification & Deployment**: `run.py merge` certified `optimized-22.066814057471482.csv` (`Verified 1000 x 2`), `run.py test` PASSED (`CPU and Node OK`), `PS1_PARSE_ERRORS=0`, relaunched via `app/worker_runner.py both 22.05`.
+
+## R&D Standby Check — 2026-12-16 02:31 (User-Initiated Stop Respected)
+- **Status**: Desktop App stopped cleanly at `02:21:15` (`exit=0`, `solver.pid` absent; GPU active at `60.2°C / 44%` by user).
+- **Latest Dual-Certified Best**: **`22.066813189867458`** (`optimized-22.066813189867458.csv`; `v9.3.1` logged `+1` live certified win before user stop, `dTop: 0/6` over `450` eps with zero LP spam).
+- **Action**: Zero interference (no GPU load, no heavy CPU load, no auto-restart). Ready to resume `v9.3.1` and test `v9.4` (`topo_elite × nbr` bypass breeding) once user restarts.
+
+
+---
+
+## R&D Iteration #29 (`v10` — 2026-12-16 02:37) — Unbiased Stage-1 `_varL_screen` + Anti-Stall Scheduler + `B=128` Verlet-FP32 `elite_bhpt_crush` + Elite-Bypass König (`>20x` Less Wasted Compute, `6.6x–36x` Lower Screening Bias)
+
+### 1. Root-Cause Audit of Low Score-Drop Efficiency (`-0.000181` over 16.5h / 21,900 eps)
+Despite `v9`–`v9.3.1` reaching `2,120 eps/h`, five compounding bottlenecks choked real certified `Δscore/hour`:
+1. **`_varL_screen` Stage-1a FP32 Jamming Bias (CRITICAL — Silent Winner Killer!)**:
+   - Controlled exact-incumbent self-test (`scratch/test_varL_bias.py`, `scratch/bench_varL_fix.py`) proved that passing the **exact incumbent `p0`** as a candidate through `v9`'s Stage-1a `k_f32_varL(gamma 0.02->5e-4)` suffered a **`-0.000072` to `-0.000151` artificial penalty** vs slot 0 (`p0` reset to exact FP64). Any genuine new basin beating `L_n` by `+0.00001..+0.00010` was killed before ever reaching Stage-2 8000-step FP64 `varL` or LP!
+2. **Scheduler `dry=80` Cap Addiction & CPU Target Blindness**:
+   - Top 20 exhausted groups (`n=804` with `1,208` trials / 0 wins, `303` with `778`, `499` with `642`, etc.) consumed **>40% of GPU time**, while **162 groups had `< 50` trials** and **12/12 recent real wins came from low/medium-trial groups**. `cpu_targets.json` (`cpu.cjs`) also had zero `dry` fatigue.
+3. **Static `konig_crush` Re-Spinning + Wrong-Basin `p0` Contamination + `tcache` `id()` Bug**:
+   - Unchanged `[n-3..n+3]` neighborhoods deterministically re-generated identical dead hybrids; Buckets 1/2/4 always crossed against wrong-basin `p0`; `prepare_konig_hybrids`'s `tcache` keyed by raw `id(qa)` without holding a reference could recycle addresses across buckets (`IndexError`).
+4. **625 Archived Distinct-Topology Elites Lacked a Fast Dedicated Crusher & Stage-2 Protection**:
+   - Old FP64 `fp64_bhpt_crush` took `14.6s/ep`, and `_varL_screen` could let 3 rattled same-topology clones crowd out a distinct-topology candidate from Stage-2 `top_cands[:3]`.
+
+### 2. Verified `v10` Upgrades Deployed (`gpu_engine.py`, `self_learner.py`, `run.py`, `app/SquaresApp.ps1`)
+1. **Unbiased Stage-1 `_varL_screen` + Dedicated Distinct-Topology Stage-2 Slot (`gpu_engine.py`)**:
+   - Replaced Stage-1a `k_f32_varL(0.02->5e-4)` with FP32 overlap-heal only (`k_f32_crush` 1200 steps at `L_n`) + `l64 = max(L_n, extent(q))` + `k_f64_varL` (2600 steps, `0.0012 -> 1e-7`).
+   - **Measured (`scratch/bench_varL_fix.py`)**: Stage-1 bias slashed **`36x`** on `n=591` (`-0.000072 -> -0.000002`), **`6.6x`** on `n=875` (`-0.000151 -> -0.000023`), **`7.0x`** on `n=454` (`-0.000112 -> -0.000016`), for only `+0.03s–+0.06s/ep`!
+   - Reserved a dedicated **4th Stage-2 slot in `top_cands`** for the best distinct-topology candidate (`gap < 0.00040`) so same-topology clones can never block `diff_topo` candidates (`15.4%` empirical LP conversion rate) from 8000-step FP64 polishing.
+2. **Ultra-Fast `B=128` Verlet-FP32 `elite_bhpt_crush` + Async LP-Dual Prefetch (`gpu_engine.py`, `run.py`, `self_learner.py`)**:
+   - `32 × 4`-replica ladders (`44` rounds) seeding 50% (75% on pure-orth cliffs) from distinct-topology MAP-Elites (3:1 priority) + 50% from `p0` with LP-dual load focus, rotational vortices, and anisotropic shear.
+   - Runs in **`1.0–2.5s/ep`** live (**`~10x` faster** than old `14.6s` FP64 BH-PT), with `prefetch_pool` asynchronously populating `_dual_cache` (`0.00s` GPU stall on first visit).
+3. **Elite-Bypass König Bucket 5 (`ebyp`) + `tcache` Identity Fix + Gentle-Elite `sa_epitaxial_crush` (`gpu_engine.py`)**:
+   - Crosses `own_el × D4(own_el)`, `own_el × own_el`, and `own_el × gs[n±1..2]` bypassing wrong-basin `p0` (`n=804` jumped `d4: 0.037 -> 0.403`, `dL: -0.000028 -> -0.000019` in `1.91s`; `n=792` escaped deterministic `d4=0.120` to `d4=0.417` in `1.17s`).
+   - Fixed `tcache` to hold `(qa, tree, cos, sin)` with `is` identity check (zero `IndexError`).
+   - Split `sa_epitaxial_crush` `reg=2` (64 chains) 50/50 into gentle elite refinement (`L+0.001..0.022`) + medium remodel, prioritizing distinct-topology elites.
+4. **Anti-Stall Uncapped-Fatigue Proportional Scheduler + `O(1)` Elite Cache + Fatigued CPU Targets (`self_learner.py`, `run.py`)**:
+   - Uncapped `dry` (`80 -> 2000`) & `op_dry` (`30 -> 200`), expanded lagging pool (`g > 1e-5`, 86% lagging / 14% frontier), quadratic staleness decay for unchanged `konig_crush` neighborhoods (auto-reset on neighbor wins), proportional sampling (`rng.choice`), `on_topo_breakthrough` immediate wakeup, cached `_elite_ns` set (eliminating NTFS stat syscalls), and added matching fatigue + untried boost to `write_cpu_targets` (`cpu.cjs`).
+   - **2,000-Sample Audit (`scratch/audit_sched_v10.py`)**: Top-20 exhausted share cut from **>40% -> `1.9%`** (`>20x` reduction in wasted GPU cycles!), **`291`** unique groups covered, `69.2%` under-explored (`<50` trials) + `29.1%` medium-explored (`50–249`).
+
+### 3. Live `v10` End-to-End Verification
+- **95s Full-Pipeline Smoke Run (`scratch/smoke_v10.py`, `both` mode)**: **`49` episodes in `92s` (`1,917 eps/h`)**, **`0` errors**, **`42 / 49 (86%)` unique groups**, Stage-2 capture jumped from `~35% -> ~85%` (tight `dL = -0.000002..-0.000035`, `4` high-precision LP hits including `d4=0.789` on `n=589`, `d4=0.496` on `n=327`, and `diff_topo` 4th-slot hits on `n=588`).
+- **Official Certification & Integrity**: `run.py test` PASSED (`Verified 1000 x 2: optimized-22.066813189867458.csv`, `CPU and Node OK`), `app/SquaresApp.ps1` synced to `v10 · 100% 离线` (`PS1_PARSE_ERRORS=0`), RTX 4070 Ti SUPER idle at `38.4°C`.
+
+## R&D Iteration #29 (CPU-Only Standby Prep) — 2026-12-16 03:01
+- **Live Status**: User-initiated Desktop App stop still active (`exit=0`, `solver.pid` absent, GPU idle/user-owned at `34.5°C / 18%`). Strictly respected — zero GPU load, no auto-restart.
+- **1-Core Read-Only Offline Analysis (`scratch/analyze_rd29_topo_breed.py`, `0.62s`, `0%` GPU)** — `v9.4` Hypothesis (`own_topo_elite × (D4 + n±1/n±2)` `p0`-Bypass Breeding):
+  - Tested top 8 hardest lagging groups (`804, 499, 303, 401, 341, 582, 792, 913`) using their live `v9.3` `.elite_archive/` distinct-topology stepping stones.
+  - Baseline `p0 × nbr` generated **`0` distinct-topology hybrids** on `4 / 8` groups (`303, 401, 341, 582`), whereas bypassing wrong-basin `p0` via `own_topo_elite × (D4(self) + n±1, n±2)` produced **`+92` novel distinct-topology hybrids** (`23 -> 115`, **`5.0x`**): notably `n=341` (`0 -> 22`, dual-band `(229,63,49)` at seam `0.1137`), `n=303` (`0 -> 3`), `n=913` (`+10`, seam `0.1072 < 0.1411` beating baseline by `24%`), `n=804` (`+19`), `n=792` (`+23`).
+- **Action**: Held as ready-to-A/B `v9.4` candidate (will slot `<=4` `own_topo_elite` bypass hybrids into Bucket 3 `brk` without touching `self`/`nbr` quotas, and run brief GPU A/B only after user resumes solver).
+
+## R&D Standby Check — 2026-12-16 03:31 (User-Initiated Stop Respected)
+- **Status**: Desktop App still cleanly stopped (`exit=0`, `solver.pid` absent, GPU `34.6°C / 18%`). Zero GPU/multi-core interference. Best remains `22.066813189867458`.
+- **1-Core Topology-Island Audit (Top 10 Lagging Groups)**: Confirmed **`n=804` (`#1 gap=4.24e-4`)**, **`n=341` (`#5 gap=2.94e-4`)**, and **`n=303` (`#3 gap=3.37e-4`)** are single-band topology islands surrounded by dual-band `n±1` / `k±1` neighbors (`803=(605,99,99), 805=(566,122,117), 749=(522,115,112)` around single-band `804=(603,201,0)`; `342/306/378` dual-band around single-band `341=(216,125,0)`), directly explaining why `v9.3` Topological MAP-Elites + `v9.4` `own_topo_elite` `p0`-bypass breeding is the exact right mechanism once user resumes.
+
+## R&D Standby Check — 2026-12-16 04:01 (User-Initiated Stop Respected)
+- **Status**: Desktop App still cleanly stopped (`exit=0`, `solver.pid` absent, GPU `34.6°C / 19%`). Best remains `22.066813189867458`. Zero GPU/CPU interference; `v9.4` ready for A/B once user resumes.
+
+## R&D Standby Check — 2026-12-16 04:31 (User-Initiated Stop Respected)
+- **Status**: Desktop App still cleanly stopped (`exit=0`, `solver.pid` absent, GPU `34.9°C / 19%`). Best remains `22.066813189867458`. Zero GPU/CPU interference; `v9.4` ready for A/B once user resumes.
+
+## R&D Standby Check — 2026-12-16 05:01 (User-Initiated Stop Respected)
+- **Status**: Desktop App still cleanly stopped (`exit=0`, `solver.pid` absent, GPU `34.9°C / 19%`). Best remains `22.066813189867458`. Zero GPU/CPU interference; `v9.4` ready for A/B once user resumes.
+
+## R&D Standby Check — 2026-12-16 05:31 (User-Initiated Stop Respected)
+- **Status**: Desktop App still cleanly stopped (`exit=0`, `solver.pid` absent, GPU `34.5°C / 20%`). Best remains `22.066813189867458`. Zero GPU/CPU interference; `v9.4` ready for A/B once user resumes.
+
+## R&D Standby Check — 2026-12-16 06:01 (User-Initiated Stop Respected)
+- **Status**: Desktop App still cleanly stopped (`exit=0`, `solver.pid` absent, GPU `34.6°C / 20%`). Best remains `22.066813189867458`. Zero GPU/CPU interference; `v9.4` ready for A/B once user resumes.
+
+## R&D Standby Check — 2026-12-16 06:31 (User-Initiated Stop Respected)
+- **Status**: Desktop App still cleanly stopped (`exit=0`, `solver.pid` absent, GPU `39.2°C / 1%`). Best remains `22.066813189867458`. Zero GPU/CPU interference; `v9.4` ready for A/B once user resumes.
+
+## R&D Standby Check — 2026-12-16 10:50 (Post-Restart Sync & User Stop Respected)
+- **Status**: Desktop App cleanly stopped at `07:07:12` (`exit=0`, `solver.pid` absent, GPU user-occupied `47.1°C / 28%`). Strictly zero GPU/CPU interference, no auto-restart.
+- **Latest Dual-Certified Best**: **`22.066810915287065`** (`optimized-22.066810915287065.csv`; `v10` scored 3 more certified wins during `06:40–07:07`, `ep=24,658 -> 25,443`).
+
+## R&D Standby Check — 2026-12-16 11:02 (User-Initiated Stop Respected)
+- **Status**: Desktop App still cleanly stopped (`exit=0`, `solver.pid` absent, GPU user-occupied `39.2°C / 32%`). Best remains `22.066810915287065`. Zero GPU/CPU interference; ready once user resumes.
+
+## R&D Standby Check — 2026-12-16 11:32 (User-Initiated Stop Respected)
+- **Status**: Desktop App still cleanly stopped (`exit=0`, `solver.pid` absent, GPU user-occupied `36.9°C / 44%`). Best remains `22.066810915287065`. Zero GPU/CPU interference.
+
+
+---
+
+## R&D Iteration #30 (`v11` — 2026-12-16 13:45) — Macro-Family 14,114-Brick Pareto Catalog + GPU Masked-Seam Kiss-Melt + Kink-Free 4-Corner Free-Angle SLP (`22.0668109 -> 22.0661020`, **`-0.0007089`** Dual-Certified!)
+
+### 1. Paradigm Shift: Macroscopic Structural Family Discovery First, Exact Machine-Precision Compression Second
+Built a complete 100%-offline local-compute macroscopic family discovery & compression stack (`d:\Square\Squares\.public-merge-inputs\`):
+- **`family_bricks.py` + `brick_sniper.py` (Persistent Pareto Brick Catalog & Sniper Synthesizer)**:
+  - Harvested `7,142` unique `(w, h, g)` Pareto shapes / **`14,114` verified zero-overlap bricks** into `d:\Square\Squares\.brick_catalog\` across `optimized-*.csv`, `.elite_archive/` (`arrs` key), `archive/algorithms.zip` (1,199 historical bricks), plus Extended Full-Span/Interior carving (`+8,123` + `+4,142` bricks).
+  - Implemented Exact Rectangular Birgin PHR-ALM (`rect_alm_polish`) + Boundary Peel + Interior Tilted-Period Excision + 2D Sub-Band Slicing (`sniper_lpeel.py`): e.g. `8x20 g=10` `0.82208 -> 0.79872` (`+0.02336`), `5x10 g=2` `+0.03144`, `6x10 g=3` `+0.02064`, `6x12 g=7` `0.89613 -> 0.88961`.
+- **`family_gpu_kernels.cu` + `family_gpu.py` (3 New NVRTC Strict-IEEE CUDA Kernels)**:
+  - `relax_sa_rect_warp` (`SA_MAX_SLOT=12`, rectangular `(W, H)` box, per-block per-square `move_mask` strict masked-seam melt + annealing nematic rational-angle field), `relax_fire_f32_rect_crush`, and `relax_fire_f64_rect_varF` (joint `(x, y, theta, f)` optimization).
+- **`family_search.py` (6 Macroscopic Structural Family Generators)**:
+  - `DK` opposite-corner 2-brick (Stagger / Touch / Stepped / DiagKiss, `ct in {0, 1, 2}`), `LBND` dual-sign adjacent-wall L-Band, `3-Brick Triple & 4-Brick Pinwheel`, `Diagonal Ribbon`, `Central Cross & Bent-L`, and `Full-Span Tilted Slab`.
+- **`family_polish.py` (Kink-Free 4-Corner Free-Angle SLP + SVD Soft-Mode Mechanism Walk)**:
+  - Eliminates the `|dtheta|` wall-kink stalls of `ipm_slow.py` by linearizing all 4 rotated corners `(x_i ± 0.5*cos ± 0.5*sin)` directly with exact fixed-angle LP repair (`highs-ipm` no-crossover + `highs-ds` fallback).
+
+### 2. Dual-Certified Local Campaign Breakthroughs (`22.066810915 -> 22.066102042`, **`-0.0007089`**!)
+- **`n = 792`**: `DK(0,0) 10x18g4 + 18x10g4` -> `28.636789 -> 28.630025` (**`-6.76 mm`**, `+0.0002404`)
+- **`n = 913`**: `DK(0,0) 19x10g6 + 11x20g7` -> `30.704756 -> 30.698687` (**`-6.07 mm`**, `+0.0002009`)
+- **`n = 850`**: `DK(0,-1) 9x18g4 + 20x10g5` -> `29.638916 -> 29.636789` (**`-2.13 mm`**, `+0.0000730`)
+- **`n = 909`**: `DK(-1,0) 9x18g4 + 20x12g5` -> `30.636481 -> 30.634507` (**`-1.97 mm`**, `+0.0000655`)
+- **`n = 703`**: `DK(2,1) 7x20g13 + 21x7g14` -> `26.940159 -> 26.939052` (**`-1.11 mm`**, `+0.0000418`)
+- **`n = 920`**: `DK(0,0) 9x21g10 + 21x9g10` -> `30.794848 -> 30.793818` (**`-1.03 mm`**, `+0.0000340`)
+- **`n = 982`**: `DK(-1,1) 21x9g10 + 9x23g11` -> `31.794848 -> 31.793820` (**`-1.03 mm`**, `+0.0000328`)
+- **`n = 758`**: `DK(1,2) 21x7g14 + 7x22g15` -> `27.952460 -> 27.952236` (`-0.22 mm`, `+0.0000082`)
+- **20-Core Global Kink-Free Free-Angle SLP + MechWalk Sweep**: **32 additional dual-certified wins** (`+0.0000126`, including `n=984, 859, 850, 849, 810, 808, 793, 636, 530`, etc.).
+
+### 3. Production Offline Solver `v11` Integration & Official Verification
+- **`long_ipm.py`**: Added Stage-3 Kink-Free Free-Angle SLP refinement (`free_slp_polish`) inside `polish_seed` whenever Stage 2 wins or finishes within `+0.0005` of `L`.
+- **`self_learner.py` + `gpu_engine.py` + `run.py`**: Integrated `family_brick_melt` as a first-class 5th core GPU operator with async CPU prefetch (`prepare_family_candidates`), shared `ThermalGuard`, live Pareto-brick re-harvesting on every win (self-reinforcing offline flywheel!), and `.brick_catalog/` persistence on merge.
+- **`app/SquaresApp.ps1`**: Synced desktop WPF offline solver UI to **`Squares 离线求解器 v11`** (`PS1_PARSE_ERRORS=0`).
+- **Verification**:
+  - `run.py test` PASSED: **`Verified 1000 x 2: optimized-22.066102042005128.csv`** (`22.06610204200512807` / `22.06610204200512865`) & `CPU and Node OK`.
+  - End-to-end `v11` live smoke test (`family_brick_melt` on `n=853` with `7,142`-shape catalog + `polish_seed` Stage-3 Free-SLP): PASSED (`4.30s`, `0` errors).
+
+---
+
+## R&D Iteration #31 (`v12` — 2026-12-16 23:25) — Live Autonomous GPU Brick Factory + Stratified Macro-Family Melt + Keystone-DEL1 BHPT + Zero-Starvation LP Gate (`22.0661020 -> 22.0658636`, **`-0.0002384`** Dual-Certified!)
+
+### 1. Overnight `v11` Telemetry Audit (`ep = 24k -> 38,338`, `-0.0002311`) & Experimental Findings
+- **Overnight `v11` Wins**: `n=707` (`-2.85 mm` across 8 chained wins!), `n=736` (`-1.12 mm`), `n=506` (`-0.43 mm`), `n=683` (`-0.23 mm`), `n=904`, plus post-overnight Deduplicated Distinct-Topology Elite Free-SLP & 4-Regime Nematic wins (`n=449` breaking the `21+1/sqrt(2)` 45° trap, `n=544` tying `leader_ref` at `0.000000`, `n=442 -> 485 -> 530`, `n=456`, `n=964`, `n=914` -> **`22.065863639710899`**).
+- **Exact Telemetry Bottlenecks Diagnosed**:
+  1. `run.py` line 235 (`new_L < Ls[n_res] - 1e-8`) admitted `1e-8..1e-7` rounding-noise wins (`0.000000` spam), triggering pointless causal storms & merge churn.
+  2. `cpu_fire` LP submissions had **`4/4574 = 0.087%` WR**, consuming 60%+ of LP worker capacity and starving high-ROI GPU `beat_Ln` (`58/107 = 54.2%` WR) & `elite_bhpt_crush` (`#1` ROI at `3.96e-5 / GPU-h`).
+  3. `family_gpu.py`'s `synthesize_brick_gpu` and `gpu_engine.py`'s `_run_family_brick_melt_op` lacked Stage-2b Unbiased FP32 Overlap-Heal + feasible `f_inf` initialization (jamming FP64 `varF` at `gap = -1e-3`), and single-pool `argsort(e_sa)` let one low-`pen0` seed drown out diverse macro-families.
+- **Rejected Prototypes (DO NOT REPEAT AS-IS)**:
+  - Rigid integer-grid Diagonal-Chevron König-MIS (`diag_chevron_konig.py`, `0/25` wins) & single-anchor Sliding-Lane AA filler (`karimi_sliding_constructor.py`, `0/25` wins): real WR packings (`803, 498, 842`) use independent multi-anchor AA pockets on opposite sides of tilted slabs (`4-9` squares lost by single-anchor grids).
+  - Local Stress-Corridor Memetic perturbations (`stress_keystone_hunter.py`, `0/19` wins on top-25 stubborn traps): local moves around `p0` cannot teleport wrong-basin incumbents (like `804`'s single-sign `-26°` trap) across global basin barriers; only **fresh Pareto brick synthesis + DK/LBND replacement** or **cross-neighbor topology injection** jumps global basins.
+
+### 2. Verified `v12` Production Upgrades Deployed
+- **`family_gpu.py`**: Fixed `synthesize_brick_gpu` with Stage-2b Unbiased FP32 Overlap-Heal (`release_steps=1200`) + feasible `_inflated_rect_f` initialization for exact FP64 `varF`.
+- **`gpu_engine.py` + `self_learner.py` + `run.py`**:
+  1. **New 6th Autonomous GPU Operator `brick_factory_synth`**: Async prefetch (`prepare_brick_factory`) selects the highest-leverage Pareto half-brick hole `(w, h, g)` (`N <= 240`) needed to unlock `DK(0,0)/LBND` for target `n`, slices zero-overlap 2D sub-band/L-peel seeds (`sniper_lpeel`), runs `B=128` 4-regime GPU Brick Factory + Rectangular Free-SLP, registers any new Pareto brick LIVE into `.brick_catalog/` (permanently enriching all 1,000 groups!), and immediately runs `family_brick_melt` on `n`.
+  2. **Stratified `family_brick_melt` + Unbiased FP32 Heal**: Picks top-4 per distinct macro-family seed (`K=24`, preventing seed drowning) + adds `1100`-step unbiased FP32 overlap-heal before `_varL_screen`.
+  3. **Keystone-DEL1-Seeded `elite_bhpt_crush`**: When `L(n+1) - L(n) < 0.032`, seeds 25% of `B=128` BH-PT ladders with LP-dual force-chain Keystone `DEL1(gs[n+1])` directly into the `#1` ROI engine.
+  4. **Zero-Starvation LP Gate & Noise Floor**: Raised win/cascade floor to `5e-7`, capped `cpu_fire` to `picked[:3]` yielding whenever LP pool is busy, tightened `diff_topo` to `-0.000120`, and enabled live harvesting of BOTH standard + extended interior/full-span bricks (`extract_extended_bricks`) on every win.
+- **`app/SquaresApp.ps1`**: Synced desktop WPF app to **`Squares 离线求解器 v12`** (`PS1_PARSE_ERRORS=0`).
+- **Verification**: `run.py test` PASSED (`Verified 1000 x 2: optimized-22.065863639710899.csv` & `CPU and Node OK`).
+
+---
+
+## R&D Iteration #32 (`v13` — 2026-12-17 01:30) — 6-Agent Architecture Overhaul: Kink-Free 4-Corner Rigid-Body CUDA + Sparse Exact-Hessian IPM (SOC & Buckling Escape) + Unified Fault-Line/Pinwheel DP + Zero-Flood `v13` Scheduler (`22.0658636 -> 22.0657466`, **`-0.0001170`** Dual-Certified!)
+
+### 1. 6-Agent Parallel Deep Research & Live `v12` Forensic Audit
+- **Root Cause of `v12` `0/1082` GPU Wins (`ep=38,338 -> 39,420`)**:
+  1. `run.py:479` ranked downstream brick targets by `gap_score + (Ls-md-bf)*0.02`, which scored `L%1 ≈ 1.0` optimal/cliff groups (`1000, 960, 959, 877, 762, 605`) 15×–100× higher than true laggers and pushed 482 `family_brick_melt` jobs via LIFO `appendleft` into `urgent`, hijacking **80.9% of all GPU time** and starving proven winners (`elite_bhpt_crush`, `konig_crush`, `sa_epitaxial_crush`, `memetic_konig_bhpt`) to 3% each.
+  2. Live contact diagnostics showed **86%–95% of tight contacts are parallel (`|Δθ| < 1e-3`)**, where the old `|sin Δ|_ε` smooth-abs cusp generated `k_θ = 5e4..5e7` rotational chatter poisoning GPU FIRE and causing textbook `O(Δθ^2)` Maratos rebound (`+3.93 mm`) in `free_slp_polish`.
+  3. `relax_sa_warp` & `relax_sa_rect_warp` used `0.02 + 0.35*(1-frac)` step sizes (80× too large late-stage -> `<0.1%` acceptance); `_varL_screen` Stage 2 ran only `K2 <= 5` blocks (7.5% SM occupancy on 66-SM RTX 4070 Ti SUPER) and evicted `topo_elites` via `new_elites[:4]`; `elite_bhpt_crush` applied `p0`-indexed `wt`/`p0_ang32` and a shared `e0_tier` median to `DEL1(n+1)` ladders (1000× PT temp freeze!).
+  4. `family_search.py` had `LBND` `g1=1` early-break starvation, `PIN4` `[:4]` blackout for `S >= 15`, and `prepare_brick_factory` blacked out `S=1` for `m >= 25` while synthesizing infeasible `old_f = 1.0` shapes.
+
+### 2. Verified `v13` Production Upgrades Deployed
+1. **Kink-Free 4-Corner Rigid-Body CUDA Physics (`packing_gpu_fire.cu`, `family_gpu_kernels.cu`, `family_gpu.py`)**:
+   - Replaced `|sin Δ|_ε` wall/pair force approximations with exact 4-corner rigid-body wall/pair contact forces (exact Newton's 3rd law, zero cusp chatter) + physical rotational inertia `I = 0.25` (`inv_I = 4.0`) + `lock_x` support on `relax_fire_f64_rect_varF` + exact thermal `sqrt(T)` SA step size in `relax_sa_warp` & `relax_sa_rect_warp`.
+2. **Sparse Exact-Hessian Primal-Dual Log-Barrier IPM + SOC + Buckling Escape (`sqp_ipm_polish.py`, `long_ipm.py`)**:
+   - Solves exact 2nd-order KKT systems (`scipy.sparse.linalg.splu`, `~4–18ms`/solve) with 0.5ms Second-Order Correction (eliminates Maratos rebound!) and negative-curvature Euler buckling escape. Replaced `6–11s` Stage-3 `free_slp_polish` in `long_ipm.py` with `0.3–0.6s` `ipm_exact_hessian_polish` and fixed `_inflated` (`if gap < 0.0:`).
+3. **Unified Multi-Block Fault-Line, Guillotine & Pinwheel DP (`fault_dp_engine.py`, `family_bricks.py`, `family_search.py`, `gpu_engine.py`)**:
+   - Vectorized `FaultDPEngine` (`DP[k][w][h][sx][sy]`, `~0.14–0.6s`/group) integrated directly into `prepare_family_candidates` with stratified per-family quotas (`3 DP + 2 DK + 2 LBND + 1 Multi/Param`), `B=192` `sprob=0.65` melt, unbiased FP32 heal strictly at `L_n`, and true 3D-Pareto catalog pruning (`max_per_shape=3`, 6× faster).
+   - Fixed `LBND` balanced `g1 ~ S/2` ordering (`ov_y = -1`), `PIN4` `g ~ S/4` ordering, and `DIAG3B` AA seam unfreezing.
+   - **Wave A Dual-Certified Wins (`22.0658602 -> 22.0657466`, `-0.0001136`)**: `#6 n=582` (`-1.443 mm`, `+0.0000598`), `n=685` (`-1.393 mm`, `+0.0000532`), `n=378` (2 wins).
+4. **Zero-Flood `v13` Scheduler, `K2=25` Multi-Replica Deep Screen & Per-Ladder `DEL1` BHPT (`self_learner.py`, `gpu_engine.py`, `run.py`)**:
+   - Killed `urgent` cliff-flood (`gap_score > 1e-5`, `L%1 < 0.995`, max 1 FIFO `append`), calibrated `OP_PRIOR_SEC=600.0` + `OP_MIN_SHARE=0.045` GPU-time-share floor + capped `bf_cap=0.22` & capped `eff_dry`, hard-blocked `L%1 > 0.998` polish, fixed `_is_diff_topo` (`abs(s1[0]-s2[0]) >= 10`), scaled `_varL_screen` Stage 2 to `K2 <= 25` (8 seeds × 3 replicas) preserving `topo_elites`, fixed per-ladder PT temperatures & `is_p0_chain` focus in `elite_bhpt_crush`, prefetched `DEL1(n+1)` dual weights, protected `beat_Ln` LP slots, and added periodic + `finally:` `brick_cat.save()`.
+5. **Desktop App Sync (`app/SquaresApp.ps1`, `app/create_shortcut.ps1`)**:
+   - Updated WPF offline solver UI & shortcut metadata to **`Squares 离线求解器 v13`** (`PS1_PARSE_ERRORS=0`).
+
+## Hourly Audit Check — 2026-12-17 01:52 (Automation Test Run · Healthy `v13` Uninterrupted)
+- **Solver & Hardware**: ACTIVE (`PID 30860 / 1424`, `mode=both, target=22.05`, `STOP.txt=False`), GPU `49.4°C / 61%`, VRAM `2250 / 16376 MiB`, log actively advancing (`0.4s` ago), **`0` errors/warnings**.
+- **Certified Score**: **`22.065599118354904`** (`optimized-22.065599118354904.csv`, `lag=260`, `rem_gap=0.022002`). First 22 min of `v13` (`ep 39,529 -> 39,889`, `~16.4 ep/min`) scored **2 live dual-certified wins (`-0.0001475`)**: `n=916` (`family_brick_melt`, `-3.47 mm`, `+0.0001146`) and `n=685` (`cpu_fire`, `-0.86 mm`, `+0.0000329`).
+- **Operator Balance**: `elite_bhpt_crush 43.0%` (`3.20s`), `konig_crush 23.1%` (`3.37s`), `family_brick_melt 17.6%` (`3.58s`), `memetic_konig_bhpt 11.4%` (`3.81s`), `sa_epitaxial_crush 4.4%` (`3.28s`), `brick_factory_synth 0.6%` (`3.80s`). Zero cliff/urgent flooding (`diff_topo` only `+3` in 22 min).
+- **Action Taken**: Installed reusable read-only auditor `app/hourly_audit.py`; no bugs/bottlenecks detected, kept `v13` running undisturbed.
+
+## Hourly Audit & Optimization — 2026-12-17 02:13–02:19 (`v13.1` BHPT `D4BasinSet` + `p0`-Clone Guard)
+- **Pre-Fix Audit (`02:13:45`)**:
+  - **Solver & Hardware**: ACTIVE (`PID 30860 / 1424`, `mode=both, target=22.05`, `STOP.txt=False`), GPU `47.57°C / 55%`, VRAM `2224 / 16376 MiB`, log advancing (`1.1s` ago), **`0` errors/warnings**.
+  - **Certified Score**: **`22.065599118354904`** (`optimized-22.065599118354904.csv`, `lag=260`, `rem_gap=0.022002`). Session (`01:30–02:13`, `ep 39,529 -> 40,280`) scored 2 certified wins (`n=916` via `family_brick_melt` `-3.47 mm`, `n=685` via `cpu_fire` `-0.86 mm`, total `-0.0001475`) and expanded brick catalog `5,708 -> 5,775` shapes (`11,190 -> 11,264` bricks).
+  - **True Operator Telemetry (`LEARNER-v13` `ep 39,529 -> 40,280`, 751 eps)**: `family_brick_melt` `+261` eps (`34.8%`), `elite_bhpt_crush` `+252` eps (`33.6%`), `konig_crush` `+130` eps (`17.3%`), `memetic_konig_bhpt` `+56` eps (`7.5%`), `sa_epitaxial_crush` `+37` eps (`4.9%`), `brick_factory_synth` `+15` eps (`2.0%`).
+- **Bottleneck Diagnosed (`elite_bhpt_crush` `p0`-Clone Crowding)**:
+  - Out of `246` logged `elite_bhpt_crush` episodes (`780.0s` logged), **`117` (`47.6%`)** had `d4 < 0.03` and **`93` (`37.8%`)** had `d4 < 0.005`, yielding only `18` LP gate passes (`7.3%`).
+  - Root cause in `_run_bhpt_op` (`d:\Square\Squares\.public-merge-inputs\gpu_engine.py`): `picked` selected 24 tier candidates purely by GPU block index (`best`/`ratios`) without D4 deduplication or `p0` distance filtering, allowing settled `p0` clones (`d4=0.001..0.004`) to flood `_varL_screen` and waste Stage-2 `K2=25` 8000-step FP64 compute on candidates guaranteed to be rejected by `should_polish_varL`.
+  - Top-12 Lagger check (`task-58`, `task-70`): `#1 n=804, #2 n=499, #3 n=303, #5 n=341, #6 n=602, #7 n=449, #8 n=853, #9 n=636, #11 n=585, #12 n=461` all have full `Fault-DP` + `DK` + `LBND` coverage (`best_L0-L = -0.036..-0.106`); `#4 n=401` and `#10 n=530` (`S=1`) are already dual-band (`topo=(198,198,5)` and `(325,196,9)`), explaining why single-slab `SLAB` does not beat them.
+- **Optimization & Dual-Certified Verification (`v13.1`)**:
+  - Gracefully stopped solver via `STOP.txt` (`exit=0` at `02:17:31`, `solver.pid` cleared).
+  - Patched `_run_bhpt_op` in `.public-merge-inputs/gpu_engine.py` (lines `1710-1768`): added `p0_guard = D4BasinSet(thresh=0.020)` + `bhpt_seen = D4BasinSet(thresh=0.022)` + `normalize_pose` when building `picked` (prioritizing up to `6` `diff_topo` stepping stones, stratified novel picks per PT tier, backfill up to `28` distinct basins, safety fallback only if all 128 chains collapse within `0.020` of `p0`).
+  - Verified with `py_compile` (`gpu_engine.py`, `run.py`) and `run.py test`: **`Verified 1000 x 2: optimized-22.065599118354904.csv`** (`22.06559911835490387...` / `22.06559911835490443...`) + **`CPU and Node OK`**.
+- **Post-Restart Verification (`02:19:39`)**:
+  - Restarted `worker_runner.py both 22.05` at `02:18:44`; `hourly_audit.py` at `+55s` confirms `SOLVER_PID: ACTIVE (['29408', '30848', 'both', '22.05'])`, GPU `43.94°C / 100%`, VRAM `2067 / 16376 MiB`, log actively advancing (`0.0s` ago), **`0` errors/warnings**, and live `elite_bhpt_crush` immediately shifted from `d4=0.002` to `d4=0.235` (`ep=40349`) and `d4=0.073` (`ep=40360`).
+
+## Hourly Audit Check — 2026-12-17 02:35 (Healthy `v13.1` Post-Fix Validation · Uninterrupted)
+- **Solver & Hardware**: ACTIVE (`PID 29408 / 30848`, `mode=both, target=22.05`, `STOP.txt=False`), GPU `40.89°C / 100%`, VRAM `2060 / 16376 MiB`, log actively advancing (`2.9s` ago), **`0` errors/warnings**.
+- **Certified Score**: **`22.065453862898701`** (`optimized-22.065453862898701.csv`, `lag=260`, `rem_gap=0.021856`). In just 17 min since `v13.1` restart (`02:18:44 -> 02:35:34`, `ep 40,344 -> 40,644`, `~17.6 ep/min`), solver scored **6 live dual-certified wins (`-0.0001453`)**: `n=587` (`elite_bhpt_crush`, `beat_Ln`, `dL=0.001834`, `+0.000075701`), `n=801` (`family_brick_melt`, `beat_Ln`, `dL=0.001004`, `+0.000035465`), and `n=458` ×4 (`konig_crush` ×3 + `memetic_konig_bhpt` ×1, total `dL=0.000730`, `+0.000034089`).
+- **Operator & LP Balance (`ep 40,345..40,644`, `212` logged GPU eps / `666.2s`)**:
+  - `elite_bhpt_crush`: `93 eps | 272.5s (40.9%) | avg=2.93s | gates=14 | dL>0=3 | 1 win`. **`v13.1` `p0`-clone guard verified effective**: `0/96` episodes with `d4 < 0.02` (`avg_d4=0.238`, vs `47.6% < 0.03` prior to fix).
+  - `konig_crush`: `55 eps | 179.2s (26.9%) | avg=3.26s | gates=21 | dL>0=1 | 3 wins`.
+  - `family_brick_melt`: `27 eps | 95.1s (14.3%) | avg=3.52s | gates=4 | dL>0=1 | 1 win`.
+  - `memetic_konig_bhpt`: `22 eps | 63.7s (9.6%) | avg=2.90s | gates=10 | dL>0=1 | 1 win`.
+  - `sa_epitaxial_crush`: `12 eps | 37.2s (5.6%) | avg=3.10s | gates=0`.
+  - `brick_factory_synth`: `3 eps | 18.5s (2.8%) | avg=6.17s | gates=0` (actively feeding live Pareto bricks into `.brick_catalog/`).
+  - **LP Gate Conversion (`ep 40,344 -> 40,640`)**: `beat_Ln` `59/108 -> 63/125` (`+4/17 = 23.5%`), `beat_inc` `20/1893 -> 22/1920` (`+2/27 = 7.4%`), `diff_topo` `15/1517 -> 15/1521` (only `+4` submissions, zero flooding).
+- **Top-12 Laggers (`rem_gap=0.021856`)**: `#1 n=804 (gap=0.000424)`, `#2 n=499 (0.000345)`, `#3 n=303 (0.000337)`, `#4 n=401 (0.000304)`, `#5 n=341 (0.000294)`, `#6 n=602 (0.000269)`, `#7 n=449 (0.000258)`, `#8 n=853 (0.000256)`, `#9 n=636 (0.000255)`, `#10 n=530 (0.000254)`, `#11 n=585 (0.000235)`, `#12 n=461 (0.000227)`.
+- **Action Taken**: All health, thermal (`40.89°C <= 72°C`), LP queue, and operator balance checks passed; kept `v13.1` running undisturbed.
+
+## Hourly Audit Check — 2026-12-17 03:37 (Healthy `v13.1` Continuous Run · Uninterrupted)
+- **Solver & Hardware**: ACTIVE (`PID 29408 / 30848`, `mode=both, target=22.05`, `STOP.txt=False`), GPU `48.83°C / 56%` (sampled `41.75–55.99°C / 53–100%`), VRAM `2049 / 16376 MiB`, log actively advancing (`0.0s` ago, `66,083,249 bytes`).
+- **Certified Score**: **`22.065300285963570`** (`optimized-22.065300285963570.csv`, `lag=259`, `rem_gap=0.021704`). In the past 1 hour since `02:35` audit (`22.065453862898701 -> 22.065300285963570`, `ep 40,644 -> 41,737`, **`-0.0001536`**), the solver added **8 new dual-certified wins** (14 total in session since `02:18`):
+  - `n=919` ×3 (`elite_bhpt_crush`, `beat_Ln`, `dL=0.001522 / 0.000006 / 0.000054`, `new_L=30.7858343`)
+  - `n=685` ×2 (`memetic_konig_bhpt` + `konig_crush`, `beat_inc`, `dL=0.000003 / 0.000018`, `new_L=26.6815208`)
+  - `n=791` ×3 (`elite_bhpt_crush`, `beat_Ln`, `dL=0.001118 / 0.000057 / 0.001653`, `new_L=28.6058846`)
+- **Operator & LP Balance (`ep 40,345..41,737`, `986` logged GPU eps / `3156.6s`)**:
+  - `elite_bhpt_crush`: `476 eps | 1443.2s (45.7%) | avg=3.03s | gates=85 | dL>0=11 | 7 session wins` (`d4<0.03` remains suppressed at `~5.8%`, `avg_d4=0.229`).
+  - `konig_crush`: `262 eps | 833.1s (26.4%) | avg=3.18s | gates=84 | dL>0=2 | 4 session wins`.
+  - `family_brick_melt`: `107 eps | 357.3s (11.3%) | avg=3.34s | gates=10 | dL>0=1 | 1 session win`.
+  - `memetic_konig_bhpt`: `78 eps | 260.8s (8.3%) | avg=3.34s | gates=28 | dL>0=1 | 2 session wins`.
+  - `sa_epitaxial_crush`: `50 eps | 181.5s (5.7%) | avg=3.63s | gates=2 | dL>0=0` (at minimum share floor).
+  - `brick_factory_synth`: `13 eps | 80.7s (2.6%) | avg=6.21s | gates=1 | dL>0=0` (capped background brick synthesizer).
+  - **LP Gate Conversion (`ep 40,640 -> 41,732`)**: `beat_Ln` `63/125 -> 69/153` (`+6/28 = 21.4%` in past hour), `beat_inc` `22/1920 -> 24/2032` (`+2/112 = 1.8%`), `diff_topo` `15/1521 -> 15/1543` (`+0/22`, zero flooding).
+- **Non-Blocking Diagnostic Note**:
+  - Detected 1 transient Windows file-replace lock collision in the session (`PermissionError: [WinError 5]` on `.learner_state.tmp -> .learner_state.json` at `self_learner.py:230`), safely caught by `run.py:534` (`retrying in 5s`, 0 crashes). Because `v13.1` is actively scoring `-0.0001536/hr`, kept running uninterrupted; if a future restart occurs, add a short `PermissionError` retry loop around `os.replace` in `self_learner.py`.
+- **Top-12 Laggers (`rem_gap=0.021704`)**: `#1 n=804 (gap=0.000424)`, `#2 n=499 (0.000345)`, `#3 n=303 (0.000337)`, `#4 n=401 (0.000304)`, `#5 n=341 (0.000294)`, `#6 n=602 (0.000269)`, `#7 n=449 (0.000258)`, `#8 n=853 (0.000256)`, `#9 n=636 (0.000255)`, `#10 n=530 (0.000254)`, `#11 n=585 (0.000235)`, `#12 n=461 (0.000227)` — all actively visited (`last_ep=41352..41732`).
+- **Action Taken**: Thermal (`48.83°C <= 72°C`), score progression (`-0.0001536/hr`), LP queue, and operator balance checks all healthy; kept `v13.1` running uninterrupted.
+
+## R&D Standby Check — 2026-12-17 04:38 (`v13.1` Clean Stop `exit=0` Respected)
+- **Status**: Solver stopped cleanly at `04:38:32` (`exit=0`, `SOLVER_PID: ABSENT`, `STOP.txt=False`, GPU `35.62°C / 9%`). Respected user-initiated/external stop; did **not** auto-restart.
+- **`v13.1` Performance (`02:18–04:38`, `ep 40,344 -> 42,904`)**:
+  - **Latest Dual-Certified Best**: **`22.065300285963570`** (`optimized-22.065300285963570.csv`, **`-0.0002988`** gain over `22.0655991`, `lag=259`, `rem_gap=0.021704`).
+  - `elite_bhpt_crush` `D4BasinSet` + `p0`-clone guard directly unlocked `120` LP gates & multiple `beat_Ln` wins (`n=919`, `n=791`, etc.) out of `13` total session wins (`konig_crush` `137` gates, `memetic_konig_bhpt` `52` gates, `family_brick_melt` `19` gates).
+  - Noted 1 transient `[WinError 5]` `os.replace` retry on `.learner_state.tmp -> .learner_state.json` (retried cleanly in 5s, no data loss).
+
+## Hourly Audit & Optimization — 2026-12-17 04:35–04:42 (`v13.2` Regime-Aware Bounded ROI Scheduler, Tied-`beat_inc` Gate & BHPT Diversity)
+- **Pre-Fix Audit (`04:35:33`)**:
+  - **Solver & Hardware**: ACTIVE (`PID 29408 / 30848`, `mode=both, target=22.05`, `STOP.txt=False`), GPU `40.68°C / 100%`, VRAM `2059 / 16376 MiB`, log `67,918,501 bytes` (`0.2s` ago).
+  - **Certified Score**: **`22.065300285963570`** (`optimized-22.065300285963570.csv`, `lag=259`, `rem_gap=0.021704`). In the past hour (`ep 41,740 -> 42,840`, `1,100` eps), the solver scored **`0` wins** (`0/781` logged `dL>0`, `beat_Ln` stalled at `69/153`, `beat_inc` `24/2032 -> 24/2143`, `diff_topo` `15/1543 -> 15/1564`) and logged `3` transient `PermissionError: [WinError 5]` warnings on `.learner_state.tmp -> .learner_state.json`.
+- **Bottlenecks Diagnosed**:
+  1. **Unwindowed `op_roi` Operator Monopolization (`self_learner.py`)**: All-time pooled `real_gain / gpu_sec` let `elite_bhpt_crush` (`53.6%` logged GPU time / `48.8%` total eps) + `family_brick_melt` (`23.9%` total eps, `0/1,965` wins in `n < 750`) consume **`72.7%` of all episodes** despite `0` wins in the past hour, starving `#1`-winner `konig_crush` (`37` wins, `35.3%` LP gate pass rate) down to `14.2%` of eps and `sa_epitaxial_crush` (`29` wins) to `3.4%`.
+  2. **Tied-`L` Chiral `beat_inc` LP Spam & Regime Misclassification (`self_learner.py`)**: `should_polish_varL` admitted `dL=-0.000000` (`inf_L >= inc_inf`) D4-shifted copies (`n=844` ×9, `n=449` ×8, `n=1000` ×2) into LP (`0/111` in past hour). `get_regime(449, 21.707056, 152)` misclassified `152`-tilt `#7` lagger `n=449` as `orth_or_45`.
+  3. **BHPT Repetition & `memetic_konig_bhpt` PT Tier Scale (`gpu_engine.py`)**: `_run_bhpt_op` reused deterministic `top_k_del[:8]` deletions across repeated visits and lacked `L-shell lift` injection; `memetic_konig_bhpt` computed `e0_tier` with `.reshape(4, tier)` instead of per-ladder `.reshape(n_ladders, n_rep)`.
+- **Optimizations Applied (`v13.2`)**:
+  - `.public-merge-inputs/self_learner.py`: Replaced `op_roi` with regime-blended (`0.20` global + `0.80` regime) `dense_ema`-weighted ROI + `0.45x` zero-win regime damper (`trials >= 400`), enforced `[0.065, 0.28]` GPU-time-share bounds via `_bound_probs` (`[0.025, 0.055]` for `brick_factory_synth` when `real_gain <= 0`), tightened same-topo `beat_inc` tie filter to require `inf_L < inc_inf - 1.5e-6`, restricted `0.70710678` `orth_or_45` check to `tilt < 20`, and added `_atomic_replace` retry helper for `.learner_state.json` / `.npz` / `cpu_targets.json`.
+  - `.public-merge-inputs/gpu_engine.py`: Randomized `DEL1(n+1)` sampling across top-16 dual weights and added `build_l_shell_lift` injection on 4 ladders in `_run_bhpt_op`; fixed per-ladder `e0_tier` temperature scaling in `_run_konig_crush_op` (`memetic_konig_bhpt`).
+- **Verification & Post-Restart Audit (`04:41:54`)**:
+  - `py_compile` passed cleanly on `self_learner.py`, `gpu_engine.py`, and `run.py`.
+  - Official dual-certified test (`run.py test`) passed: `Verified 1000 x 2: optimized-22.065300285963570.csv 22.06530028596357033183567874 22.06530028596357089772275454` & `CPU and Node OK`.
+  - Restarted solver (`mode=both, target=22.05`); post-restart `hourly_audit.py` at `04:41:54` confirmed `SOLVER_PID: ACTIVE (['32160', '30216', 'both', '22.05'])`, GPU `43.51°C <= 72°C` (`84%` util, `2050 / 16376 MiB`), log advancing (`0.2s` ago, `ep 42905..42920`), `0` errors/warnings, and balanced operator shares (`konig_crush 32.5%`, `memetic_konig_bhpt 25.7%`, `elite_bhpt_crush 23.8%`, `sa_epitaxial_crush 18.0%`).
+
+## Hourly Health Check — 2026-12-17 05:35 (`v13.2` Healthy & Actively Advancing)
+- **Solver & Hardware (`05:35:33`)**:
+  - `SOLVER_PID`: ACTIVE (`['32160', '30216', 'both', '22.05']`, `STOP.txt=False`), session started `2026-12-17 04:40:59`.
+  - GPU: `41.80°C <= 72°C`, `100%` util, VRAM `2059 / 16376 MiB`.
+  - Log: `app/solver_live.log` (`69,783,190 bytes`, `last_modified=0.5s ago`), `errs/warns=0` (zero tracebacks, zero `[WinError 5]` warnings).
+- **Certified Score & 1-Hour Progression**:
+  - **Latest Dual-Certified Best**: **`22.065256834824120`** ([optimized-22.065256834824120.csv](file:///d:/Square/Squares/optimized-22.065256834824120.csv), certified `05:35:34`, scores `22.06525683482412035899328898` / `22.06525683482412092488036478`; audit snapshot at `05:35:33` was `22.065277724830528`).
+  - **Gain Since `v13.2` Restart (`04:40:59`)**: **`-0.000043451`** (`22.065300285963570 -> 22.065256834824120`), **`9` certified `beat_Ln` wins** (`8` in `audit` window `ep 42905..43903` + `1` at `ep=43907`, driving `n=937` down to `L=30.9949053`).
+- **Operator & LP Telemetry (`777` logged eps, `2421.4s` GPU time)**:
+  - `elite_bhpt_crush`: `266 eps` | `845.1s (34.9%)` | `avg=3.18s` | `gates=13` | `dL>0=3` (`5` session wins).
+  - `konig_crush`: `253 eps` | `735.4s (30.4%)` | `avg=2.91s` | `gates=12` | `dL>0=3` (`2` session wins incl. `ep=43907`).
+  - `memetic_konig_bhpt`: `130 eps` | `403.2s (16.7%)` | `avg=3.10s` | `gates=11` | `dL>0=2` (`2` session wins).
+  - `sa_epitaxial_crush`: `77 eps` | `246.5s (10.2%)` | `avg=3.20s` | `gates=5`; `family_brick_melt`: `46 eps` | `170.0s (7.0%)` | `avg=3.70s` | `gates=3`; `brick_factory_synth`: `4 eps (0.6%)`; `insert1_niche`: `1 ep (0.3%)`.
+  - **LP Buckets (`.learner_state.json`, `ep=43904`)**: `beat_Ln: 77/161` (`+8/8` conversion in current session), `beat_inc: 24/2152` (chiral tie spam suppressed, only `+9` non-tie checks), `near_dist: 0/33`, `cpu: 6/6108`, `diff_topo: 15/1596`.
+- **Gap & Top-12 Laggers (`lag_groups=259`, `total_rem_gap=0.021681`)**:
+  - `#1 n=804 (0.000424)`, `#2 n=499 (0.000345)`, `#3 n=303 (0.000337)`, `#4 n=401 (0.000304)`, `#5 n=341 (0.000294)`, `#6 n=602 (0.000269)`, `#7 n=449 (0.000258)`, `#8 n=853 (0.000256)`, `#9 n=636 (0.000255)`, `#10 n=530 (0.000254)`, `#11 n=585 (0.000235)`, `#12 n=461 (0.000227)`. Top laggers `#1 n=804 (15)`, `#3 n=303 (11)`, `#5 n=341 (11)` remain in Top-10 visited groups.
+- **Conclusion & Action**: `v13.2` operator ROI distribution, LP gate conversion, temperature (`41.80°C`), and continuous win rate are all healthy with zero errors. Kept solver running uninterrupted.
+
+
+## Hourly Health Check — 2026-12-17 06:35 (`v13.2` Healthy & High-Yield Advancing)
+- **Solver & Hardware (`06:35:33`)**:
+  - `SOLVER_PID`: ACTIVE (`['32160', '30216', 'both', '22.05']`, `STOP.txt=False`), session started `2026-12-17 04:40:59`.
+  - GPU: `44.10°C <= 72°C`, `100%` util, VRAM `2453 / 16376 MiB`.
+  - Log: `app/solver_live.log` (`71,714,111 bytes`, `last_modified=0.5s ago`, advancing cleanly to `ep=45011+`), `errs/warns=0` (zero tracebacks, zero `[WinError 5]` warnings).
+- **Certified Score & 1-Hour Progression**:
+  - **Latest Dual-Certified Best**: **`22.065097071689994`** ([optimized-22.065097071689993.csv](file:///d:/Square/Squares/optimized-22.065097071689993.csv)).
+  - **1-Hour Gain (`05:35 -> 06:35`)**: **`-0.000159763`** (`22.065256834824120 -> 22.065097071689994`, `ep 43,904 -> 45,004`, **`17` wins** in window `ep 43904..45004`, `25` total in session):
+    - `n=489` ×4 (`family_brick_melt` `dL=0.001473 / 0.000001` + `konig_crush` `dL=0.000495 / 0.000002`, `gain=+0.000089114`, `new_L=22.6022913`)
+    - `n=365` (`family_brick_melt`, `beat_Ln`, `dL=0.000711`, `gain=+0.000037192`, `new_L=19.5988249`)
+    - `n=706` ×3 (`konig_crush` `dL=0.000191 / 0.000066` + `elite_bhpt_crush` `dL=0.000134`, `gain=+0.000014763`, `new_L=26.9841802`)
+    - `n=916` ×2 (`elite_bhpt_crush` `dL=0.000234` + `konig_crush` `dL=0.000042`, `gain=+0.000009092`, `new_L=30.7451370`)
+    - `n=341` (`#5` lagger) ×6 (`elite_bhpt_crush` `diff_topo` `0.000069` + `beat_Ln` `0.000017 / 0.000001` + `konig_crush` `0.000012` + `cpu_fire` `0.000001` + `sa_epitaxial_crush` `0.000010`, `gain=+0.000005937`, `new_L=18.9417468`)
+    - `n=937` (`konig_crush`, `beat_Ln`, `dL=0.000111`, `gain=+0.000003615`, `new_L=30.9949053`)
+- **Operator & LP Telemetry (`ep 43904..45004`: `866` GPU eps, `2710.1s` GPU time)**:
+  - `elite_bhpt_crush`: `295 eps` | `915.8s (33.8%)` | `avg=3.10s` | `gates=34` | `dL>0=7`.
+  - `konig_crush`: `299 eps` | `890.0s (32.8%)` | `avg=2.98s` | `gates=27` | `dL>0=4`.
+  - `memetic_konig_bhpt`: `137 eps` | `437.4s (16.1%)` | `avg=3.19s` | `gates=9` | `dL>0=1`.
+  - `sa_epitaxial_crush`: `64 eps` | `240.2s (8.9%)` | `avg=3.75s` | `gates=2` | `dL>0=1`.
+  - `family_brick_melt`: `65 eps` | `191.5s (7.1%)` | `avg=2.95s` | `gates=5` | `dL>0=2`.
+  - `brick_factory_synth`: `5 eps (1.0%, avg=5.62s)`; `insert1_niche`: `1 ep (0.3%, avg=7.10s)`.
+  - **LP Buckets (`.learner_state.json`, `ep=45001`)**: `beat_Ln: 92/199` (**`+15/38 = 39.5%`** in past hour!), `beat_inc: 24/2156` (only `+4` checks in 1h, chiral tie spam eliminated), `diff_topo: 16/1635` (`+1/39` win on `#5 n=341`), `cpu: 7/6404` (`+1/296` win on `#5 n=341`), `near_dist: 0/33`.
+- **Gap & Top-12 Laggers (`lag_groups=258`, `total_rem_gap=0.021599`)**:
+  - `#1 n=804 (0.000424)`, `#2 n=499 (0.000345)`, `#3 n=303 (0.000337)`, `#4 n=401 (0.000304)`, `#5 n=341 (0.000288, down from 0.000294)`, `#6 n=602 (0.000269)`, `#7 n=449 (0.000258)`, `#8 n=853 (0.000256)`, `#9 n=636 (0.000255)`, `#10 n=530 (0.000254)`, `#11 n=585 (0.000235)`, `#12 n=461 (0.000227)`.
+- **Conclusion & Action**: GPU thermals (`44.10°C`), `v13.2` operator balance, LP conversion (`39.5%` on `beat_Ln`), and score progression (`-0.000159763/hr`, zero errors) are all healthy. Kept solver running uninterrupted.

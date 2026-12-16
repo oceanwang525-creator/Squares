@@ -53,7 +53,7 @@ function Save-AppSettings([string]$mode, [string]$target) {
 [xml]$xaml = @"
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Squares 离线求解器 v9"
+        Title="Squares 离线求解器 v13"
         Width="920" Height="690" MinWidth="820" MinHeight="600"
         WindowStartupLocation="CenterScreen"
         Background="#0D1117" Foreground="#E6EDF3"
@@ -169,10 +169,10 @@ function Save-AppSettings([string]$mode, [string]$target) {
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <TextBlock Text="Squares 离线求解器" FontSize="22" FontWeight="Bold" Foreground="#F0F6FC"/>
                     <Border Background="#1F6FEB" CornerRadius="5" Padding="7,2" Margin="10,4,0,2" VerticalAlignment="Center">
-                        <TextBlock Text="v9.2 · 100% 离线" FontSize="11" FontWeight="SemiBold" Foreground="#FFFFFF"/>
+                        <TextBlock Text="v13 · 100% 离线" FontSize="11" FontWeight="SemiBold" Foreground="#FFFFFF"/>
                     </Border>
                 </StackPanel>
-                <TextBlock Text="Radial-D4 + 异步预取 König + 单波 B256 Warp-SA + Verlet-FP32 压缩 + 免交叉 LP  |  无需联网，随时一键启停"
+                <TextBlock Text="无折点4角刚体CUDA + 精确Hessian-IPM(SOC/屈曲) + 统一断层线/风车DP + K2=25深筛 + 分梯队DEL1-BHPT"
                            FontSize="12" Foreground="#8B949E" Margin="0,3,0,0"/>
             </StackPanel>
             <Border x:Name="StatusBadge" Grid.Column="1" Background="#162A22" BorderBrush="#238636" BorderThickness="1"
@@ -187,7 +187,7 @@ function Save-AppSettings([string]$mode, [string]$target) {
             <Border Style="{StaticResource CardBorder}" Margin="0,0,8,0">
                 <StackPanel>
                     <TextBlock Text="当前双认证最优分" FontSize="12" Foreground="#8B949E"/>
-                    <TextBlock x:Name="ScoreText" Text="22.06733021" FontSize="22" FontWeight="Bold"
+                    <TextBlock x:Name="ScoreText" Text="22.06610204" FontSize="22" FontWeight="Bold"
                                FontFamily="Consolas" Foreground="#58A6FF" Margin="0,5,0,3"/>
                     <TextBlock x:Name="ScoreSubText" Text="较初始已降 -0.000156" FontSize="11.5" Foreground="#3FB950"/>
                 </StackPanel>
@@ -616,7 +616,7 @@ $timer.Add_Tick({
 
 # Initial render
 if (-not (Test-Path $LogFile)) {
-    $LogBox.Text = "[Squares 离线求解器 v9 已就绪]`r`n点击上方绿色按钮「开始离线计算」即可 100% 离线启动 GPU+CPU 自学习求解；`r`n打游戏前点击红色按钮「安全停止 (释放显卡打游戏)」，约 3~6 秒内安全保存并完全释放显卡与 CPU。`r`n"
+    $LogBox.Text = "[Squares 离线求解器 v13 已就绪 · 无折点4角刚体CUDA + 精确Hessian-IPM(SOC+屈曲逃逸) + 统一断层线/风车DP + K2=25深筛 + 分梯队DEL1-BHPT + 零洪泛砖块工厂]`r`n点击上方绿色按钮「开始离线计算」即可 100% 离线启动 GPU+CPU 自学习求解；`r`n打游戏前点击红色按钮「安全停止 (释放显卡打游戏)」，约 3~6 秒内安全保存并完全释放显卡与 CPU。`r`n"
 } else {
     Tail-SolverLog
 }

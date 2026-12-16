@@ -14,6 +14,7 @@
 import ctypes as c
 import math
 import subprocess
+import threading
 import time
 from pathlib import Path
 import numpy as np
@@ -61,6 +62,19 @@ def normalize_pose(p0):
     p[:, :2] -= (corners.min((0, 1)) + corners.max((0, 1))) / 2.0
     p[:, 2] = (p[:, 2] + np.pi / 4.0) % (np.pi / 2.0) - np.pi / 4.0
     return p
+
+
+def topo_sig(arr):
+    """D4-invariant topological crystal signature: (n_orth, max_band, min_band)."""
+    a = ((arr[:, 2] + math.pi / 4.0) % (math.pi / 2.0)) - math.pi / 4.0
+    o = int(np.sum(np.abs(a) < 0.035))
+    pt = int(np.sum(a >= 0.035))
+    nt = int(np.sum(a <= -0.035))
+    return (o, pt, nt) if pt >= nt else (o, nt, pt)
+
+
+def _is_diff_topo(s1, s2):
+    return abs(s1[0] - s2[0]) >= 10 or abs(s1[2] - s2[2]) >= 10
 
 
 def basin_dist_d4(p, q):
@@ -658,6 +672,11 @@ class GPUEngine:
             pass
         self.rng = np.random.default_rng()
         self._dual_cache = {}
+        self._dual_lock = threading.Lock()
+        self._dp_lock = threading.Lock()
+        self._fam_eng = None
+        self._fault_dp = None
+        self._fault_dp_ver = -1
 
     def _compile(self, path: Path):
         src = path.read_bytes()
@@ -689,12 +708,14 @@ class GPUEngine:
 
     def _get_dual_weights(self, n, p0, L_n):
         key = (n, round(L_n, 7))
-        wt = self._dual_cache.get(key)
+        with self._dual_lock:
+            wt = self._dual_cache.get(key)
         if wt is None:
-            if len(self._dual_cache) > 600:
-                self._dual_cache.clear()
             wt = compute_lp_dual_load(p0)
-            self._dual_cache[key] = wt
+            with self._dual_lock:
+                if len(self._dual_cache) > 600:
+                    self._dual_cache.clear()
+                self._dual_cache[key] = wt
         return wt
 
     def _varL_screen(self, p_incumbent, L_n, cand_list, steps=3200):
@@ -715,26 +736,30 @@ class GPUEngine:
 
         d_p3 = upload(p32); d_l3 = upload(l32); d_e3 = upload(e32)
         try:
+            # v10 Unbiased Stage-1a: FP32 overlap-heal ONLY at L_n (NO high-gamma FP32 varL jamming!),
+            # slashing candidate-vs-incumbent Stage-1 bias by 6.6x-36x (-0.00015 -> -0.000002..-0.000023)
+            # for only +0.03s so true +0.00001..+0.00010 winners always reach Stage-2 8000-step FP64 varL!
             launch(self.k_f32_crush, K, threads, d_p3, d_l3, d_l3, d_l3, d_e3,
-                   c.c_int(n), c.c_int(0), c.c_int(0), c.c_int(1000), c.c_float(0.00005), c.c_float(1e-7))
-            launch(self.k_f32_varL, K, threads, d_p3, d_l3, d_e3,
-                   c.c_int(n), c.c_int(1500), c.c_float(0.02), c.c_float(5e-4))
-            download(d_p3, p32); download(d_l3, l32)
+                   c.c_int(n), c.c_int(0), c.c_int(0), c.c_int(1200), c.c_float(0.00005), c.c_float(1e-7))
+            download(d_p3, p32)
         finally:
             for buf in (d_p3, d_l3, d_e3):
                 check(drv.cuMemFree_v2(buf))
 
         p64 = p32.astype(np.float64)
         p64[0, :, :3] = p_incumbent
-        l64 = l32.astype(np.float64)
+        l64 = np.empty(K, np.float64)
         l64[0] = L_n
+        for idx in range(1, K):
+            q_i = p64[idx, :, :3]
+            l64[idx] = max(L_n, float(extent(q_i))) if np.isfinite(q_i).all() else L_n
         e64 = np.zeros((K, n), np.float64)
-        s1_f64_steps = max(1800, int(steps * 0.58))
+        s1_f64_steps = max(2500, int(steps * 0.78))
 
         d_p = upload(p64); d_l = upload(l64); d_e = upload(e64)
         try:
             launch(self.k_f64_varL, K, threads, d_p, d_l, d_e,
-                   c.c_int(n), c.c_int(s1_f64_steps), c.c_double(0.002), c.c_double(2e-8))
+                   c.c_int(n), c.c_int(s1_f64_steps), c.c_double(0.0012), c.c_double(1.0e-7))
             download(d_p, p64); download(d_l, l64); download(d_e, e64)
         finally:
             for buf in (d_p, d_l, d_e):
@@ -758,36 +783,82 @@ class GPUEngine:
             return -1.0, inc_inf, L_n + 1.0, 0.0, [], []
 
         tree_inc = cKDTree(p_incumbent[:, :2])
-        elite_set = D4BasinSet(thresh=0.035)
+        inc_topo = topo_sig(p_incumbent)
+        elite_set = D4BasinSet(thresh=0.055)
         top_set = D4BasinSet(thresh=0.025)
         top_cands = []
-        new_elites = []
-        for inf_i, gap_i, qi_raw in scored[:12]:
+        has_diff_top = False
+        best_diff_cand = None
+        tight_elites = []
+        topo_elites = []
+        seen_topo_cells = set()
+        for rank_i, (inf_i, gap_i, qi_raw) in enumerate(scored):
             qi = normalize_pose(qi_raw)
-            d_inc = D4BasinSet.dist_to_tree(qi, tree_inc)
             dL_i = L_n - inf_i
+            gap_vs_L = float(inf_i - L_n)
+            s_i = topo_sig(qi)
+            diff_t = _is_diff_topo(s_i, inc_topo)
 
-            if len(new_elites) < 4 and d_inc > 0.035 and (inf_i - L_n) < 0.0018:
-                if elite_set.is_novel(qi):
-                    elite_set.add(qi)
-                    new_elites.append((float(inf_i - L_n), qi))
-
-            if len(top_cands) < 3:
+            if rank_i < 24 and len(top_cands) < 8:
                 if top_set.is_novel(qi):
                     top_set.add(qi)
+                    d_inc = D4BasinSet.dist_to_tree(qi, tree_inc)
                     top_cands.append((dL_i, qi, inf_i, d_inc, gap_i))
+                    if diff_t:
+                        has_diff_top = True
+            elif diff_t and best_diff_cand is None and gap_vs_L < 0.00040:
+                d_inc = D4BasinSet.dist_to_tree(qi, tree_inc)
+                best_diff_cand = (dL_i, qi, inf_i, d_inc, gap_i)
 
-        # Stage 2: Laser-Precision Deep GPU varL (8000 steps, gamma 1.0e-4 -> 2.0e-7, K <= 4 blocks, ~0.7s)
-        if top_cands and (top_cands[0][2] < inc_inf + 0.000045 or (L_n - top_cands[0][2]) > -0.000120):
-            K2 = 1 + len(top_cands)
+            if len(tight_elites) < 2 and gap_vs_L < 0.0018:
+                d_inc = D4BasinSet.dist_to_tree(qi, tree_inc)
+                if d_inc > 0.055 and elite_set.is_novel(qi):
+                    elite_set.add(qi)
+                    tight_elites.append((gap_vs_L, qi))
+            elif diff_t and len(topo_elites) < 3 and gap_vs_L < 0.035:
+                tcell = (s_i[2] >= 12, s_i[0] // 10, s_i[2] // 10)
+                if tcell not in seen_topo_cells and elite_set.is_novel(qi):
+                    seen_topo_cells.add(tcell)
+                    elite_set.add(qi)
+                    topo_elites.append((gap_vs_L, qi))
+
+        # v10 Dedicated Distinct-Topology Stage-2 Slot: prevent rattled same-topo clones from ever crowding out
+        # a high-potential distinct-topology candidate from 8000-step FP64 varL & the 15.4%-WR `diff_topo` LP gate!
+        if (not has_diff_top) and best_diff_cand is not None:
+            if len(top_cands) >= 8:
+                top_cands[-1] = best_diff_cand
+            else:
+                top_cands.append(best_diff_cand)
+            has_diff_top = True
+
+        # Stage 2 (v13): Laser-Precision Multi-Replica Deep GPU varL (8000 steps, K2 <= 25 blocks -> 5x SM occupancy!)
+        # Each Stage-1 survivor runs as 3 replicas (exact + 2 micro-jittered saddle-escapers) in the SAME ~0.75s wave!
+        if top_cands and (top_cands[0][2] < inc_inf + 0.000045 or (L_n - top_cands[0][2]) > -0.000120 or has_diff_top):
+            n_s2 = min(8, len(top_cands))
+            n_rep2 = 3
+            K2 = 1 + n_s2 * n_rep2
             p2 = np.zeros((K2, n, 4), np.float64)
             l2 = np.zeros(K2, np.float64)
             e2 = np.zeros((K2, n), np.float64)
             p2[0, :, :3] = p_incumbent
             l2[0] = L_n
-            for ci, tc in enumerate(top_cands, 1):
-                p2[ci, :, :3] = tc[1]
-                l2[ci] = float(extent(tc[1]))
+            for ci in range(n_s2):
+                base_q = top_cands[ci][1]
+                base_L = float(extent(base_q))
+                for rj in range(n_rep2):
+                    slot = 1 + ci * n_rep2 + rj
+                    if rj == 0:
+                        p2[slot, :, :3] = base_q
+                        l2[slot] = base_L
+                    else:
+                        amp_xy = 2.0e-4 if rj == 1 else 6.0e-4
+                        amp_th = 1.0e-3 if rj == 1 else 3.0e-3
+                        jit = np.empty((n, 3), np.float64)
+                        jit[:, :2] = self.rng.uniform(-amp_xy, amp_xy, (n, 2))
+                        jit[:, 2] = self.rng.uniform(-amp_th, amp_th, n)
+                        q_j = base_q + jit
+                        p2[slot, :, :3] = q_j
+                        l2[slot] = max(base_L, float(extent(q_j)))
             d_p2 = upload(p2); d_l2 = upload(l2); d_e2 = upload(e2)
             try:
                 launch(self.k_f64_varL, K2, threads, d_p2, d_l2, d_e2,
@@ -805,45 +876,61 @@ class GPUEngine:
                     inc_inf = inc_inf2
 
             refined = []
-            for ci, tc in enumerate(top_cands, 1):
-                q2 = p2[ci, :, :3]
-                if np.isfinite(q2).all():
-                    gap2 = float(contacts(q2)[4].min(initial=0.0))
-                    inf2 = float(extent(q2)) / max(0.5, 1.0 + gap2)
-                    if inf2 < tc[2]:
-                        qn2 = normalize_pose(q2)
-                        d_inc2 = D4BasinSet.dist_to_tree(qn2, tree_inc)
-                        refined.append((L_n - inf2, qn2, inf2, d_inc2, gap2))
-                        if d_inc2 > 0.035 and (inf2 - L_n) < 0.0018:
-                            if elite_set.is_novel(qn2):
-                                elite_set.add(qn2)
-                                new_elites.append((float(inf2 - L_n), qn2))
-                        continue
-                refined.append(tc)
+            for ci in range(n_s2):
+                best_tc = top_cands[ci]
+                for rj in range(n_rep2):
+                    slot = 1 + ci * n_rep2 + rj
+                    q2 = p2[slot, :, :3]
+                    if np.isfinite(q2).all():
+                        gap2 = float(contacts(q2)[4].min(initial=0.0))
+                        inf2 = float(extent(q2)) / max(0.5, 1.0 + gap2)
+                        if inf2 < best_tc[2]:
+                            qn2 = normalize_pose(q2)
+                            d_inc2 = D4BasinSet.dist_to_tree(qn2, tree_inc)
+                            best_tc = (L_n - inf2, qn2, inf2, d_inc2, gap2)
+                if best_tc[3] > 0.035 and (best_tc[2] - L_n) < 0.0018:
+                    if elite_set.is_novel(best_tc[1]):
+                        elite_set.add(best_tc[1])
+                        tight_elites.append((float(best_tc[2] - L_n), best_tc[1]))
+                refined.append(best_tc)
             refined.sort(key=lambda x: x[2])
-            top_cands = refined
-            new_elites.sort(key=lambda x: x[0])
-            new_elites = new_elites[:4]
+            # Preserve top 4 overall, guaranteeing at least 1 distinct-topology survivor if present!
+            keep_top = list(refined[:4])
+            if not any(_is_diff_topo(topo_sig(x[1]), inc_topo) for x in keep_top):
+                for x in refined[4:]:
+                    if _is_diff_topo(topo_sig(x[1]), inc_topo):
+                        keep_top[-1] = x
+                        break
+            top_cands = keep_top
+
+        # v13: NEVER evict distinct-topology elites behind tight same-topo elites!
+        tight_elites.sort(key=lambda x: x[0])
+        topo_elites.sort(key=lambda x: x[0])
+        new_elites = tight_elites[:2] + topo_elites[:3]
 
         best_dL = top_cands[0][0] if top_cands else (L_n - scored[0][0])
         best_inf = top_cands[0][2] if top_cands else scored[0][0]
         best_dist = top_cands[0][3] if top_cands else D4BasinSet.dist_to_tree(normalize_pose(scored[0][2]), tree_inc)
         return best_dL, inc_inf, best_inf, best_dist, top_cands, new_elites
 
-    def run_episode(self, n, op, params, gs, Ls, elites, stop_path: Path, nbr_elites=None, cross_donors=None, pre_hybrids=None):
+    def run_episode(self, n, op, params, gs, Ls, elites, stop_path: Path, nbr_elites=None, cross_donors=None, pre_hybrids=None, pre_family=None, pre_brick=None, brick_cat=None, brick_by_g=None, bricks_dirty=None):
         t0 = time.monotonic()
         self.guard.check()
         p0 = normalize_pose(gs[n])
         L_n = float(Ls[n])
 
+        if op == 'brick_factory_synth':
+            return self._run_brick_factory_op(n, p0, L_n, params, gs, Ls, elites, pre_brick, brick_cat, brick_by_g, bricks_dirty, stop_path, t0)
+        if op == 'family_brick_melt':
+            return self._run_family_brick_melt_op(n, p0, L_n, params, gs, Ls, elites, pre_family, stop_path, t0)
         if op == 'sa_epitaxial_crush':
             return self._run_sa_epitaxial_op(n, p0, L_n, params, gs, elites, stop_path, t0)
         if op == 'fp64_crush_hopper':
             return self._run_fp64_crush_op(n, p0, L_n, 'crush', params, elites, stop_path, t0)
         if op == 'fp64_keystone_crush':
             return self._run_fp64_crush_op(n, p0, L_n, 'keystone', params, elites, stop_path, t0)
-        if op == 'fp64_bhpt_crush':
-            return self._run_bhpt_op(n, p0, L_n, params, elites, stop_path, t0)
+        if op in ('elite_bhpt_crush', 'fp64_bhpt_crush'):
+            return self._run_bhpt_op(n, p0, L_n, params, elites, stop_path, t0, gs=gs, Ls=Ls)
         if op == 'konig_crush':
             return self._run_konig_crush_op(n, p0, L_n, params, gs, elites, nbr_elites or [], cross_donors or [], False, stop_path, t0, pre_hybrids=pre_hybrids)
         if op == 'memetic_konig_bhpt':
@@ -851,6 +938,304 @@ class GPUEngine:
         if op == 'insert1_niche' and (n - 1) in gs:
             return self._run_niche_transfer(n, p0, L_n, op, params, gs[n - 1], Ls[n - 1], stop_path, t0)
         return self._run_fp32_op(n, p0, L_n, op, params, elites, stop_path, t0)
+
+    def prepare_family_candidates(self, n, L_n, by_g, brick_cat=None):
+        """Thread-safe CPU prefetch for v13 `family_brick_melt`: combines Unified Multi-Block Fault-Line/
+        Guillotine/Pinwheel DP (`FaultDPEngine`) + DK / LBND / Multi-Brick / Ribbon / Cross / Slab with
+        strict per-family stratified quotas so one family never crowds out another!
+        """
+        if not by_g and brick_cat is None:
+            return []
+        try:
+            from family_bricks import rect_bbox, sat_total_penalty
+            from family_search import (
+                gen_family1_2brick, gen_family2_lband, gen_family3_multi_brick,
+                gen_family4_diag_ribbon, gen_family5_cross_and_bentL, gen_family6_full_slab,
+            )
+            m = int(math.isqrt(n))
+            S = n - m * m
+            if S <= 0:
+                return []
+
+            buckets = {'dp': [], 'dk': [], 'lbnd': [], 'other': []}
+            if brick_cat is not None:
+                try:
+                    from fault_dp_engine import FaultDPEngine
+                    with self._dp_lock:
+                        cat_ver = sum(len(v) for v in list(brick_cat.by_shape.values()))
+                        if self._fault_dp is None or self._fault_dp.cat is not brick_cat:
+                            self._fault_dp = FaultDPEngine(brick_cat, K_max=2)
+                            self._fault_dp_ver = cat_ver
+                        elif self._fault_dp_ver != cat_ver:
+                            self._fault_dp.refresh_catalog()
+                            self._fault_dp_ver = cat_ver
+                        buckets['dp'] = self._fault_dp.generate_dp_candidates(
+                            n, L_n, soft_slacks=(-0.0005, 0.0040), max_cands=12,
+                        )
+                except Exception:
+                    pass
+            if by_g:
+                buckets['dk'] = gen_family1_2brick(n, L_n, by_g, max_cands=24)
+                if S >= 4:
+                    buckets['lbnd'] = gen_family2_lband(n, L_n, by_g, max_cands=12)
+                    buckets['other'].extend(gen_family3_multi_brick(n, L_n, by_g, max_cands=8))
+                if 2 <= S <= 18:
+                    buckets['other'].extend(gen_family4_diag_ribbon(n, L_n, max_cands=6))
+                if S >= 4 and S / (2.0 * m + 1.0) <= 0.65:
+                    buckets['other'].extend(gen_family5_cross_and_bentL(n, L_n, max_cands=6))
+                if 1 <= S <= 8:
+                    buckets['other'].extend(gen_family6_full_slab(n, L_n, max_cands=6))
+
+            seen = set()
+            ranked_b = {}
+            for bname, clist in buckets.items():
+                sc_list = []
+                for arr, msk, da, tg in clist:
+                    if 'ct-1' in tg or len(arr) != n:
+                        continue
+                    _, W, H = rect_bbox(arr)
+                    L0 = max(W, H)
+                    if L0 >= L_n + 0.012:
+                        continue
+                    p0_v = sat_total_penalty(arr)
+                    if p0_v > 1.60:
+                        continue
+                    sig = (tg[:18], round(p0_v, 3), round(L0, 4))
+                    if sig in seen:
+                        continue
+                    seen.add(sig)
+                    sc_list.append((p0_v - 18.0 * (L_n - L0), arr, msk, float(da), tg))
+                sc_list.sort(key=lambda x: x[0])
+                ranked_b[bname] = sc_list
+
+            # Stratified quotas across macro-families (up to 8 diverse seeds!)
+            quotas = (('dp', 3), ('dk', 2), ('lbnd', 2), ('other', 1))
+            chosen = []
+            used_ids = set()
+            for bname, qmax in quotas:
+                for idx, item in enumerate(ranked_b.get(bname, [])[:qmax]):
+                    chosen.append(item)
+                    used_ids.add((bname, idx))
+            if len(chosen) < 8:
+                leftovers = []
+                for bname, sc_list in ranked_b.items():
+                    for idx, item in enumerate(sc_list):
+                        if (bname, idx) not in used_ids:
+                            leftovers.append(item)
+                leftovers.sort(key=lambda x: x[0])
+                chosen.extend(leftovers[:8 - len(chosen)])
+            return [(x[1], x[2], x[3], x[4]) for x in chosen[:8]]
+        except Exception:
+            return []
+
+    def _run_family_brick_melt_op(self, n, p0, L_n, params, gs, Ls, elites, pre_family, stop_path, t0):
+        """v13 (R&D #32) Unified Fault-Line DP + Stratified Macro-Family Masked-Seam Kiss-Melt:
+        Melts up to 8 diverse macro-family assemblies (Fault-DP / DK / LBND / PIN4 / Ribbon / Slab) using
+        Kink-Free 4-Corner CUDA B=192 Masked-Seam Warp-SA (sprob=0.65 unlocking interiors!) ->
+        Anisotropic-Shear Crush -> Unbiased FP32 Heal at L_n -> K2=25 Multi-Replica Exact FP64 `_varL_screen`.
+        Falls back cleanly to `#1`-ROI `_run_bhpt_op` if n has no beating structural candidates yet.
+        """
+        if not pre_family:
+            return self._run_bhpt_op(n, p0, L_n, params, elites, stop_path, t0, gs=gs, Ls=Ls)
+        try:
+            from family_gpu import FamilyGPUEngine, _center_rect
+            if self._fam_eng is None:
+                self._fam_eng = FamilyGPUEngine()
+                self._fam_eng.thermal = self.guard
+            feng = self._fam_eng
+            B = 192
+            n_sd = len(pre_family)
+            pos_list = []
+            masks = np.zeros((B, n), dtype=np.uint8)
+            dom_a = np.zeros(B, dtype=np.float32)
+            for b in range(B):
+                arr_s, msk_s, da_s, _ = pre_family[b % n_sd]
+                q0, _, _ = _center_rect(arr_s)
+                pos_list.append(q0)
+                masks[b] = np.asarray(msk_s, dtype=np.uint8)
+                dom_a[b] = float(da_s)
+
+            open_m = max(0.5, min(2.0, params.get('breathe', 0.045) / 0.045))
+            wx0 = np.array([float(L_n + (0.012 + 0.090 * ((b % 8) / 7.0)) * open_m) for b in range(B)], dtype=np.float32)
+            wx1 = np.array([float(L_n - 0.001 - 0.014 * (((b // 8) % 6) / 5.0)) for b in range(B)], dtype=np.float32)
+            t0_a = np.array([10.0 ** (-3.8 + 1.8 * ((b % 6) / 5.0)) for b in range(B)], dtype=np.float32)
+            t1_a = np.full(B, 1e-9, dtype=np.float32)
+            nw = np.zeros(B, dtype=np.float32)
+            nm = np.zeros(B, dtype=np.int32)
+
+            if float(masks.mean()) < 0.85 and float(masks.mean()) > 0.01:
+                p_m, _ = feng.run_sa_rect(
+                    pos_list, wx0, wx0, wx1, wx1, t0_a, t1_a,
+                    dom_a, nw, nm, masks, np.ones(B, dtype=np.float32), 240_000,
+                )
+                pos_list = [p_m[b] for b in range(B)]
+            # v13: sprob=0.65 on ALL chains so brick interiors unfreeze & relax globally with the melted seam!
+            sprob = np.full(B, 0.65, dtype=np.float32)
+            p_sa, e_sa = feng.run_sa_rect(
+                pos_list, 0.5 * (wx0 + wx1), 0.5 * (wx0 + wx1), wx1, wx1, t0_a * 0.6, t1_a,
+                dom_a, nw, nm, masks, sprob, 380_000,
+            )
+            # Stratified top-K across all pre_family seeds
+            picked = []
+            per_seed = max(3, min(5, 28 // max(1, n_sd)))
+            for si in range(n_sd):
+                idxs = np.arange(si, B, n_sd)
+                ord_s = idxs[np.argsort(e_sa[idxs])[:per_seed]]
+                picked.extend(ord_s.tolist())
+            top_k = np.asarray(picked[:28], dtype=np.int64)
+            K = len(top_k)
+            p_cr = p_sa[top_k]
+            le = np.full(K, float(L_n - 0.003), dtype=np.float32)
+            for rd in range(7):
+                if stop_path.exists():
+                    break
+                sh = self.rng.uniform(-0.022, 0.022, K).astype(np.float32) if (rd % 2 == 1) else np.zeros(K, np.float32)
+                cr = self.rng.uniform(0.004, 0.020, K).astype(np.float32)
+                p_cr, _ = feng.run_f32_rect_crush(p_cr, le - cr + sh, le - cr - sh, le, le, 280, 180, 850)
+            # v13 Unbiased FP32 Overlap-Heal strictly at L_n (never re-jam at L_n - 0.003 before FP64 _varL_screen!)
+            le_heal = np.full(K, float(L_n), dtype=np.float32)
+            p_cr, _ = feng.run_f32_rect_crush(p_cr, le_heal, le_heal, le_heal, le_heal, 0, 0, 1100)
+
+            cand_pool = [normalize_pose(p_cr[k]) for k in range(K)]
+            best_dL, inc_inf, best_inf, best_dist, top_cands, new_elites = self._varL_screen(p0, L_n, cand_pool, steps=3500)
+            return best_dL, inc_inf, best_inf, best_dist, top_cands, new_elites, time.monotonic() - t0
+        except Exception:
+            return self._run_bhpt_op(n, p0, L_n, params, elites, stop_path, t0, gs=gs, Ls=Ls)
+
+    def prepare_brick_factory(self, n, L_n, brick_cat):
+        """Thread-safe CPU prefetch for v13 `brick_factory_synth`: picks the highest-leverage
+        physically-feasible rectangular Pareto brick (w, h, g) unlocking Fault-DP / DK / LBND
+        for target n (incl. S=1 slabs up to N<=480 and DiagKiss h in m-w+{-1..+2} up to N<=340!).
+        """
+        if brick_cat is None:
+            return None
+        try:
+            from sniper_lpeel import generate_2d_slice_and_lpeel_seeds
+            from family_bricks import make_brick
+            m = int(math.isqrt(n))
+            S = n - m * m
+            f_n = float(L_n - m)
+            if S <= 0 or m < 10 or f_n > 0.995:
+                return None
+
+            cand_shapes = []
+            if S == 1:
+                for w_c in (max(7, m // 2 - 2), max(8, m // 2), max(9, m // 2 + 1)):
+                    if w_c * m + 1 <= 480:
+                        cand_shapes.append((min(w_c, m), max(w_c, m), 1))
+            else:
+                g_cands = sorted(set([max(1, S // 2), max(1, (S + 1) // 2), max(1, (S + 2) // 2)]))
+                w_lo = max(4, int(0.20 * m))
+                w_hi = min(m - 5, int(0.48 * m))
+                for g_c in g_cands:
+                    for w_c in range(w_lo, w_hi + 1):
+                        for dh in (-1, 0, 1, 2):
+                            h_c = m - w_c + dh
+                            if h_c < 6 or h_c > m:
+                                continue
+                            if w_c * h_c + g_c <= 340:
+                                cand_shapes.append((min(w_c, h_c), max(w_c, h_c), g_c))
+            if not cand_shapes:
+                return None
+
+            # Feasibility-checked scoring: NEVER waste GPU time synthesizing impossible old_f=1.0 skinny shapes!
+            scored = []
+            seen_s = set()
+            bs = brick_cat.by_shape
+            for w, h, g in cand_shapes:
+                key = (w, h, g)
+                if key in seen_s:
+                    continue
+                seen_s.add(key)
+                if key in bs:
+                    old_f = float(bs[key][0]['f'])
+                    # Existing brick that lags f_n but is within realistic compression reach (< +0.035)
+                    if not (f_n - 0.002 < old_f < f_n + 0.035):
+                        continue
+                    gap = old_f - (f_n - 0.005)
+                else:
+                    # Missing shape: require a nearby catalog shape proving physical feasibility near f_n!
+                    nbr_fs = []
+                    for nk in ((w - 1, h, g), (w + 1, h, g), (w, h - 1, g), (w, h + 1, g), (w, h, g - 1)):
+                        nw, nh, ng = min(nk[0], nk[1]), max(nk[0], nk[1]), nk[2]
+                        if ng >= 1 and (nw, nh, ng) in bs:
+                            nbr_fs.append(float(bs[(nw, nh, ng)][0]['f']))
+                    if not nbr_fs or min(nbr_fs) > f_n + 0.015:
+                        continue
+                    old_f = min(0.995, min(nbr_fs) + 0.025)
+                    gap = min(0.025, old_f - (f_n - 0.005))
+                if gap > 0.001:
+                    scored.append((gap * (1.0 + 60.0 / max(40.0, float(w * h + g))) * float(self.rng.uniform(0.75, 1.25)), w, h, g, old_f))
+            if not scored:
+                return None
+            scored.sort(reverse=True)
+            _, w, h, g, old_f = scored[0]
+            tgt_f = max(0.45, min(old_f - 0.003, f_n - 0.004))
+
+            sliced = generate_2d_slice_and_lpeel_seeds(brick_cat, w, h, g, tgt_f, max_seeds=10)
+            donors = []
+            if (w, h, g) in brick_cat.by_shape:
+                donors.extend(brick_cat.by_shape[(w, h, g)][:2])
+            for _, arr_s, tg_s in sliced[:6]:
+                bs_m = make_brick(w, h, g, arr_s, tag=tg_s, check_ov=False)
+                if bs_m is not None:
+                    donors.append(bs_m)
+            return (w, h, g, tgt_f, old_f, donors)
+        except Exception:
+            return None
+
+    def _run_brick_factory_op(self, n, p0, L_n, params, gs, Ls, elites, pre_brick, brick_cat, brick_by_g, bricks_dirty, stop_path, t0):
+        """v13 (R&D #32) Lean Kink-Free GPU Brick Factory + Exact-Hessian IPM Polish + Immediate Fault-DP Melt:
+        1. Synthesizes/compresses a feasible Pareto brick (w, h, g) on Kink-Free 4-Corner CUDA.
+        2. Polishes ONLY the best promising GPU output with 1 fast 0.25s `ipm_exact_hessian_polish` (zero 5s SLP stall!).
+        3. Registers genuine breakthroughs LIVE into `brick_cat` & `FaultDPEngine`, queueing downstream routing ONLY
+           when `best_f < f_n + 0.002` (an actual unlocking brick!).
+        """
+        if pre_brick is None or brick_cat is None:
+            return self._run_bhpt_op(n, p0, L_n, params, elites, stop_path, t0, gs=gs, Ls=Ls)
+        try:
+            from family_gpu import FamilyGPUEngine
+            from family_bricks import make_brick
+            from sqp_ipm_polish import ipm_exact_hessian_polish
+            if self._fam_eng is None:
+                self._fam_eng = FamilyGPUEngine()
+                self._fam_eng.thermal = self.guard
+            feng = self._fam_eng
+            m = int(math.isqrt(n))
+            f_n = float(L_n - m)
+            w, h, g, tgt_f, old_f, donors = pre_brick
+            g_res = feng.synthesize_brick_gpu(w, h, g, target_f=tgt_f, seed_bricks=donors, B=128, sa_sweeps=2200)
+            best_f, best_q, best_tg = old_f, None, ''
+            if g_res and not stop_path.exists():
+                f_g, q_g, tg_g = g_res[0]
+                if f_g < min(old_f, f_n + 0.008):
+                    fp, qp = ipm_exact_hessian_polish(q_g, w_base=float(w), h_base=float(h), max_outer=18, time_limit=1.2)
+                    if qp is not None and fp < best_f - 1e-6:
+                        best_f, best_q, best_tg = fp, qp, tg_g
+            if best_q is not None and best_f < old_f - 1e-5:
+                nb = make_brick(w, h, g, best_q, tag=f'v13bf_{best_tg[:10]}', check_ov=True)
+                if nb is not None and brick_cat.add(nb, check_ov=False):
+                    if brick_by_g is not None:
+                        brick_by_g.clear()
+                        brick_by_g.update(brick_cat.oriented_pareto_by_g(include_secondary=True))
+                    if self._fault_dp is not None and self._fault_dp.cat is brick_cat:
+                        with self._dp_lock:
+                            self._fault_dp.refresh_catalog()
+                            self._fault_dp_ver = sum(len(v) for v in list(brick_cat.by_shape.values()))
+                    if bricks_dirty is not None:
+                        bricks_dirty[0] = True
+                        if len(bricks_dirty) >= 2 and best_f < f_n + 0.002:
+                            bricks_dirty[1].append((w, h, g, float(best_f)))
+                    print(f'  >>> LIVE BRICK FACTORY WIN ({w}x{h} g={g} N={w*h+g}) {old_f:.5f} -> {best_f:.5f} (df={old_f-best_f:+.5f}, for n={n}) [{best_tg}]', flush=True)
+
+            # Immediately assemble & kiss-melt n using the freshly enriched Fault-DP + Pareto catalog!
+            if brick_by_g or brick_cat is not None:
+                pre_fam = self.prepare_family_candidates(n, L_n, brick_by_g, brick_cat=brick_cat)
+                if pre_fam:
+                    return self._run_family_brick_melt_op(n, p0, L_n, params, gs, Ls, elites, pre_fam, stop_path, t0)
+            return self._run_bhpt_op(n, p0, L_n, params, elites, stop_path, t0, gs=gs, Ls=Ls)
+        except Exception:
+            return self._run_bhpt_op(n, p0, L_n, params, elites, stop_path, t0, gs=gs, Ls=Ls)
 
     def _run_sa_epitaxial_op(self, n, p0, L_n, params, gs, elites, stop_path, t0):
         """R&D #15 (`v9`) Single-Wave B=256 Compact Prefix-3x3 Warp-SA + Dinic SA-König + B=64 FP32 Aniso-Shear Crush:
@@ -881,7 +1266,12 @@ class GPUEngine:
             return q_in[np.argsort(-sc_q, kind='stable')].copy(), max(16, int(np.sum(in_s)))
 
         p0_ord, n_seam0 = _reorder_seam_first(p0)
-        valid_el = [_reorder_seam_first(normalize_pose(e[1]))[0] for e in (elites or []) if len(e[1]) == n]
+        inc_sig0 = topo_sig(p0)
+        raw_el = [normalize_pose(e[1]) for e in (elites or []) if len(e[1]) == n]
+        # Prioritize distinct-topology stepping stones first in reg=2 so delicate dual-band elites get gentle refinement!
+        diff_el = [q for q in raw_el if _is_diff_topo(topo_sig(q), inc_sig0)]
+        same_el = [q for q in raw_el if not _is_diff_topo(topo_sig(q), inc_sig0)]
+        valid_el = [_reorder_seam_first(q)[0] for q in (diff_el + same_el)]
         n_seam = max(24, min(n, n_seam0))
         seam_arr = np.arange(n_seam, dtype=np.int32)
 
@@ -910,8 +1300,13 @@ class GPUEngine:
                 t_start[bi] = 10.0 ** self.rng.uniform(-3.1, -1.9)
             elif reg == 2:
                 pos[bi, :, :3] = valid_el[bi % len(valid_el)] if valid_el else p0_ord
-                l_start[bi] = L_n + self.rng.uniform(0.008, 0.065) * open_mult
-                t_start[bi] = 10.0 ** self.rng.uniform(-3.6, -2.1)
+                # Split reg=2: 50% gentle crystal refinement (preserves dual-band elites!) + 50% medium remodel
+                if (bi % reg_sz) < (reg_sz // 2):
+                    l_start[bi] = L_n + self.rng.uniform(0.001, 0.022) * open_mult
+                    t_start[bi] = 10.0 ** self.rng.uniform(-4.4, -3.0)
+                else:
+                    l_start[bi] = L_n + self.rng.uniform(0.015, 0.065) * open_mult
+                    t_start[bi] = 10.0 ** self.rng.uniform(-3.5, -2.1)
             else:
                 pos[bi, :, :3] = valid_el[bi % len(valid_el)] if (valid_el and (bi % 3 == 0)) else p0_ord
                 l_start[bi] = L_n + self.rng.uniform(0.065, 0.155) * open_mult
@@ -939,12 +1334,13 @@ class GPUEngine:
             for buf in (d_pos, d_ls, d_le, d_t0, d_t1, d_da, d_sb, d_seam, d_sd, d_ab, d_oe):
                 check(drv.cuMemFree_v2(buf))
 
-        # Balanced selection: top 12 lowest-energy chains from each of the 4 regimes (48 SA children)
-        picked_sa = []
+        # Balanced interleaved selection: top 12 lowest-energy chains from each of the 4 regimes (48 SA children)
+        # Interleaved by rank so Phase 1.5 König crossover & raw screening cover ALL 4 regimes (incl. reg=2 MAP-Elites!)
+        reg_ranked = []
         for reg in range(4):
             sub_idx = np.arange(reg * reg_sz, (reg + 1) * reg_sz)
-            for bi in sub_idx[np.argsort(out_e[sub_idx])[:12]]:
-                picked_sa.append(normalize_pose(pos[bi, :, :3].astype(np.float64)))
+            reg_ranked.append([normalize_pose(pos[bi, :, :3].astype(np.float64)) for bi in sub_idx[np.argsort(out_e[sub_idx])[:12]]])
+        picked_sa = [reg_ranked[reg][k] for k in range(12) for reg in range(4)]
 
         # Phase 1.5: Dinic Internal Memetic Phase-Locked SCC-König Crossover (up to 16 super-hybrids in ~30ms!)
         sa_hybrids = []
@@ -1036,12 +1432,27 @@ class GPUEngine:
             for buf in (d_pts, d_lx, d_ly, d_le32, d_err):
                 check(drv.cuMemFree_v2(buf))
 
-        # Screen top raw SA states (6) + SA-König super-hybrids (6) + crushed champions (20) via Mixed Two-Stage Deep varL!
-        screen_pool = list(picked_sa[:6]) + list(sa_hybrids[:6])
+        # Screen top raw SA states (8 across all 4 regimes) + SA-König super-hybrids (6) + crushed champions (20) + up to 4 distinct-topo crushed champions!
+        inc_sig = topo_sig(p0)
+        screen_pool = list(picked_sa[:8]) + list(sa_hybrids[:6])
+        picked_ids = set()
         for ti in range(4):
             sub = best[ti * tier_c:(ti + 1) * tier_c]
             for idx in np.argsort(sub)[:5]:
-                screen_pool.append(champ[ti * tier_c + int(idx)].astype(np.float64))
+                g_idx = ti * tier_c + int(idx)
+                picked_ids.add(g_idx)
+                screen_pool.append(champ[g_idx].astype(np.float64))
+        n_diff_added = 0
+        for g_idx in np.argsort(best):
+            gi = int(g_idx)
+            if gi in picked_ids:
+                continue
+            q_c = champ[gi, :, :3].astype(np.float64)
+            if _is_diff_topo(topo_sig(q_c), inc_sig):
+                screen_pool.append(champ[gi].astype(np.float64))
+                n_diff_added += 1
+                if n_diff_added >= 4:
+                    break
 
         best_dL, inc_inf, best_inf, best_dist, top_cands, new_elites = self._varL_screen(p0, L_n, screen_pool, steps=3500)
         return best_dL, inc_inf, best_inf, best_dist, top_cands, new_elites, time.monotonic() - t0
@@ -1150,92 +1561,145 @@ class GPUEngine:
         best_dL, inc_inf, best_inf, best_dist, top_cands, new_elites = self._varL_screen(p0, L_n, picked, steps=3200)
         return best_dL, inc_inf, best_inf, best_dist, top_cands, new_elites, time.monotonic() - t0
 
-    def _run_bhpt_op(self, n, p0, L_n, params, elites, stop_path, t0):
-        """16 x 4-replica GPU Basin-Hopping Parallel Tempering FP64 Crush (mixed isotropic + anisotropic shear)."""
-        B = 64
-        n_ladders = 16
+    def _run_bhpt_op(self, n, p0, L_n, params, elites, stop_path, t0, gs=None, Ls=None):
+        """R&D #29/#31 (`v12`) Ultra-Fast `elite_bhpt_crush`: 32 x 4-replica (`B=128`) Verlet-FP32 Force-Guided +
+        Distinct-Topology-Elite + LP-Dual Keystone-DEL1(n+1 -> n) Basin-Hopping Parallel Tempering (~2.1s/ep).
+        - 50% of ladders (75% on pure-orth cliffs) directly crush distinct-topology MAP-Elites stepping stones!
+        - When n+1 is close (L(n+1)-L(n) < 0.032), 25% of ladders inject LP-Dual Force-Chain Keystone DEL1(gs[n+1])!
+        - Remaining ladders run LP-dual load-guided + rotational-vortex + anisotropic-shear BH-PT from p0.
+        """
+        B = 128
+        n_ladders = 32
         n_rep = 4
+        tier = B // 4
         threads = ((n + 31) // 32) * 32
         d_mult = params.get('delta', 1.0)
         sc_mult = params.get('scale', 1.0)
         rad_mult = params.get('rad', 1.0)
         crush_amp = params.get('breathe', 0.036)
+        n_scale_vec = np.array([0.4, 0.4, 1.0], np.float32)
 
-        deltas = np.repeat(np.array([0.0020, 0.0038, 0.0055, 0.0085], np.float64) * d_mult, B // 4)
-        l_end = (L_n - deltas).astype(np.float64)
+        deltas = np.repeat(np.array([0.0012, 0.0030, 0.0052, 0.0085], np.float32) * d_mult, tier)
+        l_end = (L_n - deltas).astype(np.float32)
         t_factors = np.tile(np.array([0.04, 0.10, 0.22, 0.45], np.float64), n_ladders)
-        sc_factors = np.tile(np.array([0.85, 1.10, 1.35, 1.65], np.float64), n_ladders)[:, None] * sc_mult
+        sc_factors = (np.tile(np.array([0.85, 1.10, 1.35, 1.65], np.float32), n_ladders)[:, None] * sc_mult).astype(np.float32)
         is_cold = (np.arange(B) % n_rep) == 0
 
-        cur = np.zeros((B, n, 4), np.float64)
-        cur[:, :, :3] = p0
+        cur = np.zeros((B, n, 4), np.float32)
+        cur[:, :, :3] = p0.astype(np.float32)
+        is_p0_ladder = np.ones(n_ladders, dtype=bool)
+        inc_sig = topo_sig(p0)
         if elites:
-            valid_el = [normalize_pose(e[1]) for e in elites if len(e[1]) == n]
+            raw_el = [normalize_pose(e[1]) for e in elites if len(e[1]) == n]
+            diff_el = [q for q in raw_el if _is_diff_topo(topo_sig(q), inc_sig)]
+            same_el = [q for q in raw_el if not _is_diff_topo(topo_sig(q), inc_sig)]
+            # Prioritize distinct-topology stepping stones (3:1 over same-topo elites)!
+            valid_el = diff_el + diff_el + same_el if diff_el else same_el
             if valid_el:
                 p0_tilts = int(np.sum(np.abs(((p0[:, 2] + np.pi / 4.0) % (np.pi / 2.0)) - np.pi / 4.0) > 0.01))
                 for li in range(n_ladders):
-                    if p0_tilts < 5 or (li % 2 == 1):
-                        sq = valid_el[li % len(valid_el)]
+                    if (p0_tilts < 5 and (li % 4 != 3)) or (p0_tilts >= 5 and (li % 2 == 1)):
+                        sq = valid_el[li % len(valid_el)].astype(np.float32)
+                        is_p0_ladder[li] = False
                         for ri in range(n_rep):
                             cur[li * n_rep + ri, :, :3] = sq
 
+        # v12/v13.2 LP-Dual Force-Chain Keystone DEL1(n+1 -> n) + L-Shell Lift diversification
+        if gs is not None and (n + 1) in gs:
+            L_up = float(Ls[n + 1]) if (Ls is not None and (n + 1) in Ls) else float(extent(gs[n + 1]))
+            if L_up - L_n < 0.032:
+                try:
+                    p_up = normalize_pose(gs[n + 1])
+                    wt_up = self._get_dual_weights(n + 1, p_up, L_up)
+                    top_k_del = np.argsort(wt_up)[::-1][:min(16, len(wt_up))]
+                    del_pool = self.rng.permutation(top_k_del)
+                    for idx_d, li in enumerate(range(2, n_ladders, 4)):
+                        del_i = int(del_pool[idx_d % len(del_pool)])
+                        sub_q = normalize_pose(np.delete(p_up, del_i, axis=0)).astype(np.float32)
+                        is_p0_ladder[li] = False
+                        for ri in range(n_rep):
+                            cur[li * n_rep + ri, :, :3] = sub_q
+                except Exception:
+                    pass
+        if gs is not None and Ls is not None:
+            k_sh = int(math.floor(L_n))
+            n_down = n - (2 * (k_sh - 1) + 1) if k_sh >= 10 else -1
+            if n_down in gs and n_down in Ls and (float(Ls[n_down]) + 1.0) < L_n + 0.030:
+                try:
+                    from self_learner import build_l_shell_lift
+                    lifted = normalize_pose(build_l_shell_lift(gs[n_down], float(Ls[n_down]))).astype(np.float32)
+                    if len(lifted) == n:
+                        for li in (3, 11, 19, 27):
+                            is_p0_ladder[li] = False
+                            for ri in range(n_rep):
+                                cur[li * n_rep + ri, :, :3] = lifted
+                except Exception:
+                    pass
+
+        is_p0_chain = np.repeat(is_p0_ladder, n_rep)
         wt = self._get_dual_weights(n, p0, L_n)
         rounds = 44
-        err = np.zeros((B, n), np.float64)
+        err = np.zeros((B, n), np.float32)
         d_pts = upload(cur); d_lx = upload(l_end); d_ly = upload(l_end); d_le = upload(l_end); d_err = upload(err)
+        p0_ang32 = p0[:, 2].astype(np.float32)
         try:
-            launch(self.k_f64_crush, B, threads, d_pts, d_le, d_le, d_le, d_err,
-                   c.c_int(n), c.c_int(0), c.c_int(0), c.c_int(2300), c.c_double(0.00015), c.c_double(1.5e-7))
+            launch(self.k_f32_crush, B, threads, d_pts, d_le, d_le, d_le, d_err,
+                   c.c_int(n), c.c_int(0), c.c_int(0), c.c_int(2100), c.c_float(0.00015), c.c_float(1.5e-7))
             download(d_pts, cur); download(d_err, err)
             en = err.sum(1)
-            e0_tier = np.repeat(np.maximum(en[0::16], 1e-18), 16)
-            temps = t_factors * e0_tier
+            # v13 Per-Ladder PT Temperature Scaling (fixes 1000x temp freeze on DEL1 & elite ladders!)
+            e0_ladder = np.maximum(np.median(en.reshape(n_ladders, n_rep), axis=1), 1e-18)
+            e0_chain = np.repeat(e0_ladder, n_rep)
+            temps = t_factors * e0_chain
             champ = cur.copy(); best = en.copy(); prev = en.copy()
 
             for r in range(1, rounds + 1):
-                if r % 6 == 0:
+                if r % 11 == 0:
                     self.guard.check()
                     if stop_path.exists():
                         break
                 pts = cur.copy()
-                if r % 12 == 0:
+                if r % 11 == 0:
                     pts[is_cold] = champ[is_cold]
 
                 rm = r % 4
+                err_focus = np.argmax((err + 1e-10) * self.rng.random((B, n)), axis=1)
                 if rm == 0:
-                    focus = self.rng.choice(n, B, p=wt)
+                    # Apply p0-indexed LP-dual weights ONLY on p0 ladders; live err-weighted focus on elite/DEL1 ladders!
+                    focus = np.where(is_p0_chain, self.rng.choice(n, B, p=wt), err_focus)
                 elif rm == 1:
-                    focus = np.argmax((np.abs(pts[:, :, 2] - p0[:, 2]) + 0.001) * self.rng.random((B, n)), axis=1)
+                    ang_focus = np.argmax((np.abs(pts[:, :, 2] - p0_ang32) + 0.001) * self.rng.random((B, n)), axis=1)
+                    focus = np.where(is_p0_chain, ang_focus, err_focus)
                 elif rm == 2:
-                    focus = np.argmax((err + 1e-14) * self.rng.random((B, n)), axis=1)
+                    focus = err_focus
                 else:
                     focus = self.rng.integers(0, n, B)
 
                 dr = pts[:, :, :2] - pts[np.arange(B), focus, None, :2]
                 r2 = np.sum(dr ** 2, axis=2)
-                rad = (3.0 if (r % 3 == 0) else (14.0 if (r % 3 == 1) else 28.0)) * rad_mult
+                rad = np.float32((3.0 if (r % 3 == 0) else (14.0 if (r % 3 == 1) else 28.0)) * rad_mult)
                 if r % 5 == 0:
-                    w = np.exp(-r2 / max(3.0, rad))
-                    spin = self.rng.uniform(-0.26, 0.26, (B, 1)) * sc_factors
-                    shift = self.rng.uniform(-0.22, 0.22, (B, 1, 2)) * sc_factors[:, :, None]
-                    pts[:, :, :2] += (shift + spin[:, :, None] * dr[:, :, ::-1] * [-1.0, 1.0]) * w[:, :, None]
+                    w = np.exp(-r2 / max(np.float32(3.0), rad))
+                    spin = (self.rng.uniform(-0.26, 0.26, (B, 1)).astype(np.float32)) * sc_factors
+                    shift = (self.rng.uniform(-0.22, 0.22, (B, 1, 2)).astype(np.float32)) * sc_factors[:, :, None]
+                    pts[:, :, :2] += (shift + spin[:, :, None] * dr[:, :, ::-1] * np.array([-1.0, 1.0], np.float32)) * w[:, :, None]
                     pts[:, :, 2] += w * spin
                 else:
-                    scale = (0.016 + 0.36 * (self.rng.random((B, 1)) ** 2)) * sc_factors
-                    w = scale * np.exp(-r2 / max(1.0, rad))
-                    noise = (self.rng.random((B, 1, 3)) - 0.5) + (self.rng.random((B, n, 3)) - 0.5) * [0.4, 0.4, 1.0]
+                    scale = ((0.014 + 0.34 * (self.rng.random((B, 1)) ** 2)).astype(np.float32)) * sc_factors
+                    w = scale * np.exp(-r2 / max(np.float32(1.0), rad))
+                    noise = (self.rng.random((B, 1, 3)) - 0.5).astype(np.float32) + (self.rng.random((B, n, 3)) - 0.5).astype(np.float32) * n_scale_vec
                     pts[:, :, :3] += noise * w[:, :, None]
 
-                aniso = self.rng.random(B) < 0.25
+                aniso = self.rng.random(B) < 0.28
                 l_cr = L_n - 0.010 - crush_amp * self.rng.random(B)
                 shear = self.rng.uniform(0.015, max(0.025, crush_amp * 1.4), B) * np.where(self.rng.random(B) < 0.5, 1.0, -1.0)
-                lx_cr = np.where(aniso, L_n - 0.008 - shear, l_cr).astype(np.float64)
-                ly_cr = np.where(aniso, L_n - 0.008 + 0.85 * shear, l_cr).astype(np.float64)
+                lx_cr = np.where(aniso, L_n - 0.008 - shear, l_cr).astype(np.float32)
+                ly_cr = np.where(aniso, L_n - 0.008 + 0.85 * shear, l_cr).astype(np.float32)
                 check(drv.cuMemcpyHtoD_v2(d_pts, c.c_void_p(pts.ctypes.data), c.c_size_t(pts.nbytes)))
                 check(drv.cuMemcpyHtoD_v2(d_lx, c.c_void_p(lx_cr.ctypes.data), c.c_size_t(lx_cr.nbytes)))
                 check(drv.cuMemcpyHtoD_v2(d_ly, c.c_void_p(ly_cr.ctypes.data), c.c_size_t(ly_cr.nbytes)))
-                launch(self.k_f64_crush, B, threads, d_pts, d_lx, d_ly, d_le, d_err,
-                       c.c_int(n), c.c_int(400), c.c_int(0), c.c_int(1850), c.c_double(0.00015), c.c_double(1.5e-7))
+                launch(self.k_f32_crush, B, threads, d_pts, d_lx, d_ly, d_le, d_err,
+                       c.c_int(n), c.c_int(400), c.c_int(0), c.c_int(1800), c.c_float(0.00015), c.c_float(1.5e-7))
                 download(d_pts, pts); download(d_err, err)
                 en = err.sum(1)
                 win = en < best
@@ -1258,12 +1722,63 @@ class GPUEngine:
             for buf in (d_pts, d_lx, d_ly, d_le, d_err):
                 check(drv.cuMemFree_v2(buf))
 
-        ratios = best / e0_tier
+        ratios = best / e0_chain
+        p0_guard = D4BasinSet(thresh=0.020)
+        p0_guard.add(p0)
+        bhpt_seen = D4BasinSet(thresh=0.022)
         picked = []
+        picked_ids = set()
+
+        def _try_pick(gi: int, require_diff: bool = False) -> bool:
+            if gi in picked_ids:
+                return False
+            q_raw = champ[gi, :, :3].astype(np.float64)
+            if not np.isfinite(q_raw).all():
+                return False
+            q_n = normalize_pose(q_raw)
+            if require_diff and not _is_diff_topo(topo_sig(q_n), inc_sig):
+                return False
+            if not (p0_guard.is_novel(q_n) and bhpt_seen.is_novel(q_n)):
+                return False
+            picked_ids.add(gi)
+            bhpt_seen.add(q_n)
+            picked.append(q_n)
+            return True
+
+        # 1. Prioritize up to 6 distinct-topology champions so stepping stones are never crowded out
+        n_diff_added = 0
+        for gi in np.argsort(ratios):
+            if _try_pick(int(gi), require_diff=True):
+                n_diff_added += 1
+                if n_diff_added >= 6:
+                    break
+
+        # 2. Stratified novel picks across all 4 PT tiers (eliminates p0-clone flooding!)
         for ti in range(4):
-            a = ti * 16; b_end = a + 16
-            for idx in np.argsort(ratios[a:b_end])[:7]:
-                picked.append(champ[a + int(idx)])
+            a = ti * tier; b_end = a + tier
+            got_b = 0
+            for idx in np.argsort(best[a:b_end]):
+                if _try_pick(a + int(idx)):
+                    got_b += 1
+                    if got_b >= 4:
+                        break
+            got_r = 0
+            for idx in np.argsort(ratios[a:b_end]):
+                if _try_pick(a + int(idx)):
+                    got_r += 1
+                    if got_r >= 2:
+                        break
+
+        # 3. Backfill up to 28 genuinely distinct basins across all ladders
+        if len(picked) < 28:
+            for gi in np.argsort(ratios):
+                _try_pick(int(gi))
+                if len(picked) >= 28:
+                    break
+
+        # 4. Safety fallback if all 128 chains collapsed within d4 < 0.020 of p0
+        if not picked:
+            picked.append(champ[int(np.argmin(best))].astype(np.float64))
 
         best_dL, inc_inf, best_inf, best_dist, top_cands, new_elites = self._varL_screen(p0, L_n, picked, steps=3400)
         return best_dL, inc_inf, best_inf, best_dist, top_cands, new_elites, time.monotonic() - t0
@@ -1291,10 +1806,10 @@ class GPUEngine:
                     break
                 aid = id(qa)
                 cached = tcache.get(aid)
-                if cached is None:
-                    cached = (cKDTree(qa[:, :2]), np.cos(qa[:, 2]), np.sin(qa[:, 2]))
+                if cached is None or cached[0] is not qa:
+                    cached = (qa, cKDTree(qa[:, :2]), np.cos(qa[:, 2]), np.sin(qa[:, 2]))
                     tcache[aid] = cached
-                ta, ca, sa = cached
+                _, ta, ca, sa = cached
                 for comb, sov, _ in konig_scc_sample(qa, qb, n, tol=tol, n_samples=5, rng=r_loc, tree_a=ta, ca=ca, sa=sa):
                     q_hyb = normalize_pose(comb)
                     if seen_set.is_novel(q_hyb):
@@ -1307,14 +1822,56 @@ class GPUEngine:
         hyb_scored = []  # list of (seam_ov, q_hyb)
         seen_set = D4BasinSet(thresh=0.035)
         seen_set.add(p0)
-        q_cnt = {'self': 0, 'nbr': 0, 'brk': 0, 'xsh': 0}
-        quotas = {'self': 6, 'nbr': 10, 'brk': 10, 'xsh': 6}
+        inc_sig0 = topo_sig(p0)
+        diff_own_el = [q for q in own_el if _is_diff_topo(topo_sig(q), inc_sig0)]
+        ebyp_src = diff_own_el[:4] if diff_own_el else own_el[:3]
+        q_cnt = {'self': 0, 'nbr': 0, 'brk': 0, 'xsh': 0, 'ebyp': 0}
+        quotas = {'self': 5, 'nbr': 9, 'brk': 9, 'xsh': 5, 'ebyp': 8 if ebyp_src else 0}
 
         for tol, L_try, wt in ((0.0, L_n + 2e-6, 0.024), (0.014, L_n + 0.0010, 0.032), (0.040, L_n + 0.0030, 0.044)):
             a_id = _pose_in_box(p0, L_try, 0, 1, 1, 0.0, 0.0, wall_tol=wt)
             pax, pay = _orth_phase(a_id)
             fa0 = _dominant_tilt_frame(a_id)
-            tcache = {id(a_id): (cKDTree(a_id[:, :2]), np.cos(a_id[:, 2]), np.sin(a_id[:, 2]))}
+            tcache = {id(a_id): (a_id, cKDTree(a_id[:, :2]), np.cos(a_id[:, 2]), np.sin(a_id[:, 2]))}
+
+            # Bucket 5 (quota 8, v10 Elite-Bypass!): Cross distinct-topology own_el x D4(own_el), own_el x own_el,
+            # and own_el x gs[n+-1..2] — 100% bypassing wrong-basin incumbent p0!
+            if q_cnt['ebyp'] < quotas['ebyp']:
+                pairs = []
+                for ei, el_a in enumerate(ebyp_src[:3]):
+                    qa_e = _pose_in_box(el_a, L_try, 0, 1, 1, 0.0, 0.0, wall_tol=wt)
+                    px_e, py_e = _orth_phase(qa_e)
+                    fa_e = _dominant_tilt_frame(qa_e)
+                    # Self-D4 symmetrization of asymmetric dual-band elite
+                    for sp in POSE_SPECS[1:5]:
+                        b_o = _phase_lock_pose(el_a, L_try, px_e, py_e, *sp, wall_tol=wt)
+                        if len(qa_e) + len(b_o) >= n:
+                            pairs.append((qa_e, b_o))
+                    # Elite x Elite cross-breeding
+                    for ej in range(ei + 1, len(ebyp_src)):
+                        el_b = ebyp_src[ej]
+                        for sp in _cm_matching_specs(el_a, el_b)[:2]:
+                            b_o = _phase_lock_pose(el_b, L_try, px_e, py_e, *sp, wall_tol=wt)
+                            if len(qa_e) + len(b_o) >= n:
+                                pairs.append((qa_e, b_o))
+                            if fa_e is not None:
+                                b_t = _tilt_phase_lock_pose(el_b, L_try, fa_e, *sp, wall_tol=wt)
+                                if len(qa_e) + len(b_t) >= n:
+                                    pairs.append((qa_e, b_t))
+                    # Elite x dual-band neighbors (n+-1, n+-2) bypassing bad p0!
+                    for m in (n + 1, n - 1, n + 2, n - 2):
+                        if m not in gs_norm:
+                            continue
+                        for sp in _cm_matching_specs(el_a, gs_norm[m])[:2]:
+                            b_o = _phase_lock_pose(gs_norm[m], L_try, px_e, py_e, *sp, wall_tol=wt)
+                            if len(qa_e) + len(b_o) >= n:
+                                pairs.append((qa_e, b_o))
+                            if fa_e is not None:
+                                b_t = _tilt_phase_lock_pose(gs_norm[m], L_try, fa_e, *sp, wall_tol=wt)
+                                if len(qa_e) + len(b_t) >= n:
+                                    pairs.append((qa_e, b_t))
+                got = collect_bucket(pairs, tol, quotas['ebyp'] - q_cnt['ebyp'], seen_set, tcache)
+                hyb_scored.extend(got); q_cnt['ebyp'] += len(got)
 
             # Bucket 1 (quota 6): Dual-Mode Phase-Locked Self-D4 + CM-Aligned Own Elites
             if q_cnt['self'] < quotas['self']:
@@ -1401,13 +1958,13 @@ class GPUEngine:
                 got = collect_bucket(pairs, tol, quotas['xsh'] - q_cnt['xsh'], seen_set, tcache)
                 hyb_scored.extend(got); q_cnt['xsh'] += len(got)
 
-            if len(hyb_scored) >= 26:
+            if len(hyb_scored) >= 30:
                 break
 
         if not hyb_scored:
             return []
         hyb_scored.sort(key=lambda x: x[0])
-        return [x[1] for x in hyb_scored[:32]]
+        return [x[1] for x in hyb_scored[:36]]
 
     def _run_konig_crush_op(self, n, p0, L_n, params, gs, elites, nbr_elites, cross_donors, memetic_bhpt, stop_path, t0, pre_hybrids=None):
         """R&D #22 (`v9.2`) Dinic-31x + Radial-D4 Async-Prefetched CM-König + B=128 Verlet-FP32 Aniso-Shear Crush."""
@@ -1467,7 +2024,7 @@ class GPUEngine:
             en = err.sum(1)
             champ = cur.copy(); best = en.copy(); prev = en.copy()
             if memetic_bhpt:
-                e0_tier = np.repeat(np.maximum(np.median(en.reshape(4, tier), axis=1), 1e-18), tier)
+                e0_tier = np.repeat(np.maximum(np.median(en.reshape(n_ladders, n_rep), axis=1), 1e-18), n_rep)
                 temps = t_factors * e0_tier
 
             def run_rounds(n_rnds):
@@ -1573,12 +2130,27 @@ class GPUEngine:
             for buf in (d_pts, d_lx, d_ly, d_le, d_err):
                 check(drv.cuMemFree_v2(buf))
 
-        # Screen BOTH top lowest-overlap raw SCC hybrids, Gen-2 hybrids, AND crushed champions via Mixed Two-Stage Var-L!
+        # Screen top raw SCC hybrids, Gen-2 hybrids, crushed champions, PLUS up to 4 topologically distinct crushed stepping stones!
+        inc_sig = topo_sig(p0)
         picked = list(hybrids[:12]) + list(gen2[:4])
+        picked_ids = set()
         for ti in range(4):
             sub = best[ti * tier:(ti + 1) * tier]
             for idx in np.argsort(sub)[:4]:
-                picked.append(champ[ti * tier + int(idx)].astype(np.float64))
+                g_idx = ti * tier + int(idx)
+                picked_ids.add(g_idx)
+                picked.append(champ[g_idx].astype(np.float64))
+        n_diff_added = 0
+        for g_idx in np.argsort(best):
+            gi = int(g_idx)
+            if gi in picked_ids:
+                continue
+            q_c = champ[gi, :, :3].astype(np.float64)
+            if _is_diff_topo(topo_sig(q_c), inc_sig):
+                picked.append(q_c)
+                n_diff_added += 1
+                if n_diff_added >= 4:
+                    break
 
         best_dL, inc_inf, best_inf, best_dist, top_cands, new_elites = self._varL_screen(p0, L_n, picked, steps=3500)
         return best_dL, inc_inf, best_inf, best_dist, top_cands, new_elites, time.monotonic() - t0

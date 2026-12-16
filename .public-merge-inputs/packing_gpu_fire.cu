@@ -1257,22 +1257,21 @@ extern "C" __global__ void __launch_bounds__(1024) relax_fire_f64_varL(
         double fx = 0.0, fy = 0.0, fa = 0.0;
         double err = 0.0, wloc = 0.0;
         if (i < n) {
-            double tr = 1.0 - (double)it * inv_steps;
-            double eps = 0.00004 * tr * tr + 1e-9;
-            double inv_eps = 1.0 / eps;
-
-            double ac0 = fabs(co), as0 = fabs(si);
-            double h = 0.5 * (ac0 + as0) - halfL;
-            double wx = fmax(0.0, fabs(px) + h);
-            double wy = fmax(0.0, fabs(py) + h);
-            wloc = wx + wy;
-            if (wloc > 0.0) {
-                fx = -copysign(wx, px);
-                fy = -copysign(wy, py);
-                double gc0 = (ac0 >= eps) ? copysign(1.0, co) : (co * inv_eps);
-                double gs0 = (as0 >= eps) ? copysign(1.0, si) : (si * inv_eps);
-                fa = 0.5 * wloc * (gc0 * si - gs0 * co);
-                err = wx * wx + wy * wy;
+            // v13 Kink-Free 4-Corner Rigid-Body Wall Forces (ZERO eps cusp!)
+            double r0x = 0.5 * (co - si), r0y = 0.5 * (si + co);
+            double r1x = 0.5 * (-co - si), r1y = 0.5 * (-si + co);
+            double rx4[4] = {r0x, r1x, -r0x, -r1x};
+            double ry4[4] = {r0y, r1y, -r0y, -r1y};
+            #pragma unroll
+            for (int c_i = 0; c_i < 4; ++c_i) {
+                double cx = px + rx4[c_i], cy = py + ry4[c_i];
+                double wxp = fmax(0.0, cx - halfL), wxm = fmax(0.0, -cx - halfL);
+                double wyp = fmax(0.0, cy - halfL), wym = fmax(0.0, -cy - halfL);
+                double fkx = wxm - wxp, fky = wym - wyp;
+                fx += fkx; fy += fky;
+                fa += rx4[c_i] * fky - ry4[c_i] * fkx;
+                err += wxp * wxp + wxm * wxm + wyp * wyp + wym * wym;
+                wloc += wxp + wxm + wyp + wym;
             }
 
             for (int k = 0; k < ncnt; ++k) {
@@ -1282,7 +1281,6 @@ extern "C" __global__ void __launch_bounds__(1024) relax_fire_f64_varL(
                 float dy3 = fy_i - (float)q.y;
                 if (dx3 * dx3 + dy3 * dy3 > 2.001f) continue;
 
-                // Bit-exact conservative FP32 SAT screen: if ov32 < -2e-4f, ov64 cannot be > 0
                 float qc = (float)q.z, qs = (float)q.w;
                 float u3 = dx3 * fc_i + dy3 * fs_i;
                 float v3 = dy3 * fc_i - dx3 * fs_i;
@@ -1303,10 +1301,9 @@ extern "C" __global__ void __launch_bounds__(1024) relax_fire_f64_varL(
                 double z = dy * q.z - dx * q.w;
                 double ac = co * q.z + si * q.w;
                 double as = si * q.z - co * q.w;
-                double aac = fabs(ac), aas = fabs(as);
                 double m_i = fmax(fabs(u), fabs(v));
                 double m_j = fmax(fabs(w), fabs(z));
-                double overlap = 0.5 * (1.0 + aac + aas) - fmax(m_i, m_j);
+                double overlap = 0.5 * (1.0 + fabs(ac) + fabs(as)) - fmax(m_i, m_j);
                 if (overlap <= 0.0) continue;
 
                 bool owner = (m_i > m_j) || (m_i == m_j && i < j);
@@ -1322,19 +1319,41 @@ extern "C" __global__ void __launch_bounds__(1024) relax_fire_f64_varL(
                     double sgn = copysign(1.0, yp);
                     nx = -sgn * s_o; ny = sgn * a_o;
                 }
-                fx += nx * overlap;
-                fy += ny * overlap;
-                double gs = (aas >= eps) ? copysign(1.0, as) : (as * inv_eps);
-                double gc = (aac >= eps) ? copysign(1.0, ac) : (ac * inv_eps);
-                double dr = 0.5 * (gs * ac - gc * as);
-                fa += overlap * ((owner ? (dy * nx - dx * ny) : 0.0) - dr);
-                err += 0.5 * overlap * overlap;
+                // v13 Kink-Free 4-Corner Pair Forces (exact Newton 3rd law, ZERO eps cusp!)
+                if (owner) {
+                    double q0x = 0.5 * (q.z - q.w), q0y = 0.5 * (q.w + q.z);
+                    double q1x = 0.5 * (-q.z - q.w), q1y = 0.5 * (-q.w + q.z);
+                    double qx4[4] = {q0x, q1x, -q0x, -q1x};
+                    double qy4[4] = {q0y, q1y, -q0y, -q1y};
+                    #pragma unroll
+                    for (int c_j = 0; c_j < 4; ++c_j) {
+                        double dkx = q.x + qx4[c_j] - px, dky = q.y + qy4[c_j] - py;
+                        double pk = 0.5 + nx * dkx + ny * dky;
+                        if (pk > 0.0) {
+                            fx += pk * nx; fy += pk * ny;
+                            fa += pk * (ny * dkx - nx * dky);
+                            err += 0.5 * pk * pk;
+                        }
+                    }
+                } else {
+                    #pragma unroll
+                    for (int c_i = 0; c_i < 4; ++c_i) {
+                        double dkx = px + rx4[c_i] - q.x, dky = py + ry4[c_i] - q.y;
+                        double pk = 0.5 - (nx * dkx + ny * dky);
+                        if (pk > 0.0) {
+                            fx += pk * nx; fy += pk * ny;
+                            fa += pk * (rx4[c_i] * ny - ry4[c_i] * nx);
+                            err += 0.5 * pk * pk;
+                        }
+                    }
+                }
             }
         }
 
+        // Physical rotational inertia I = 0.25 (inv_I = 4.0)
         double p_val = (i < n) ? (vx * fx + vy * fy + va * fa) : 0.0;
-        double v2_val = (i < n) ? (vx * vx + vy * vy + va * va) : 0.0;
-        double f2_val = (i < n) ? (fx * fx + fy * fy + fa * fa) : 0.0;
+        double v2_val = (i < n) ? (vx * vx + vy * vy + 0.25 * va * va) : 0.0;
+        double f2_val = (i < n) ? (fx * fx + fy * fy + 4.0 * fa * fa) : 0.0;
 
         #pragma unroll
         for (int off = 16; off > 0; off >>= 1) {
@@ -1377,16 +1396,16 @@ extern "C" __global__ void __launch_bounds__(1024) relax_fire_f64_varL(
         if (i < n) {
             double dt = s_dt, sc = s_scale;
             if (sc < 0.0) {
-                vx = dt * fx; vy = dt * fy; va = dt * fa;
+                vx = dt * fx; vy = dt * fy; va = dt * (4.0 * fa);
             } else {
                 double keep = 1.0 - s_alpha, gain = sc + dt;
                 vx = keep * vx + gain * fx;
                 vy = keep * vy + gain * fy;
-                va = keep * va + gain * fa;
+                va = keep * va + gain * (4.0 * fa);
             }
             double dx_s = fmin(0.003, fmax(-0.003, dt * vx));
             double dy_s = fmin(0.003, fmax(-0.003, dt * vy));
-            double da_s = fmin(0.003, fmax(-0.003, dt * va));
+            double da_s = fmin(0.006, fmax(-0.006, dt * va));
             px += dx_s; py += dy_s; pa += da_s;
             double d2 = da_s * da_s;
             double dc = 1.0 - d2 * (0.5 - d2 * (1.0 / 24.0));
@@ -2065,8 +2084,9 @@ extern "C" __global__ void __launch_bounds__(32) relax_sa_warp(
             float nx = 0.0f, ny = 0.0f, na = 0.0f, nc = 1.0f, ns = 0.0f;
             int c_old = 0, c_new = 0, ok_cap = 1;
             if (lane == 0) {
-                float s_xy = 0.0014f + 0.36f * t_scale;
-                float s_a  = 0.0025f + 0.48f * t_scale;
+                float t_sqrt = sqrtf(fmaxf(T, 1e-12f));
+                float s_xy = fminf(0.42f, fmaxf(2.0e-5f, 3.2f * t_sqrt));
+                float s_a  = fminf(0.55f, fmaxf(4.0e-5f, 4.8f * t_sqrt));
                 if (move_kind == 0 || move_kind == 4) {
                     nx = ox + r1 * s_xy; ny = oy + r2 * s_xy; na = oa + r3 * s_a;
                 } else if (move_kind == 1 && nbr_j >= 0) {

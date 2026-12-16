@@ -158,9 +158,11 @@ def run_cpu_only(p):
 
 def run_async_self_learning(p,use_cpu_search=True):
     """Full asynchronous self-learning GPU-FIRE + CPU-FIRE + Priority LP + L-Shell Cascade + Async Merge."""
-    from self_learner import SelfLearner,build_l_shell_lift
+    from self_learner import SelfLearner,build_l_shell_lift,_topo_sig,_is_diff_topo
     from gpu_engine import GPUEngine
     from periodic_grow import build_periodic_donor_bank
+    from family_bricks import BrickCatalog,extract_subbricks_from_packing
+    from brick_sniper import extract_extended_bricks
 
     learner=SelfLearner(ROOT,DATA)
     gpu=GPUEngine(DATA/'packing_gpu_fire.cu')
@@ -174,6 +176,19 @@ def run_async_self_learning(p,use_cpu_search=True):
         print('Periodic bank init warning:',exc,flush=True)
         periodic_bank={}
 
+    brick_cat=BrickCatalog()
+    brick_by_g={}
+    bricks_dirty=[False,[]]
+    try:
+        t_bc=time.monotonic()
+        if not brick_cat.load():
+            brick_cat.harvest_all(p,include_zip=False,include_elites=True)
+            brick_cat.save()
+        brick_by_g=brick_cat.oriented_pareto_by_g(include_secondary=True)
+        print(f'Macro-Family Pareto Brick Catalog ready in {time.monotonic()-t_bc:.1f}s ({len(brick_cat.by_shape)} shapes, {sum(len(v) for v in brick_cat.by_shape.values())} bricks)',flush=True)
+    except Exception as exc:
+        print('Brick catalog init warning:',exc,flush=True)
+
     state_lock=threading.Lock()
     stop_event=threading.Event()
     current_best=[p]
@@ -183,16 +198,18 @@ def run_async_self_learning(p,use_cpu_search=True):
     max_inflight=lp_workers*2
     inflight={}  # future -> (n, op, reg, params, r64)
 
-    print(f'Self-Learning Async Engine v9.2 (R&D #22) ready: Radial-D4 + Async-Prefetch Dinic-31x CM-König + SingleWave-B256 Prefix3x3 Warp-SA + Verlet-FP32 AnisoCrush + Mixed-FastFP64 VarL + NoCrossover-IPM LP + {lp_workers} LP + {cpu_workers} CPU-FIRE',flush=True)
+    print(f'Self-Learning Async Engine v13 (R&D #32) ready: Kink-Free 4-Corner Rigid-Body CUDA + Exact-Hessian IPM (SOC+Buckling) + Unified Fault-Line/Pinwheel DP + K2=25 Multi-Replica varL + Per-Ladder DEL1 BHPT + Zero-Flood Brick Factory + {lp_workers} LP + {cpu_workers} CPU-FIRE',flush=True)
     print(learner.telemetry_summary(Ls),flush=True)
 
     lp_pool=futures.ProcessPoolExecutor(max_workers=lp_workers)
     prefetch_pool=futures.ThreadPoolExecutor(max_workers=1)
     urgent_gen=[0]
+    last_brick_save=[time.monotonic()]
 
     def submit_lp(n_val,q_arr,op,reg,params,bucket_key,trust=0.014):
         with state_lock:
-            if len(inflight)>=max_inflight or stop_event.is_set():
+            cap=max_inflight+4 if bucket_key=='beat_Ln' else max_inflight
+            if len(inflight)>=cap or stop_event.is_set():
                 return False
             L_cur=Ls[n_val]
             fut=lp_pool.submit(solve_one,(op,q_arr,L_cur,trust))
@@ -218,7 +235,7 @@ def run_async_self_learning(p,use_cpu_search=True):
                 real_gain=0.0
                 if arr is not None:
                     new_L=float(extent(arr))
-                    if new_L<Ls[n_res]-1e-8:
+                    if new_L<Ls[n_res]-5e-7:
                         real_gain=(Ls[n_res]-new_L)/math.sqrt(n_res)
                         dL=Ls[n_res]-new_L
                         old_arr=gs[n_res].copy()
@@ -229,6 +246,17 @@ def run_async_self_learning(p,use_cpu_search=True):
                         learner.shift_elites_on_win(n_res,old_arr,arr,dL)
                         learner.enqueue_causal(n_res,Ls,tilts,dL=dL)
                         urgent_gen[0]+=1
+                        try:
+                            new_b=0
+                            for b in extract_subbricks_from_packing(arr,f'live{n_res}')+extract_extended_bricks(arr,f'elive{n_res}'):
+                                if brick_cat.add(b):
+                                    new_b+=1
+                            if new_b>0:
+                                brick_by_g.clear()
+                                brick_by_g.update(brick_cat.oriented_pareto_by_g(include_secondary=True))
+                                bricks_dirty[0]=True
+                        except Exception:
+                            pass
                         print(f'>>> WIN n={n_res} ({op}, {bucket_key}) dL={dL:.6f} gain={real_gain:.9f} new_L={new_L:.7f}',flush=True)
 
                         # Instant recursive L-shell cascade: n -> n + 2*floor(L) + 1
@@ -242,7 +270,7 @@ def run_async_self_learning(p,use_cpu_search=True):
                             if g_up<0.0:
                                 lifted[:,:2]*=(1.0+1e-12)/(1.0+g_up)
                             L_up=float(extent(lifted))
-                            if L_up<Ls[n_up]-1e-10:
+                            if L_up<Ls[n_up]-5e-7:
                                 cg=(Ls[n_up]-L_up)/math.sqrt(n_up)
                                 dL_up=Ls[n_up]-L_up
                                 old_up=gs[n_up].copy()
@@ -254,8 +282,8 @@ def run_async_self_learning(p,use_cpu_search=True):
                                 print(f'>>> CASCADE L-SHELL {cur_n}->{n_up} dL={cg*math.sqrt(n_up):.6f} gain={cg:.9f} new_L={L_up:.7f}',flush=True)
                                 cur_n,cur_arr,cur_L=n_up,lifted,L_up
                             else:
-                                if L_up<Ls[n_up]+0.002:
-                                    learner.update_elites(n_up,[(float(L_up-Ls[n_up]),lifted)])
+                                if L_up<Ls[n_up]+0.030:
+                                    learner.update_elites(n_up,[(float(L_up-Ls[n_up]),lifted)],inc_arr=gs[n_up])
                                 break
                 learner.record_lp_result(n_res,op,reg,params,bucket_key,real_gain)
 
@@ -275,8 +303,12 @@ def run_async_self_learning(p,use_cpu_search=True):
                     items.sort(key=lambda x:x[0])
                     picked.append(items[0])
                 picked.sort(key=lambda x:x[0])
-                for cost,q in picked[:12]:
+                # v12 LP Starvation Fix: cpu_fire had 0.09% WR (4/4574) — cap at 3 & yield whenever LP workers busy!
+                for cost,q in picked[:3]:
                     if stop_event.is_set():break
+                    with state_lock:
+                        lp_busy=len(inflight)>=max(2,lp_workers-1)
+                    if lp_busy:break
                     submit_lp(len(q),q,'cpu_fire','cpu',None,'cpu',trust=0.020)
             except Exception as exc:
                 print('CPU search thread warning (retrying in 5s):',exc,flush=True)
@@ -302,6 +334,13 @@ def run_async_self_learning(p,use_cpu_search=True):
                     with state_lock:
                         current_best[0]=new_p
                         learner.write_cpu_targets(Ls,tilts)
+                        if bricks_dirty[0]:
+                            try:
+                                brick_cat.save()
+                                bricks_dirty[0]=False
+                                last_brick_save[0]=time.monotonic()
+                            except Exception:
+                                pass
                     last_merge=time.monotonic()
                     if done:
                         stop_event.set()
@@ -309,6 +348,16 @@ def run_async_self_learning(p,use_cpu_search=True):
                 except Exception as exc:
                     print('Merge thread warning:',exc,flush=True)
                     traceback.print_exc()
+            else:
+                with state_lock:
+                    need_bsave=bricks_dirty[0] and (time.monotonic()-last_brick_save[0]>=600.0)
+                    if need_bsave:
+                        try:
+                            brick_cat.save()
+                            bricks_dirty[0]=False
+                            last_brick_save[0]=time.monotonic()
+                        except Exception:
+                            pass
 
     threads=[]
     if cpu_workers>0:
@@ -327,32 +376,65 @@ def run_async_self_learning(p,use_cpu_search=True):
         nbr_elites=[]
         cross_donors=[]
         if is_konig:
-            for p_arr in periodic_bank.get(n_j,()):
-                cross_donors.append(p_arr.copy())
-            for m_el in range(max(50,n_j-4),min(1000,n_j+5)+1):
-                if m_el!=n_j:
+            # Proximity-ordered neighbor elites (+1, -1, +2, -2, +3, -3) so nbr_el[:6] uses closest/densest neighbors first!
+            for dm in (1,-1,2,-2,3,-3):
+                m_el=n_j+dm
+                if 50<=m_el<=1000:
                     for _,eq in learner.load_elites(m_el)[:2]:
                         nbr_elites.append(eq)
+            # Stratified cross-shell donors interleaved so cross_src[:6] always spans periodic + dk-1 + dk+1 + dk+2!
             k_sh=int(math.floor(Ls[n_j])); S_sh=n_j-k_sh*k_sh
-            for dk in (1,2):
-                km=k_sh+dk
-                if km<=31:
-                    for dS in range(-2,3):
-                        mc=km*km+S_sh+dS
-                        if mc in gs and (Ls[mc]-dk)<Ls[n_j]+0.015:
-                            cross_donors.append(gs[mc].copy())
+            pb_list=[p_arr.copy() for p_arr in periodic_bank.get(n_j,())[:2]]
+            d_m1=[]
             if k_sh-1>=10:
-                for dS in (-1,0,1):
+                for dS in (0,-1,1):
                     mc=(k_sh-1)**2+S_sh+dS
                     if mc in gs and (Ls[mc]+1)<Ls[n_j]+0.018:
-                        cross_donors.append(build_l_shell_lift(gs[mc],Ls[mc]))
+                        d_m1.append((Ls[mc]+1-Ls[n_j],mc))
+                d_m1.sort()
+            d_p1=[]
+            if k_sh+1<=31:
+                for dS in (0,1,-1,2,-2):
+                    mc=(k_sh+1)**2+S_sh+dS
+                    if mc in gs and (Ls[mc]-1)<Ls[n_j]+0.015:
+                        d_p1.append((Ls[mc]-1-Ls[n_j],mc))
+                d_p1.sort()
+            d_p2=[]
+            if k_sh+2<=31:
+                for dS in (0,1,-1,2,-2):
+                    mc=(k_sh+2)**2+S_sh+dS
+                    if mc in gs and (Ls[mc]-2)<Ls[n_j]+0.015:
+                        d_p2.append((Ls[mc]-2-Ls[n_j],mc))
+                d_p2.sort()
+            x_pools=[
+                pb_list,
+                [build_l_shell_lift(gs[mc],Ls[mc]) for _,mc in d_m1[:2]],
+                [gs[mc].copy() for _,mc in d_p1[:2]],
+                [gs[mc].copy() for _,mc in d_p2[:2]],
+            ]
+            for slot in range(2):
+                for pl in x_pools:
+                    if slot<len(pl):
+                        cross_donors.append(pl[slot])
         return (n_j,op_j,params_j,reg_j,gs_snap,Ls_snap,elites,nbr_elites,cross_donors,tilts[n_j],Ls[n_j],urgent_gen[0])
 
     def launch_prefetch(exclude_n=None):
         with state_lock:
             job=build_ep_job_locked(exclude_n=exclude_n)
+            bg_snap=dict(brick_by_g) if job[1]=='family_brick_melt' else None
+            use_bf=(job[1]=='brick_factory_synth')
         if job[1] in ('konig_crush','memetic_konig_bhpt'):
             fut=prefetch_pool.submit(gpu.prepare_konig_hybrids,job[0],job[4],job[5],job[6],job[7],job[8])
+        elif job[1]=='family_brick_melt' and (bg_snap or brick_cat is not None):
+            fut=prefetch_pool.submit(gpu.prepare_family_candidates,job[0],job[10],bg_snap,brick_cat)
+        elif use_bf:
+            fut=prefetch_pool.submit(gpu.prepare_brick_factory,job[0],job[10],brick_cat)
+        elif job[1] in ('elite_bhpt_crush','fp64_bhpt_crush'):
+            # Pre-populate LP-dual cache asynchronously for BOTH n and DEL1(n+1) -> 0.00s GPU stall!
+            prefetch_pool.submit(gpu._get_dual_weights,job[0],job[4][job[0]],job[5][job[0]])
+            if (job[0]+1) in job[4] and (job[5][job[0]+1]-job[5][job[0]]<0.032):
+                prefetch_pool.submit(gpu._get_dual_weights,job[0]+1,job[4][job[0]+1],job[5][job[0]+1])
+            fut=None
         else:
             fut=None
         return (job,fut)
@@ -373,34 +455,68 @@ def run_async_self_learning(p,use_cpu_search=True):
 
                 if use_pref is not None:
                     job,p_fut=use_pref
-                    pre_hybrids=p_fut.result() if p_fut is not None else None
+                    p_res=p_fut.result() if p_fut is not None else None
+                    pre_hybrids=p_res if job[1] in ('konig_crush','memetic_konig_bhpt') else None
+                    pre_family=p_res if job[1]=='family_brick_melt' else None
+                    pre_brick=p_res if job[1]=='brick_factory_synth' else None
                 else:
                     with state_lock:
                         job=build_ep_job_locked(exclude_n=None)
+                        bg_snap=dict(brick_by_g) if job[1]=='family_brick_melt' else None
                     pre_hybrids=None
+                    pre_family=gpu.prepare_family_candidates(job[0],job[10],bg_snap,brick_cat) if (job[1]=='family_brick_melt' and (bg_snap or brick_cat is not None)) else None
+                    pre_brick=gpu.prepare_brick_factory(job[0],job[10],brick_cat) if job[1]=='brick_factory_synth' else None
 
                 n,op,params,reg,gs_snap,Ls_snap,elites,nbr_elites,cross_donors,inc_tilts_n,_,_=job
 
-                # Overlap NEXT episode's CPU Phase-1 König with THIS episode's GPU Phase-2/Phase-3!
-                if not stop_event.is_set() and not (ROOT/'STOP.txt').exists():
+                # Overlap NEXT episode's CPU Phase-1 with THIS episode's GPU work (defer when brick_factory_synth may mutate brick_cat!)
+                if op!='brick_factory_synth' and not stop_event.is_set() and not (ROOT/'STOP.txt').exists():
                     next_pref=launch_prefetch(exclude_n=n)
 
                 best_dL,inc_inf,best_inf,best_dist,top_cands,new_elites,elapsed=gpu.run_episode(
                     n,op,params,gs_snap,Ls_snap,elites,ROOT/'STOP.txt',
-                    nbr_elites=nbr_elites,cross_donors=cross_donors,pre_hybrids=pre_hybrids
+                    nbr_elites=nbr_elites,cross_donors=cross_donors,pre_hybrids=pre_hybrids,
+                    pre_family=pre_family,pre_brick=pre_brick,brick_cat=brick_cat,
+                    brick_by_g=brick_by_g,bricks_dirty=bricks_dirty
                 )
 
                 passing_cands=[]
                 n_binc=0
+                n_dtop=0
                 with state_lock:
+                    if bricks_dirty[1]:
+                        for bw,bh,bg,bf in bricks_dirty[1]:
+                            # v13 Zero-Flood Routing: rank PURELY by real gap_score (>1e-5), hard-skip cliffs (L%1>=0.995),
+                            # queue AT MOST 1 unlocked downstream lagger at the FIFO tail (never LIFO hijack!).
+                            down=[]
+                            for nd in range(105,1001):
+                                md=int(math.isqrt(nd)); Sd=nd-md*md
+                                if Sd>=bg and bw+bh<=md+3 and (Ls[nd]-md)>bf+0.001 and (Ls[nd]%1.0)<0.995:
+                                    gs_nd=learner.gap_score(nd,Ls[nd])
+                                    if gs_nd>1e-5:
+                                        down.append((gs_nd,nd))
+                            down.sort(reverse=True)
+                            for _,nd in down[:1]:
+                                item=(nd,'family_brick_melt')
+                                if item not in learner.urgent:
+                                    learner.urgent.append(item)
+                                rec_d=learner._n_rec(nd)
+                                rec_d['op_dry']['family_brick_melt']=0
+                        bricks_dirty[1].clear()
                     if new_elites:
-                        learner.update_elites(n,new_elites)
+                        if learner.update_elites(n,new_elites,inc_arr=gs[n]):
+                            learner.on_topo_breakthrough(n,Ls,tilts)
+                    inc_sig_n=_topo_sig(gs[n])
                     for dL_c,q_cand,inf_c,dist_c,gap_c in top_cands:
-                        ok_c,bk_c=learner.should_polish_varL(dL_c,inf_c,inc_inf,dist_c,Ls[n],reg=reg,cand_tilts=count_tilts(q_cand),inc_tilts=inc_tilts_n)
+                        diff_c=_is_diff_topo(_topo_sig(q_cand),inc_sig_n)
+                        ok_c,bk_c=learner.should_polish_varL(dL_c,inf_c,inc_inf,dist_c,Ls[n],reg=reg,cand_tilts=count_tilts(q_cand),inc_tilts=inc_tilts_n,diff_topo=diff_c)
                         if ok_c:
                             if bk_c=='beat_inc':
                                 if n_binc>=1:continue
                                 n_binc+=1
+                            elif bk_c=='diff_topo':
+                                if n_dtop>=1:continue
+                                n_dtop+=1
                             passing_cands.append((dL_c,q_cand,inf_c,dist_c,gap_c,bk_c))
                     passed=bool(passing_cands)
                     learner.record_gpu_episode(n,op,reg,params,best_dL,inc_inf,best_inf,best_dist,elapsed,passed)
@@ -426,6 +542,12 @@ def run_async_self_learning(p,use_cpu_search=True):
         lp_pool.shutdown(wait=True)
         drain_lp()
         learner.save(force=True)
+        if bricks_dirty[0]:
+            try:
+                brick_cat.save()
+                bricks_dirty[0]=False
+            except Exception as exc:
+                print('Final brick catalog save warning:',exc,flush=True)
         if pending_merges[0]>0:
             try:
                 merge_cycle.main()
