@@ -203,7 +203,7 @@ def milestone(p):
     history=json.loads(log.read_text()) if log.exists() else [start]
     base=ROOT/history[-1]
     delta=min(a-b for a,b in zip(scores(base),scores(p)))
-    target_val=D(os.environ.get('SQUARES_TARGET','22.05'))
+    target_val=D(os.environ.get('SQUARES_TARGET','22.00'))
     done=max(scores(p))<=target_val
     print('Gain since last milestone:',delta,flush=True)
     if base!=p and (done or delta>=D('.001')):
@@ -759,7 +759,11 @@ def run(mode):
     if mode=='test':
         _pin_bridge_highs()
         cpu_batch((secrets.randbits(31),True,p))
-        print('CPU and Node OK',flush=True)
+        # Verify v20 Hyper-Engine & Oblique-Seam modules import cleanly (CPU-only check)
+        sys.path.insert(0,str(ROOT/'app'))
+        import hyper_desktop_engine
+        import seam_compiler
+        print('CPU, Node, and v20 Hyper-Engine modules OK',flush=True)
         return
     if mode=='merge':
         merge_cycle.main()
@@ -769,17 +773,39 @@ def run(mode):
     if milestone(p):
         print('Already reached target! Best:',p.name,flush=True)
         return
-    if mode=='cpu':
-        p=run_cpu_only(p)
-    elif mode=='gpu':
-        p=run_async_self_learning(p,use_cpu_search=False)
-    else:
+    if mode=='v18':
+        p=run_async_self_learning(p,use_cpu_search=True)
+    elif mode=='cpu':
         try:
-            p=run_async_self_learning(p,use_cpu_search=True)
+            sys.path.insert(0,str(ROOT/'app'))
+            from hyper_desktop_engine import run_desktop_cpu
+            p=run_desktop_cpu()
         except Exception as exc:
-            print('GPU engine startup failed, falling back to CPU:',exc,flush=True)
+            print('v20 CPU engine fallback to classic CPU:',exc,flush=True)
             traceback.print_exc()
             p=run_cpu_only(p)
+    elif mode=='gpu':
+        try:
+            sys.path.insert(0,str(ROOT/'app'))
+            from hyper_desktop_engine import run_desktop_hyper
+            p=run_desktop_hyper(mode='gpu')
+        except Exception as exc:
+            print('v20 GPU Hyper-Engine fallback to v18 GPU:',exc,flush=True)
+            traceback.print_exc()
+            p=run_async_self_learning(p,use_cpu_search=False)
+    else:
+        try:
+            sys.path.insert(0,str(ROOT/'app'))
+            from hyper_desktop_engine import run_desktop_hyper
+            p=run_desktop_hyper(mode='both')
+        except Exception as exc:
+            print('v20 Hyper-Engine fallback to v18/CPU:',exc,flush=True)
+            traceback.print_exc()
+            try:
+                p=run_async_self_learning(p,use_cpu_search=True)
+            except Exception as exc2:
+                print('v18 GPU fallback failed, using CPU:',exc2,flush=True)
+                p=run_cpu_only(p)
     print('Stopped. Best:',p.name,flush=True)
 
 if __name__=='__main__':

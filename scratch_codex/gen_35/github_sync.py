@@ -127,7 +127,7 @@ def main():
             continue
         # Only stage lightweight code/summaries from scratch_codex (skip raw binary stone npz dumps!)
         if rel.startswith('scratch_codex/'):
-            if p.suffix in ('.py', '.json', '.md', '.txt', '.ps1') and sz < 2 * 1024 * 1024:
+            if p.suffix in ('.py', '.cu', '.json', '.md', '.txt', '.ps1') and sz < 2 * 1024 * 1024:
                 stage_paths.append(rel)
             continue
         # Stage ONLY the single best optimized-*.csv/.json, lightweight eligible-cycle-codex CSVs,

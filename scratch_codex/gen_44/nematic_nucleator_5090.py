@@ -111,11 +111,14 @@ def _exact_polish_worker(task):
                 if float(_smo(qsc)) < 0.0 and Lsc < best_L:
                     best_q, best_L = qsc, float(Lsc)
             if best_L < L_inc - 1e-7:
-                qs2 = run_sparse_soc(best_q, steps=50, budget=18.0, initial_radius=0.0005, max_rad=0.0016, finish=True)
-                if qs2 is not None:
-                    q2c, L2c = _precision_clearance(qs2)
-                    if float(_smo(q2c)) < 0.0 and L2c < best_L:
-                        best_q, best_L = q2c, float(L2c)
+                try:
+                    qs2 = run_sparse_soc(best_q, steps=48, budget=18.0, initial_radius=0.0005, max_rad=0.0016, finish=True)
+                    if qs2 is not None:
+                        q2c, L2c = _precision_clearance(qs2)
+                        if float(_smo(q2c)) < 0.0 and L2c < best_L:
+                            best_q, best_L = q2c, float(L2c)
+                except Exception:
+                    pass
         return (n, best_L, best_q, tag)
     except Exception:
         return (n, 1e9, None, tag)

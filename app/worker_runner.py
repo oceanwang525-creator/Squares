@@ -18,7 +18,7 @@ STOP_FILE = ROOT / 'STOP.txt'
 
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else 'both'
-    target = sys.argv[2] if len(sys.argv) > 2 else '22.05'
+    target = sys.argv[2] if len(sys.argv) > 2 else '22.00'
 
     # Single-instance guard: a duplicate launch must exit WITHOUT touching PID/STOP files or killing
     # the running instance's CPU workers (bug seen 2026-12-15 02:16: duplicate deleted solver.pid).

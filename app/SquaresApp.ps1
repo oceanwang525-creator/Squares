@@ -1,5 +1,5 @@
 ﻿param([switch]$StartBoth)
-# Squares Offline Solver Desktop App (Native Windows WPF, 100% Offline)
+# Squares Offline Solver Desktop App v20 (Native Windows WPF, 100% Offline)
 # Requires Windows PowerShell 5.1+ (.NET Framework WPF, built into Windows)
 
 Add-Type -AssemblyName PresentationFramework
@@ -13,7 +13,7 @@ $mutex = New-Object System.Threading.Mutex($true, 'Local\SquaresOfflineSolverApp
 if (-not $createdNew) {
     [System.Windows.MessageBox]::Show(
         "Squares 离线求解器已经在运行中，请查看任务栏窗口。",
-        "Squares 离线求解器",
+        "Squares 离线求解器 v20",
         [System.Windows.MessageBoxButton]::OK,
         [System.Windows.MessageBoxImage]::Information
     ) | Out-Null
@@ -24,19 +24,20 @@ $RootDir     = Split-Path -Parent $PSScriptRoot
 $AppDir      = Join-Path $RootDir 'app'
 $ResultsDir  = Join-Path $RootDir 'results'
 $PythonW     = Join-Path $RootDir 'runtime\pythonw.exe'
+$PythonExe   = Join-Path $RootDir 'runtime\python.exe'
 $WorkerPy    = Join-Path $AppDir 'worker_runner.py'
+$SyncPy      = Join-Path $AppDir 'sync_from_research.py'
 $PidFile     = Join-Path $AppDir 'solver.pid'
 $LogFile     = Join-Path $AppDir 'solver_live.log'
 $SettingsFile= Join-Path $AppDir 'settings.json'
 $StopFile    = Join-Path $RootDir 'STOP.txt'
 $StateFile   = Join-Path $RootDir '.learner_state.json'
 $IconFile    = Join-Path $AppDir 'squares_app.ico'
-$SeedCutoff  = 'optimized-22.067486159019166.csv'
 $BaselineVal = 22.067486159019166
 
 # Load persisted settings
 $savedMode   = 'both'
-$savedTarget = '22.05'
+$savedTarget = '22.00'
 if (Test-Path $SettingsFile) {
     try {
         $cfg = Get-Content $SettingsFile -Raw -Encoding UTF8 | ConvertFrom-Json
@@ -54,8 +55,8 @@ function Save-AppSettings([string]$mode, [string]$target) {
 [xml]$xaml = @"
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Squares 离线求解器 v18"
-        Width="920" Height="690" MinWidth="820" MinHeight="600"
+        Title="Squares 离线求解器 v20"
+        Width="960" Height="700" MinWidth="860" MinHeight="600"
         WindowStartupLocation="CenterScreen"
         Background="#0D1117" Foreground="#E6EDF3"
         FontFamily="Microsoft YaHei UI, Segoe UI">
@@ -123,7 +124,7 @@ function Save-AppSettings([string]$mode, [string]$target) {
             <Setter Property="Background" Value="#21262D"/>
             <Setter Property="Foreground" Value="#E6EDF3"/>
             <Setter Property="FontSize" Value="12.5"/>
-            <Setter Property="Padding" Value="12,7"/>
+            <Setter Property="Padding" Value="11,7"/>
             <Setter Property="BorderBrush" Value="#30363D"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="Cursor" Value="Hand"/>
@@ -170,10 +171,10 @@ function Save-AppSettings([string]$mode, [string]$target) {
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <TextBlock Text="Squares 离线求解器" FontSize="22" FontWeight="Bold" Foreground="#F0F6FC"/>
                     <Border Background="#1F6FEB" CornerRadius="5" Padding="7,2" Margin="10,4,0,2" VerticalAlignment="Center">
-                        <TextBlock Text="v18 · 100% 离线" FontSize="11" FontWeight="SemiBold" Foreground="#FFFFFF"/>
+                        <TextBlock Text="v20 · RTX 5090 Hyper" FontSize="11" FontWeight="SemiBold" Foreground="#FFFFFF"/>
                     </Border>
                 </StackPanel>
-                <TextBlock Text="v18 · 53组异构母本池 + 跨壳晶格移植 + 有界稀疏 SOC-IPM"
+                <TextBlock Text="v20 · FP64 四角 ALM-LBFGS + 无拒绝 ECMC + 分畴斜晶格阶梯接缝 + Fast Exact SOC + 10 步级联"
                            FontSize="12" Foreground="#8B949E" Margin="0,3,0,0"/>
             </StackPanel>
             <Border x:Name="StatusBadge" Grid.Column="1" Background="#162A22" BorderBrush="#238636" BorderThickness="1"
@@ -188,9 +189,9 @@ function Save-AppSettings([string]$mode, [string]$target) {
             <Border Style="{StaticResource CardBorder}" Margin="0,0,8,0">
                 <StackPanel>
                     <TextBlock Text="当前双认证最优分" FontSize="12" Foreground="#8B949E"/>
-                    <TextBlock x:Name="ScoreText" Text="22.065064333777" FontSize="19.5" FontWeight="Bold"
+                    <TextBlock x:Name="ScoreText" Text="--" FontSize="19.5" FontWeight="Bold"
                                FontFamily="Consolas" Foreground="#58A6FF" Margin="0,5,0,3"/>
-                    <TextBlock x:Name="ScoreSubText" Text="较初始基线已降 -0.002422" FontSize="11.5" Foreground="#3FB950"/>
+                    <TextBlock x:Name="ScoreSubText" Text="加载中..." FontSize="11.5" Foreground="#3FB950"/>
                 </StackPanel>
             </Border>
 
@@ -201,12 +202,12 @@ function Save-AppSettings([string]$mode, [string]$target) {
                         <TextBlock Text="距离目标分数" FontSize="12" Foreground="#8B949E" VerticalAlignment="Center"/>
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                             <TextBlock Text="目标:" FontSize="11.5" Foreground="#8B949E" VerticalAlignment="Center" Margin="0,0,4,0"/>
-                            <TextBox x:Name="TargetInput" Text="22.05" Width="56" FontSize="12" FontFamily="Consolas"
+                            <TextBox x:Name="TargetInput" Text="22.00" Width="56" FontSize="12" FontFamily="Consolas"
                                      Background="#0D1117" Foreground="#F0F6FC" BorderBrush="#30363D" Padding="4,1"
                                      HorizontalContentAlignment="Center"/>
                         </StackPanel>
                     </Grid>
-                    <TextBlock x:Name="GapText" Text="-0.017330" FontSize="20" FontWeight="Bold"
+                    <TextBlock x:Name="GapText" Text="--" FontSize="20" FontWeight="Bold"
                                FontFamily="Consolas" Foreground="#F0F6FC" Margin="0,4,0,5"/>
                     <ProgressBar x:Name="GoalProgress" Height="7" Minimum="0" Maximum="100" Value="1"
                                  Background="#21262D" Foreground="#38BDF8" BorderThickness="0"/>
@@ -244,7 +245,7 @@ function Save-AppSettings([string]$mode, [string]$target) {
 
                 <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10" VerticalAlignment="Center">
                     <TextBlock Text="运行模式：" FontSize="13" FontWeight="SemiBold" Foreground="#E6EDF3" VerticalAlignment="Center" Margin="0,0,10,0"/>
-                    <RadioButton x:Name="ModeBoth" GroupName="RunMode" Content="全速模式 (GPU + CPU · 挂机推荐)" Style="{StaticResource ModeRadio}" IsChecked="True"/>
+                    <RadioButton x:Name="ModeBoth" GroupName="RunMode" Content="全速模式 (RTX 5090 Hyper + 斜晶格 CPU 供弹)" Style="{StaticResource ModeRadio}" IsChecked="True"/>
                     <RadioButton x:Name="ModeGpu"  GroupName="RunMode" Content="仅 GPU 模式 (省 CPU)" Style="{StaticResource ModeRadio}"/>
                     <RadioButton x:Name="ModeCpu"  GroupName="RunMode" Content="仅 CPU 模式 (不占显卡)" Style="{StaticResource ModeRadio}"/>
                 </StackPanel>
@@ -259,9 +260,10 @@ function Save-AppSettings([string]$mode, [string]$target) {
                         <Button x:Name="BtnStop"  Content="⏹  安全停止 (释放显卡打游戏)" Style="{StaticResource DangerBtn}" IsEnabled="False"/>
                     </StackPanel>
                     <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-                        <Button x:Name="BtnOpenResults" Content="📂 结果目录" Style="{StaticResource GhostBtn}" Margin="0,0,8,0"/>
-                        <Button x:Name="BtnOpenBest"    Content="📄 最优 CSV" Style="{StaticResource GhostBtn}" Margin="0,0,8,0"/>
-                        <Button x:Name="BtnClearLog"    Content="🧹 清屏" Style="{StaticResource GhostBtn}"/>
+                        <Button x:Name="BtnSyncResearch" Content="🔄 同步研究板" Style="{StaticResource GhostBtn}" Margin="0,0,7,0"/>
+                        <Button x:Name="BtnOpenResults"  Content="📂 结果目录" Style="{StaticResource GhostBtn}" Margin="0,0,7,0"/>
+                        <Button x:Name="BtnOpenBest"     Content="📄 最优 CSV" Style="{StaticResource GhostBtn}" Margin="0,0,7,0"/>
+                        <Button x:Name="BtnClearLog"     Content="🧹 清屏" Style="{StaticResource GhostBtn}"/>
                     </StackPanel>
                 </Grid>
             </Grid>
@@ -309,31 +311,32 @@ if (Test-Path $IconFile) {
 }
 
 # Bind controls
-$StatusBadge   = $window.FindName('StatusBadge')
-$StatusText    = $window.FindName('StatusText')
-$ScoreText     = $window.FindName('ScoreText')
-$ScoreSubText  = $window.FindName('ScoreSubText')
-$TargetInput   = $window.FindName('TargetInput')
-$GapText       = $window.FindName('GapText')
-$GoalProgress  = $window.FindName('GoalProgress')
-$GpuTempText   = $window.FindName('GpuTempText')
-$GpuVramText   = $window.FindName('GpuVramText')
-$EpText        = $window.FindName('EpText')
-$ArchiveText   = $window.FindName('ArchiveText')
-$ModeBoth      = $window.FindName('ModeBoth')
-$ModeGpu       = $window.FindName('ModeGpu')
-$ModeCpu       = $window.FindName('ModeCpu')
-$BtnStart      = $window.FindName('BtnStart')
-$BtnStop       = $window.FindName('BtnStop')
-$BtnOpenResults= $window.FindName('BtnOpenResults')
-$BtnOpenBest   = $window.FindName('BtnOpenBest')
-$BtnClearLog   = $window.FindName('BtnClearLog')
-$ChkAutoScroll = $window.FindName('ChkAutoScroll')
-$LogBox        = $window.FindName('LogBox')
-$FooterText    = $window.FindName('FooterText')
-$WorkDirText   = $window.FindName('WorkDirText')
+$StatusBadge     = $window.FindName('StatusBadge')
+$StatusText      = $window.FindName('StatusText')
+$ScoreText       = $window.FindName('ScoreText')
+$ScoreSubText    = $window.FindName('ScoreSubText')
+$TargetInput     = $window.FindName('TargetInput')
+$GapText         = $window.FindName('GapText')
+$GoalProgress    = $window.FindName('GoalProgress')
+$GpuTempText     = $window.FindName('GpuTempText')
+$GpuVramText     = $window.FindName('GpuVramText')
+$EpText          = $window.FindName('EpText')
+$ArchiveText     = $window.FindName('ArchiveText')
+$ModeBoth        = $window.FindName('ModeBoth')
+$ModeGpu         = $window.FindName('ModeGpu')
+$ModeCpu         = $window.FindName('ModeCpu')
+$BtnStart        = $window.FindName('BtnStart')
+$BtnStop         = $window.FindName('BtnStop')
+$BtnSyncResearch = $window.FindName('BtnSyncResearch')
+$BtnOpenResults  = $window.FindName('BtnOpenResults')
+$BtnOpenBest     = $window.FindName('BtnOpenBest')
+$BtnClearLog     = $window.FindName('BtnClearLog')
+$ChkAutoScroll   = $window.FindName('ChkAutoScroll')
+$LogBox          = $window.FindName('LogBox')
+$FooterText      = $window.FindName('FooterText')
+$WorkDirText     = $window.FindName('WorkDirText')
 if ($WorkDirText) { $WorkDirText.Text = "工作目录: $RootDir" }
-if ($FooterText)  { $FooterText.Text  = "就绪 · 每降低 0.001 自动双认证备份到 $ResultsDir" }
+if ($FooterText)  { $FooterText.Text  = "v20 就绪 · 每降低 0.001 自动双认证备份到 $ResultsDir" }
 
 # Restore mode/target
 $TargetInput.Text = $savedTarget
@@ -346,6 +349,8 @@ $script:LastLogPos        = 0L
 $script:CurrentBestCsv    = $null
 $script:TickCount         = 0
 $script:SmiProc           = $null
+$script:ExternalGpuPid    = $null
+$script:LastExtCheck      = [DateTime]::MinValue
 
 function Get-SelectedMode {
     if ($ModeGpu.IsChecked) { return 'gpu' }
@@ -371,6 +376,30 @@ function Get-SolverProcessInfo {
     return $null
 }
 
+function Get-ExternalGpuSolverPid([switch]$Force) {
+    $now = [DateTime]::UtcNow
+    if (-not $Force -and ($now - $script:LastExtCheck).TotalSeconds -lt 6.0) {
+        return $script:ExternalGpuPid
+    }
+    $script:LastExtCheck = $now
+    $found = $null
+    try {
+        $procs = Get-CimInstance Win32_Process -Filter "Name='python.exe'" -ErrorAction SilentlyContinue
+        foreach ($pr in $procs) {
+            $cl = [string]$pr.CommandLine
+            if (-not $cl) { continue }
+            if ($cl -match 'hyper_konig_ecmc_alm_5090\.py|world_record_assault_5090\.py|rounded_homotopy_goldmine_5090\.py|c4_c2_world_record_5090\.py') {
+                if ($cl -notlike "*$RootDir*") {
+                    $found = [int]$pr.ProcessId
+                    break
+                }
+            }
+        }
+    } catch {}
+    $script:ExternalGpuPid = $found
+    return $found
+}
+
 function Set-BadgeStyle([string]$text, [string]$bg, [string]$border, [string]$fg) {
     $conv = New-Object System.Windows.Media.BrushConverter
     $StatusText.Text         = $text
@@ -382,7 +411,7 @@ function Set-BadgeStyle([string]$text, [string]$bg, [string]$border, [string]$fg
 function Update-Dashboard {
     $conv = New-Object System.Windows.Media.BrushConverter
 
-    # 1. Check solver running state
+    # 1. Check solver running state + external RTX 5090 research job
     $info = Get-SolverProcessInfo
     $isRunning = ($null -ne $info)
     if ($isRunning) {
@@ -391,27 +420,32 @@ function Update-Dashboard {
             $BtnStart.IsEnabled = $false
             $BtnStop.IsEnabled  = $false
         } else {
-            $mlabel = switch ($info.Mode) { 'gpu' { '仅 GPU' } 'cpu' { '仅 CPU' } default { 'GPU + CPU 全速' } }
+            $mlabel = switch ($info.Mode) { 'gpu' { '仅 GPU' } 'cpu' { '仅 CPU' } default { 'v20 Hyper 全速' } }
             Set-BadgeStyle "● 正在计算 ($mlabel)" "#11243A" "#1F6FEB" "#58A6FF"
             $BtnStart.IsEnabled = $false
             $BtnStop.IsEnabled  = $true
         }
     } else {
         $script:StoppingRequested = $false
-        Set-BadgeStyle "● 已停止 · 显卡空闲" "#162A22" "#238636" "#3FB950"
+        $extPid = Get-ExternalGpuSolverPid
+        if ($null -ne $extPid) {
+            Set-BadgeStyle "● 外部研究引擎运行中 (RTX 5090)" "#2D220D" "#D29922" "#E3B341"
+        } else {
+            Set-BadgeStyle "● 已停止 · 显卡空闲" "#162A22" "#238636" "#3FB950"
+        }
         $BtnStart.IsEnabled = $true
         $BtnStop.IsEnabled  = $false
     }
 
-    # 2. Best certified score
+    # 2. Best dual-certified score (strict valid == [1000, 1000])
     try {
         $bestScore = [double]::PositiveInfinity
         $bestFile  = $null
         Get-ChildItem -Path $RootDir -Filter 'optimized-*.csv' -ErrorAction SilentlyContinue | ForEach-Object {
-            if ($_.Name -le $SeedCutoff) {
-                $jf = [System.IO.Path]::ChangeExtension($_.FullName, '.json')
-                if (Test-Path $jf) {
-                    $meta = Get-Content $jf -Raw -Encoding UTF8 | ConvertFrom-Json
+            $jf = [System.IO.Path]::ChangeExtension($_.FullName, '.json')
+            if (Test-Path $jf) {
+                $meta = Get-Content $jf -Raw -Encoding UTF8 | ConvertFrom-Json
+                if ($meta.valid -and $meta.valid.Count -ge 2 -and [int]$meta.valid[0] -eq 1000 -and [int]$meta.valid[1] -eq 1000) {
                     $sMax = ($meta.scores | ForEach-Object { [double]$_ } | Measure-Object -Maximum).Maximum
                     if ($sMax -lt $bestScore) {
                         $bestScore = $sMax
@@ -426,7 +460,7 @@ function Update-Dashboard {
             $drop = $BaselineVal - $bestScore
             $ScoreSubText.Text = "较初始基线已降 -{0:F6}" -f $drop
 
-            $tgt = 22.05
+            $tgt = 22.00
             [void][double]::TryParse($TargetInput.Text.Trim(), [ref]$tgt)
             $rem = $bestScore - $tgt
             if ($rem -le 0) {
@@ -445,11 +479,10 @@ function Update-Dashboard {
 
     # 3. Learner state & archives
     try {
-        $ep = 0; $tg = 0.0
+        $ep = 0
         if (Test-Path $StateFile) {
             $st = Get-Content $StateFile -Raw -Encoding UTF8 | ConvertFrom-Json
             $ep = [int]$st.episodes
-            $tg = [double]$st.total_gain
         }
         $elCount = (Get-ChildItem -Path (Join-Path $RootDir '.elite_archive') -Filter 'n_*.npz' -ErrorAction SilentlyContinue).Count
         $msCount = (Get-ChildItem -Path $ResultsDir -Filter 'optimized-*.csv' -ErrorAction SilentlyContinue).Count
@@ -504,7 +537,6 @@ function Tail-SolverLog {
         try {
             if ($fs.Length -lt $script:LastLogPos) { $script:LastLogPos = 0L }
             if ($fs.Length -eq $script:LastLogPos) { return }
-            # On initial open, read only last 28 KB for instant startup
             if ($script:LastLogPos -eq 0L -and $fs.Length -gt 28672) {
                 $fs.Seek($fs.Length - 28672, [System.IO.SeekOrigin]::Begin) | Out-Null
             } else {
@@ -528,17 +560,69 @@ function Tail-SolverLog {
     } catch {}
 }
 
+function Sync-ResearchBoard {
+    if (-not (Test-Path $SyncPy)) {
+        $FooterText.Text = "未找到同步脚本 sync_from_research.py"
+        return
+    }
+    try {
+        $psi = New-Object System.Diagnostics.ProcessStartInfo
+        $psi.FileName = $PythonExe
+        $psi.Arguments = "-I -B -X utf8 -u `"$SyncPy`""
+        $psi.WorkingDirectory = $RootDir
+        $psi.UseShellExecute = $false
+        $psi.RedirectStandardOutput = $true
+        $psi.RedirectStandardError = $true
+        $psi.CreateNoWindow = $true
+        $psi.StandardOutputEncoding = [System.Text.Encoding]::UTF8
+        $proc = [System.Diagnostics.Process]::Start($psi)
+        $out = $proc.StandardOutput.ReadToEnd().Trim()
+        $proc.WaitForExit(15000) | Out-Null
+        if ($out) {
+            $res = $out | ConvertFrom-Json
+            $msg = [string]$res.message
+            $FooterText.Text = "[同步] $msg (缓存 +$($res.added_cache), 精英 +$($res.updated_elites))"
+            $LogBox.AppendText("`r`n[$(Get-Date -Format 'HH:mm:ss')] 同步研究板: $msg (缓存 +$($res.added_cache), 精英 +$($res.updated_elites))`r`n")
+            if ($ChkAutoScroll.IsChecked) { $LogBox.ScrollToEnd() }
+        }
+        Update-Dashboard
+    } catch {
+        $FooterText.Text = "同步失败: $($_.Exception.Message)"
+    }
+}
+
 function Start-Solver([switch]$FromShortcut) {
     $info = Get-SolverProcessInfo
     if ($null -ne $info) { return }
 
     $mode = Get-SelectedMode
     $tgtStr = $TargetInput.Text.Trim()
-    $tgtVal = 22.05
+    $tgtVal = 22.00
     if (-not [double]::TryParse($tgtStr, [ref]$tgtVal)) {
-        $tgtStr = '22.05'
-        $TargetInput.Text = '22.05'
+        $tgtStr = '22.00'
+        $TargetInput.Text = '22.00'
     }
+
+    # Protect active external RTX 5090 research job from VRAM collision
+    $extPid = Get-ExternalGpuSolverPid -Force
+    if ($null -ne $extPid -and $mode -ne 'cpu') {
+        if ($FromShortcut) {
+            $FooterText.Text = "检测到外部 RTX 5090 研究引擎 (PID=$extPid) 正在运行，已自动跳过重复占用显卡"
+            $LogBox.AppendText("`r`n[v20 安全保护] 检测到后台 RTX 5090 研究引擎 (PID=$extPid) 正在运行；已避免双开冲突。可随时点击「🔄 同步研究板」查看最新成绩，或切换「仅 CPU 模式」。`r`n")
+            if ($ChkAutoScroll.IsChecked) { $LogBox.ScrollToEnd() }
+            return
+        }
+        $ans = [System.Windows.MessageBox]::Show(
+            "检测到外部研究会话的 RTX 5090 引擎 (PID=$extPid) 正在后台运行！`n`n同时启动两个 GPU 引擎可能导致显存竞争。`n建议选择「仅 CPU 模式 (不占显卡)」或等后台研究任务结束后再启动 GPU。`n`n仍要强行启动本窗口的 GPU 求解器吗？",
+            "RTX 5090 占用保护",
+            [System.Windows.MessageBoxButton]::YesNo,
+            [System.Windows.MessageBoxImage]::Warning
+        )
+        if ($ans -ne [System.Windows.MessageBoxResult]::Yes) {
+            return
+        }
+    }
+
     if (-not $FromShortcut) { Save-AppSettings $mode $tgtStr }
 
     $script:StoppingRequested = $false
@@ -556,7 +640,7 @@ function Start-Solver([switch]$FromShortcut) {
     $psi.CreateNoWindow = $true
     [void][System.Diagnostics.Process]::Start($psi)
 
-    $FooterText.Text = "正在启动离线求解器 (mode=$mode, target=$tgtStr) · 可随时点击「安全停止」释放显卡"
+    $FooterText.Text = "正在启动 v20 离线求解器 (mode=$mode, target=$tgtStr) · 可随时点击「安全停止」释放显卡"
     Set-BadgeStyle "● 正在启动..." "#11243A" "#1F6FEB" "#58A6FF"
     $BtnStart.IsEnabled = $false
     $BtnStop.IsEnabled  = $true
@@ -572,6 +656,7 @@ function Stop-SolverGracefully {
 # Button handlers
 $BtnStart.Add_Click({ Start-Solver })
 $BtnStop.Add_Click({ Stop-SolverGracefully })
+$BtnSyncResearch.Add_Click({ Sync-ResearchBoard })
 $BtnOpenResults.Add_Click({
     if (-not (Test-Path $ResultsDir)) { New-Item -ItemType Directory -Path $ResultsDir | Out-Null }
     Start-Process explorer.exe "`"$ResultsDir`""
@@ -592,7 +677,7 @@ $window.Add_Closing({
     if ($null -ne $info) {
         $res = [System.Windows.MessageBox]::Show(
             "求解器正在后台计算中！`n`n点击「是」：先安全停止求解器并释放显卡，然后关闭窗口（去打游戏选这个）`n点击「否」：仅关闭窗口，求解器继续在后台挂机计算`n点击「取消」：留在当前窗口",
-            "Squares 离线求解器",
+            "Squares 离线求解器 v20",
             [System.Windows.MessageBoxButton]::YesNoCancel,
             [System.Windows.MessageBoxImage]::Question
         )
@@ -622,11 +707,9 @@ $timer.Add_Tick({
     }
 })
 
-# Explicit desktop option only. Keep persisted manual mode and target untouched.
 $skipAutoStart = (Test-Path -LiteralPath $PidFile) -or (Test-Path -LiteralPath $StopFile)
-# Initial render
 if (-not (Test-Path $LogFile)) {
-    $LogBox.Text = "[Squares 离线求解器 v18 已就绪 · 53组异构母本池 + 跨壳晶格移植 + 有界稀疏 SOC-IPM]`r`n点击上方绿色按钮「开始离线计算」即可 100% 离线启动 GPU+CPU 自学习求解；`r`n打游戏前点击红色按钮「安全停止 (释放显卡打游戏)」，约 3~6 秒内安全保存并完全释放显卡与 CPU。`r`n"
+    $LogBox.Text = "[Squares 离线求解器 v20 已就绪 · RTX 5090 FP64 ALM-LBFGS + ECMC + 分畴斜晶格接缝 + Fast Exact SOC]`r`n点击上方绿色按钮「开始离线计算」即可 100% 离线启动 v20 引擎；`r`n打游戏前点击红色按钮「安全停止 (释放显卡打游戏)」，约 3~6 秒内安全保存并完全释放显卡与 CPU。`r`n"
 } else {
     Tail-SolverLog
 }
@@ -635,7 +718,7 @@ Poll-GpuNonBlocking
 $timer.Start()
 if ($StartBoth -and -not $skipAutoStart -and -not (Test-Path -LiteralPath $StopFile) -and -not (Test-Path -LiteralPath $PidFile)) {
     $ModeBoth.IsChecked = $true
-    $TargetInput.Text = '22.05'
+    $TargetInput.Text = '22.00'
     Start-Solver -FromShortcut
 }
 

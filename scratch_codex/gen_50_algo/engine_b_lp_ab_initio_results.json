@@ -1,0 +1,289 @@
+[
+  {
+    "n": 53,
+    "L_inc": 7.822875655532302,
+    "L_ref": 7.82287565553229,
+    "n_seeds": 13,
+    "n_saved": 1,
+    "best_sat": "L=7.82289 ov=0.03081 (nem_c4_18)",
+    "win_L": null,
+    "gain_mm": 0.0,
+    "win_tag": "",
+    "elapsed": 3.24,
+    "saved_paths": [
+      "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_algo\\seeds\\lpab_n53_r0_L7.82289_ov0.0308.npz"
+    ]
+  },
+  {
+    "n": 66,
+    "L_inc": 8.656854249492387,
+    "L_ref": 8.65685424949238,
+    "n_seeds": 13,
+    "n_saved": 0,
+    "best_sat": "L=8.66266 ov=0.04502 (fsk_C4_k4_-18_d-2)",
+    "win_L": null,
+    "gain_mm": 0.0,
+    "win_tag": "",
+    "elapsed": 2.42,
+    "saved_paths": []
+  },
+  {
+    "n": 68,
+    "L_inc": 8.798795237218288,
+    "L_ref": 8.798795237218284,
+    "n_seeds": 13,
+    "n_saved": 2,
+    "best_sat": "L=8.79794 ov=0.02832 (nem_diag_28)",
+    "win_L": null,
+    "gain_mm": 0.0,
+    "win_tag": "",
+    "elapsed": 3.72,
+    "saved_paths": [
+      "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_algo\\seeds\\lpab_n68_r0_L8.79794_ov0.0283.npz",
+      "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_algo\\seeds\\lpab_n68_r1_L8.79930_ov0.0346.npz"
+    ]
+  },
+  {
+    "n": 86,
+    "L_inc": 9.820535407496749,
+    "L_ref": 9.820535407496742,
+    "n_seeds": 12,
+    "n_saved": 1,
+    "best_sat": "L=9.81909 ov=0.03204 (nem_c4_24)",
+    "win_L": null,
+    "gain_mm": 0.0,
+    "win_tag": "",
+    "elapsed": 3.97,
+    "saved_paths": [
+      "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_algo\\seeds\\lpab_n86_r0_L9.81909_ov0.0320.npz"
+    ]
+  },
+  {
+    "n": 105,
+    "L_inc": 10.789303783742994,
+    "L_ref": 10.789301,
+    "n_seeds": 9,
+    "n_saved": 2,
+    "best_sat": "L=10.78870 ov=0.03232 (nem_lbend26_f57)",
+    "win_L": null,
+    "gain_mm": 0.0,
+    "win_tag": "",
+    "elapsed": 3.65,
+    "saved_paths": [
+      "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_algo\\seeds\\lpab_n105_r0_L10.78870_ov0.0323.npz",
+      "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_algo\\seeds\\lpab_n105_r1_L10.79057_ov0.0349.npz"
+    ]
+  },
+  {
+    "n": 106,
+    "L_inc": 10.822908044132856,
+    "L_ref": 10.822908044132847,
+    "n_seeds": 10,
+    "n_saved": 3,
+    "best_sat": "L=10.82022 ov=0.01758 (fsk_VCH_w5_s0.00_-21_d-5)",
+    "win_L": null,
+    "gain_mm": 0.0,
+    "win_tag": "",
+    "elapsed": 4.44,
+    "saved_paths": [
+      "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_algo\\seeds\\lpab_n106_r0_L10.82022_ov0.0176.npz",
+      "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_algo\\seeds\\lpab_n106_r1_L10.82248_ov0.0301.npz",
+      "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_algo\\seeds\\lpab_n106_r2_L10.82426_ov0.0344.npz"
+    ]
+  },
+  {
+    "n": 125,
+    "L_inc": 11.707106781186557,
+    "L_ref": 11.70710678118654,
+    "n_seeds": 9,
+    "n_saved": 0,
+    "best_sat": "L=11.71014 ov=0.04912 (nem_varch22)",
+    "win_L": null,
+    "gain_mm": 0.0,
+    "win_tag": "",
+    "elapsed": 1.83,
+    "saved_paths": []
+  },
+  {
+    "n": 133,
+    "L_inc": 12.0,
+    "L_ref": 12.0,
+    "n_seeds": 9,
+    "n_saved": 4,
+    "best_sat": "L=11.98892 ov=0.00283 (nem_varch22)",
+    "win_L": null,
+    "gain_mm": 0.0,
+    "win_tag": "",
+    "elapsed": 4.67,
+    "saved_paths": [
+      "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_algo\\seeds\\lpab_n133_r0_L11.98892_ov0.0028.npz",
+      "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_algo\\seeds\\lpab_n133_r1_L11.99022_ov0.0028.npz",
+      "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_algo\\seeds\\lpab_n133_r2_L11.98970_ov0.0042.npz",
+      "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_algo\\seeds\\lpab_n133_r3_L11.98950_ov0.0052.npz"
+    ]
+  },
+  {
+    "n": 147,
+    "L_inc": 12.651043553172645,
+    "L_ref": 12.651043553175194,
+    "n_seeds": 9,
+    "n_saved": 0,
+    "best_sat": "L=12.64865 ov=0.04215 (fsk_DIAG_w3.2_-27_d-1)",
+    "win_L": null,
+    "gain_mm": 0.0,
+    "win_tag": "",
+    "elapsed": 2.85,
+    "saved_paths": []
+  },
+  {
+    "n": 151,
+    "L_inc": 12.822875655532307,
+    "L_ref": 12.82287565553229,
+    "n_seeds": 10,
+    "n_saved": 4,
+    "best_sat": "L=12.82172 ov=0.02770 (nem_varch22)",
+    "win_L": null,
+    "gain_mm": 0.0,
+    "win_tag": "",
+    "elapsed": 6.25,
+    "saved_paths": [
+      "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_algo\\seeds\\lpab_n151_r0_L12.82172_ov0.0277.npz",
+      "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_algo\\seeds\\lpab_n151_r1_L12.82249_ov0.0299.npz",
+      "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_algo\\seeds\\lpab_n151_r2_L12.82273_ov0.0320.npz",
+      "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_algo\\seeds\\lpab_n151_r3_L12.82604_ov0.0311.npz"
+    ]
+  },
+  {
+    "n": 158,
+    "L_inc": 13.0,
+    "L_ref": 13.0,
+    "n_seeds": 9,
+    "n_saved": 4,
+    "best_sat": "L=12.98870 ov=0.00181 (fsk_VCH_w4_s0.18_-21_d-5)",
+    "win_L": null,
+    "gain_mm": 0.0,
+    "win_tag": "",
+    "elapsed": 9.49,
+    "saved_paths": [
+      "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_algo\\seeds\\lpab_n158_r0_L12.98870_ov0.0018.npz",
+      "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_algo\\seeds\\lpab_n158_r1_L12.98877_ov0.0022.npz",
+      "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_algo\\seeds\\lpab_n158_r2_L12.98954_ov0.0020.npz",
+      "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_algo\\seeds\\lpab_n158_r3_L12.99048_ov0.0031.npz"
+    ]
+  },
+  {
+    "n": 175,
+    "L_inc": 13.764050051543201,
+    "L_ref": 13.764045,
+    "n_seeds": 10,
+    "n_saved": 1,
+    "best_sat": "L=13.76665 ov=0.03402 (nem_dualL_26_22)",
+    "win_L": null,
+    "gain_mm": 0.0,
+    "win_tag": "",
+    "elapsed": 6.1,
+    "saved_paths": [
+      "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_algo\\seeds\\lpab_n175_r0_L13.76665_ov0.0340.npz"
+    ]
+  },
+  {
+    "n": 177,
+    "L_inc": 13.822979734169461,
+    "L_ref": 13.822979734169449,
+    "n_seeds": 9,
+    "n_saved": 4,
+    "best_sat": "L=13.82153 ov=0.02689 (nem_c4_18)",
+    "win_L": null,
+    "gain_mm": 0.0,
+    "win_tag": "",
+    "elapsed": 6.61,
+    "saved_paths": [
+      "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_algo\\seeds\\lpab_n177_r0_L13.82153_ov0.0269.npz",
+      "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_algo\\seeds\\lpab_n177_r1_L13.82335_ov0.0264.npz",
+      "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_algo\\seeds\\lpab_n177_r2_L13.82275_ov0.0318.npz",
+      "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_algo\\seeds\\lpab_n177_r3_L13.82132_ov0.0334.npz"
+    ]
+  },
+  {
+    "n": 201,
+    "L_inc": 14.70710678118656,
+    "L_ref": 14.70710678118654,
+    "n_seeds": 10,
+    "n_saved": 1,
+    "best_sat": "L=14.70602 ov=0.03222 (fsk_VCH_w7_s0.00_-22_d-4)",
+    "win_L": null,
+    "gain_mm": 0.0,
+    "win_tag": "",
+    "elapsed": 7.96,
+    "saved_paths": [
+      "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_algo\\seeds\\lpab_n201_r0_L14.70602_ov0.0322.npz"
+    ]
+  },
+  {
+    "n": 266,
+    "L_inc": 16.823028750756492,
+    "L_ref": 16.823028750756475,
+    "n_seeds": 9,
+    "n_saved": 4,
+    "best_sat": "L=16.82029 ov=0.02211 (nem_c4_18)",
+    "win_L": null,
+    "gain_mm": 0.0,
+    "win_tag": "",
+    "elapsed": 11.77,
+    "saved_paths": [
+      "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_algo\\seeds\\lpab_n266_r0_L16.82029_ov0.0221.npz",
+      "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_algo\\seeds\\lpab_n266_r1_L16.82149_ov0.0271.npz",
+      "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_algo\\seeds\\lpab_n266_r2_L16.82116_ov0.0294.npz",
+      "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_algo\\seeds\\lpab_n266_r3_L16.82214_ov0.0341.npz"
+    ]
+  },
+  {
+    "n": 303,
+    "L_inc": 17.901789273153078,
+    "L_ref": 17.895924,
+    "n_seeds": 11,
+    "n_saved": 4,
+    "best_sat": "L=17.89636 ov=0.01309 (nem_c4_18)",
+    "win_L": null,
+    "gain_mm": 0.0,
+    "win_tag": "",
+    "elapsed": 16.02,
+    "saved_paths": [
+      "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_algo\\seeds\\lpab_n303_r0_L17.89636_ov0.0131.npz",
+      "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_algo\\seeds\\lpab_n303_r1_L17.89668_ov0.0165.npz",
+      "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_algo\\seeds\\lpab_n303_r2_L17.89781_ov0.0178.npz",
+      "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_algo\\seeds\\lpab_n303_r3_L17.89873_ov0.0182.npz"
+    ]
+  },
+  {
+    "n": 341,
+    "L_inc": 18.941740102376436,
+    "L_ref": 18.936435544095314,
+    "n_seeds": 9,
+    "n_saved": 4,
+    "best_sat": "L=18.93671 ov=0.01066 (nem_c4_18)",
+    "win_L": null,
+    "gain_mm": 0.0,
+    "win_tag": "",
+    "elapsed": 17.57,
+    "saved_paths": [
+      "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_algo\\seeds\\lpab_n341_r0_L18.93671_ov0.0107.npz",
+      "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_algo\\seeds\\lpab_n341_r1_L18.93655_ov0.0117.npz",
+      "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_algo\\seeds\\lpab_n341_r2_L18.93562_ov0.0123.npz",
+      "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_algo\\seeds\\lpab_n341_r3_L18.93544_ov0.0130.npz"
+    ]
+  },
+  {
+    "n": 401,
+    "L_inc": 20.532231474763776,
+    "L_ref": 20.52614301402529,
+    "n_seeds": 10,
+    "n_saved": 0,
+    "best_sat": "L=20.53852 ov=0.04664 (nem_c4_24)",
+    "win_L": null,
+    "gain_mm": 0.0,
+    "win_tag": "",
+    "elapsed": 3.62,
+    "saved_paths": []
+  }
+]

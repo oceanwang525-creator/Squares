@@ -131,7 +131,7 @@ class CertifiedBookManager:
         Automatically attempts recursive L-shell lifts (n -> n + 2*m + 1) on every certified win!
         Returns publish report dict if any strict dual win was published, else None.
         """
-        if (ROOT / 'STOP_CODEX.txt').exists():
+        if (ROOT / 'STOP_CODEX.txt').exists() or (ROOT / 'STOP.txt').exists():
             return None
         # Ensure we're synced with latest book on disk
         cur_p, _, _ = find_best_book()
