@@ -1,0 +1,23 @@
+{
+  "elapsed_sec": 839.8,
+  "final_book": "optimized-22.064975336172572.csv",
+  "final_worse": "22.06497533617257251935942650",
+  "total_wins": 1,
+  "total_stones": 7,
+  "wins": [
+    {
+      "book": "optimized-22.064975336172572.csv",
+      "sha256": "ccedac114a76cce9d67ff8c7703277d5826f9e587f77265793db2b27ee8d76c6",
+      "wins": [
+        859
+      ],
+      "old_worse": "22.06506368834602745013388858",
+      "new_raw": "22.06497533617257195347235068",
+      "new_tr": "22.06497533617257251935942650",
+      "total_gain": "0.00008835217345493077446208",
+      "eligible": [
+        "eligible-cycle-codex-fd56bb987922e8172613-859.csv"
+      ]
+    }
+  ]
+}
