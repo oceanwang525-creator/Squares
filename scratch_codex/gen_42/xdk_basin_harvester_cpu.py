@@ -168,6 +168,7 @@ def _scan_combo(task):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--workers', type=int, default=14)
+    ap.add_argument('--offset', type=int, default=0)
     ap.add_argument('--top', type=int, default=80)
     ap.add_argument('--max-dk', type=int, default=16)
     ap.add_argument('--max-ov', type=float, default=0.088)
@@ -190,10 +191,13 @@ def main():
     priority_front = [800, 643, 748, 373, 602, 749, 751, 499, 303, 401, 341, 853, 636, 530, 449, 585, 461, 582, 997, 989, 637, 653, 789, 640]
     ranked = sorted(
         [((mgr.Ls[n] - mgr.ref[n]) / math.sqrt(n), n) for n in range(100, 1001)
-         if n in mgr.ref and n != int(math.isqrt(n))**2 and (mgr.Ls[n] - mgr.ref[n]) > 2e-4],
+         if n in mgr.ref and n != int(math.isqrt(n))**2 and (mgr.Ls[n] - mgr.ref[n]) > 1e-4],
         reverse=True,
     )
-    targets = list(dict.fromkeys(priority_front + [n for _, n in ranked[:args.top]]))
+    if args.offset == 0:
+        targets = list(dict.fromkeys(priority_front + [n for _, n in ranked[:args.top]]))
+    else:
+        targets = [n for _, n in ranked[args.offset:args.offset + args.top]]
     print(f'=== GEN 42B XDK BASIN HARVESTER (CPU {args.workers}w) | targets={len(targets)} | max_basin_gap={args.max_basin_gap*1000:.1f}mm | book={mgr.path.name} ===', flush=True)
 
     scan_tasks = []

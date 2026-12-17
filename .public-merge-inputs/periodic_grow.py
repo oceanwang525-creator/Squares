@@ -202,6 +202,28 @@ def _grow_single_band(q, Lm, px, py, is_v, mult=1, tol=0.018):
     return m, L_new
 
 
+def _shrink_iexc(q, Lm, adk, tol=0.024):
+    """v18 fast interior cross-excision (IEXC) cross-shell contraction for dk = -adk."""
+    L_new = Lm - float(adk)
+    if L_new < 8.0 or L_new > 32.4:
+        return None
+    xc = 0.50 * L_new
+    yc = 0.50 * L_new
+    q_bl = _filter_in_box(q[(q[:, 0] <= xc + 0.45) & (q[:, 1] <= yc + 0.45)], L_new, wtol=0.020)
+    q_tl = _filter_in_box(q[(q[:, 0] <= xc + 0.45) & (q[:, 1] >= yc + adk - 0.45)] + [0.0, -float(adk), 0.0], L_new, wtol=0.020)
+    q_br = _filter_in_box(q[(q[:, 0] >= xc + adk - 0.45) & (q[:, 1] <= yc + 0.45)] + [-float(adk), 0.0, 0.0], L_new, wtol=0.020)
+    q_tr = _filter_in_box(q[(q[:, 0] >= xc + adk - 0.45) & (q[:, 1] >= yc + adk - 0.45)] + [-float(adk), -float(adk), 0.0], L_new, wtol=0.020)
+    parts = [p for p in (q_tl, q_br, q_tr, q_bl) if len(p)]
+    if not parts:
+        return None
+    acc = parts[0]
+    for pt in parts[1:]:
+        acc = _konig_mis_merge(acc, pt, tol=tol)
+    if len(acc) > int(L_new * L_new) + 2:
+        return None
+    return acc, L_new
+
+
 def _grow_ach1(q, Lm, dk, tol=0.022):
     """v18 fast diagonal-chain + wall-arm (ACH1) cross-shell crystal transplant."""
     L_new = Lm + float(dk)
@@ -256,9 +278,9 @@ def build_periodic_donor_bank(gs, Ls, leader_ref=None, max_per_group=4):
                     for tgt in range(max(100, ng - 2), min(1000, ng + 3)):
                         if tgt in Ls and L_new < Ls[tgt] + 0.015:
                             bank.setdefault(tgt, []).append((L_new - Ls[tgt], arr))
-            # v18: Fast ACH1 cross-shell transplant for dk in (-2, -1, 1, 2) on high-quality dual donors
+            # v18: Fast ACH1 cross-shell growth + IEXC contraction on high-quality dual donors
             for dk in (-2, -1, 1, 2):
-                res = _grow_ach1(q, Lm, dk, tol=0.022)
+                res = _grow_ach1(q, Lm, dk, tol=0.022) if dk > 0 else _shrink_iexc(q, Lm, -dk, tol=0.024)
                 if res is None:
                     continue
                 arr, L_new = res

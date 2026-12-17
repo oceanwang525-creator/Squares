@@ -1,0 +1,376 @@
+{
+  "elapsed_sec": 1865.4,
+  "final_book": "optimized-22.062453611708134.csv",
+  "final_worse": "22.06245361170813502356088092",
+  "total_wins": 28,
+  "wins": [
+    {
+      "book": "optimized-22.062516627574941.csv",
+      "sha256": "d858721f1686bf7de38224ea5a944f469e0786fa2ba984a85908ec909413b80e",
+      "wins": [
+        919
+      ],
+      "old_worse": "22.06251662949173392017771896",
+      "new_raw": "22.06251662757494147964049404",
+      "new_tr": "22.06251662757494203098914894",
+      "total_gain": "1.91679188918857002E-9",
+      "eligible": [
+        "eligible-cycle-codex-7d380302d37599c82887-919.csv"
+      ]
+    },
+    {
+      "book": "optimized-22.062516626243735.csv",
+      "sha256": "dad1cb1399182aa2f8ecdf609c5cf177b59cc71e2ebaead3d115d746ee879429",
+      "wins": [
+        919
+      ],
+      "old_worse": "22.06251662757494203098914894",
+      "new_raw": "22.06251662624373455840074530",
+      "new_tr": "22.06251662624373510974940020",
+      "total_gain": "1.33120692123974874E-9",
+      "eligible": [
+        "eligible-cycle-codex-0fcc6af9d5994c8e5784-919.csv"
+      ]
+    },
+    {
+      "book": "optimized-22.062516626222259.csv",
+      "sha256": "1793a79de50419f35accfc5ec9c7732c31b386860529f9eab435d8c3e2d436ad",
+      "wins": [
+        970
+      ],
+      "old_worse": "22.06251662624373510974940020",
+      "new_raw": "22.06251662622225859799017960",
+      "new_tr": "22.06251662622225914933883450",
+      "total_gain": "2.147596041056570E-11",
+      "eligible": [
+        "eligible-cycle-codex-3650dda589121a4905c5-970.csv"
+      ]
+    },
+    {
+      "book": "optimized-22.062516626148246.csv",
+      "sha256": "59b458e746e03b27fa6ce955c8040ade006cf49b8e9251cdb489242d61445fd8",
+      "wins": [
+        502
+      ],
+      "old_worse": "22.06251662622225914933883450",
+      "new_raw": "22.06251662614824620509920154",
+      "new_tr": "22.06251662614824675644785644",
+      "total_gain": "7.401239289097806E-11",
+      "eligible": [
+        "eligible-cycle-codex-c1247c07251708450eac-502.csv"
+      ]
+    },
+    {
+      "book": "optimized-22.062470274153190.csv",
+      "sha256": "f5f708a9d3267057acd36df15a474a2b5dfb82984a4e3fd8ba43213b29a69c86",
+      "wins": [
+        539
+      ],
+      "old_worse": "22.06251662614824675644785644",
+      "new_raw": "22.06247027415318998348891410",
+      "new_tr": "22.06247027415319053483756900",
+      "total_gain": "0.00004635199505622161028744",
+      "eligible": [
+        "eligible-cycle-codex-a18704fd76ec28432e92-539.csv"
+      ]
+    },
+    {
+      "book": "optimized-22.062462869488208.csv",
+      "sha256": "c034947f8272f09dd5d4791710f378aeb3248d074319a09c0957bf8b01cd1e5c",
+      "wins": [
+        921
+      ],
+      "old_worse": "22.06247027415319053483756900",
+      "new_raw": "22.06246286948820787494162988",
+      "new_tr": "22.06246286948820842629028478",
+      "total_gain": "0.00000740466498210854728422",
+      "eligible": [
+        "eligible-cycle-codex-8f20e58f0b5aa28f6fa4-921.csv"
+      ]
+    },
+    {
+      "book": "optimized-22.062462539291299.csv",
+      "sha256": "94abd52a189ef5f89e8d38e72f13f644bbcdc30fe94a18119d44c19c18014af9",
+      "wins": [
+        921
+      ],
+      "old_worse": "22.06246286948820842629028478",
+      "new_raw": "22.06246253929129879948382254",
+      "new_tr": "22.06246253929129935083247744",
+      "total_gain": "3.3019690907545780734E-7",
+      "eligible": [
+        "eligible-cycle-codex-52298ed85b8b2cdd6eec-921.csv"
+      ]
+    },
+    {
+      "book": "optimized-22.062462539280000.csv",
+      "sha256": "3b021b111ea91359250a130c3f8ee3dd706bdf21fc84558a1cb69a5532d0f463",
+      "wins": [
+        786
+      ],
+      "old_worse": "22.06246253929129935083247744",
+      "new_raw": "22.06246253928000032820892614",
+      "new_tr": "22.06246253928000087955758104",
+      "total_gain": "1.129847127489640E-11",
+      "eligible": [
+        "eligible-cycle-codex-045894d8bc66e7345768-786.csv"
+      ]
+    },
+    {
+      "book": "optimized-22.062462413055714.csv",
+      "sha256": "9fa4dbd0023b77e7b85e3c2838a3bb20ad974fce39319cd0b2d026fcb759ac55",
+      "wins": [
+        921
+      ],
+      "old_worse": "22.06246253928000087955758104",
+      "new_raw": "22.06246241305571419093536746",
+      "new_tr": "22.06246241305571474228402236",
+      "total_gain": "1.2622428613727355868E-7",
+      "eligible": [
+        "eligible-cycle-codex-8ec5a19abbe8b057a56f-921.csv"
+      ]
+    },
+    {
+      "book": "optimized-22.062462411321093.csv",
+      "sha256": "ce6f20ff3e3fb9a516f6a7fbe07205c1d4de44659947c120700f9f1b954588ca",
+      "wins": [
+        540,
+        920
+      ],
+      "old_worse": "22.06246241305571474228402236",
+      "new_raw": "22.06246241132109263766589560",
+      "new_tr": "22.06246241132109318901455050",
+      "total_gain": "1.73462155326947186E-9",
+      "eligible": [
+        "eligible-cycle-codex-8f06ed11ac08c18b7b7e-540.csv",
+        "eligible-cycle-codex-4ebe84e1f23bd1d94c7b-920.csv"
+      ]
+    },
+    {
+      "book": "optimized-22.062462406476224.csv",
+      "sha256": "67d46c6f574b06c4a3022e21444df40630ea7c0549bc92c23ff58ab4b215ab37",
+      "wins": [
+        920
+      ],
+      "old_worse": "22.06246241132109318901455050",
+      "new_raw": "22.06246240647622372033742610",
+      "new_tr": "22.06246240647622427168608100",
+      "total_gain": "4.84486891732846950E-9",
+      "eligible": [
+        "eligible-cycle-codex-4f1dd862db4804e9d993-920.csv"
+      ]
+    },
+    {
+      "book": "optimized-22.062462406436741.csv",
+      "sha256": "b924b6ff1756b163edd5bc3adb84003651d93075eba7084dee4760442bd7fd28",
+      "wins": [
+        903
+      ],
+      "old_worse": "22.06246240647622427168608100",
+      "new_raw": "22.06246240643674059113373850",
+      "new_tr": "22.06246240643674114248239340",
+      "total_gain": "3.948312920368760E-11",
+      "eligible": [
+        "eligible-cycle-codex-58c08173c6194308f8c0-903.csv"
+      ]
+    },
+    {
+      "book": "optimized-22.062462406396463.csv",
+      "sha256": "8f0c9ffca2fc1ee72fedac97e0eef286f05683df867891d03b46828158a0f4c0",
+      "wins": [
+        547
+      ],
+      "old_worse": "22.06246240643674114248239340",
+      "new_raw": "22.06246240639646291182567384",
+      "new_tr": "22.06246240639646346317432874",
+      "total_gain": "4.027767930806466E-11",
+      "eligible": [
+        "eligible-cycle-codex-20db71f71cc5676d62c7-547.csv"
+      ]
+    },
+    {
+      "book": "optimized-22.062462406081386.csv",
+      "sha256": "d8ed9ab66773ab199b9d6ec058792a9f01e64fabc531046a6ef1778f979b2159",
+      "wins": [
+        457,
+        785
+      ],
+      "old_worse": "22.06246240639646346317432874",
+      "new_raw": "22.06246240608138631989156258",
+      "new_tr": "22.06246240608138687124021748",
+      "total_gain": "3.1507659193411126E-10",
+      "eligible": [
+        "eligible-cycle-codex-c23c1a78964dfaee123c-457.csv",
+        "eligible-cycle-codex-9dbbff3d741019b88f8e-785.csv"
+      ]
+    },
+    {
+      "book": "optimized-22.062461959094420.csv",
+      "sha256": "54c437d0d0b645ee7af723e758a1b6522d869e3aba696387d7a4355df16097bb",
+      "wins": [
+        685
+      ],
+      "old_worse": "22.06246240608138687124021748",
+      "new_raw": "22.06246195909441954839586472",
+      "new_tr": "22.06246195909442009974451962",
+      "total_gain": "4.4698696677149569786E-7",
+      "eligible": [
+        "eligible-cycle-codex-ee8aa735aed7a5e86010-685.csv"
+      ]
+    },
+    {
+      "book": "optimized-22.062461959093006.csv",
+      "sha256": "f287b8f6e9882e6414dbe1e207a173ec60286b1fea7aa83ee2f44ba6114e9d1f",
+      "wins": [
+        627
+      ],
+      "old_worse": "22.06246195909442009974451962",
+      "new_raw": "22.06246195909300613795525292",
+      "new_tr": "22.06246195909300668930390782",
+      "total_gain": "1.41341044061180E-12",
+      "eligible": [
+        "eligible-cycle-codex-a0e98acc1dbed85e1dfa-627.csv"
+      ]
+    },
+    {
+      "book": "optimized-22.062461958230260.csv",
+      "sha256": "61bc74cbefbfd40af55d0447bbe3314050212970891700f5f92afb2fcd755244",
+      "wins": [
+        748
+      ],
+      "old_worse": "22.06246195909300668930390782",
+      "new_raw": "22.06246195823025973012559364",
+      "new_tr": "22.06246195823026028147424854",
+      "total_gain": "8.6274640782965928E-10",
+      "eligible": [
+        "eligible-cycle-codex-346fdade148fb6c24d59-748.csv"
+      ]
+    },
+    {
+      "book": "optimized-22.062454957820540.csv",
+      "sha256": "4fa7f2a35a07c894368bb547aa5b220bd3892511e80ca9c6718ba5b73085e795",
+      "wins": [
+        759
+      ],
+      "old_worse": "22.06245495782270112763495752",
+      "new_raw": "22.06245495782054003292925776",
+      "new_tr": "22.06245495782054058427791266",
+      "total_gain": "2.16054335704486E-12",
+      "eligible": [
+        "eligible-cycle-codex-d01fab7ddf33d0d8b2a9-759.csv"
+      ]
+    },
+    {
+      "book": "optimized-22.062453633551579.csv",
+      "sha256": "23366c8347f1363d75a44126ea7641b3316d7595000acccfbaa43c70b9f2020e",
+      "wins": [
+        698
+      ],
+      "old_worse": "22.06245363357210483754555534",
+      "new_raw": "22.06245363355157894818364360",
+      "new_tr": "22.06245363355157949953229850",
+      "total_gain": "2.052533801325684E-11",
+      "eligible": [
+        "eligible-cycle-codex-994cfc2be00aa5b22482-698.csv"
+      ]
+    },
+    {
+      "book": "optimized-22.062453633547137.csv",
+      "sha256": "4f95bbc68b49c73c2135fde855ee633e24a2ec244c38a42c250911d8c22cb3d3",
+      "wins": [
+        749
+      ],
+      "old_worse": "22.06245363355157949953229850",
+      "new_raw": "22.06245363354713747018946906",
+      "new_tr": "22.06245363354713802153812396",
+      "total_gain": "4.44147799417454E-12",
+      "eligible": [
+        "eligible-cycle-codex-28a702215b7a040d89c1-749.csv"
+      ]
+    },
+    {
+      "book": "optimized-22.062453633494098.csv",
+      "sha256": "112e44570f579fccbe7012a7ae2077ce7fa8a3efd75c911a02cbd6babe836f6a",
+      "wins": [
+        749
+      ],
+      "old_worse": "22.06245363354713802153812396",
+      "new_raw": "22.06245363349409837932915966",
+      "new_tr": "22.06245363349409893067781456",
+      "total_gain": "5.303909086030940E-11",
+      "eligible": [
+        "eligible-cycle-codex-4feae9d7dde9a7c37645-749.csv"
+      ]
+    },
+    {
+      "book": "optimized-22.062453631217868.csv",
+      "sha256": "b2482dedabd10883fa7f42b7f113e8450fabfde2f9b9e3542b11543c0035d79d",
+      "wins": [
+        749
+      ],
+      "old_worse": "22.06245363349409893067781456",
+      "new_raw": "22.06245363121786762327359884",
+      "new_tr": "22.06245363121786817462225374",
+      "total_gain": "2.27623075605556082E-9",
+      "eligible": [
+        "eligible-cycle-codex-187f94d711cddda154e4-749.csv"
+      ]
+    },
+    {
+      "book": "optimized-22.062453615041490.csv",
+      "sha256": "712932f521e241d7d03127ad48023bf6280aa01b04834aa1bca0b4b34a0bc56b",
+      "wins": [
+        749
+      ],
+      "old_worse": "22.06245363121786817462225374",
+      "new_raw": "22.06245361504149021055586430",
+      "new_tr": "22.06245361504149076190451920",
+      "total_gain": "1.617637741271773454E-8",
+      "eligible": [
+        "eligible-cycle-codex-97f51f7bd5c813f29d5b-749.csv"
+      ]
+    },
+    {
+      "book": "optimized-22.062453615038380.csv",
+      "sha256": "7d6434c1424e8b98723926f1b4fc8231cf9ae7d6936a1b19558e818663d0346a",
+      "wins": [
+        459
+      ],
+      "old_worse": "22.06245361504149076190451920",
+      "new_raw": "22.06245361503837979953498378",
+      "new_tr": "22.06245361503838035088363868",
+      "total_gain": "3.11041102088052E-12",
+      "eligible": [
+        "eligible-cycle-codex-5194e37d50bd6c3e2d18-459.csv"
+      ]
+    },
+    {
+      "book": "optimized-22.062453611727481.csv",
+      "sha256": "084e8f1873d9bcdc916c8cb76c5b65dd9509ac51a83d9ea375cb50ed094378e8",
+      "wins": [
+        587
+      ],
+      "old_worse": "22.06245361503838035088363868",
+      "new_raw": "22.06245361172748094478869566",
+      "new_tr": "22.06245361172748149613735056",
+      "total_gain": "3.31089885474628812E-9",
+      "eligible": [
+        "eligible-cycle-codex-18b9362296cb7f7581ae-587.csv"
+      ]
+    },
+    {
+      "book": "optimized-22.062453611708134.csv",
+      "sha256": "f9c5e2f5760c0bc0ac61e700307f5d94ec5b49f795779a8e5f105ae62f6c5483",
+      "wins": [
+        587
+      ],
+      "old_worse": "22.06245361172748149613735056",
+      "new_raw": "22.06245361170813447221222602",
+      "new_tr": "22.06245361170813502356088092",
+      "total_gain": "1.934647257646964E-11",
+      "eligible": [
+        "eligible-cycle-codex-7a5bb3316c65fc1a895f-587.csv"
+      ]
+    }
+  ]
+}
