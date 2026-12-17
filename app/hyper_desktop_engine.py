@@ -45,10 +45,11 @@ GEN47 = SCRATCH / 'gen_47'
 GEN49 = SCRATCH / 'gen_49'
 GEN50 = SCRATCH / 'gen_50'
 GEN51 = SCRATCH / 'gen_51'
+GEN52 = SCRATCH / 'gen_52'
 GEN12_SQP = SCRATCH / 'gen_12' / 'sqp'
 OBLIQUE = SCRATCH / 'oblique_seam'
 
-for _p in (GEN51, GEN50, GEN49, GEN47, GEN38, GEN36, GEN35, GEN12_SQP, OBLIQUE, DATA, ROOT, ROOT / '.cert-runtime', ROOT / '.optimization-deps'):
+for _p in (GEN52, GEN51, GEN50, GEN49, GEN47, GEN38, GEN36, GEN35, GEN12_SQP, OBLIQUE, DATA, ROOT, ROOT / '.cert-runtime', ROOT / '.optimization-deps'):
     if _p.exists() and str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
@@ -78,17 +79,18 @@ def _worker_init():
     os.environ['OPENBLAS_NUM_THREADS'] = '1'
     os.environ['OMP_NUM_THREADS'] = '1'
     os.environ['CUDA_VISIBLE_DEVICES'] = '-1'
-    for _p in (GEN51, GEN50, GEN49, GEN47, GEN38, GEN36, GEN35, GEN12_SQP, OBLIQUE, DATA, ROOT, ROOT / '.cert-runtime', ROOT / '.optimization-deps'):
+    for _p in (GEN52, GEN51, GEN50, GEN49, GEN47, GEN38, GEN36, GEN35, GEN12_SQP, OBLIQUE, DATA, ROOT, ROOT / '.cert-runtime', ROOT / '.optimization-deps'):
         if _p.exists() and str(_p) not in sys.path:
             sys.path.insert(0, str(_p))
     from scipy.optimize import linprog as _lp, OptimizeWarning as _OW
     with warnings.catch_warnings():
         warnings.filterwarnings('ignore', 'Unrecognized options', _OW)
         assert _lp([1.], bounds=[(2., 3.)], method='highs-ipm', options={'threads': 1}).success
-    # Eagerly verify all exact-polish modules import cleanly at worker boot (never fail silently!)
+    # Eagerly verify all exact-polish & Gen 52 feeder modules import cleanly at worker boot (never fail silently!)
     import infeasible_corner_sqp  # noqa: F401
     import sqp_ipm_polish  # noqa: F401
     import fast_exact_polish  # noqa: F401
+    import soft_triple_konig_feeder  # noqa: F401
 
 
 def _per_square_sat_stress(q: np.ndarray, L: float) -> Tuple[np.ndarray, float]:
@@ -139,13 +141,14 @@ def _drop_excess_smart(q: np.ndarray, n_tgt: int, L: float) -> np.ndarray:
 
 
 def _dual_axis_clone_job(task):
-    """Pure-CPU worker (Gen 50B — winner of n=631 -3.25mm!): 2D Dual-Axis + Half-Row Sawtooth König clone."""
+    """Pure-CPU worker (Gen 50B + Gen 52 compact_k_subset): 2D Dual-Axis + Half-Row Sawtooth König clone."""
     donor_n, donor_arr, Ls_book = task
     if _stop_requested():
         return []
     try:
         from family_bricks import rect_bbox, half_extent
         from periodic_grow import _konig_mis_merge
+        from soft_triple_konig_feeder import compact_k_subset
 
         q, W, H = rect_bbox(donor_arr)
         Lc = max(float(W), float(H))
@@ -172,23 +175,39 @@ def _dual_axis_clone_job(task):
                 ng = len(qm)
                 if not (50 <= ng <= 1000):
                     continue
-                for ne in (ng, ng - 1):
+                for ne in (ng, ng - 1, ng - 2):
                     if ne not in Ls_book or Ln >= Ls_book[ne] - 0.00015:
                         continue
-                    qu = qm if ne == ng else _drop_excess_smart(qm, ne, Ln)
-                    qu_norm, Wq, Hq = rect_bbox(qu)
-                    Lq = max(float(Wq), float(Hq))
-                    if Lq >= Ls_book[ne] - 0.00010:
-                        continue
-                    st, ov = _per_square_sat_stress(qu_norm, Lq)
-                    if ov > 0.026 or int((st > 1e-4).sum()) > max(16, int(0.065 * ne)):
-                        continue
-                    sc = (Ls_book[ne] - Lq) / math.sqrt(ne) - 0.0018 * ov
-                    if ne not in hits or sc > hits[ne][0]:
-                        hits[ne] = (sc, ne, qu_norm, f'dax_{donor_n}_d{dm:+d}_{mtag}')
+                    cands_ne = [qm] if ne == ng else [compact_k_subset(qm, ne), _drop_excess_smart(qm, ne, Ln)]
+                    for qu in cands_ne:
+                        qu_norm, Wq, Hq = rect_bbox(qu)
+                        Lq = max(float(Wq), float(Hq))
+                        if Lq >= Ls_book[ne] - 0.00010:
+                            continue
+                        st, ov = _per_square_sat_stress(qu_norm, Lq)
+                        if ov > 0.026 or int((st > 1e-4).sum()) > max(16, int(0.065 * ne)):
+                            continue
+                        sc = (Ls_book[ne] - Lq) / math.sqrt(ne) - 0.0018 * ov
+                        if ne not in hits or sc > hits[ne][0]:
+                            hits[ne] = (sc, ne, qu_norm, f'dax_{donor_n}_d{dm:+d}_{mtag}')
         return [(ne, qu, tg) for _, ne, qu, tg in sorted(hits.values(), reverse=True)[:8]]
     except Exception:
         return []
+
+
+def _triple_konig_job(task):
+    """Pure-CPU worker (Gen 52): Soft-tolerance 3-donor joint König + dual-contact SAT snap + compact_k_subset."""
+    n, L_inc, donor_arrs, seconds, seed_v = task
+    if _stop_requested():
+        return (n, [])
+    try:
+        from soft_triple_konig_feeder import generate_soft_triple_seeds
+        seeds = generate_soft_triple_seeds(
+            n, float(L_inc), donor_arrs, seconds=float(seconds), max_seeds=6, patch_size=12, seed=int(seed_v),
+        )
+        return (n, seeds)
+    except Exception:
+        return (n, [])
 
 
 def _cpu_polish_job(task):
@@ -287,19 +306,25 @@ class _OpScheduler:
 
 
 class _FeederScheduler:
-    """Uncoupled dual-axis & oblique feeder cursors (100% target coverage, zero modular phase lock)."""
-    def __init__(self, targets: List[int], dax_idx: int = 0, oblique_idx: int = 0, turn: int = 0):
+    """Uncoupled 3-way feeder cursors (dual_axis, triple_konig, oblique) with 100% target coverage & zero phase lock."""
+    def __init__(self, targets: List[int], dax_idx: int = 0, triple_idx: int = 0, oblique_idx: int = 0, turn: int = 0):
         self.targets = list(targets)
         self.dax_idx = max(0, int(dax_idx))
+        self.triple_idx = max(0, int(triple_idx))
         self.oblique_idx = max(0, int(oblique_idx))
         self.turn = max(0, int(turn))
 
     def next_job(self) -> Tuple[str, int]:
         n_tgt = len(self.targets)
-        if self.turn % 2 == 0:
+        slot = self.turn % 3
+        if slot == 0:
             nv = self.targets[self.dax_idx % n_tgt]
             self.dax_idx += 1
             kind = 'dual_axis'
+        elif slot == 1:
+            nv = self.targets[self.triple_idx % n_tgt]
+            self.triple_idx += 1
+            kind = 'triple_konig'
         else:
             nv = self.targets[self.oblique_idx % n_tgt]
             self.oblique_idx += 1
@@ -396,12 +421,13 @@ def _load_scheduler_state() -> Dict[str, int]:
             return {
                 'op_cursor': int(st.get('op_cursor', st.get('episodes', 0))),
                 'dax_idx': int(st.get('dax_idx', 0)),
+                'triple_idx': int(st.get('triple_idx', 0)),
                 'oblique_idx': int(st.get('oblique_idx', 0)),
                 'feeder_turn': int(st.get('feeder_turn', 0)),
             }
     except Exception:
         pass
-    return {'op_cursor': 0, 'dax_idx': 0, 'oblique_idx': 0, 'feeder_turn': 0}
+    return {'op_cursor': 0, 'dax_idx': 0, 'triple_idx': 0, 'oblique_idx': 0, 'feeder_turn': 0}
 
 
 def _update_learner_state(
@@ -409,6 +435,7 @@ def _update_learner_state(
     gain_delta: float,
     op_cursor: Optional[int] = None,
     dax_idx: Optional[int] = None,
+    triple_idx: Optional[int] = None,
     oblique_idx: Optional[int] = None,
     feeder_turn: Optional[int] = None,
 ):
@@ -416,11 +443,13 @@ def _update_learner_state(
         st = json.loads(STATE_FILE.read_text(encoding='utf-8')) if STATE_FILE.exists() else {}
         st['episodes'] = int(st.get('episodes', 0)) + ep_delta
         st['total_gain'] = float(st.get('total_gain', 0.0)) + gain_delta
-        st['engine'] = 'v21_fullpower_eqnlp_dualaxis_alm_ecmc'
+        st['engine'] = 'v21.3_fullsat_eqnlp_triplekonig_dualaxis_alm_ecmc'
         if op_cursor is not None:
             st['op_cursor'] = int(op_cursor)
         if dax_idx is not None:
             st['dax_idx'] = int(dax_idx)
+        if triple_idx is not None:
+            st['triple_idx'] = int(triple_idx)
         if oblique_idx is not None:
             st['oblique_idx'] = int(oblique_idx)
         if feeder_turn is not None:
@@ -632,6 +661,7 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
     feeder_sched = _FeederScheduler(
         WAVE_PRIORITY_TARGETS,
         dax_idx=sched_state['dax_idx'],
+        triple_idx=sched_state['triple_idx'],
         oblique_idx=sched_state['oblique_idx'],
         turn=sched_state['feeder_turn'],
     )
@@ -646,6 +676,7 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
     cand_seq = 0
     seam_futs: List = []
     dax_futs: List = []
+    triple_futs: List = []
     processed_handoffs = set()
     active_target = n_polish_workers + 6
     max_queued = 96
@@ -658,11 +689,11 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
     total_gain = 0.0
 
     print(
-        f'Squares v21.2 Full-Saturation Hyper-Engine ready | mode={mode} | target<={target_str} | '
+        f'Squares v21.3 Full-Saturation Hyper-Engine ready | mode={mode} | target<={target_str} | '
         f'book={bm.path.name} ({float(bm.worse_score):.12f}) | elites={el_cnt} | '
         f'eqnlp={"ON(B=680)" if eq_lp_eng is not None else "OFF"} | alm=B510->340 | ecmc=B680 | '
         f'ops={len(ops_cycle)} cursor={op_sched.cursor} | '
-        f'cpu={n_polish_workers}polish+{n_feeder_workers}feeder | zero-stall priority queue ON | 72C guard ON',
+        f'cpu={n_polish_workers}polish+{n_feeder_workers}feeder(DualAxis+TripleKonig+Oblique) | zero-stall queue ON | 72C guard ON',
         flush=True,
     )
 
@@ -692,6 +723,7 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
             gain_since_save,
             op_cursor=op_sched.cursor,
             dax_idx=feeder_sched.dax_idx,
+            triple_idx=feeder_sched.triple_idx,
             oblique_idx=feeder_sched.oblique_idx,
             feeder_turn=feeder_sched.turn,
         )
@@ -774,6 +806,14 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
                 # Instant Gen 50B cross-shell propagation on significant wins (>0.25mm)!
                 if seam_pool is not None and dg * math.sqrt(nw) > 0.00025 and len(dax_futs) < 3:
                     dax_futs.append(seam_pool.submit(_dual_axis_clone_job, (nw, bm.gs[nw].copy(), dict(bm.Ls))))
+                # Gen 52 exact zero-warp rectangular defect lift across k<=31 on every win!
+                try:
+                    from soft_triple_konig_feeder import rect_defect_lift_candidates
+                    for n_lift, q_lift, L_lift, tg_lift in rect_defect_lift_candidates(bm.gs[nw], dict(bm.Ls), min_gain=1e-6, max_hits=4):
+                        enqueue_polish(n_lift, q_lift, float(bm.Ls[n_lift]), float(bm.ref.get(n_lift, bm.Ls[n_lift])), tg_lift[:14], 16.0, 'rectlift', L_lift, diff_t=True)
+                        print(f'  [RECT-LIFT] n={nw} -> n={n_lift} L_lift={L_lift:.6f} vs {float(bm.Ls[n_lift]):.6f}', flush=True)
+                except Exception:
+                    pass
 
     def drain_oblique_and_handoffs():
         # 1. Screen completed oblique-seam CPU feeder seeds on RTX 5090
@@ -820,13 +860,50 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
                     keep_d.append(df)
             dax_futs[:] = keep_d
 
-        # Keep ALL background CPU feeder slots saturated using independent Dual-Axis & Oblique cursors (zero phase lock!)
+        # 1c. Screen completed Gen 52 Soft Triple-König + Dual-Contact Snap seeds on RTX 5090!
+        if triple_futs:
+            keep_t = []
+            for tf in triple_futs:
+                if tf.done():
+                    try:
+                        nv, q_list = tf.result()
+                        if q_list and nv in bm.gs and not _stop_requested():
+                            Ln = float(bm.Ls[nv])
+                            p0 = normalize_pose(bm.gs[nv])
+                            best_dL, _, _, _, top_cands, new_el = eng._varL_screen(p0, Ln, q_list)
+                            add_elites(nv, new_el)
+                            for _, qi, inf_i, _, _ in top_cands[:3]:
+                                if inf_i < Ln + 0.0012:
+                                    enqueue_polish(nv, qi, Ln, float(bm.ref.get(nv, Ln)), 'v21_triple', 18.0, 'triple', inf_i, diff_t=True)
+                            print(f'  [TRIPLE-5090] n={nv:4d} seeds={len(q_list)} best_dL={best_dL:+.6f}', flush=True)
+                    except Exception:
+                        pass
+                else:
+                    keep_t.append(tf)
+            triple_futs[:] = keep_t
+
+        # Keep ALL background CPU feeder slots saturated using 3 independent cursors (DualAxis + TripleKonig + Oblique)!
         attempts = 0
-        while seam_pool is not None and (len(seam_futs) + len(dax_futs)) < n_feeder_workers and not _stop_requested() and attempts < 10:
+        while seam_pool is not None and (len(seam_futs) + len(dax_futs) + len(triple_futs)) < n_feeder_workers and not _stop_requested() and attempts < 12:
             attempts += 1
             kind, nv = feeder_sched.next_job()
             if kind == 'dual_axis' and nv in bm.gs:
                 dax_futs.append(seam_pool.submit(_dual_axis_clone_job, (nv, bm.gs[nv].copy(), dict(bm.Ls))))
+            elif kind == 'triple_konig' and nv in bm.gs:
+                d_pool = []
+                # Lead with +1/+2 same-shell surplus donors (proven to hit n+1 inside shrunken box!)
+                for k_plus in (nv + 1, nv + 2):
+                    if k_plus in bm.gs and bm.Ls[k_plus] <= bm.Ls[nv] + 0.055:
+                        d_pool.append(bm.gs[k_plus].copy())
+                for k_dn in _pick_shell_donors(nv, bm.Ls, k_max=4):
+                    if k_dn in bm.gs and k_dn not in (nv + 1, nv + 2):
+                        d_pool.append(bm.gs[k_dn].copy())
+                for _, eq in elites.get(nv, [])[:2]:
+                    d_pool.append(eq.copy())
+                if len(d_pool) < 3:
+                    d_pool.append(bm.gs[nv].copy())
+                if len(d_pool) >= 2:
+                    triple_futs.append(seam_pool.submit(_triple_konig_job, (nv, float(bm.Ls[nv]), d_pool[:6], 1.6, int(time.time()) + ep_count)))
             elif nv in bm.Ls:
                 donors = _pick_shell_donors(nv, bm.Ls, k_max=5)
                 d_arrs = [(k, bm.gs[k].copy()) for k in donors if k in bm.gs]
@@ -986,7 +1063,7 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
         if ep_since_save > 0 or gain_since_save > 0 or ep_count > 0:
             _save_state_now()
         print(
-            f'=== SQUARES v21.2 FULL-SATURATION HYPER-ENGINE STOPPED | eps={ep_count} wins={total_wins} '
+            f'=== SQUARES v21.3 FULL-SATURATION HYPER-ENGINE STOPPED | eps={ep_count} wins={total_wins} '
             f'gain={total_gain:+.9f} best={bm.path.name} ===',
             flush=True,
         )
@@ -994,7 +1071,7 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
 
 
 def run_desktop_cpu(target_str: Optional[str] = None) -> Path:
-    """Pure-CPU v21.2 offline engine (0% GPU usage): 2D Dual-Axis Sawtooth Cloner + Oblique Stepped Seam + Fast Exact Polish."""
+    """Pure-CPU v21.3 offline engine (0% GPU usage): Dual-Axis + Soft Triple-König + Oblique Seam + Fast Exact Polish."""
     os.environ['CUDA_VISIBLE_DEVICES'] = '-1'
     target_str = target_str or os.environ.get('SQUARES_TARGET', '22.00')
     target_score = float(target_str)
@@ -1008,12 +1085,13 @@ def run_desktop_cpu(target_str: Optional[str] = None) -> Path:
     feeder_sched = _FeederScheduler(
         WAVE_PRIORITY_TARGETS,
         dax_idx=sched_state['dax_idx'],
+        triple_idx=sched_state['triple_idx'],
         oblique_idx=sched_state['oblique_idx'],
         turn=sched_state['feeder_turn'],
     )
 
     print(
-        f'Squares v21.2 Pure-CPU Engine ready (0% GPU) | workers={n_workers} | target<={target_str} | book={bm.path.name}',
+        f'Squares v21.3 Pure-CPU Engine ready (0% GPU) | workers={n_workers} | target<={target_str} | book={bm.path.name}',
         flush=True,
     )
     pool = ProcessPoolExecutor(max_workers=n_workers, initializer=_worker_init)
@@ -1041,6 +1119,32 @@ def run_desktop_cpu(target_str: Optional[str] = None) -> Path:
                     if bq is not None and bL < float(bm.Ls[rn]) - 1e-9:
                         cands.append((rn, bq, rtag))
                 seeds_n = len(dax_hits)
+            elif kind == 'triple_konig' and nv in bm.gs:
+                d_pool = []
+                for k_plus in (nv + 1, nv + 2):
+                    if k_plus in bm.gs and bm.Ls[k_plus] <= bm.Ls[nv] + 0.055:
+                        d_pool.append(bm.gs[k_plus].copy())
+                for k_dn in _pick_shell_donors(nv, bm.Ls, k_max=4):
+                    if k_dn in bm.gs and k_dn not in (nv + 1, nv + 2):
+                        d_pool.append(bm.gs[k_dn].copy())
+                if len(d_pool) < 3:
+                    d_pool.append(bm.gs[nv].copy())
+                if len(d_pool) >= 2:
+                    _, seeds = pool.submit(_triple_konig_job, (nv, float(bm.Ls[nv]), d_pool[:6], 2.0, int(time.time()) + ep)).result()
+                    seeds_n = len(seeds)
+                    if seeds and not _stop_requested():
+                        Ln = float(bm.Ls[nv])
+                        Lref = float(bm.ref.get(nv, Ln))
+                        futs = [pool.submit(_cpu_polish_job, (nv, q, Ln, Lref, 'v21_cpu_triple', 16.0)) for q in seeds[:6]]
+                        for f in futs:
+                            res = f.result()
+                            rn, bL, bq, rtag = res[0], res[1], res[2], res[3]
+                            err_s = res[4] if len(res) > 4 else ''
+                            if err_s and err_s not in seen_errs and len(seen_errs) < 5:
+                                seen_errs.add(err_s)
+                                print(f'  [CPU-POLISH-ERR] n={rn}: {err_s}', flush=True)
+                            if bq is not None and bL < Ln - 1e-9:
+                                cands.append((rn, bq, rtag))
             else:
                 donors = _pick_shell_donors(nv, bm.Ls, k_max=6)
                 d_arrs = [(k, bm.gs[k].copy()) for k in donors if k in bm.gs]
@@ -1075,6 +1179,7 @@ def run_desktop_cpu(target_str: Optional[str] = None) -> Path:
                 _update_learner_state(
                     5, 0.0,
                     dax_idx=feeder_sched.dax_idx,
+                    triple_idx=feeder_sched.triple_idx,
                     oblique_idx=feeder_sched.oblique_idx,
                     feeder_turn=feeder_sched.turn,
                 )
@@ -1084,6 +1189,7 @@ def run_desktop_cpu(target_str: Optional[str] = None) -> Path:
         _update_learner_state(
             0, 0.0,
             dax_idx=feeder_sched.dax_idx,
+            triple_idx=feeder_sched.triple_idx,
             oblique_idx=feeder_sched.oblique_idx,
             feeder_turn=feeder_sched.turn,
         )

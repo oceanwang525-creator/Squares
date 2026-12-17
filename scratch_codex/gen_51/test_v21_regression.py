@@ -32,8 +32,9 @@ APP = ROOT / 'app'
 GEN47 = ROOT / 'scratch_codex' / 'gen_47'
 GEN49 = ROOT / 'scratch_codex' / 'gen_49'
 GEN51 = ROOT / 'scratch_codex' / 'gen_51'
+GEN52 = ROOT / 'scratch_codex' / 'gen_52'
 
-for _p in (APP, GEN51, GEN49, GEN47, DATA, ROOT, ROOT / '.cert-runtime', ROOT / '.optimization-deps'):
+for _p in (APP, GEN52, GEN51, GEN49, GEN47, DATA, ROOT, ROOT / '.cert-runtime', ROOT / '.optimization-deps'):
     if _p.exists() and str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
@@ -89,22 +90,26 @@ def test_fix2_scheduler_and_translation_invariance():
             eq_turns.append(turn)
     assert eq_turns == [0, 1, 2], f'Unexpected eq_turns: {eq_turns}'
 
-    # 2b: Uncoupled feeder scheduler covers 100% (66/66) of WAVE_PRIORITY_TARGETS for BOTH feeders
+    # 2b: Uncoupled 3-way feeder scheduler covers 100% (66/66) of WAVE_PRIORITY_TARGETS across ALL 3 feeders!
     n_t = len(hde.WAVE_PRIORITY_TARGETS)
-    fs = hde._FeederScheduler(hde.WAVE_PRIORITY_TARGETS, dax_idx=0, oblique_idx=0, turn=0)
-    dax_seen, obl_seen = set(), set()
-    for _ in range(2 * n_t):
+    fs = hde._FeederScheduler(hde.WAVE_PRIORITY_TARGETS, dax_idx=0, triple_idx=0, oblique_idx=0, turn=0)
+    dax_seen, tri_seen, obl_seen = set(), set(), set()
+    for _ in range(3 * n_t):
         kind, nv = fs.next_job()
         if kind == 'dual_axis':
             dax_seen.add(nv)
+        elif kind == 'triple_konig':
+            tri_seen.add(nv)
         else:
             obl_seen.add(nv)
     missing_dax = set(hde.WAVE_PRIORITY_TARGETS) - dax_seen
+    missing_tri = set(hde.WAVE_PRIORITY_TARGETS) - tri_seen
     missing_obl = set(hde.WAVE_PRIORITY_TARGETS) - obl_seen
     assert not missing_dax, f'Dual-axis feeder missed targets: {missing_dax}'
+    assert not missing_tri, f'Triple-Konig feeder missed targets: {missing_tri}'
     assert not missing_obl, f'Oblique feeder missed targets: {missing_obl}'
     for key_t in (804, 499, 303, 341, 602, 636):
-        assert key_t in dax_seen and key_t in obl_seen
+        assert key_t in dax_seen and key_t in tri_seen and key_t in obl_seen
 
     # 2c: Translation-invariance of rect_bbox + _per_square_sat_stress (shifted by +0.04 must NOT fail wall check!)
     grid = np.array([[i + 0.5, j + 0.5, 0.0] for i in range(4) for j in range(4)], dtype=np.float64)
@@ -338,15 +343,67 @@ def test_fix6_cpu_polish_end_to_end():
     print(f'  [PASS] Fix #6 CPU exact polish end-to-end verified (infeasible_corner_sqp OK, 4.04 -> {bL:.6f})', flush=True)
 
 
+def test_fix7_v213_triple_konig_and_compact():
+    """Verify Gen 52 soft triple-König (beats all pairs), compact_k_subset exact O(N log N), and rect_defect_lift."""
+    from soft_triple_konig_feeder import (
+        compact_k_subset,
+        rect_defect_lift_candidates,
+        sat_check,
+        soft_triple_konig_solve,
+    )
+    # 1. Compact 2D sweep-line segment tree must find the exact 3x3=9 sub-box (side=3.0) inside a 4x4+outlier set
+    pts = [[i + 0.5, j + 0.5, 0.0] for i in range(3) for j in range(3)]
+    pts += [[10.0, 10.0, 0.0], [11.0, 0.5, 0.0], [0.5, 11.0, 0.0]]
+    arr = np.array(pts[::-1], dtype=np.float64)  # put outliers first so prefix[:9] fails badly (side=11.0)!
+    sub = compact_k_subset(arr, 9)
+    L_sub, ov_sub = sat_check(sub)
+    assert len(sub) == 9 and abs(L_sub - 3.0) < 1e-6 and ov_sub <= 1e-10, f'compact_k_subset failed: L={L_sub}'
+
+    # 2. 3-color joint König must strictly beat all 2-color pairs on a genuine 3-color conflict graph!
+    # 3 squares in a row at x=0.5, 1.4, 2.3 (A=[0.5, 2.3], B=[1.4], C=[0.5, 1.4, 2.3])? Better: 3x3 disjoint triples:
+    # A has squares at (0.5,0.5) & (0.5,2.5) plus blocker (1.3,1.5);
+    # B has (2.5,0.5) & (2.5,2.5) plus blocker (1.7,1.5);
+    # C has (1.5,0.5) & (1.5,2.5) -> disjoint from A's corners and B's corners!
+    A = np.array([[0.5, 0.5, 0.0], [0.5, 2.5, 0.0], [1.3, 1.5, 0.0]], dtype=np.float64)
+    B = np.array([[2.5, 0.5, 0.0], [2.5, 2.5, 0.0], [1.7, 1.5, 0.0]], dtype=np.float64)
+    C = np.array([[1.5, 0.5, 0.0], [1.5, 2.5, 0.0]], dtype=np.float64)
+    res = soft_triple_konig_solve(A, B, C, 3.0, tol=1e-10)
+    assert res['count'] == 7 and max(res['pair_bounds'].values()) <= 5, f'3-color joint failed: {res}'
+
+    # 3. Soft tolerance (tol=0.018) unlocks slightly overlapping 3-color placement that tol=1e-10 rejects!
+    A_s = np.array([[0.5, 0.5, 0.0]], dtype=np.float64)
+    B_s = np.array([[2.47, 0.5, 0.0]], dtype=np.float64)
+    C_s = np.array([[1.485, 0.5, 0.0]], dtype=np.float64)  # overlaps A_s and B_s by 0.015 each!
+    r_hard = soft_triple_konig_solve(A_s, B_s, C_s, 3.0, tol=1e-10)
+    r_soft = soft_triple_konig_solve(A_s, B_s, C_s, 3.0, tol=0.018)
+    assert r_hard['count'] == 2 and r_soft['count'] == 3, f'Soft tolerance unlock failed: hard={r_hard["count"]}, soft={r_soft["count"]}'
+
+    # 4. Zero-warp rectangular defect motif lifter: 5 squares in 2.7071x2.7071 -> lifts to k=8 (65 squares in 8.7071)
+    th = math.pi / 4.0
+    s2 = math.sqrt(2.0)
+    L5 = 2.0 + 0.5 * s2
+    q5 = np.array([
+        [0.5, 0.5, 0.0], [L5 - 0.5, 0.5, 0.0], [0.5, L5 - 0.5, 0.0],
+        [L5 - 0.5, L5 - 0.5, 0.0], [0.5 * L5, 0.5 * L5, th],
+    ], dtype=np.float64)
+    fake_book = {k * k + 1: float(k) + 0.85 for k in range(7, 12)}
+    lifts = rect_defect_lift_candidates(q5, fake_book, min_gain=1e-4)
+    assert len(lifts) >= 3 and lifts[0][0] in fake_book
+    L_chk, ov_chk = sat_check(lifts[0][1])
+    assert ov_chk <= 1e-9 and L_chk < fake_book[lifts[0][0]], f'rect_defect_lift invalid: L={L_chk}, ov={ov_chk}'
+    print(f'  [PASS] Fix #7 Gen 52 soft triple-König (hard=2->soft=3, 3-color=7 vs pair=5), compact_k_subset, rect_lift ({len(lifts)} lifts)', flush=True)
+
+
 def run_all(run_live_gpu: bool = True):
-    print('=== Squares v21.2 Regression Test Suite ===', flush=True)
+    print('=== Squares v21.3 Regression Test Suite ===', flush=True)
     test_fix1_merge_cycle_inherits_champion()
     test_fix2_scheduler_and_translation_invariance()
     test_fix3_gpu_guard_contracts_cpu()
     test_fix5_stop_safe_pending_queue()
     test_fix6_cpu_polish_end_to_end()
+    test_fix7_v213_triple_konig_and_compact()
     test_fix4_and_cuda_compile_exec(run_live_gpu=run_live_gpu)
-    print('=== ALL v21.2 REGRESSION TESTS PASSED ===', flush=True)
+    print('=== ALL v21.3 REGRESSION TESTS PASSED ===', flush=True)
 
 
 if __name__ == '__main__':
