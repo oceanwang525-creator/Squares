@@ -1,0 +1,1349 @@
+[
+  {
+    "n": 53,
+    "group": "clone_08229",
+    "L_cur": 7.822875655532302,
+    "n_hits": 12,
+    "saved": [
+      {
+        "n": 53,
+        "group": "clone_08229",
+        "L_cur": 7.822875655532302,
+        "L_seed": 7.80700094781418,
+        "ov": 0.016617747863357346,
+        "tag": "rib_a1.00_th27.70_c6.7_5.7_r00_no39_nt14",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0053_r0_L7.80700_ov0.0166.npz"
+      },
+      {
+        "n": 53,
+        "group": "clone_08229",
+        "L_cur": 7.822875655532302,
+        "L_seed": 7.81847834975799,
+        "ov": 0.011553416198364364,
+        "tag": "rib_a1.00_th27.17_c6.8_5.8_r00_no39_nt14",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0053_r1_L7.81848_ov0.0116.npz"
+      },
+      {
+        "n": 53,
+        "group": "clone_08229",
+        "L_cur": 7.822875655532302,
+        "L_seed": 7.809078590926866,
+        "ov": 0.01972506930846496,
+        "tag": "rib_a1.00_th27.35_c6.7_5.7_r00_no39_nt14",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0053_r2_L7.80908_ov0.0197.npz"
+      }
+    ]
+  },
+  {
+    "n": 86,
+    "group": "clone_08229",
+    "L_cur": 9.820535407496749,
+    "n_hits": 27,
+    "saved": [
+      {
+        "n": 86,
+        "group": "clone_08229",
+        "L_cur": 9.820535407496749,
+        "L_seed": 9.817535407496749,
+        "ov": 0.003996947007226304,
+        "tag": "rib_a1.00_th25.97_c8.8_7.8_r00_no66_nt20",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0086_r0_L9.81754_ov0.0040.npz"
+      },
+      {
+        "n": 86,
+        "group": "clone_08229",
+        "L_cur": 9.820535407496749,
+        "L_seed": 9.798535407496749,
+        "ov": 0.016697724370128952,
+        "tag": "rib_a1.00_th25.97_c8.7_7.7_r00_no66_nt20",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0086_r1_L9.79854_ov0.0167.npz"
+      }
+    ]
+  },
+  {
+    "n": 106,
+    "group": "clone_08229",
+    "L_cur": 10.822908044132856,
+    "n_hits": 25,
+    "saved": [
+      {
+        "n": 106,
+        "group": "clone_08229",
+        "L_cur": 10.822908044132856,
+        "L_seed": 10.812908044132856,
+        "ov": 0.00871513499102683,
+        "tag": "rib_a1.00_th27.90_c9.8_8.8_r00_no84_nt22",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0106_r0_L10.81291_ov0.0087.npz"
+      },
+      {
+        "n": 106,
+        "group": "clone_08229",
+        "L_cur": 10.822908044132856,
+        "L_seed": 10.800908044132855,
+        "ov": 0.03235480350428732,
+        "tag": "rib_a1.00_th27.17_c9.7_8.7_r00_no84_nt22",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0106_r1_L10.80091_ov0.0324.npz"
+      }
+    ]
+  },
+  {
+    "n": 128,
+    "group": "clone_08229",
+    "L_cur": 11.825091968213698,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 151,
+    "group": "clone_08229",
+    "L_cur": 12.822875655532307,
+    "n_hits": 24,
+    "saved": [
+      {
+        "n": 151,
+        "group": "clone_08229",
+        "L_cur": 12.822875655532307,
+        "L_seed": 12.819875655532307,
+        "ov": 0.0024325802033531296,
+        "tag": "rib_a1.00_th25.97_c11.8_10.8_r00_no123_nt28",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0151_r0_L12.81988_ov0.0024.npz"
+      },
+      {
+        "n": 151,
+        "group": "clone_08229",
+        "L_cur": 12.822875655532307,
+        "L_seed": 12.800875655532307,
+        "ov": 0.015133357566255778,
+        "tag": "rib_a1.00_th25.97_c11.7_10.7_r00_no123_nt28",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0151_r1_L12.80088_ov0.0151.npz"
+      }
+    ]
+  },
+  {
+    "n": 177,
+    "group": "clone_08229",
+    "L_cur": 13.822979734169461,
+    "n_hits": 23,
+    "saved": [
+      {
+        "n": 177,
+        "group": "clone_08229",
+        "L_cur": 13.822979734169461,
+        "L_seed": 13.819979734169461,
+        "ov": 0.002939802827188087,
+        "tag": "rib_a1.00_th26.85_c12.8_11.8_r00_no147_nt30",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0177_r0_L13.81998_ov0.0029.npz"
+      },
+      {
+        "n": 177,
+        "group": "clone_08229",
+        "L_cur": 13.822979734169461,
+        "L_seed": 13.800979734169461,
+        "ov": 0.015997602554963297,
+        "tag": "rib_a1.00_th27.17_c12.7_11.7_r00_no147_nt30",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0177_r1_L13.80098_ov0.0160.npz"
+      }
+    ]
+  },
+  {
+    "n": 205,
+    "group": "clone_08229",
+    "L_cur": 14.824451146124101,
+    "n_hits": 3,
+    "saved": [
+      {
+        "n": 205,
+        "group": "clone_08229",
+        "L_cur": 14.824451146124101,
+        "L_seed": 14.821451146124101,
+        "ov": 0.019318664334621705,
+        "tag": "rib_a1.00_th27.17_c13.8_12.8_r00_no171_nt34",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0205_r0_L14.82145_ov0.0193.npz"
+      },
+      {
+        "n": 205,
+        "group": "clone_08229",
+        "L_cur": 14.824451146124101,
+        "L_seed": 14.805974465044708,
+        "ov": 0.032108398001174265,
+        "tag": "rib_a1.00_th27.17_c13.7_12.7_r00_no171_nt34",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0205_r1_L14.80597_ov0.0321.npz"
+      }
+    ]
+  },
+  {
+    "n": 235,
+    "group": "clone_08229",
+    "L_cur": 15.826605633428596,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 266,
+    "group": "clone_08229",
+    "L_cur": 16.823028750756492,
+    "n_hits": 18,
+    "saved": [
+      {
+        "n": 266,
+        "group": "clone_08229",
+        "L_cur": 16.823028750756492,
+        "L_seed": 16.820028750756492,
+        "ov": 0.002906867398348556,
+        "tag": "rib_a1.00_th26.85_c15.8_14.8_r00_no228_nt38",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0266_r0_L16.82003_ov0.0029.npz"
+      },
+      {
+        "n": 266,
+        "group": "clone_08229",
+        "L_cur": 16.823028750756492,
+        "L_seed": 16.801028750756494,
+        "ov": 0.01567342635027047,
+        "tag": "rib_a1.00_th26.85_c15.7_14.7_r00_no228_nt38",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0266_r1_L16.80103_ov0.0157.npz"
+      }
+    ]
+  },
+  {
+    "n": 300,
+    "group": "clone_08229",
+    "L_cur": 17.82412338847856,
+    "n_hits": 4,
+    "saved": [
+      {
+        "n": 300,
+        "group": "clone_08229",
+        "L_cur": 17.82412338847856,
+        "L_seed": 17.805286790158075,
+        "ov": 0.015227758659172697,
+        "tag": "rib_a1.00_th27.17_c16.7_15.7_r00_no258_nt42",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0300_r0_L17.80529_ov0.0152.npz"
+      },
+      {
+        "n": 300,
+        "group": "clone_08229",
+        "L_cur": 17.82412338847856,
+        "L_seed": 17.807669544377983,
+        "ov": 0.03399553481224915,
+        "tag": "rib_a1.00_th26.82_c16.7_15.7_r00_no258_nt42",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0300_r1_L17.80767_ov0.0340.npz"
+      }
+    ]
+  },
+  {
+    "n": 336,
+    "group": "clone_08229",
+    "L_cur": 18.823597868963258,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 51,
+    "group": "gobel_45",
+    "L_cur": 7.690355937288498,
+    "n_hits": 12,
+    "saved": [
+      {
+        "n": 51,
+        "group": "gobel_45",
+        "L_cur": 7.690355937288498,
+        "L_seed": 7.680355937288498,
+        "ov": 0.020673923735066158,
+        "tag": "rib_a1.00_th40.10_c6.5_6.5_r00_no44_nt7",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0051_r0_L7.68036_ov0.0207.npz"
+      },
+      {
+        "n": 51,
+        "group": "gobel_45",
+        "L_cur": 7.690355937288498,
+        "L_seed": 7.687355937288498,
+        "ov": 0.018555390398838245,
+        "tag": "rib_a1.00_th37.12_c6.5_6.5_r00_no44_nt7",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0051_r1_L7.68736_ov0.0186.npz"
+      },
+      {
+        "n": 51,
+        "group": "gobel_45",
+        "L_cur": 7.690355937288498,
+        "L_seed": 7.680355937288498,
+        "ov": 0.020933886590866813,
+        "tag": "rib_a1.00_th39.75_c6.5_6.5_r00_no44_nt7",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0051_r2_L7.68036_ov0.0209.npz"
+      }
+    ]
+  },
+  {
+    "n": 52,
+    "group": "gobel_45",
+    "L_cur": 7.707106781186553,
+    "n_hits": 10,
+    "saved": [
+      {
+        "n": 52,
+        "group": "gobel_45",
+        "L_cur": 7.707106781186553,
+        "L_seed": 7.685106781186553,
+        "ov": 0.01732684724202116,
+        "tag": "rib_a1.00_th40.10_c6.5_6.5_r00_no44_nt8",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0052_r0_L7.68511_ov0.0173.npz"
+      },
+      {
+        "n": 52,
+        "group": "gobel_45",
+        "L_cur": 7.707106781186553,
+        "L_seed": 7.685106781186553,
+        "ov": 0.017588625387259693,
+        "tag": "rib_a1.00_th39.75_c6.5_6.5_r00_no44_nt8",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0052_r1_L7.68511_ov0.0176.npz"
+      }
+    ]
+  },
+  {
+    "n": 65,
+    "group": "gobel_45",
+    "L_cur": 8.535533905932745,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 66,
+    "group": "gobel_45",
+    "L_cur": 8.656854249492387,
+    "n_hits": 1,
+    "saved": [
+      {
+        "n": 66,
+        "group": "gobel_45",
+        "L_cur": 8.656854249492387,
+        "L_seed": 8.653854249492387,
+        "ov": 0.03116500308767245,
+        "tag": "rib_a1.00_th27.17_c5.7_5.7_r00_no36_nt30",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0066_r0_L8.65385_ov0.0312.npz"
+      }
+    ]
+  },
+  {
+    "n": 67,
+    "group": "gobel_45",
+    "L_cur": 8.707106781186555,
+    "n_hits": 16,
+    "saved": [
+      {
+        "n": 67,
+        "group": "gobel_45",
+        "L_cur": 8.707106781186555,
+        "L_seed": 8.685106781186555,
+        "ov": 0.01973400611637599,
+        "tag": "rib_a1.00_th37.47_c7.5_7.5_r00_no58_nt9",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0067_r0_L8.68511_ov0.0197.npz"
+      },
+      {
+        "n": 67,
+        "group": "gobel_45",
+        "L_cur": 8.707106781186555,
+        "L_seed": 8.704106781186555,
+        "ov": 0.016290173498378913,
+        "tag": "rib_a1.00_th31.60_c7.5_7.5_r00_no58_nt9",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0067_r1_L8.70411_ov0.0163.npz"
+      },
+      {
+        "n": 67,
+        "group": "gobel_45",
+        "L_cur": 8.707106781186555,
+        "L_seed": 8.685106781186555,
+        "ov": 0.020130766448841708,
+        "tag": "rib_a1.00_th37.12_c7.5_7.5_r00_no58_nt9",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0067_r2_L8.68511_ov0.0201.npz"
+      }
+    ]
+  },
+  {
+    "n": 82,
+    "group": "gobel_45",
+    "L_cur": 9.535533905932748,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 83,
+    "group": "gobel_45",
+    "L_cur": 9.63475764863109,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 85,
+    "group": "gobel_45",
+    "L_cur": 9.742640687119295,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 89,
+    "group": "gobel_45",
+    "L_cur": 9.949747468305842,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 101,
+    "group": "gobel_45",
+    "L_cur": 10.535533905932763,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 102,
+    "group": "gobel_45",
+    "L_cur": 10.605828696431585,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 104,
+    "group": "gobel_45",
+    "L_cur": 10.707106781186553,
+    "n_hits": 13,
+    "saved": [
+      {
+        "n": 104,
+        "group": "gobel_45",
+        "L_cur": 10.707106781186553,
+        "L_seed": 10.685106781186553,
+        "ov": 0.018299296201323312,
+        "tag": "rib_a1.00_th38.90_c9.5_9.5_r00_no92_nt12",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0104_r0_L10.68511_ov0.0183.npz"
+      },
+      {
+        "n": 104,
+        "group": "gobel_45",
+        "L_cur": 10.707106781186553,
+        "L_seed": 10.704106781186553,
+        "ov": 0.015675630155468134,
+        "tag": "rib_a1.00_th31.60_c9.5_9.5_r00_no92_nt12",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0104_r1_L10.70411_ov0.0157.npz"
+      },
+      {
+        "n": 104,
+        "group": "gobel_45",
+        "L_cur": 10.707106781186553,
+        "L_seed": 10.685106781186553,
+        "ov": 0.019734006116377323,
+        "tag": "rib_a1.00_th37.47_c9.5_9.5_r00_no92_nt12",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0104_r2_L10.68511_ov0.0197.npz"
+      }
+    ]
+  },
+  {
+    "n": 122,
+    "group": "gobel_45",
+    "L_cur": 11.535533905932745,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 124,
+    "group": "gobel_45",
+    "L_cur": 11.65685424949239,
+    "n_hits": 4,
+    "saved": [
+      {
+        "n": 124,
+        "group": "gobel_45",
+        "L_cur": 11.65685424949239,
+        "L_seed": 11.655878056968245,
+        "ov": 0.021665233199354095,
+        "tag": "rib_a1.00_th26.82_c8.7_8.7_r00_no74_nt50",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0124_r0_L11.65588_ov0.0217.npz"
+      },
+      {
+        "n": 124,
+        "group": "gobel_45",
+        "L_cur": 11.65685424949239,
+        "L_seed": 11.64685424949239,
+        "ov": 0.03466500308767051,
+        "tag": "rib_a1.00_th27.17_c8.7_8.7_r00_no78_nt46",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0124_r1_L11.64685_ov0.0347.npz"
+      }
+    ]
+  },
+  {
+    "n": 125,
+    "group": "gobel_45",
+    "L_cur": 11.707106781186557,
+    "n_hits": 12,
+    "saved": [
+      {
+        "n": 125,
+        "group": "gobel_45",
+        "L_cur": 11.707106781186557,
+        "L_seed": 11.685106781186557,
+        "ov": 0.01973400611637488,
+        "tag": "rib_a1.00_th37.47_c10.5_10.5_r00_no112_nt13",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0125_r0_L11.68511_ov0.0197.npz"
+      },
+      {
+        "n": 125,
+        "group": "gobel_45",
+        "L_cur": 11.707106781186557,
+        "L_seed": 11.704106781186557,
+        "ov": 0.016910444925414048,
+        "tag": "rib_a1.00_th31.00_c10.5_10.5_r00_no112_nt13",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0125_r1_L11.70411_ov0.0169.npz"
+      },
+      {
+        "n": 125,
+        "group": "gobel_45",
+        "L_cur": 11.707106781186557,
+        "L_seed": 11.685106781186557,
+        "ov": 0.020130766448840598,
+        "tag": "rib_a1.00_th37.12_c10.5_10.5_r00_no112_nt13",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0125_r2_L11.68511_ov0.0201.npz"
+      }
+    ]
+  },
+  {
+    "n": 126,
+    "group": "gobel_45",
+    "L_cur": 11.742640687119293,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 145,
+    "group": "gobel_45",
+    "L_cur": 12.535533905932757,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 148,
+    "group": "gobel_45",
+    "L_cur": 12.65685424949239,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 149,
+    "group": "gobel_45",
+    "L_cur": 12.707106781186559,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 150,
+    "group": "gobel_45",
+    "L_cur": 12.778174593052034,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 170,
+    "group": "gobel_45",
+    "L_cur": 13.535533905932748,
+    "n_hits": 4,
+    "saved": [
+      {
+        "n": 170,
+        "group": "gobel_45",
+        "L_cur": 13.535533905932748,
+        "L_seed": 13.532533905932748,
+        "ov": 0.021663089331569907,
+        "tag": "rib_a1.00_th33.95_c11.8_10.8_r00_no123_nt47",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0170_r0_L13.53253_ov0.0217.npz"
+      },
+      {
+        "n": 170,
+        "group": "gobel_45",
+        "L_cur": 13.535533905932748,
+        "L_seed": 13.532533905932748,
+        "ov": 0.022127641341558313,
+        "tag": "rib_a1.00_th34.30_c11.8_10.8_r00_no123_nt47",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0170_r1_L13.53253_ov0.0221.npz"
+      }
+    ]
+  },
+  {
+    "n": 172,
+    "group": "gobel_45",
+    "L_cur": 13.614689853283599,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 173,
+    "group": "gobel_45",
+    "L_cur": 13.656854249492392,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 174,
+    "group": "gobel_45",
+    "L_cur": 13.70710678118656,
+    "n_hits": 15,
+    "saved": [
+      {
+        "n": 174,
+        "group": "gobel_45",
+        "L_cur": 13.70710678118656,
+        "L_seed": 13.68510678118656,
+        "ov": 0.01617674846717665,
+        "tag": "rib_a1.00_th42.10_c12.5_12.5_r00_no158_nt16",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0174_r0_L13.68511_ov0.0162.npz"
+      },
+      {
+        "n": 174,
+        "group": "gobel_45",
+        "L_cur": 13.70710678118656,
+        "L_seed": 13.70410678118656,
+        "ov": 0.015675630155463027,
+        "tag": "rib_a1.00_th31.60_c12.5_12.5_r00_no158_nt16",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0174_r1_L13.70411_ov0.0157.npz"
+      },
+      {
+        "n": 174,
+        "group": "gobel_45",
+        "L_cur": 13.70710678118656,
+        "L_seed": 13.68510678118656,
+        "ov": 0.016335494173005394,
+        "tag": "rib_a1.00_th41.75_c12.5_12.5_r00_no158_nt16",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0174_r2_L13.68511_ov0.0163.npz"
+      }
+    ]
+  },
+  {
+    "n": 197,
+    "group": "gobel_45",
+    "L_cur": 14.535533905932752,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 199,
+    "group": "gobel_45",
+    "L_cur": 14.61340908375737,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 200,
+    "group": "gobel_45",
+    "L_cur": 14.656854249492394,
+    "n_hits": 4,
+    "saved": [
+      {
+        "n": 200,
+        "group": "gobel_45",
+        "L_cur": 14.656854249492394,
+        "L_seed": 14.653854249492394,
+        "ov": 0.02166523319935232,
+        "tag": "rib_a1.00_th26.82_c11.7_11.7_r00_no134_nt66",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0200_r0_L14.65385_ov0.0217.npz"
+      },
+      {
+        "n": 200,
+        "group": "gobel_45",
+        "L_cur": 14.656854249492394,
+        "L_seed": 14.646854249492394,
+        "ov": 0.03466500308766873,
+        "tag": "rib_a1.00_th27.17_c11.7_11.7_r00_no138_nt62",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0200_r1_L14.64685_ov0.0347.npz"
+      }
+    ]
+  },
+  {
+    "n": 201,
+    "group": "gobel_45",
+    "L_cur": 14.70710678118656,
+    "n_hits": 6,
+    "saved": [
+      {
+        "n": 201,
+        "group": "gobel_45",
+        "L_cur": 14.70710678118656,
+        "L_seed": 14.68510678118656,
+        "ov": 0.020425130781531964,
+        "tag": "rib_a1.00_th36.87_c13.5_13.5_r00_no184_nt17",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0201_r0_L14.68511_ov0.0204.npz"
+      },
+      {
+        "n": 201,
+        "group": "gobel_45",
+        "L_cur": 14.70710678118656,
+        "L_seed": 14.68510678118656,
+        "ov": 0.0207286255284429,
+        "tag": "rib_a1.00_th36.62_c13.5_13.5_r00_no184_nt17",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0201_r1_L14.68511_ov0.0207.npz"
+      }
+    ]
+  },
+  {
+    "n": 202,
+    "group": "gobel_45",
+    "L_cur": 14.724372709108488,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 203,
+    "group": "gobel_45",
+    "L_cur": 14.778174593052036,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 226,
+    "group": "gobel_45",
+    "L_cur": 15.535533905932752,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 230,
+    "group": "gobel_45",
+    "L_cur": 15.682926829268308,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 231,
+    "group": "gobel_45",
+    "L_cur": 15.707106781186562,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 233,
+    "group": "gobel_45",
+    "L_cur": 15.778174593052038,
+    "n_hits": 2,
+    "saved": [
+      {
+        "n": 233,
+        "group": "gobel_45",
+        "L_cur": 15.778174593052038,
+        "L_seed": 15.775174593052038,
+        "ov": 0.03231354033214795,
+        "tag": "rib_a1.00_th25.97_c13.9_14.2_r00_no199_nt34",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0233_r0_L15.77517_ov0.0323.npz"
+      },
+      {
+        "n": 233,
+        "group": "gobel_45",
+        "L_cur": 15.778174593052038,
+        "L_seed": 15.775174593052038,
+        "ov": 0.032373876623557285,
+        "tag": "rib_a1.00_th25.97_c13.9_14.2_r00_no198_nt36",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0233_r1_L15.77517_ov0.0324.npz"
+      }
+    ]
+  },
+  {
+    "n": 237,
+    "group": "gobel_45",
+    "L_cur": 15.893805580569154,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 257,
+    "group": "gobel_45",
+    "L_cur": 16.53553390593277,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 263,
+    "group": "gobel_45",
+    "L_cur": 16.724372709108497,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 265,
+    "group": "gobel_45",
+    "L_cur": 16.77817459305204,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 290,
+    "group": "gobel_45",
+    "L_cur": 17.53553390593279,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 291,
+    "group": "gobel_45",
+    "L_cur": 17.53553390593279,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 294,
+    "group": "gobel_45",
+    "L_cur": 17.656854249492397,
+    "n_hits": 3,
+    "saved": [
+      {
+        "n": 294,
+        "group": "gobel_45",
+        "L_cur": 17.656854249492397,
+        "L_seed": 17.653854249492397,
+        "ov": 0.014848852276263313,
+        "tag": "rib_a1.00_th26.57_c14.7_14.7_r00_no212_nt82",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0294_r0_L17.65385_ov0.0148.npz"
+      },
+      {
+        "n": 294,
+        "group": "gobel_45",
+        "L_cur": 17.656854249492397,
+        "L_seed": 17.646854249492396,
+        "ov": 0.025165233199351267,
+        "tag": "rib_a1.00_th26.82_c14.7_14.7_r00_no216_nt78",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0294_r1_L17.64685_ov0.0252.npz"
+      }
+    ]
+  },
+  {
+    "n": 296,
+    "group": "gobel_45",
+    "L_cur": 17.707106781186564,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 297,
+    "group": "gobel_45",
+    "L_cur": 17.73945551200356,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 325,
+    "group": "gobel_45",
+    "L_cur": 18.535533905932795,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 326,
+    "group": "gobel_45",
+    "L_cur": 18.535533905932795,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 328,
+    "group": "gobel_45",
+    "L_cur": 18.59953546470795,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 331,
+    "group": "gobel_45",
+    "L_cur": 18.70710678118659,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 332,
+    "group": "gobel_45",
+    "L_cur": 18.731707317073433,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 362,
+    "group": "gobel_45",
+    "L_cur": 19.535533905932798,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 363,
+    "group": "gobel_45",
+    "L_cur": 19.535533905932798,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 365,
+    "group": "gobel_45",
+    "L_cur": 19.598824298883283,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 368,
+    "group": "gobel_45",
+    "L_cur": 19.692388155425203,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 369,
+    "group": "gobel_45",
+    "L_cur": 19.70710678118659,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 19,
+    "group": "gobel_45",
+    "L_cur": 4.885618083164127,
+    "n_hits": 5,
+    "saved": [
+      {
+        "n": 19,
+        "group": "gobel_45",
+        "L_cur": 4.885618083164127,
+        "L_seed": 4.873421901500575,
+        "ov": 0.0212328849654555,
+        "tag": "rib_a1.00_th37.47_c3.9_2.9_r00_no11_nt8",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0019_r0_L4.87342_ov0.0212.npz"
+      },
+      {
+        "n": 19,
+        "group": "gobel_45",
+        "L_cur": 4.885618083164127,
+        "L_seed": 4.875102938628473,
+        "ov": 0.02335394811673086,
+        "tag": "rib_a1.00_th37.12_c3.9_2.9_r00_no11_nt8",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0019_r1_L4.87510_ov0.0234.npz"
+      }
+    ]
+  },
+  {
+    "n": 26,
+    "group": "gobel_45",
+    "L_cur": 5.621320343559647,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 27,
+    "group": "gobel_45",
+    "L_cur": 5.707106781186552,
+    "n_hits": 33,
+    "saved": [
+      {
+        "n": 27,
+        "group": "gobel_45",
+        "L_cur": 5.707106781186552,
+        "L_seed": 5.685106781186552,
+        "ov": 0.01633549417301028,
+        "tag": "rib_a1.00_th41.75_c4.5_4.5_r00_no22_nt5",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0027_r0_L5.68511_ov0.0163.npz"
+      },
+      {
+        "n": 27,
+        "group": "gobel_45",
+        "L_cur": 5.707106781186552,
+        "L_seed": 5.704106781186552,
+        "ov": 0.00682259947714714,
+        "tag": "rib_a1.00_th37.12_c4.5_4.5_r00_no22_nt5",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0027_r1_L5.70411_ov0.0068.npz"
+      },
+      {
+        "n": 27,
+        "group": "gobel_45",
+        "L_cur": 5.707106781186552,
+        "L_seed": 5.685106781186552,
+        "ov": 0.016459934248115315,
+        "tag": "rib_a1.00_th41.50_c4.5_4.5_r00_no22_nt5",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0027_r2_L5.68511_ov0.0165.npz"
+      }
+    ]
+  },
+  {
+    "n": 37,
+    "group": "gobel_45",
+    "L_cur": 6.598619609244365,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 38,
+    "group": "gobel_45",
+    "L_cur": 6.707106781186553,
+    "n_hits": 23,
+    "saved": [
+      {
+        "n": 38,
+        "group": "gobel_45",
+        "L_cur": 6.707106781186553,
+        "L_seed": 6.685106781186553,
+        "ov": 0.017993818573632137,
+        "tag": "rib_a1.00_th39.25_c5.5_5.5_r00_no32_nt6",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0038_r0_L6.68511_ov0.0180.npz"
+      },
+      {
+        "n": 38,
+        "group": "gobel_45",
+        "L_cur": 6.707106781186553,
+        "L_seed": 6.6971067811865534,
+        "ov": 0.012781870652984084,
+        "tag": "rib_a1.00_th36.27_c5.5_5.5_r00_no32_nt6",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0038_r1_L6.69711_ov0.0128.npz"
+      },
+      {
+        "n": 38,
+        "group": "gobel_45",
+        "L_cur": 6.707106781186553,
+        "L_seed": 6.685106781186553,
+        "ov": 0.018299296201322868,
+        "tag": "rib_a1.00_th38.90_c5.5_5.5_r00_no32_nt6",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0038_r2_L6.68511_ov0.0183.npz"
+      }
+    ]
+  },
+  {
+    "n": 40,
+    "group": "gobel_45",
+    "L_cur": 6.828427124746195,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 68,
+    "group": "goldmine_50_350",
+    "L_cur": 8.798795237218288,
+    "n_hits": 19,
+    "saved": [
+      {
+        "n": 68,
+        "group": "goldmine_50_350",
+        "L_cur": 8.798795237218288,
+        "L_seed": 8.795795237218288,
+        "ov": 0.018529423982927673,
+        "tag": "rib_a1.00_th25.97_c7.7_6.7_r00_no53_nt15",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0068_r0_L8.79580_ov0.0185.npz"
+      },
+      {
+        "n": 68,
+        "group": "goldmine_50_350",
+        "L_cur": 8.798795237218288,
+        "L_seed": 8.776795237218288,
+        "ov": 0.031230201345830322,
+        "tag": "rib_a1.00_th25.97_c6.9_7.2_r00_no51_nt17",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0068_r1_L8.77680_ov0.0312.npz"
+      }
+    ]
+  },
+  {
+    "n": 84,
+    "group": "goldmine_50_350",
+    "L_cur": 9.697934799014925,
+    "n_hits": 11,
+    "saved": [
+      {
+        "n": 84,
+        "group": "goldmine_50_350",
+        "L_cur": 9.697934799014925,
+        "L_seed": 9.687934799014926,
+        "ov": 0.018149938372058028,
+        "tag": "rib_a1.00_th37.12_c8.5_8.5_r00_no74_nt10",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0084_r0_L9.68793_ov0.0181.npz"
+      },
+      {
+        "n": 84,
+        "group": "goldmine_50_350",
+        "L_cur": 9.697934799014925,
+        "L_seed": 9.694934799014925,
+        "ov": 0.01771717321622379,
+        "tag": "rib_a1.00_th33.95_c8.5_8.5_r00_no74_nt10",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0084_r1_L9.69493_ov0.0177.npz"
+      },
+      {
+        "n": 84,
+        "group": "goldmine_50_350",
+        "L_cur": 9.697934799014925,
+        "L_seed": 9.687934799014926,
+        "ov": 0.018445517796477073,
+        "tag": "rib_a1.00_th36.87_c8.5_8.5_r00_no74_nt10",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0084_r2_L9.68793_ov0.0184.npz"
+      }
+    ]
+  },
+  {
+    "n": 103,
+    "group": "goldmine_50_350",
+    "L_cur": 10.679232047361314,
+    "n_hits": 2,
+    "saved": [
+      {
+        "n": 103,
+        "group": "goldmine_50_350",
+        "L_cur": 10.679232047361314,
+        "L_seed": 10.676232047361314,
+        "ov": 0.022029997427123638,
+        "tag": "rib_a1.00_th43.35_c9.5_9.5_r00_no92_nt11",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0103_r0_L10.67623_ov0.0220.npz"
+      },
+      {
+        "n": 103,
+        "group": "goldmine_50_350",
+        "L_cur": 10.679232047361314,
+        "L_seed": 10.676232047361314,
+        "ov": 0.02212302084333606,
+        "tag": "rib_a1.00_th43.00_c9.5_9.5_r00_no92_nt11",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0103_r1_L10.67623_ov0.0221.npz"
+      }
+    ]
+  },
+  {
+    "n": 105,
+    "group": "goldmine_50_350",
+    "L_cur": 10.789303783742994,
+    "n_hits": 5,
+    "saved": [
+      {
+        "n": 105,
+        "group": "goldmine_50_350",
+        "L_cur": 10.789303783742994,
+        "L_seed": 10.786303783742994,
+        "ov": 0.02487409963766729,
+        "tag": "rib_a1.00_th25.97_c8.9_9.2_r00_no85_nt20",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0105_r0_L10.78630_ov0.0249.npz"
+      },
+      {
+        "n": 105,
+        "group": "goldmine_50_350",
+        "L_cur": 10.789303783742994,
+        "L_seed": 10.779303783742995,
+        "ov": 0.02981134215574799,
+        "tag": "rib_a1.00_th26.32_c8.9_9.2_r00_no85_nt20",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0105_r1_L10.77930_ov0.0298.npz"
+      }
+    ]
+  },
+  {
+    "n": 123,
+    "group": "goldmine_50_350",
+    "L_cur": 11.591378145497709,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 147,
+    "group": "goldmine_50_350",
+    "L_cur": 12.651043553172645,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 171,
+    "group": "goldmine_50_350",
+    "L_cur": 13.571428571428584,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 175,
+    "group": "goldmine_50_350",
+    "L_cur": 13.764050051543201,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 198,
+    "group": "goldmine_50_350",
+    "L_cur": 14.571428571428585,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 204,
+    "group": "goldmine_50_350",
+    "L_cur": 14.802436041461426,
+    "n_hits": 12,
+    "saved": [
+      {
+        "n": 204,
+        "group": "goldmine_50_350",
+        "L_cur": 14.802436041461426,
+        "L_seed": 14.799436041461426,
+        "ov": 0.01609568481903212,
+        "tag": "rib_a1.00_th25.97_c13.7_12.7_r00_no173_nt31",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0204_r0_L14.79944_ov0.0161.npz"
+      },
+      {
+        "n": 204,
+        "group": "goldmine_50_350",
+        "L_cur": 14.802436041461426,
+        "L_seed": 14.780436041461426,
+        "ov": 0.02879646218193499,
+        "tag": "rib_a1.00_th25.97_c12.9_13.2_r00_no171_nt33",
+        "mode": "ribbon",
+        "path": "C:\\Users\\yefan\\.gemini\\antigravity\\scratch\\Squares\\scratch_codex\\gen_50_c4\\seeds\\ribbon_n0204_r1_L14.78044_ov0.0288.npz"
+      }
+    ]
+  },
+  {
+    "n": 227,
+    "group": "goldmine_50_350",
+    "L_cur": 15.563625652325179,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 232,
+    "group": "goldmine_50_350",
+    "L_cur": 15.759531623540203,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 236,
+    "group": "goldmine_50_350",
+    "L_cur": 15.861934390607384,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 258,
+    "group": "goldmine_50_350",
+    "L_cur": 16.56344800213382,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 264,
+    "group": "goldmine_50_350",
+    "L_cur": 16.770288527715202,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 295,
+    "group": "goldmine_50_350",
+    "L_cur": 17.698042929357076,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 303,
+    "group": "goldmine_50_350",
+    "L_cur": 17.901789273153078,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 304,
+    "group": "goldmine_50_350",
+    "L_cur": 17.920671785176985,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 327,
+    "group": "goldmine_50_350",
+    "L_cur": 18.583782190151947,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 330,
+    "group": "goldmine_50_350",
+    "L_cur": 18.683795337473533,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 338,
+    "group": "goldmine_50_350",
+    "L_cur": 18.877615340445743,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 339,
+    "group": "goldmine_50_350",
+    "L_cur": 18.89830010089534,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 341,
+    "group": "goldmine_50_350",
+    "L_cur": 18.941740102376436,
+    "n_hits": 0,
+    "saved": []
+  },
+  {
+    "n": 342,
+    "group": "goldmine_50_350",
+    "L_cur": 18.964299581884113,
+    "n_hits": 0,
+    "saved": []
+  }
+]
