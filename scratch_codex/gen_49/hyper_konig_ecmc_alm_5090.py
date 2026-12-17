@@ -95,7 +95,7 @@ def _build_hyper_engine(seed: int):
             self.ecmc = GPUEcmcEngine()
 
         def _varL_screen(self, p_incumbent, L_n, cand_list, steps=3200):
-            """Drop-in replacement: 0.15s B=170 Kink-Free 4-Corner FP64 ALM-LBFGS on 100% of RTX 5090 SMs!"""
+            """v21.2 Wide RTX 5090 Screen: B=510 FP32 -> B=340 FP64 Kink-Free 4-Corner ALM-LBFGS (2-3 CTAs/SM)!"""
             n = len(p_incumbent)
             clean = []
             for q in cand_list:
@@ -105,21 +105,23 @@ def _build_hyper_engine(seed: int):
             if not clean:
                 return -1.0, L_n, L_n + 1.0, 0.0, [], []
 
+            B_wide = 510
             batch: List[np.ndarray] = [p_incumbent.copy()]
-            for q in clean[:115]:
+            for q in clean[:240]:
                 batch.append(q)
             idx_rep = 0
-            while len(batch) < 170:
+            while len(batch) < B_wide:
                 base = clean[idx_rep % len(clean)]
-                amp_xy = 2.5e-4 if (idx_rep // len(clean)) % 2 == 0 else 8.0e-4
-                amp_th = 1.2e-3 if (idx_rep // len(clean)) % 2 == 0 else 4.0e-3
+                tier = (idx_rep // len(clean)) % 3
+                amp_xy = 2.0e-4 if tier == 0 else (6.5e-4 if tier == 1 else 1.8e-3)
+                amp_th = 1.0e-3 if tier == 0 else (3.5e-3 if tier == 1 else 9.0e-3)
                 qj = base.copy()
                 qj[:, :2] += self.rng.uniform(-amp_xy, amp_xy, (n, 2))
                 qj[:, 2] += self.rng.uniform(-amp_th, amp_th, n)
                 batch.append(qj)
                 idx_rep += 1
 
-            poses_out, L_out, v_out = self.alm.polish_two_stage(batch, top_f64=170)
+            poses_out, L_out, v_out = self.alm.polish_two_stage(batch, top_f64=340)
 
             q0 = poses_out[0]
             if np.isfinite(q0).all():
@@ -129,7 +131,8 @@ def _build_hyper_engine(seed: int):
                 inc_inf = L_n
 
             proxy = L_out[1:] + 60.0 * np.maximum(0.0, v_out[1:])
-            order = np.argsort(proxy)[:min(64, len(proxy))]
+            # Exact SAT check only on top 24 GPU-ranked survivors (3x less single-core CPU stall!)
+            order = np.argsort(proxy)[:min(24, len(proxy))]
             scored = []
             for oi in order:
                 qi = poses_out[1 + int(oi)]
@@ -210,19 +213,19 @@ def _build_hyper_engine(seed: int):
                 if len(cd) == n:
                     seeds.append(normalize_pose(cd))
 
-            n_cyc = 360 if n <= 400 else 220
+            n_cyc = 420 if n <= 400 else 280
             pos_ec, L_ec = self.ecmc.run_ecmc(
-                seeds, B=170, L_tgt=L_n - 0.015,
-                n_cycles=n_cyc, chains_per_cyc=14, chain_len=3.2, rng=self.rng,
+                seeds, B=680, L_tgt=L_n - 0.015,
+                n_cycles=n_cyc, chains_per_cyc=16, chain_len=3.4, rng=self.rng,
             )
             order = np.argsort(L_ec)
-            top_ec = [normalize_pose(pos_ec[int(i)]) for i in order[:36]]
+            top_ec = [normalize_pose(pos_ec[int(i)]) for i in order[:64]]
 
             hybrids = []
             hset = D4BasinSet(thresh=0.030)
             hset.add(p0)
             L_try = L_n + 0.0020
-            parents = [p0] + top_ec[:12]
+            parents = [p0] + top_ec[:7]
             for i in range(len(parents)):
                 qa = _pose_in_box(parents[i], L_try, 0, 1, 1, 0.0, 0.0, wall_tol=0.030)
                 px_i, py_i = _orth_phase(qa)
@@ -235,22 +238,22 @@ def _build_hyper_engine(seed: int):
                             if hset.is_novel(qh):
                                 hset.add(qh)
                                 hybrids.append(qh)
-                                if len(hybrids) >= 20:
+                                if len(hybrids) >= 24:
                                     break
-                    if len(hybrids) >= 20:
+                    if len(hybrids) >= 24:
                         break
-                if len(hybrids) >= 20:
+                if len(hybrids) >= 24:
                     break
 
-            picked = hybrids + top_ec[:48]
+            picked = hybrids + top_ec[:96]
             best_dL, inc_inf, best_inf, best_dist, top_cands, new_elites = self._varL_screen(p0, L_n, picked)
             return best_dL, inc_inf, best_inf, best_dist, top_cands, new_elites, time.monotonic() - t0
 
         def run_deformable_asc_episode(self, n, p0, L_n, elites, stop_path):
-            """Torquato-Jiao Deformable-Cell Anisotropic (Lx, Ly) Shear Cycling -> FP64 ALM-LBFGS!"""
+            """Torquato-Jiao Deformable-Cell Anisotropic (Lx, Ly) Shear Cycling (B=340, low PCIe sync) -> FP64 ALM-LBFGS!"""
             t0 = time.monotonic()
             self.guard.check()
-            B = 170
+            B = 340
             threads = min(1024, max(32, ((n + 31) // 32) * 32))
             seeds = [p0]
             for _, eq in (elites or [])[:12]:
@@ -296,29 +299,33 @@ def _build_hyper_engine(seed: int):
             d_pts = upload(cur); d_lx = upload(l_end); d_ly = upload(l_end); d_le = upload(l_end); d_err = upload(err)
             try:
                 champ = cur.copy(); best = np.full(B, 1e9, np.float32)
-                for r in range(10):
+                for r in range(8):
                     if r == 4:
                         self.guard.check()
                         if stop_path.exists():
                             break
                     sgn = 1.0 if (r % 2 == 0) else -1.0
-                    amp = float(0.045 * (1.0 - 0.08 * r))
+                    amp = float(0.045 * (1.0 - 0.10 * r))
                     sh = self.rng.uniform(0.012, amp, B) * sgn
                     lx = (L_n - 0.004 - sh).astype(np.float32)
                     ly = (L_n - 0.004 + 0.92 * sh).astype(np.float32)
                     check(drv.cuMemcpyHtoD_v2(d_lx, c.c_void_p(lx.ctypes.data), c.c_size_t(lx.nbytes)))
                     check(drv.cuMemcpyHtoD_v2(d_ly, c.c_void_p(ly.ctypes.data), c.c_size_t(ly.nbytes)))
                     launch(self.k_f32_crush, B, threads, d_pts, d_lx, d_ly, d_le, d_err,
-                           c.c_int(n), c.c_int(320), c.c_int(0), c.c_int(1400), c.c_float(0.00016), c.c_float(1.5e-7))
-                    download(d_pts, cur); download(d_err, err)
-                    en = err.sum(1)
-                    win = en < best
-                    champ[win] = cur[win]; best[win] = en[win]
+                           c.c_int(n), c.c_int(380), c.c_int(0), c.c_int(2200), c.c_float(0.00016), c.c_float(1.5e-7))
+                    # Only download full poses on even/final passes to slash PCIe stalls!
+                    if (r & 1) == 1 or r == 7:
+                        download(d_err, err)
+                        en = err.sum(1)
+                        win = en < best
+                        if win.any():
+                            download(d_pts, cur)
+                            champ[win] = cur[win]; best[win] = en[win]
             finally:
                 for buf in (d_pts, d_lx, d_ly, d_le, d_err):
                     check(drv.cuMemFree_v2(buf))
 
-            order = np.argsort(best)[:64]
+            order = np.argsort(best)[:120]
             picked = [champ[int(i), :, :3].astype(np.float64) for i in order]
             best_dL, inc_inf, best_inf, best_dist, top_cands, new_elites = self._varL_screen(p0, L_n, picked)
             return best_dL, inc_inf, best_inf, best_dist, top_cands, new_elites, time.monotonic() - t0

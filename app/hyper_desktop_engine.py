@@ -85,6 +85,10 @@ def _worker_init():
     with warnings.catch_warnings():
         warnings.filterwarnings('ignore', 'Unrecognized options', _OW)
         assert _lp([1.], bounds=[(2., 3.)], method='highs-ipm', options={'threads': 1}).success
+    # Eagerly verify all exact-polish modules import cleanly at worker boot (never fail silently!)
+    import infeasible_corner_sqp  # noqa: F401
+    import sqp_ipm_polish  # noqa: F401
+    import fast_exact_polish  # noqa: F401
 
 
 def _per_square_sat_stress(q: np.ndarray, L: float) -> Tuple[np.ndarray, float]:
@@ -190,13 +194,13 @@ def _dual_axis_clone_job(task):
 def _cpu_polish_job(task):
     n, q_in, L_inc, L_ref, tag, budget = task
     if _stop_requested():
-        return (n, 1e9, None, tag)
+        return (n, 1e9, None, tag, '')
     try:
         from fast_exact_polish import fast_polish_candidate
         bL, bq = fast_polish_candidate(q_in, L_inc, L_ref, budget=budget)
-        return (n, float(bL), bq, tag)
-    except Exception:
-        return (n, 1e9, None, tag)
+        return (n, float(bL), bq, tag, '')
+    except Exception as exc:
+        return (n, 1e9, None, tag, f'{type(exc).__name__}: {exc}')
 
 
 def _oblique_seam_job(task):
@@ -473,7 +477,7 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
         warnings.filterwarnings('ignore', 'Unrecognized options', OptimizeWarning)
         assert linprog([1.], bounds=[(2., 3.)], method='highs-ipm', options={'threads': 1}).success
 
-    from cert_publish import CertifiedBookManager
+    from cert_publish import CertifiedBookManager, find_best_book
     from hyper_konig_ecmc_alm_5090 import _build_hyper_engine
     from self_learner import build_l_shell_lift
     from family_bricks import BrickCatalog
@@ -482,12 +486,13 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
     if max_workers is not None:
         n_polish_workers = max(2, int(max_workers))
     elif mode == 'gpu':
-        n_polish_workers = max(2, min(6, cpu_total // 4))
+        n_polish_workers = max(2, min(8, cpu_total // 4))
     else:
-        # Full-power desktop saturation: 20 polish + 2 feeder = 22/32 threads (leaves OS/GUI snappy!)
-        n_polish_workers = max(4, min(20, int(cpu_total * 0.65)))
+        # v21.2 Full-Saturation desktop allocation: 24 polish + 4 feeder = 28/32 threads (~88% CPU, smooth UI!)
+        n_polish_workers = max(4, min(24, int(cpu_total * 0.75)))
 
     use_oblique_feeder = (mode == 'both')
+    n_feeder_workers = max(2, min(4, cpu_total // 8)) if use_oblique_feeder else 0
     bm = CertifiedBookManager()
     _drain_pending_cert_queue(bm, target_str, gen_tag='v21_resume')
     if _record_milestone_if_due(bm.path, target_str):
@@ -500,8 +505,8 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
 
     seam_pool = None
     if use_oblique_feeder:
-        seam_pool = ProcessPoolExecutor(max_workers=2, initializer=_worker_init)
-        _ = [f.result() for f in [seam_pool.submit(os.getpid) for _ in range(2)]]
+        seam_pool = ProcessPoolExecutor(max_workers=n_feeder_workers, initializer=_worker_init)
+        _ = [f.result() for f in [seam_pool.submit(os.getpid) for _ in range(n_feeder_workers)]]
 
     eng, D4BasinSet, normalize_pose, topo_sig, _is_diff_topo = _build_hyper_engine(int(time.time()) & 0x7FFFFFFF)
     eq_lp_eng = None
@@ -605,13 +610,17 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
                     out.append(bm.gs[mc].copy())
         return out[:6]
 
+    # v21.2 GPU-rich 11-slot cycle: heavy CUDA operators interleaved with König/brick crushers
     ops_cycle = [
         'equivariant_lp_dtbh',
-        'konig_crush',
         'ecmc_konig_alm',
-        'memetic_konig_bhpt',
         'deformable_asc_alm',
+        'konig_crush',
+        'equivariant_lp_dtbh',
+        'memetic_konig_bhpt',
+        'ecmc_konig_alm',
         'sa_epitaxial_crush',
+        'deformable_asc_alm',
         'elite_bhpt_crush',
         'family_brick_melt',
     ]
@@ -633,10 +642,14 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
     cascade_stack: List[Tuple[int, int]] = []
     in_cascade: Dict[int, int] = {}
     pending: List[Tuple] = []
+    cand_queue: List[Tuple[float, int, Tuple, str]] = []  # priority-sorted (score_key, seq, task, kind)
+    cand_seq = 0
     seam_futs: List = []
     dax_futs: List = []
     processed_handoffs = set()
-    max_pending = max(24, n_polish_workers * 2)
+    active_target = n_polish_workers + 6
+    max_queued = 96
+    seen_worker_errs: set = set()
 
     ep_count = 0
     ep_since_save = 0
@@ -645,12 +658,32 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
     total_gain = 0.0
 
     print(
-        f'Squares v21 Full-Power Desktop Hyper-Engine ready | mode={mode} | target<={target_str} | '
+        f'Squares v21.2 Full-Saturation Hyper-Engine ready | mode={mode} | target<={target_str} | '
         f'book={bm.path.name} ({float(bm.worse_score):.12f}) | elites={el_cnt} | '
-        f'eqnlp={"ON" if eq_lp_eng is not None else "OFF"} | ops={len(ops_cycle)} cursor={op_sched.cursor} | '
-        f'polish_workers={n_polish_workers} | feeders={"Oblique+DualAxis ON" if use_oblique_feeder else "OFF"} | 72C thermal guard ON',
+        f'eqnlp={"ON(B=680)" if eq_lp_eng is not None else "OFF"} | alm=B510->340 | ecmc=B680 | '
+        f'ops={len(ops_cycle)} cursor={op_sched.cursor} | '
+        f'cpu={n_polish_workers}polish+{n_feeder_workers}feeder | zero-stall priority queue ON | 72C guard ON',
         flush=True,
     )
+
+    def dispatch_polish():
+        """Keep ALL CPU polish workers 100% saturated with highest-priority candidates without blocking GPU!"""
+        while len(pending) < active_target and cand_queue and not _stop_requested():
+            _, _, task, kind = cand_queue.pop(0)
+            fut = pool.submit(_cpu_polish_job, task)
+            pending.append((fut, task[0], kind))
+
+    def enqueue_polish(nv: int, qi: np.ndarray, Ln: float, Lref: float, tag: str, budget: float, kind: str, inf_i: float, diff_t: bool = False):
+        nonlocal cand_seq
+        cand_seq += 1
+        # Lower prio runs first: larger expected score drop (Ln - inf_i)/sqrt(n) + bonus for novel topology
+        prio = -((Ln - inf_i) / math.sqrt(nv) + (0.00006 / math.sqrt(nv) if diff_t else 0.0))
+        task = (nv, qi, Ln, Lref, tag, budget)
+        cand_queue.append((prio, cand_seq, task, kind))
+        cand_queue.sort(key=lambda x: (x[0], x[1]))
+        if len(cand_queue) > max_queued:
+            del cand_queue[max_queued:]
+        dispatch_polish()
 
     def _save_state_now():
         nonlocal ep_since_save, gain_since_save
@@ -668,6 +701,7 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
     def drain_polish(force_all: bool = False):
         nonlocal total_wins, total_gain, gain_since_save, ep_since_save
         if force_all and _stop_requested():
+            cand_queue.clear()
             # Cancel unstarted futures so STOP exits fast, while keeping already-running/done wins!
             for fut, _, _ in pending:
                 if not fut.done() and not fut.running():
@@ -688,11 +722,22 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
             if fut.cancelled():
                 continue
             try:
-                rn, bL, bq, rtag = fut.result()
+                res = fut.result()
+                rn, bL, bq, rtag = res[0], res[1], res[2], res[3]
+                err_s = res[4] if len(res) > 4 else ''
+                if err_s and err_s not in seen_worker_errs and len(seen_worker_errs) < 8:
+                    seen_worker_errs.add(err_s)
+                    print(f'  [POLISH-WORKER-ERR] n={rn} tag={rtag}: {err_s}', flush=True)
                 if bq is not None and bL < float(bm.Ls[rn]) - 1e-9:
                     cands.append((rn, bq, rtag))
-            except Exception:
+            except Exception as exc:
+                es = f'{type(exc).__name__}: {exc}'
+                if es not in seen_worker_errs and len(seen_worker_errs) < 8:
+                    seen_worker_errs.add(es)
+                    print(f'  [POLISH-FUT-ERR] n={nv} tag={tag}: {es}', flush=True)
                 continue
+        if not force_all:
+            dispatch_polish()
         if not cands:
             return
         if _stop_requested():
@@ -745,8 +790,7 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
                             add_elites(nv, new_el)
                             for _, qi, inf_i, _, _ in top_cands[:2]:
                                 if inf_i < Ln + 0.0009:
-                                    fut = pool.submit(_cpu_polish_job, (nv, qi, Ln, float(bm.ref.get(nv, Ln)), 'v21_oblique', 16.0))
-                                    pending.append((fut, nv, 'oblique'))
+                                    enqueue_polish(nv, qi, Ln, float(bm.ref.get(nv, Ln)), 'v21_oblique', 16.0, 'oblique', inf_i, diff_t=True)
                             print(f'  [OBLIQUE-5090] n={nv:4d} seeds={len(q_list)} best_dL={best_dL:+.6f}', flush=True)
                     except Exception:
                         pass
@@ -768,8 +812,7 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
                                 add_elites(ne, new_el)
                                 for _, qi, inf_i, _, _ in top_cands[:2]:
                                     if inf_i < Ln + 0.0012:
-                                        fut = pool.submit(_cpu_polish_job, (ne, qi, Ln, float(bm.ref.get(ne, Ln)), tg[:14], 18.0))
-                                        pending.append((fut, ne, 'dualaxis'))
+                                        enqueue_polish(ne, qi, Ln, float(bm.ref.get(ne, Ln)), tg[:14], 18.0, 'dualaxis', inf_i, diff_t=True)
                                 print(f'  [DUALAXIS-5090] n={ne:4d} ({tg}) best_dL={best_dL:+.6f}', flush=True)
                     except Exception:
                         pass
@@ -777,9 +820,9 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
                     keep_d.append(df)
             dax_futs[:] = keep_d
 
-        # Keep BOTH background CPU feeder slots queued using independent Dual-Axis & Oblique cursors (zero phase lock!)
+        # Keep ALL background CPU feeder slots saturated using independent Dual-Axis & Oblique cursors (zero phase lock!)
         attempts = 0
-        while seam_pool is not None and (len(seam_futs) + len(dax_futs)) < 2 and not _stop_requested() and attempts < 6:
+        while seam_pool is not None and (len(seam_futs) + len(dax_futs)) < n_feeder_workers and not _stop_requested() and attempts < 10:
             attempts += 1
             kind, nv = feeder_sched.next_job()
             if kind == 'dual_axis' and nv in bm.gs:
@@ -810,8 +853,7 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
                         add_elites(nv, new_el)
                         for _, qi, inf_i, _, _ in top_cands[:3]:
                             if inf_i < Ln + 0.0009:
-                                fut = pool.submit(_cpu_polish_job, (nv, qi, Ln, float(bm.ref.get(nv, Ln)), f'ho_{fp.stem[:10]}', 16.0))
-                                pending.append((fut, nv, 'handoff'))
+                                enqueue_polish(nv, qi, Ln, float(bm.ref.get(nv, Ln)), f'ho_{fp.stem[:10]}', 16.0, 'handoff', inf_i, diff_t=True)
                         print(f'  [HANDOFF-5090] {fp.name} n={nv} cands={len(cand_list)} best_dL={best_dL:+.6f}', flush=True)
                 except Exception as exc:
                     print(f'  [HANDOFF-ERR] {fp.name}: {exc}', flush=True)
@@ -825,12 +867,17 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
                 break
 
             drain_polish(force_all=False)
-            if ep_count % 6 == 0:
+            dispatch_polish()
+            if ep_count % 4 == 0:
                 drain_oblique_and_handoffs()
-
-            while len(pending) >= max_pending and not _stop_requested():
-                time.sleep(0.15)
-                drain_polish(force_all=False)
+            if ep_count > 0 and ep_count % 25 == 0:
+                try:
+                    cur_disk_p, _, _ = find_best_book()
+                    if cur_disk_p != bm.path:
+                        bm.reload()
+                        print(f'>>> [HOT-SYNC] Reloaded newer certified book: {bm.path.name} ({float(bm.worse_score):.12f})', flush=True)
+                except Exception:
+                    pass
             if _stop_requested():
                 break
 
@@ -867,21 +914,21 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
                 if op == 'equivariant_lp_dtbh' and eq_lp_eng is not None and make_orbit_batch is not None:
                     t_eq = time.monotonic()
                     eq_turn = op_turn
-                    if nv % 4 in (0, 1) and (eq_turn % 3 == 0):
+                    if nv <= 400 and nv % 4 in (0, 1) and (eq_turn % 3 == 0):
                         sym = 4
-                    elif eq_turn % 3 != 2:
+                    elif nv <= 400 and (eq_turn % 3 != 2):
                         sym = 2
                     else:
                         sym = 1
                     warm_f = (sym == 1 and (Ln > Lref + 0.0001 or nv >= 300))
-                    z_in, Lg_a, nm_a, t1_a, t2_a, pr_a = make_orbit_batch(nv, sym, 340, Ln, p0, eng.rng, warm_p0=warm_f)
-                    hops_v = 90 if nv <= 400 else 45
+                    z_in, Lg_a, nm_a, t1_a, t2_a, pr_a = make_orbit_batch(nv, sym, 680, Ln, p0, eng.rng, warm_p0=warm_f)
+                    hops_v = 120 if nv <= 400 else 60
                     poses_e, _, ovs_e, nb_e = eq_lp_eng.run_batch(
                         z_in, nv, sym, Lg_a, nm_a, t1_a, t2_a, pr_a,
                         n_hops=hops_v, skip_melt=(1 if warm_f else 0), rng=eng.rng,
                     )
                     rk = ovs_e + 0.0004 * nb_e + 0.08 * np.maximum(0.0, Lg_a - Ln)
-                    picked_eq = [poses_e[int(j)] for j in np.argsort(rk)[:96] if np.isfinite(poses_e[int(j)]).all()]
+                    picked_eq = [poses_e[int(j)] for j in np.argsort(rk)[:180] if np.isfinite(poses_e[int(j)]).all()]
                     best_dL, inc_inf, best_inf, best_dist, top_cands, new_el = eng._varL_screen(p0, Ln, picked_eq)
                     dt = time.monotonic() - t_eq
                 elif op == 'ecmc_konig_alm':
@@ -911,13 +958,12 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
             n_sub = 0
             inc_topo = topo_sig(p0)
             ref_base = max(Ln, inc_inf)
-            for dL_i, qi, inf_i, _, _ in top_cands[:3]:
+            for dL_i, qi, inf_i, _, _ in top_cands[:4]:
                 diff_t = _is_diff_topo(topo_sig(qi), inc_topo)
                 gate = 0.0014 if diff_t else 0.00065
                 if inf_i < ref_base + gate:
                     bud = 18.0 if (dL_i > 1e-6 or nv >= 500) else 12.0
-                    fut = pool.submit(_cpu_polish_job, (nv, qi, Ln, Lref, f'v21_{op[:6]}', bud))
-                    pending.append((fut, nv, op))
+                    enqueue_polish(nv, qi, Ln, Lref, f'v21_{op[:6]}', bud, op, inf_i, diff_t=diff_t)
                     n_sub += 1
 
             if is_casc and casc_step < 6 and (best_dL > -0.00015 or n_sub > 0):
@@ -926,7 +972,8 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
             if ep_count <= 15 or ep_count % 10 == 0 or best_dL > -0.00010 or n_sub > 0:
                 print(
                     f'ep={ep_count} n={nv:4d} op={op:20s} ({dt:.2f}s) dL={best_dL:+.6f} '
-                    f'inc_dL={Ln - inc_inf:+.6f} d4={best_dist:.3f} gate={n_sub}/{len(top_cands)} | sc={float(bm.worse_score):.9f}',
+                    f'inc_dL={Ln - inc_inf:+.6f} d4={best_dist:.3f} gate={n_sub}/{len(top_cands)} '
+                    f'q={len(pending)}+{len(cand_queue)} | sc={float(bm.worse_score):.9f}',
                     flush=True,
                 )
             if ep_since_save >= 10:
@@ -939,7 +986,7 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
         if ep_since_save > 0 or gain_since_save > 0 or ep_count > 0:
             _save_state_now()
         print(
-            f'=== SQUARES v21 FULL-POWER HYPER-ENGINE STOPPED | eps={ep_count} wins={total_wins} '
+            f'=== SQUARES v21.2 FULL-SATURATION HYPER-ENGINE STOPPED | eps={ep_count} wins={total_wins} '
             f'gain={total_gain:+.9f} best={bm.path.name} ===',
             flush=True,
         )
@@ -947,7 +994,7 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
 
 
 def run_desktop_cpu(target_str: Optional[str] = None) -> Path:
-    """Pure-CPU v21 offline engine (0% GPU usage): 2D Dual-Axis Sawtooth Cloner + Oblique Stepped Seam + Fast Exact Polish."""
+    """Pure-CPU v21.2 offline engine (0% GPU usage): 2D Dual-Axis Sawtooth Cloner + Oblique Stepped Seam + Fast Exact Polish."""
     os.environ['CUDA_VISIBLE_DEVICES'] = '-1'
     target_str = target_str or os.environ.get('SQUARES_TARGET', '22.00')
     target_score = float(target_str)
@@ -956,7 +1003,7 @@ def run_desktop_cpu(target_str: Optional[str] = None) -> Path:
     bm = CertifiedBookManager()
     _drain_pending_cert_queue(bm, target_str, gen_tag='v21_cpu_resume')
     cpu_total = os.cpu_count() or 8
-    n_workers = max(2, min(20, int(cpu_total * 0.65)))
+    n_workers = max(2, min(24, int(cpu_total * 0.75)))
     sched_state = _load_scheduler_state()
     feeder_sched = _FeederScheduler(
         WAVE_PRIORITY_TARGETS,
@@ -966,11 +1013,12 @@ def run_desktop_cpu(target_str: Optional[str] = None) -> Path:
     )
 
     print(
-        f'Squares v21 Pure-CPU Engine ready (0% GPU) | workers={n_workers} | target<={target_str} | book={bm.path.name}',
+        f'Squares v21.2 Pure-CPU Engine ready (0% GPU) | workers={n_workers} | target<={target_str} | book={bm.path.name}',
         flush=True,
     )
     pool = ProcessPoolExecutor(max_workers=n_workers, initializer=_worker_init)
     ep = 0
+    seen_errs: set = set()
     try:
         while not _stop_requested() and float(bm.worse_score) > target_score:
             kind, nv = feeder_sched.next_job()
@@ -984,7 +1032,12 @@ def run_desktop_cpu(target_str: Optional[str] = None) -> Path:
                     for ne, qu, tg in dax_hits[:6] if ne in bm.Ls
                 ]
                 for f in futs:
-                    rn, bL, bq, rtag = f.result()
+                    res = f.result()
+                    rn, bL, bq, rtag = res[0], res[1], res[2], res[3]
+                    err_s = res[4] if len(res) > 4 else ''
+                    if err_s and err_s not in seen_errs and len(seen_errs) < 5:
+                        seen_errs.add(err_s)
+                        print(f'  [CPU-POLISH-ERR] n={rn}: {err_s}', flush=True)
                     if bq is not None and bL < float(bm.Ls[rn]) - 1e-9:
                         cands.append((rn, bq, rtag))
                 seeds_n = len(dax_hits)
@@ -1000,7 +1053,12 @@ def run_desktop_cpu(target_str: Optional[str] = None) -> Path:
                     Lref = float(bm.ref.get(nv, Ln))
                     futs = [pool.submit(_cpu_polish_job, (nv, q, Ln, Lref, 'v21_cpu_oblique', 14.0)) for q in seeds[:6]]
                     for f in futs:
-                        rn, bL, bq, rtag = f.result()
+                        res = f.result()
+                        rn, bL, bq, rtag = res[0], res[1], res[2], res[3]
+                        err_s = res[4] if len(res) > 4 else ''
+                        if err_s and err_s not in seen_errs and len(seen_errs) < 5:
+                            seen_errs.add(err_s)
+                            print(f'  [CPU-POLISH-ERR] n={rn}: {err_s}', flush=True)
                         if bq is not None and bL < Ln - 1e-9:
                             cands.append((rn, bq, rtag))
             if cands:

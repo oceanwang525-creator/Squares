@@ -140,8 +140,12 @@ class GPUAlmLbfgsEngine:
     def _get_ws(self, is_f64: bool, B: int, n: int) -> _Workspace:
         ws = self._ws_cache.get(is_f64)
         if ws is None or ws.B_cap < B or ws.n_cap < n:
-            B_cap = max(int(B), 176 if B >= 32 else max(1, int(B)))
-            n_cap = 1024 if B >= 32 else max(32, int(n))
+            if B >= 32:
+                B_cap = max(int(B), 340 if is_f64 else 510)
+                n_cap = 1024
+            else:
+                B_cap = max(1, int(B))
+                n_cap = max(32, int(n))
             est = _Workspace.estimate_bytes(is_f64, B_cap, n_cap)
             # Enforce VRAM capacity & temperature check BEFORE allocating GPU workspace!
             self.thermal.check(nbytes=est)
@@ -228,12 +232,10 @@ class GPUAlmLbfgsEngine:
         check(drv.cuMemcpyDtoH_v2(ptr(out_v.ctypes.data), bmap['out_viol'], size(out_v.nbytes)))
 
         poses = np.empty((B, n, 3), dtype=np.float64)
-        for b in range(B):
-            ox = float(out_z[b, 3 * n])
-            oy = float(out_z[b, 3 * n + 1])
-            poses[b, :, 0] = out_z[b, :n].astype(np.float64) - ox
-            poses[b, :, 1] = out_z[b, n:2 * n].astype(np.float64) - oy
-            poses[b, :, 2] = out_z[b, 2 * n:3 * n].astype(np.float64)
+        out_z64 = out_z.astype(np.float64, copy=False)
+        poses[:, :, 0] = out_z64[:, :n] - out_z64[:, 3 * n:3 * n + 1]
+        poses[:, :, 1] = out_z64[:, n:2 * n] - out_z64[:, 3 * n + 1:3 * n + 2]
+        poses[:, :, 2] = out_z64[:, 2 * n:3 * n]
         return poses, out_L.astype(np.float64), out_v.astype(np.float64)
 
     def polish_batch_f32(

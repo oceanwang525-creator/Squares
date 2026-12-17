@@ -61,7 +61,7 @@ class GPUEquivariantNematicLpEngine:
     def _ensure_ws(self, B: int, n: int, D: int):
         if self._ws is not None and self._ws['B'] >= B and self._ws['n'] >= n and self._ws['D'] >= D:
             return self._ws
-        Bc = max(int(B), 340 if B >= 64 else max(1, int(B)))
+        Bc = max(int(B), 680 if B >= 64 else max(1, int(B)))
         nc = 1024 if B >= 64 else max(32, int(n))
         Dc = max(int(D), 3 * nc + 1)
         BD = Bc * Dc

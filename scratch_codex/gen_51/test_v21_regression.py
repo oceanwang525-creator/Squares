@@ -315,14 +315,38 @@ def test_fix4_and_cuda_compile_exec(run_live_gpu: bool = True):
     print(f'  [PASS] Gen 47 ALM-LBFGS FP64 live micro-batch verified (n=25 B=4 min_viol={float(v_alm.min()):.2e})', flush=True)
 
 
+def test_fix6_cpu_polish_end_to_end():
+    """Verify _cpu_polish_job actually imports infeasible_corner_sqp + fast_exact_polish and polishes cleanly!"""
+    import hyper_desktop_engine as hde
+    import warnings
+    from scipy.optimize import linprog, OptimizeWarning
+    with warnings.catch_warnings():
+        warnings.filterwarnings('ignore', 'Unrecognized options', OptimizeWarning)
+        assert linprog([1.], bounds=[(2., 3.)], method='highs-ipm', options={'threads': 1}).success
+    # Slightly expanded 4x4 grid (L=4.04 -> exact optimal 4.00): polish MUST succeed with zero error and shrink L!
+    q16 = np.array([[i * 1.01 + 0.5, j * 1.01 + 0.5, 0.003 * ((i + j) % 2 - 0.5)] for i in range(4) for j in range(4)], dtype=np.float64)
+    orig_stop = hde._stop_requested
+    try:
+        hde._stop_requested = lambda: False
+        res = hde._cpu_polish_job((16, q16, 4.05, 4.00, 'test_e2e_polish', 2.5))
+    finally:
+        hde._stop_requested = orig_stop
+    rn, bL, bq, rtag = res[0], res[1], res[2], res[3]
+    err_s = res[4] if len(res) > 4 else ''
+    assert err_s == '', f'_cpu_polish_job failed with exception: {err_s}'
+    assert bq is not None and bL < 4.035, f'_cpu_polish_job did not improve expanded 4x4 grid: bL={bL}'
+    print(f'  [PASS] Fix #6 CPU exact polish end-to-end verified (infeasible_corner_sqp OK, 4.04 -> {bL:.6f})', flush=True)
+
+
 def run_all(run_live_gpu: bool = True):
-    print('=== Squares v21.1 Regression Test Suite ===', flush=True)
+    print('=== Squares v21.2 Regression Test Suite ===', flush=True)
     test_fix1_merge_cycle_inherits_champion()
     test_fix2_scheduler_and_translation_invariance()
     test_fix3_gpu_guard_contracts_cpu()
     test_fix5_stop_safe_pending_queue()
+    test_fix6_cpu_polish_end_to_end()
     test_fix4_and_cuda_compile_exec(run_live_gpu=run_live_gpu)
-    print('=== ALL v21.1 REGRESSION TESTS PASSED ===', flush=True)
+    print('=== ALL v21.2 REGRESSION TESTS PASSED ===', flush=True)
 
 
 if __name__ == '__main__':
