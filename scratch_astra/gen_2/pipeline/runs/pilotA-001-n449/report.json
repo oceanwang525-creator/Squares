@@ -1,0 +1,121 @@
+{
+  "input": "D:\\Square\\Squares\\scratch_astra\\gen_2\\hinge\\hinge_449.npz",
+  "seed_tags": [
+    "hinge_capture_h12_s-1_l0",
+    "hinge_alternate_h20_s+1_l1",
+    "hinge_wedge_h28_s-1_l2",
+    "hinge_wave_h12_s+1_l3",
+    "hinge_climb_h20_s-1_l0",
+    "hinge_mid_h28_s+1_l1",
+    "hinge_tristate_h12_s-1_l2",
+    "hinge_local_h20_s+1_l3",
+    "hinge_capture_h20_s+1_l1",
+    "hinge_alternate_h28_s-1_l2",
+    "hinge_wedge_h12_s+1_l3",
+    "hinge_wave_h20_s-1_l0",
+    "hinge_climb_h28_s+1_l1",
+    "hinge_mid_h12_s-1_l2",
+    "hinge_tristate_h20_s+1_l3",
+    "hinge_local_h28_s-1_l0",
+    "hinge_capture_h28_s-1_l2",
+    "hinge_alternate_h12_s+1_l3",
+    "hinge_wedge_h20_s-1_l0",
+    "hinge_wave_h28_s+1_l1",
+    "hinge_climb_h12_s-1_l2",
+    "hinge_mid_h20_s+1_l3",
+    "hinge_tristate_h28_s-1_l0",
+    "hinge_local_h12_s+1_l1"
+  ],
+  "incumbent": "optimized-22.065090033194635.csv",
+  "n": 449,
+  "L": 21.707055839384754,
+  "settings": {
+    "files": [
+      "scratch_astra\\gen_2\\soft\\soft_804.npz",
+      "scratch_astra\\gen_2\\hinge\\hinge_449.npz",
+      "scratch_astra\\gen_2\\hinge\\control_449.npz"
+    ],
+    "control": null,
+    "tag": "pilotA",
+    "B": 192,
+    "sa": 180000,
+    "sprob": 0.82,
+    "crush": 3,
+    "breathe": 1.0,
+    "opening": "latin",
+    "rng": 47179,
+    "keep": 24,
+    "direct": 8,
+    "polish": 2,
+    "ipm": 28,
+    "alm": 9,
+    "gpu": true,
+    "post": false,
+    "offset": 0,
+    "count": 24
+  },
+  "stage_s": [
+    0.32198809999681544,
+    0.017287200011196546,
+    0.35292619999381714,
+    1.128078399997321
+  ],
+  "control": 21.707059395212603,
+  "GPU_best": 21.707471399059663,
+  "guard_peak": [
+    41.93,
+    2791.0
+  ],
+  "samples": 31,
+  "post_s": 1.1017621000064537,
+  "polished": [
+    {
+      "k": 19,
+      "seed": 19,
+      "raw": [
+        21.70746992552243,
+        7.115968952975393e-08,
+        21.707471399059663
+      ],
+      "alm": [
+        21.707471399080376,
+        -0.0,
+        21.707471399080376
+      ],
+      "ipm": [
+        21.707471399080376,
+        -0.0,
+        21.707471399080376
+      ],
+      "safe": [
+        21.707471399065874,
+        -0.0,
+        21.707471399065874
+      ]
+    },
+    {
+      "k": 4,
+      "seed": 4,
+      "raw": [
+        21.707562298811155,
+        7.10126256131538e-08,
+        21.70756376930963
+      ],
+      "alm": [
+        21.70756376933034,
+        -0.0,
+        21.70756376933034
+      ],
+      "ipm": [
+        21.707563761307174,
+        -0.0,
+        21.707563761307174
+      ],
+      "safe": [
+        21.707563761313384,
+        -0.0,
+        21.707563761313384
+      ]
+    }
+  ]
+}

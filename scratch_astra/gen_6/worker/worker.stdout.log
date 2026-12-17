@@ -1,0 +1,31 @@
+2026-12-17T08:56:10+08:00 RUN soc 586 589 590 704 --solver ipm --steps 12 --budget 9 --publish
+2026-12-17T08:56:21+08:00 RUN soc 705 708 709 934 --solver ipm --steps 12 --budget 9 --publish
+2026-12-17T08:56:33+08:00 RUN soc 935 936 938 939 --solver ipm --steps 12 --budget 9 --publish
+2026-12-17T08:56:48+08:00 RUN soc 914 917 918 922 --solver ipm --steps 12 --budget 9 --publish
+2026-12-17T08:57:16+08:00 RUN merge
+2026-12-17T08:57:24+08:00 RUN test
+2026-12-17T08:57:27+08:00 RUN soc 924 695 696 698 --solver ipm --steps 12 --budget 9 --publish
+2026-12-17T08:58:00+08:00 RUN merge
+2026-12-17T08:58:08+08:00 RUN test
+2026-12-17T08:58:11+08:00 RUN soc 699 728 729 731 --solver ipm --steps 12 --budget 9 --publish
+2026-12-17T08:58:19+08:00 RUN soc 747 748 750 790 --solver ipm --steps 12 --budget 9 --publish
+2026-12-17T08:58:43+08:00 RUN soc 791 792 794 795 --solver ipm --steps 12 --budget 9 --publish
+2026-12-17T08:59:10+08:00 RUN merge
+2026-12-17T08:59:18+08:00 RUN test
+2026-12-17T08:59:21+08:00 RUN soc 864 865 867 958 --solver ipm --steps 12 --budget 9 --publish
+2026-12-17T08:59:55+08:00 RUN merge
+2026-12-17T09:00:03+08:00 RUN test
+2026-12-17T09:00:06+08:00 RUN soc 964 859 997 800 --solver ipm --steps 12 --budget 9 --publish
+2026-12-17T09:00:26+08:00 RUN merge
+2026-12-17T09:00:34+08:00 RUN test
+2026-12-17T09:00:37+08:00 RUN soc 759 703 758 856 --solver ipm --steps 12 --budget 9 --publish
+2026-12-17T09:01:04+08:00 RUN merge
+2026-12-17T09:01:12+08:00 RUN test
+2026-12-17T09:01:15+08:00 RUN soc 987 976 977 650 --solver ipm --steps 12 --budget 9 --publish
+2026-12-17T09:01:35+08:00 RUN soc 786 903 785 875 --solver ipm --steps 12 --budget 9 --publish
+2026-12-17T09:01:47+08:00 RUN soc 904 975 999 752 --solver ipm --steps 12 --budget 9 --publish
+2026-12-17T09:02:36+08:00 RUN merge
+2026-12-17T09:02:46+08:00 RUN test
+2026-12-17T09:02:48+08:00 RUN soc 627 965 753 876 --solver ipm --steps 12 --budget 9 --publish
+2026-12-17T09:03:15+08:00 RUN merge
+2026-12-17T09:03:24+08:00 RUN test

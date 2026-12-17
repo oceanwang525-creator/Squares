@@ -1,0 +1,189 @@
+--- a/.public-merge-inputs/gpu_engine.py
++++ b/.public-merge-inputs/gpu_engine.py
+@@ -27,33 +27,7 @@
+ from gpu_runtime import rtc, drv, ptr, size, check, upload, download, launch
+ 
+ 
+-class ThermalGuard:
+-    def __init__(self, pause_c=72.0, resume_c=65.0, abort_c=81.0):
+-        self.pause_c = pause_c
+-        self.resume_c = resume_c
+-        self.abort_c = abort_c
+-        self.last = 0.0
+-
+-    def check(self):
+-        if time.monotonic() - self.last < 2.0:
+-            return
+-        for attempt in range(36):
+-            t = float(
+-                subprocess.check_output(
+-                    ['nvidia-smi', '--query-gpu=temperature.gpu', '--format=csv,noheader,nounits', '-i', '0'],
+-                    timeout=7,
+-                    creationflags=subprocess.CREATE_NO_WINDOW,
+-                ).strip()
+-            )
+-            if t >= self.abort_c:
+-                raise RuntimeError(f'thermal shutdown {t}')
+-            if t < (self.pause_c if attempt == 0 else self.resume_c):
+-                self.last = time.monotonic()
+-                return
+-            if attempt == 0:
+-                print(f'cool {t:.1f}C', flush=True)
+-            time.sleep(5)
+-        raise RuntimeError('cooldown exceeded')
++from thermal_guard import ThermalGuard, gpu_guard
+ 
+ 
+ def normalize_pose(p0):
+@@ -220,6 +194,7 @@
+ 
+ def _launch_smem(kernel, batches, threads, smem_bytes, *args):
+     params = (ptr * len(args))(*(c.addressof(arg) for arg in args))
++    gpu_guard.check()
+     check(drv.cuLaunchKernel(kernel, batches, 1, 1, threads, 1, 1, smem_bytes, None, params, None))
+     check(drv.cuCtxSynchronize())
+ 
+@@ -658,7 +633,7 @@
+ 
+ class GPUEngine:
+     def __init__(self, cu_path: Path):
+-        self.guard = ThermalGuard()
++        self.guard = gpu_guard
+         self.guard.check()
+         (
+             self.k_f32, self.k_f64, self.k_ramp,
+--- a/.public-merge-inputs/gpu_runtime.py
++++ b/.public-merge-inputs/gpu_runtime.py
+@@ -2,6 +2,7 @@
+ import ctypes as c
+ import os
+ import numpy as np
++from thermal_guard import gpu_guard
+ 
+ folder=Path(__file__).resolve().parent
+ libdir=folder.parent/'.gpu-optimization/nvidia/cuda_nvrtc/bin'
+@@ -39,6 +40,7 @@
+ def upload(array):
+     assert array.flags.c_contiguous
+     dev=ptr()
++    gpu_guard.check(array.nbytes)
+     check(drv.cuMemAlloc_v2(c.byref(dev),size(array.nbytes)))
+     check(drv.cuMemcpyHtoD_v2(dev,ptr(array.ctypes.data),size(array.nbytes)))
+     return dev
+@@ -48,9 +50,11 @@
+ 
+ def launch(kernel,batches,threads,*args):
+     params=(ptr*len(args))(*(c.addressof(arg) for arg in args))
++    gpu_guard.check()
+     check(drv.cuLaunchKernel(kernel,batches,1,1,threads,1,1,0,None,params,None))
+     check(drv.cuCtxSynchronize())
+ 
++gpu_guard.check(512 * 1024 * 1024)  # context headroom
+ check(drv.cuInit(0))
+ context=ptr()
+ check(drv.cuCtxCreate_v2(c.byref(context),0,0))
+--- a/.public-merge-inputs/family_gpu.py
++++ b/.public-merge-inputs/family_gpu.py
+@@ -31,6 +31,7 @@
+ import numpy as np
+ from gpu_runtime import rtc, drv, ptr, size, check, upload, download
+ from gpu_engine import ThermalGuard, normalize_pose
++from thermal_guard import gpu_guard
+ from family_bricks import rect_bbox, half_extent, sat_max_overlap, sat_total_penalty, make_brick, d4_brick
+ 
+ CU_PATH = DATA / 'family_gpu_kernels.cu'
+@@ -50,6 +51,7 @@
+ 
+ def _launch_smem(kernel, batches: int, threads: int, smem_bytes: int, *args):
+     params = (ptr * len(args))(*(c.addressof(arg) for arg in args))
++    gpu_guard.check()
+     check(drv.cuLaunchKernel(kernel, batches, 1, 1, threads, 1, 1, smem_bytes, None, params, None))
+     check(drv.cuCtxSynchronize())
+ 
+@@ -162,7 +164,8 @@
+ class FamilyGPUEngine:
+     def __init__(self, cu_path: Path = CU_PATH):
+         self.cu_path = Path(cu_path)
+-        self.thermal = ThermalGuard()
++        self.thermal = gpu_guard
++        self.thermal.check()
+         self.rng = np.random.default_rng()
+         self._compile()
+ 
+--- /dev/null
++++ b/.public-merge-inputs/thermal_guard.py
+@@ -0,0 +1,74 @@
++"""Synchronous GPU dispatch governor for the offline solver (one GPU process).
++
++Reads board-wide WDDM memory (MiB), not per-process accounting. Only allows
++a launch with fresh valid telemetry. Does not interrupt a running CUDA kernel.
++"""
++import math
++import subprocess
++import time
++from pathlib import Path
++
++
++class GuardStop(SystemExit):
++    """Unwind the solver through its existing finally blocks; do not retry GPU."""
++
++
++class ThermalGuard:
++    def __init__(self, *, read=None, clock=time.monotonic, sleep=time.sleep, stopping=None):
++        self._clock = clock
++        self._sleep = sleep
++        self._read = read or self._smi
++        self._stopping = stopping or (Path(__file__).resolve().parents[1] / 'STOP.txt').exists
++        self._next = float('-inf')
++        self._used = 0.0
++        self._pending = 0.
++        self._tripped = False
++
++    @staticmethod
++    def _smi():
++        b = subprocess.check_output(
++            ['nvidia-smi', '--query-gpu=temperature.gpu,memory.used',
++             '--format=csv,noheader,nounits', '-i', '0'],
++            timeout=2.0, creationflags=subprocess.CREATE_NO_WINDOW)
++        t, used = b.decode('ascii').strip().split(',')
++        return float(t), float(used)
++
++    def _stop(self, reason, code=2):
++        self._tripped = True
++        print('[GPU guard] STOP: ' + reason, flush=True)
++        raise GuardStop(code)
++
++    def check(self, nbytes=0):
++        if self._tripped:
++            raise GuardStop(2)
++        request = math.ceil(max(0, nbytes) / 65536.) / 16.
++        now = self._clock()
++        if now < self._next and self._used + self._pending + request < 7800:
++            self._pending += request
++            return
++        for attempt in range(121):
++            if self._stopping():
++                self._stop('requested by user', 0)
++            try:
++                temp, used = self._read()
++                if not (math.isfinite(temp) and math.isfinite(used)
++                        and 0 < temp < 150 and used >= 0):
++                    raise ValueError('invalid telemetry values')
++            except Exception as exc:
++                self._stop('no valid GPU telemetry: ' + str(exc))
++            if temp >= 72.0 or used >= 8192.0:
++                self._stop(f'hard guard {temp:.1f} C, {used:.0f} MiB')
++            ready = temp < (69.0 if attempt == 0 else 65.0)
++            ready = ready and used + request < (7800 if attempt == 0 else 7500)
++            if ready:
++                self._used, self._pending = used, request
++                self._next = self._clock() + (0.25 if temp >= 64 or used > 7000 else 1.0)
++                return
++            if attempt == 0:
++                print(f'[GPU guard] cooling {temp:.1f} C, {used:.0f} MiB, '
++                      f'next allocation {request:.1f} MiB', flush=True)
++            self._sleep(0.5)
++        self._stop('no safe capacity after cooldown')
++
++
++gpu_guard = ThermalGuard()

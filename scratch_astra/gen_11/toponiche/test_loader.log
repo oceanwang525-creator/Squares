@@ -1,0 +1,15 @@
+loaded 133 (303, 341, 401, 449, 499, 582, 602, 636, 641, 758, 804, 981, 989) None 0.141
+current admitted 133 {303: 15, 341: 9, 401: 15, 449: 14, 499: 9, 582: 1, 602: 9, 636: 13, 641: 2, 758: 13, 804: 7, 981: 7, 989: 19} seconds 0.7820000000065193
+missing FileNotFoundError: [WinError 2] 绯荤粺鎵句笉鍒版寚瀹氱殑鏂囦欢銆? 'D:\\Square\\Squares\\scratch_astra\\gen_11\\toponiche\\tmps2lpb5ux\\.public-merge-inputs'
+stale-book ValueError: stale source book
+traversal ValueError: version
+ambiguous ValueError: duplicate metadata key
+bad-sha ValueError: artifact SHA mismatch
+false-certificate ValueError: inconsistent seed proof
+inf ValueError: unverified or invalid pool
+wrong-shape ValueError: NPZ dimensions or dtype
+object ValueError: NPZ dimensions or dtype
+overlap ValueError: overlapping seed
+wrong-tag ValueError: unverified or invalid pool
+empty-mask ValueError: inconsistent seed proof
+PASS 12 fail-closed cases

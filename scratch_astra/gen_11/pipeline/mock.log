@@ -1,0 +1,13 @@
+MOCK ONLY. No GPU, LP submissions, STOP or production state writes.
+[niche17] protected=133 groups=13 bridge=(758, 989) soc=[582, 636, 989] error=None
+Periodic cross-shell crystal bank ready in 0.0s (0 groups covered)
+Macro-Family Pareto Brick Catalog ready in 0.0s (0 shapes, 0 bricks)
+Self-Learning Async Engine v17 ready: Guarded 4-Corner CUDA + KKT Backbone Bridge + Exact-Hessian IPM + Stage-4 Sparse SOC-IPM + Protected Niches + D4 Cooldown + 6 LP + 0 CPU-FIRE
+[LEARNER-v17 ep=0 lag=258 rem_gap=0.021603 gain/h=0.00000 novel=0% bLn:0/0 dTop:0/0 bInc:0/0 total_gain=0.0000000] 
+[prefetch17] n=758 phase=0 parent=gen_10/post/post-wave1-758-3.npz:0 cut=10/3 kkt=2 seeds=4
+ep=1 n= 758 op=backbone_bridge_crush (0.0s) dL=-0.000450 inc_dL=+0.000000 d4=0.100 gate=1/1
+ep=5 n= 990 op=sa_epitaxial_crush   (0.0s) dL=-0.000450 inc_dL=+0.000000 d4=0.100 gate=0/0
+ep=10 n= 591 op=memetic_konig_bhpt   (0.0s) dL=-0.000450 inc_dL=+0.000000 d4=0.100 gate=0/0
+[prefetch17] n=989 phase=0 parent=gen_10/post/post-wave1-989-13.npz:0 cut=3/18 kkt=2 seeds=4
+ep=13 n= 989 op=backbone_bridge_crush (0.0s) dL=-0.000450 inc_dL=+0.000000 d4=0.100 gate=1/1
+PASS: MOCK COLD & PREFETCH [(1, 758), (13, 989)] D4 no-gain tickets [758, 989] total episodes 14

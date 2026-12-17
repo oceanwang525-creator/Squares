@@ -1,0 +1,38 @@
+[
+  {
+    "label": "archive",
+    "threshold": 0.055,
+    "positive": 16,
+    "checks": 450,
+    "mismatch": 0,
+    "old_s": 0.7331352000037441,
+    "new_s": 0.18384749999677297
+  },
+  {
+    "label": "archive",
+    "threshold": 0.065,
+    "positive": 18,
+    "checks": 450,
+    "mismatch": 0,
+    "old_s": 0.876519699988421,
+    "new_s": 0.15975010000693146
+  },
+  {
+    "label": "GPU",
+    "threshold": 0.055,
+    "positive": 13,
+    "checks": 324,
+    "mismatch": 0,
+    "old_s": 0.5731314000004204,
+    "new_s": 0.08334650000324473
+  },
+  {
+    "label": "GPU",
+    "threshold": 0.065,
+    "positive": 19,
+    "checks": 324,
+    "mismatch": 0,
+    "old_s": 0.5476768000080483,
+    "new_s": 0.09206419999827631
+  }
+]

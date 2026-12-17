@@ -1,0 +1,2 @@
+START 636 parent 4.010669130138922e-08 control 3.3505518359788766e-08 N 95
+{"n": 636, "baseline": "optimized-22.065063689631834.csv", "source_gap": 4.010669130138922e-08, "control_pred": 3.3505518359788766e-08, "slot": 0, "choices": 95, "final": 4.010669130138922e-08, "seconds": 12.702999999994063, "trials": 22, "improved": 0}

@@ -1,0 +1,4 @@
+{"arm": "dealias", "k": 0, "initial": 0.0008904334485997367, "s3": 0.0008904334485997367, "s4": 0.0004745232761926843, "trace": {"ipm": 8, "ds": 0, "failures": 1, "accepted": 3, "expired": true, "seconds": 4.0}}
+{"arm": "dealias", "k": 1, "initial": 0.0021270488554385736, "s3": 0.0021270488554385736, "s4": 0.0020462034956985065, "trace": {"ipm": 5, "ds": 1, "failures": 3, "accepted": 1, "expired": true, "seconds": 4.0}}
+{"arm": "legacy", "k": 0, "initial": 0.0021670608838491034, "s3": 0.0021670608838491034, "s4": 0.0020213959463433184, "trace": {"ipm": 7, "ds": 0, "failures": 1, "accepted": 2, "expired": true, "seconds": 4.0}}
+{"arm": "legacy", "k": 1, "initial": 0.0023786692819598443, "s3": 0.0023786692819598443, "s4": 0.0021513828708457083, "trace": {"ipm": 8, "ds": 0, "failures": 1, "accepted": 3, "expired": true, "seconds": 4.0}}

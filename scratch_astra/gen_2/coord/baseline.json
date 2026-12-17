@@ -1,0 +1,3318 @@
+{
+  "data": "optimized-22.065090033194635.csv",
+  "sha256": "e065a375b45a89d84a81f2e9d7da22aaaf1b3b17c9c45cabd01b735bb4485648",
+  "scores": [
+    "22.06509003319463496266791750",
+    "22.06509003319463552855499332"
+  ],
+  "metric": "50edf5710346-1.4.1",
+  "cohort_sha256": "15d11298ac692e500cc6500a648feb64609d712f106d9f623a1582dd44f2aa01",
+  "selected": {
+    "dual_V": [
+      499,
+      341,
+      602,
+      449,
+      853,
+      461
+    ],
+    "single_band": [
+      804,
+      303,
+      636,
+      585,
+      643,
+      981
+    ],
+    "S1_3_slab": [
+      401,
+      530,
+      785,
+      786,
+      903,
+      199
+    ],
+    "orth_cliff": [
+      556,
+      762,
+      655,
+      1000,
+      877,
+      605
+    ],
+    "frontier": [
+      491,
+      810,
+      730,
+      842,
+      677,
+      962
+    ]
+  },
+  "heldout": {
+    "dual_V": [
+      853,
+      461
+    ],
+    "single_band": [
+      643,
+      981
+    ],
+    "S1_3_slab": [
+      903,
+      199
+    ],
+    "orth_cliff": [
+      877,
+      605
+    ],
+    "frontier": [
+      677,
+      962
+    ]
+  },
+  "dual": {
+    "199": [
+      [
+        "2b14cc1dab91a09dd30ba39aad9d9894c32fb951d3a3531a65425650f7bab3cd",
+        "14.61468985328360780452599546804062090876752906094299"
+      ],
+      [
+        "80dcde1d6fc992262b0b569212b58e11a5d396ba5c0d644fdab298bcc0a71cd0",
+        "14.61468985328360800961566084581987562858835884801037"
+      ]
+    ],
+    "303": [
+      [
+        "0dd7e4808fd4f72fde679466775478a93a70fcb860a48d4214bd38d1daf7bfb4",
+        "17.90178927315307944708285656895388177881576775850645"
+      ],
+      [
+        "004174e0c7df0464354e1b814fcf18474e33d9a10e4041ec61366102f17d6254",
+        "17.90178927315307944708285656895388177881576775850645"
+      ]
+    ],
+    "341": [
+      [
+        "a7620d2eba340977cca994ec428ec36c47c024fd95d2e19fe5de77b170a26e51",
+        "18.94174679597106405480956630896742916436905828295887"
+      ],
+      [
+        "a7620d2eba340977cca994ec428ec36c47c024fd95d2e19fe5de77b170a26e51",
+        "18.94174679597106405480956630896742916436905828295887"
+      ]
+    ],
+    "401": [
+      [
+        "deffa94c60db8453f44565176a9ba63e354757ffd8e2eea61214b6d8e9a07a82",
+        "20.53223156258274419826415836062392901107151889092934"
+      ],
+      [
+        "deffa94c60db8453f44565176a9ba63e354757ffd8e2eea61214b6d8e9a07a82",
+        "20.53223156258274419826415836062392901107151889092934"
+      ]
+    ],
+    "449": [
+      [
+        "110d426a2e5863da3a3a3b97b1400182977450c82216cd081253ca21a17f050f",
+        "21.70705583938475440022476604078024369009994895203737"
+      ],
+      [
+        "110d426a2e5863da3a3a3b97b1400182977450c82216cd081253ca21a17f050f",
+        "21.70705583938475440022476604078024369009994895203737"
+      ]
+    ],
+    "461": [
+      [
+        "996f7f8a8cbd0d99fd010c82a3031eae3c81c0510c361dba3e48a2f102a3d393",
+        "21.93200195853592749995486498471398441311623120608567"
+      ],
+      [
+        "996f7f8a8cbd0d99fd010c82a3031eae3c81c0510c361dba3e48a2f102a3d393",
+        "21.93200195853592749995486498471398441311623120608567"
+      ]
+    ],
+    "491": [
+      [
+        "ee5bdaa9bb36e269e19d063b4ac7927136c91b6438426ffceacfacf15956b229",
+        "22.66164786737095629261331748194654916061014896307233"
+      ],
+      [
+        "ee5bdaa9bb36e269e19d063b4ac7927136c91b6438426ffceacfacf15956b229",
+        "22.66164786737095629261331748194654916061014896307233"
+      ]
+    ],
+    "499": [
+      [
+        "2bfcf3b22848600feaf42bb5a2b0f83293dd4bb6ffb69bf06015f1fd401b9940",
+        "22.82650316970843762287520447422992571431219170586868"
+      ],
+      [
+        "2bfcf3b22848600feaf42bb5a2b0f83293dd4bb6ffb69bf06015f1fd401b9940",
+        "22.82650316970843762287520447422992571431219170586868"
+      ]
+    ],
+    "530": [
+      [
+        "20eea1235fc24c1604d0b1f80d402ee75a7cde2c3e0177655a294d4c9f9c5659",
+        "23.52313930440662875452353561496015373668355878098046"
+      ],
+      [
+        "20eea1235fc24c1604d0b1f80d402ee75a7cde2c3e0177655a294d4c9f9c5659",
+        "23.52313930440662875452353561496015373668355878098046"
+      ]
+    ],
+    "556": [
+      [
+        "062a94ed50781bcbfe72b56ba13bdc48b2f774f2e6780da639de1b516332b216",
+        "23.99507330106333924482149170343583616677477312709875"
+      ],
+      [
+        "062a94ed50781bcbfe72b56ba13bdc48b2f774f2e6780da639de1b516332b216",
+        "23.99507330106333924482149170343583616677477312709875"
+      ]
+    ],
+    "585": [
+      [
+        "83a0ebd36c498ddf8a327c82755490f12e86bdcec512b187d89b29195a8b2df9",
+        "24.69809069666327105961566084581382601185021432069936"
+      ],
+      [
+        "83a0ebd36c498ddf8a327c82755490f12e86bdcec512b187d89b29195a8b2df9",
+        "24.69809069666327105961566084581382601185021432069936"
+      ]
+    ],
+    "602": [
+      [
+        "9706d3cc9318240be63dd645b277ec7291cc41159b529b715aa7da86fea7b6ae",
+        "24.97089686655707649926861140221636345331685617460762"
+      ],
+      [
+        "329a86c22cde73d86cc9f2b68cf6569e9f6a33d911a301754c52010eeac25990",
+        "24.97089686655707649926861140221636345331685617460762"
+      ]
+    ],
+    "605": [
+      [
+        "a5ca36ea9374b3962d50413dacf7db0d546377f1a5635c75ff4e362fa6db95e7",
+        "25.00000000000000000000000000000000000000000000000000"
+      ],
+      [
+        "a5ca36ea9374b3962d50413dacf7db0d546377f1a5635c75ff4e362fa6db95e7",
+        "25.00000000000000000000000000000000000000000000000000"
+      ]
+    ],
+    "636": [
+      [
+        "ba0da2bff75b392844cbb37b611a90706a210b856a362be6780239ed75258347",
+        "25.72742297523471103118491272210486725689434179447189"
+      ],
+      [
+        "ba0da2bff75b392844cbb37b611a90706a210b856a362be6780239ed75258347",
+        "25.72742297523471103118491272210486725689434179447189"
+      ]
+    ],
+    "643": [
+      [
+        "c61ee08cdf67a2b1fa8aa6bdaf8ccc70b625d2edfe7bf736d957faa3786eaf0f",
+        "25.82946243942538231878097952421771648608275611736065"
+      ],
+      [
+        "2aac4487c5c55d1ab0fa2281a36f07fe63151590e7a69505b849ca0538c7198f",
+        "25.82946243942538231878097952421771648608275611736065"
+      ]
+    ],
+    "655": [
+      [
+        "1a05e4c236f055a0111e211eb6738f36f39015f9ffd1553d4d41b47aa43d87b1",
+        "25.99719781189946610197210480202091219824251163349464"
+      ],
+      [
+        "1b70a6ca995fd4b324207220e9c30b262017c376e9c56f10861285889750701a",
+        "25.99719781189946610197210480202091219824251163349464"
+      ]
+    ],
+    "677": [
+      [
+        "1b7d7646d86006b2c014ebdfe646430454f9a0368616eca94b24a24a63d0b9ad",
+        "26.51170347426453255113413094517755188754514511228376"
+      ],
+      [
+        "1b7d7646d86006b2c014ebdfe646430454f9a0368616eca94b24a24a63d0b9ad",
+        "26.51170347426453255113413094517755188754514511228376"
+      ]
+    ],
+    "730": [
+      [
+        "dc67a83e5949e39a50eab172e66f78429b13576a1c0c0add86ff716bcbfe214d",
+        "27.50923020579536155950983194409956323965843070877948"
+      ],
+      [
+        "dc67a83e5949e39a50eab172e66f78429b13576a1c0c0add86ff716bcbfe214d",
+        "27.50923020579536155950983194409956323965843070877948"
+      ]
+    ],
+    "762": [
+      [
+        "65b017c1c0cc004d235d09f1457e9001339d9642c09baf006d1c20095813d48f",
+        "27.99849433627552316684280250552800422723103933976210"
+      ],
+      [
+        "65b017c1c0cc004d235d09f1457e9001339d9642c09baf006d1c20095813d48f",
+        "27.99849433627552316684280250552800422723103933976210"
+      ]
+    ],
+    "785": [
+      [
+        "f6395e6b2141b0bed1c475bdf422143729c35a3da03dcd5d31340a799eeaaf7f",
+        "28.50913278332646751931730062809149482368692045518114"
+      ],
+      [
+        "f6395e6b2141b0bed1c475bdf422143729c35a3da03dcd5d31340a799eeaaf7f",
+        "28.50913278332646751931730062809149482368692045518114"
+      ]
+    ],
+    "786": [
+      [
+        "b133387872250cebb120620bdb454d5341fa250e2dce2d14e68da79e25b3279a",
+        "28.52510277053047650045144650463092706307287184259347"
+      ],
+      [
+        "b133387872250cebb120620bdb454d5341fa250e2dce2d14e68da79e25b3279a",
+        "28.52510277053047650045144650463092706307287184259347"
+      ]
+    ],
+    "804": [
+      [
+        "90a186af5b3b13100158c1737fc54dd10802cdecb78922bcbd816c41a18b6cea",
+        "28.82207525338510525000000000000000000000000000000000"
+      ],
+      [
+        "739c326253f6af0d18d1b16744a53662e67329d6c90c737356e30510c5a341e3",
+        "28.82207525338510525000000000000000000000000000000000"
+      ]
+    ],
+    "810": [
+      [
+        "304625cf77395601532f1ce245f02aa138105f03c0e66cb564ae2d811cb1b9f8",
+        "28.89261231455194362706003721352193954777643566893818"
+      ],
+      [
+        "304625cf77395601532f1ce245f02aa138105f03c0e66cb564ae2d811cb1b9f8",
+        "28.89261231455194362706003721352193954777643566893818"
+      ]
+    ],
+    "842": [
+      [
+        "c08e81dc0ccd17aaf34b7ee4c7303862fceb1e87a052baf103067730645cbf8d",
+        "29.50324655607210094378769919925913116106480341917698"
+      ],
+      [
+        "c08e81dc0ccd17aaf34b7ee4c7303862fceb1e87a052baf103067730645cbf8d",
+        "29.50324655607210094378769919925913116106480341917698"
+      ]
+    ],
+    "853": [
+      [
+        "b5ce9a04b9cf00f262c6fe8f410f45f24d092e66030dd39b5ba561d69b811d77",
+        "29.69912802573272328949518048106751061138918840036956"
+      ],
+      [
+        "297d63b76f988bfa212784945e1556031e8b0d186b89479f4843081dc95258bb",
+        "29.69912802573272328949518048106751061138918840036956"
+      ]
+    ],
+    "877": [
+      [
+        "1e28fe70e320abba75093e78a224aad146e8bfe81d519c9f30fe79fc2ec4c215",
+        "29.99886513504372109811973263480092329873726480704562"
+      ],
+      [
+        "1e28fe70e320abba75093e78a224aad146e8bfe81d519c9f30fe79fc2ec4c215",
+        "29.99886513504372109811973263480092329873726480704562"
+      ]
+    ],
+    "903": [
+      [
+        "5d3b0cd9cb4a21009a27d7acbf5c71e92e39f80d152358fa593a905f39ecbeeb",
+        "30.53315417892212500000000000000000000000000000000000"
+      ],
+      [
+        "5d3b0cd9cb4a21009a27d7acbf5c71e92e39f80d152358fa593a905f39ecbeeb",
+        "30.53315417892212500000000000000000000000000000000000"
+      ]
+    ],
+    "962": [
+      [
+        "3c189403c4c23073ab22926f00747cc1d47aa44871581a94fe230c55fca87b8d",
+        "31.50322338563510324366233466411269062866666603390851"
+      ],
+      [
+        "3c189403c4c23073ab22926f00747cc1d47aa44871581a94fe230c55fca87b8d",
+        "31.50322338563510324366233466411269062866666603390851"
+      ]
+    ],
+    "981": [
+      [
+        "e596811c63d9355e7ef9ff5317826e6ab968b8440da44ef15c5dd1187d6d955f",
+        "31.78765659790175933053606039717019875086654041891807"
+      ],
+      [
+        "e596811c63d9355e7ef9ff5317826e6ab968b8440da44ef15c5dd1187d6d955f",
+        "31.78765659790175933053606039717019875086654041891807"
+      ]
+    ],
+    "1000": [
+      [
+        "4d9b179aef268b6ba59ea4ba2dc361726e072262a97121e7e6c32d5a07fe9497",
+        "32.00000000000000000000000000000000000000000000000000"
+      ],
+      [
+        "4d9b179aef268b6ba59ea4ba2dc361726e072262a97121e7e6c32d5a07fe9497",
+        "32.00000000000000000000000000000000000000000000000000"
+      ]
+    ]
+  },
+  "donors": [
+    {
+      "n": 804,
+      "gap": 0.00042372466894409304,
+      "proposed_donors": [
+        861,
+        858,
+        863,
+        982,
+        855
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 499,
+      "gap": 0.0003446174052944467,
+      "proposed_donors": [
+        546,
+        547,
+        545,
+        594,
+        544
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 303,
+      "gap": 0.0003369511386473675,
+      "proposed_donors": [
+        339,
+        340,
+        375,
+        379,
+        416
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 401,
+      "gap": 0.0003040476056064354,
+      "proposed_donors": [
+        530,
+        442,
+        485,
+        447,
+        490
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 341,
+      "gap": 0.0002876204146029262,
+      "proposed_donors": [
+        378,
+        380,
+        376,
+        419,
+        377
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 602,
+      "gap": 0.00026878669464592387,
+      "proposed_donors": [
+        651,
+        650,
+        652,
+        647,
+        649
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 449,
+      "gap": 0.0002579952380584111,
+      "proposed_donors": [
+        537,
+        587,
+        540,
+        588,
+        582
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 853,
+      "gap": 0.00025576880965978027,
+      "proposed_donors": [
+        911,
+        913,
+        974,
+        909,
+        972
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 636,
+      "gap": 0.00025468753474579763,
+      "proposed_donors": [
+        689,
+        687,
+        685,
+        740,
+        799
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 530,
+      "gap": 0.00025386036124974215,
+      "proposed_donors": [
+        730,
+        577,
+        627,
+        626,
+        678
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 585,
+      "gap": 0.00023536403990856615,
+      "proposed_donors": [
+        635,
+        685,
+        687,
+        686,
+        636
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 461,
+      "gap": 0.0002271891787613674,
+      "proposed_donors": [
+        505,
+        504,
+        503,
+        506,
+        547
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 582,
+      "gap": 0.00022388474731456913,
+      "proposed_donors": [
+        632,
+        631,
+        742,
+        634,
+        684
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 643,
+      "gap": 0.000223580865501668,
+      "proposed_donors": [
+        804,
+        687,
+        686,
+        689,
+        741
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 859,
+      "gap": 0.00021890061029722477,
+      "proposed_donors": [
+        921,
+        922,
+        916,
+        983,
+        915
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 997,
+      "gap": 0.00021819137777533048,
+      "proposed_donors": [],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 989,
+      "gap": 0.00021342501180366796,
+      "proposed_donors": [],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 981,
+      "gap": 0.00021176255365359142,
+      "proposed_donors": [],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 637,
+      "gap": 0.00020534282446816896,
+      "proposed_donors": [
+        690,
+        694,
+        695,
+        691,
+        743
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 653,
+      "gap": 0.00020216418230727497,
+      "proposed_donors": [
+        705,
+        704,
+        706,
+        703,
+        707
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 789,
+      "gap": 0.0002012857234390061,
+      "proposed_donors": [
+        847,
+        906,
+        846,
+        907,
+        967
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 748,
+      "gap": 0.00020119933764243237,
+      "proposed_donors": [
+        803,
+        802,
+        862,
+        860,
+        805
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 640,
+      "gap": 0.00019935996607236994,
+      "proposed_donors": [
+        692,
+        691,
+        693,
+        690,
+        746
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 924,
+      "gap": 0.0001979556000709796,
+      "proposed_donors": [
+        987,
+        982,
+        981,
+        978,
+        973
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 375,
+      "gap": 0.00019571647317496695,
+      "proposed_donors": [
+        416,
+        459,
+        420,
+        496,
+        462
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 371,
+      "gap": 0.0001947042194295746,
+      "proposed_donors": [
+        410,
+        411,
+        412,
+        413,
+        453
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 863,
+      "gap": 0.00019144403846770472,
+      "proposed_donors": [
+        924,
+        987,
+        982,
+        918,
+        912
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 373,
+      "gap": 0.00019046216081743927,
+      "proposed_donors": [
+        412,
+        413,
+        411,
+        414,
+        410
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 338,
+      "gap": 0.00018892481404264312,
+      "proposed_donors": [
+        376,
+        374,
+        417,
+        378,
+        414
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 751,
+      "gap": 0.00018850046091911215,
+      "proposed_donors": [
+        806,
+        807,
+        805,
+        808,
+        864
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 553,
+      "gap": 0.00018656682503204696,
+      "proposed_donors": [
+        602,
+        600,
+        601,
+        599,
+        598
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 860,
+      "gap": 0.00018574993201470735,
+      "proposed_donors": [
+        920,
+        979,
+        923,
+        921,
+        984
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 800,
+      "gap": 0.0001792628188638176,
+      "proposed_donors": [
+        919,
+        980,
+        914,
+        857,
+        856
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 759,
+      "gap": 0.00017682376801012403,
+      "proposed_donors": [
+        815,
+        816,
+        814,
+        817,
+        812
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 687,
+      "gap": 0.000176303103262164,
+      "proposed_donors": [
+        741,
+        740,
+        738,
+        794,
+        736
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 703,
+      "gap": 0.00017421429707367348,
+      "proposed_donors": [
+        757,
+        756,
+        758,
+        755,
+        753
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 919,
+      "gap": 0.0001739825293835389,
+      "proposed_donors": [
+        980,
+        981,
+        978,
+        977,
+        983
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 635,
+      "gap": 0.00017041349349431736,
+      "proposed_donors": [
+        687,
+        685,
+        686,
+        740,
+        741
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 698,
+      "gap": 0.00016671369300919498,
+      "proposed_donors": [
+        751,
+        750,
+        752,
+        749,
+        807
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 795,
+      "gap": 0.00016635792557921397,
+      "proposed_donors": [
+        852,
+        853,
+        854,
+        911,
+        850
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 758,
+      "gap": 0.00016616735757182273,
+      "proposed_donors": [
+        814,
+        815,
+        813,
+        812,
+        811
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 796,
+      "gap": 0.0001630197427651387,
+      "proposed_donors": [
+        854,
+        853,
+        852,
+        913,
+        911
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 970,
+      "gap": 0.0001609583519243378,
+      "proposed_donors": [],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 856,
+      "gap": 0.0001603821382679592,
+      "proposed_donors": [
+        917,
+        918,
+        978,
+        981,
+        912
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 334,
+      "gap": 0.0001588588751459969,
+      "proposed_donors": [
+        371,
+        372,
+        373,
+        374,
+        370
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 416,
+      "gap": 0.00015499107734895362,
+      "proposed_donors": [
+        459,
+        496,
+        462,
+        507,
+        447
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 304,
+      "gap": 0.00015300798398659374,
+      "proposed_donors": [
+        340,
+        379,
+        375,
+        416,
+        420
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 987,
+      "gap": 0.00015081357698067726,
+      "proposed_donors": [],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 417,
+      "gap": 0.00015032127542555763,
+      "proposed_donors": [
+        456,
+        461,
+        460,
+        500,
+        455
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 976,
+      "gap": 0.0001484497457230786,
+      "proposed_donors": [],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 634,
+      "gap": 0.00014562861155296126,
+      "proposed_donors": [
+        684,
+        739,
+        737,
+        795,
+        793
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 749,
+      "gap": 0.00014192639942794922,
+      "proposed_donors": [
+        805,
+        806,
+        864,
+        807,
+        803
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 966,
+      "gap": 0.00014074476594322786,
+      "proposed_donors": [],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 977,
+      "gap": 0.00013992988223093849,
+      "proposed_donors": [],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 502,
+      "gap": 0.0001396649390986665,
+      "proposed_donors": [
+        548,
+        549,
+        550,
+        551,
+        597
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 459,
+      "gap": 0.00013595926375574303,
+      "proposed_donors": [
+        507,
+        496,
+        538,
+        592,
+        539
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 462,
+      "gap": 0.00013411495679001,
+      "proposed_donors": [
+        507,
+        506,
+        539,
+        508,
+        504
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 591,
+      "gap": 0.00013392427448058437,
+      "proposed_donors": [
+        640,
+        639,
+        692,
+        693,
+        691
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 378,
+      "gap": 0.0001338111579269367,
+      "proposed_donors": [
+        419,
+        417,
+        418,
+        415,
+        461
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 411,
+      "gap": 0.00013344668241964522,
+      "proposed_donors": [
+        453,
+        452,
+        454,
+        451,
+        455
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 650,
+      "gap": 0.000132579642582056,
+      "proposed_donors": [
+        702,
+        701,
+        703,
+        700,
+        704
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 539,
+      "gap": 0.00012946188839893638,
+      "proposed_donors": [
+        636,
+        585,
+        635,
+        689,
+        687
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 921,
+      "gap": 0.00012941703492015455,
+      "proposed_donors": [
+        983,
+        984,
+        988,
+        985,
+        986
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 448,
+      "gap": 0.00012839477673800136,
+      "proposed_donors": [
+        537,
+        587,
+        582,
+        540,
+        588
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 552,
+      "gap": 0.00012542805122469738,
+      "proposed_donors": [
+        600,
+        601,
+        599,
+        598,
+        651
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 786,
+      "gap": 0.0001247256742630304,
+      "proposed_donors": [
+        843,
+        842,
+        903,
+        902,
+        901
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 918,
+      "gap": 0.00012290828876206422,
+      "proposed_donors": [
+        978,
+        981,
+        987,
+        982,
+        973
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 903,
+      "gap": 0.0001197398969380827,
+      "proposed_donors": [
+        964,
+        965,
+        963,
+        962,
+        973
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 547,
+      "gap": 0.00011684124482655568,
+      "proposed_donors": [
+        595,
+        594,
+        596,
+        644,
+        645
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 601,
+      "gap": 0.00011477377553128139,
+      "proposed_donors": [
+        651,
+        650,
+        652,
+        653,
+        649
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 785,
+      "gap": 0.00011359840821101317,
+      "proposed_donors": [
+        842,
+        843,
+        901,
+        902,
+        903
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 587,
+      "gap": 0.00011271622656805473,
+      "proposed_donors": [
+        742,
+        744,
+        635,
+        637,
+        636
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 457,
+      "gap": 0.00011170384138266667,
+      "proposed_donors": [
+        540,
+        588,
+        501,
+        587,
+        502
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 875,
+      "gap": 0.00011095596153344326,
+      "proposed_donors": [
+        935,
+        936,
+        934,
+        937,
+        932
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 644,
+      "gap": 0.00010970420358980904,
+      "proposed_donors": [
+        696,
+        695,
+        697,
+        694,
+        750
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 685,
+      "gap": 0.00010816515682506032,
+      "proposed_donors": [
+        738,
+        740,
+        741,
+        794,
+        736
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 904,
+      "gap": 0.00010698560770078448,
+      "proposed_donors": [
+        965,
+        964,
+        963,
+        962,
+        973
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 802,
+      "gap": 0.00010619810748211917,
+      "proposed_donors": [
+        860,
+        862,
+        920,
+        979,
+        859
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 923,
+      "gap": 0.0001056476745493718,
+      "proposed_donors": [
+        985,
+        984,
+        986,
+        983,
+        988
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 370,
+      "gap": 0.00010521549426199646,
+      "proposed_donors": [
+        410,
+        411,
+        451,
+        412,
+        452
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 199,
+      "gap": 0.00010491283200914225,
+      "proposed_donors": [
+        292,
+        228,
+        230,
+        226,
+        231
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 975,
+      "gap": 0.00010424942919647058,
+      "proposed_donors": [],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 740,
+      "gap": 0.00010400292279866512,
+      "proposed_donors": [
+        794,
+        792,
+        912,
+        855,
+        851
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 999,
+      "gap": 0.00010183209181570102,
+      "proposed_donors": [],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 752,
+      "gap": 0.00010176032011505732,
+      "proposed_donors": [
+        808,
+        809,
+        810,
+        807,
+        866
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 627,
+      "gap": 0.00010170612881499732,
+      "proposed_donors": [
+        678,
+        677,
+        731,
+        730,
+        786
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 458,
+      "gap": 0.00010125635162506035,
+      "proposed_donors": [
+        540,
+        588,
+        502,
+        501,
+        587
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 405,
+      "gap": 0.00010093170850230805,
+      "proposed_donors": [
+        447,
+        490,
+        491,
+        535,
+        536
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 790,
+      "gap": 0.00010054871744534233,
+      "proposed_donors": [
+        847,
+        906,
+        907,
+        967,
+        846
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 410,
+      "gap": 0.00010052071873684374,
+      "proposed_donors": [
+        451,
+        452,
+        453,
+        454,
+        495
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 590,
+      "gap": 9.990938822940089e-05,
+      "proposed_donors": [
+        638,
+        641,
+        643,
+        635,
+        631
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 419,
+      "gap": 9.792872295065347e-05,
+      "proposed_donors": [
+        461,
+        460,
+        505,
+        463,
+        456
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 965,
+      "gap": 9.720513607655543e-05,
+      "proposed_donors": [],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 342,
+      "gap": 9.69170049531138e-05,
+      "proposed_donors": [
+        382,
+        381,
+        377,
+        380,
+        421
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 847,
+      "gap": 9.635404679327366e-05,
+      "proposed_donors": [
+        906,
+        907,
+        967,
+        968,
+        905
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 581,
+      "gap": 9.410223573407717e-05,
+      "proposed_donors": [
+        630,
+        681,
+        735,
+        632,
+        734
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 738,
+      "gap": 9.241247895873015e-05,
+      "proposed_donors": [
+        794,
+        792,
+        851,
+        849,
+        910
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 492,
+      "gap": 9.189012085137608e-05,
+      "proposed_donors": [
+        536,
+        584,
+        538,
+        535,
+        583
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 704,
+      "gap": 9.160569223940827e-05,
+      "proposed_donors": [
+        758,
+        759,
+        757,
+        760,
+        756
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 642,
+      "gap": 9.019172432562967e-05,
+      "proposed_donors": [
+        694,
+        695,
+        696,
+        693,
+        697
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 556,
+      "gap": 8.877573942058295e-05,
+      "proposed_donors": [
+        602,
+        603,
+        601,
+        600,
+        604
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 762,
+      "gap": 8.844028198696282e-05,
+      "proposed_donors": [
+        817,
+        816,
+        818,
+        815,
+        874
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 753,
+      "gap": 8.833955936150768e-05,
+      "proposed_donors": [
+        810,
+        809,
+        811,
+        808,
+        812
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 735,
+      "gap": 8.728172713682896e-05,
+      "proposed_donors": [
+        907,
+        790,
+        791,
+        789,
+        847
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 413,
+      "gap": 8.687112170582864e-05,
+      "proposed_donors": [
+        455,
+        454,
+        453,
+        452,
+        498
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 876,
+      "gap": 8.630156644997137e-05,
+      "proposed_donors": [
+        936,
+        935,
+        937,
+        934,
+        998
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 794,
+      "gap": 8.6061714259225e-05,
+      "proposed_donors": [
+        851,
+        849,
+        855,
+        910,
+        912
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 697,
+      "gap": 8.520179252265808e-05,
+      "proposed_donors": [
+        751,
+        750,
+        749,
+        806,
+        805
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 844,
+      "gap": 8.40194471742136e-05,
+      "proposed_donors": [
+        906,
+        967,
+        905,
+        966,
+        907
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 551,
+      "gap": 8.339733188933374e-05,
+      "proposed_donors": [
+        599,
+        598,
+        600,
+        597,
+        601
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 968,
+      "gap": 8.235462402608613e-05,
+      "proposed_donors": [],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 747,
+      "gap": 8.2182153192766e-05,
+      "proposed_donors": [
+        803,
+        802,
+        860,
+        862,
+        920
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 682,
+      "gap": 8.128926341743527e-05,
+      "proposed_donors": [
+        736,
+        792,
+        738,
+        849,
+        794
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 455,
+      "gap": 8.095635116808528e-05,
+      "proposed_donors": [
+        498,
+        497,
+        545,
+        499,
+        543
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 655,
+      "gap": 7.759209155480416e-05,
+      "proposed_donors": [
+        707,
+        706,
+        705,
+        761,
+        704
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 816,
+      "gap": 7.363654995140643e-05,
+      "proposed_donors": [
+        874,
+        875,
+        873,
+        876,
+        877
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 934,
+      "gap": 7.338677191529779e-05,
+      "proposed_donors": [
+        996,
+        997,
+        995,
+        994,
+        993
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 797,
+      "gap": 7.225706371711798e-05,
+      "proposed_donors": [
+        853,
+        852,
+        854,
+        913,
+        911
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 873,
+      "gap": 6.911824888010549e-05,
+      "proposed_donors": [
+        933,
+        934,
+        932,
+        931,
+        930
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 409,
+      "gap": 6.905307438082701e-05,
+      "proposed_donors": [
+        494,
+        443,
+        489,
+        534,
+        450
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 852,
+      "gap": 6.9019276596017e-05,
+      "proposed_donors": [
+        911,
+        913,
+        974,
+        972,
+        909
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 808,
+      "gap": 6.441891031795215e-05,
+      "proposed_donors": [
+        865,
+        867,
+        866,
+        926,
+        927
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 801,
+      "gap": 6.398113831653289e-05,
+      "proposed_donors": [
+        919,
+        980,
+        914,
+        857,
+        859
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 555,
+      "gap": 6.358176714711615e-05,
+      "proposed_donors": [
+        603,
+        604,
+        601,
+        654,
+        653
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 495,
+      "gap": 6.28963135284919e-05,
+      "proposed_donors": [
+        541,
+        542,
+        543,
+        544,
+        589
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 849,
+      "gap": 6.144864099373877e-05,
+      "proposed_donors": [
+        910,
+        973,
+        912,
+        904,
+        903
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 689,
+      "gap": 5.9059097853165205e-05,
+      "proposed_donors": [
+        799,
+        740,
+        856,
+        741,
+        857
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 806,
+      "gap": 5.8874056776439885e-05,
+      "proposed_donors": [
+        864,
+        865,
+        923,
+        925,
+        862
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 1000,
+      "gap": 5.7838058404479655e-05,
+      "proposed_donors": [],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 912,
+      "gap": 5.783500214301355e-05,
+      "proposed_donors": [
+        973,
+        978,
+        965,
+        964,
+        963
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 978,
+      "gap": 5.744660619624725e-05,
+      "proposed_donors": [],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 910,
+      "gap": 5.728028032395887e-05,
+      "proposed_donors": [
+        973,
+        965,
+        964,
+        963,
+        962
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 412,
+      "gap": 5.6261475158972175e-05,
+      "proposed_donors": [
+        454,
+        453,
+        452,
+        455,
+        451
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 677,
+      "gap": 5.4554827728296847e-05,
+      "proposed_donors": [
+        730,
+        731,
+        785,
+        786,
+        842
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 421,
+      "gap": 5.408090733471517e-05,
+      "proposed_donors": [
+        463,
+        464,
+        506,
+        508,
+        465
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 705,
+      "gap": 5.374287175985496e-05,
+      "proposed_donors": [
+        759,
+        760,
+        758,
+        762,
+        761
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 538,
+      "gap": 5.213890755884498e-05,
+      "proposed_donors": [
+        585,
+        635,
+        584,
+        687,
+        583
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 877,
+      "gap": 5.170275673228788e-05,
+      "proposed_donors": [
+        936,
+        937,
+        935,
+        934,
+        998
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 542,
+      "gap": 5.15089814159767e-05,
+      "proposed_donors": [
+        589,
+        591,
+        593,
+        639,
+        640
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 654,
+      "gap": 5.0245571173833596e-05,
+      "proposed_donors": [
+        706,
+        705,
+        707,
+        704,
+        760
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 381,
+      "gap": 5.001506528758821e-05,
+      "proposed_donors": [
+        421,
+        423,
+        422,
+        464,
+        465
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 339,
+      "gap": 4.975577079065057e-05,
+      "proposed_donors": [
+        376,
+        378,
+        417,
+        377,
+        415
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 865,
+      "gap": 4.970643516640101e-05,
+      "proposed_donors": [
+        926,
+        925,
+        922,
+        927,
+        921
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 986,
+      "gap": 4.8767323759572634e-05,
+      "proposed_donors": [],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 377,
+      "gap": 4.82294488661838e-05,
+      "proposed_donors": [
+        418,
+        415,
+        460,
+        417,
+        419
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 678,
+      "gap": 4.7965862074278376e-05,
+      "proposed_donors": [
+        731,
+        730,
+        786,
+        785,
+        843
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 504,
+      "gap": 4.77953959983423e-05,
+      "proposed_donors": [
+        550,
+        551,
+        549,
+        548,
+        552
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 592,
+      "gap": 4.7139524013770564e-05,
+      "proposed_donors": [
+        641,
+        638,
+        643,
+        635,
+        631
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 866,
+      "gap": 4.5825924918098954e-05,
+      "proposed_donors": [
+        927,
+        926,
+        928,
+        929,
+        922
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 731,
+      "gap": 4.570662415115767e-05,
+      "proposed_donors": [
+        786,
+        785,
+        843,
+        842,
+        903
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 630,
+      "gap": 4.495755423146796e-05,
+      "proposed_donors": [
+        681,
+        735,
+        734,
+        684,
+        789
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 232,
+      "gap": 4.4947737457899856e-05,
+      "proposed_donors": [
+        266,
+        262,
+        260,
+        261,
+        300
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 694,
+      "gap": 4.484000658779878e-05,
+      "proposed_donors": [
+        749,
+        750,
+        748,
+        747,
+        751
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 793,
+      "gap": 4.4288279569990103e-05,
+      "proposed_donors": [
+        850,
+        852,
+        853,
+        848,
+        909
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 967,
+      "gap": 4.422169798892472e-05,
+      "proposed_donors": [],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 913,
+      "gap": 4.41232805497624e-05,
+      "proposed_donors": [
+        975,
+        976,
+        974,
+        972,
+        977
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 604,
+      "gap": 4.3090837213388544e-05,
+      "proposed_donors": [
+        655,
+        654,
+        653,
+        707,
+        652
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 920,
+      "gap": 4.291979661281998e-05,
+      "proposed_donors": [
+        979,
+        984,
+        985,
+        986,
+        983
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 639,
+      "gap": 4.234690964228978e-05,
+      "proposed_donors": [
+        690,
+        691,
+        692,
+        693,
+        745
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 754,
+      "gap": 4.062199601860125e-05,
+      "proposed_donors": [
+        809,
+        810,
+        808,
+        811,
+        813
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 577,
+      "gap": 4.023120367391725e-05,
+      "proposed_donors": [
+        626,
+        627,
+        677,
+        678,
+        730
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 818,
+      "gap": 3.9895217338989806e-05,
+      "proposed_donors": [
+        876,
+        877,
+        875,
+        874,
+        937
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 589,
+      "gap": 3.9078674880537205e-05,
+      "proposed_donors": [
+        639,
+        640,
+        690,
+        691,
+        692
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 761,
+      "gap": 3.853304222860592e-05,
+      "proposed_donors": [
+        818,
+        817,
+        816,
+        815,
+        876
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 842,
+      "gap": 3.8031053761405635e-05,
+      "proposed_donors": [
+        901,
+        902,
+        903,
+        962,
+        963
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 901,
+      "gap": 3.569303054696669e-05,
+      "proposed_donors": [
+        962,
+        963,
+        964,
+        965,
+        973
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 605,
+      "gap": 3.553315295154211e-05,
+      "proposed_donors": [
+        656,
+        657,
+        658,
+        659,
+        660
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 962,
+      "gap": 3.467182443652453e-05,
+      "proposed_donors": [],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 683,
+      "gap": 3.425811054486399e-05,
+      "proposed_donors": [
+        736,
+        792,
+        738,
+        849,
+        794
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 510,
+      "gap": 3.393874158204651e-05,
+      "proposed_donors": [
+        555,
+        604,
+        603,
+        556,
+        552
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 979,
+      "gap": 3.326029955861515e-05,
+      "proposed_donors": [],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 736,
+      "gap": 3.295870971252065e-05,
+      "proposed_donors": [
+        792,
+        849,
+        794,
+        851,
+        910
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 450,
+      "gap": 3.278129005870665e-05,
+      "proposed_donors": [
+        493,
+        586,
+        533,
+        486,
+        492
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 707,
+      "gap": 3.242305104143568e-05,
+      "proposed_donors": [
+        761,
+        760,
+        762,
+        759,
+        818
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 814,
+      "gap": 3.133146101884483e-05,
+      "proposed_donors": [
+        872,
+        871,
+        873,
+        870,
+        869
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 490,
+      "gap": 3.122614044286651e-05,
+      "proposed_donors": [
+        535,
+        536,
+        583,
+        538,
+        584
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 652,
+      "gap": 3.114155973666858e-05,
+      "proposed_donors": [
+        704,
+        705,
+        703,
+        702,
+        706
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 578,
+      "gap": 3.065124601266303e-05,
+      "proposed_donors": [
+        688,
+        628,
+        679,
+        732,
+        633
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 805,
+      "gap": 2.989451566909121e-05,
+      "proposed_donors": [
+        864,
+        923,
+        862,
+        865,
+        925
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 792,
+      "gap": 2.9621492522662658e-05,
+      "proposed_donors": [
+        849,
+        851,
+        910,
+        855,
+        973
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 850,
+      "gap": 2.914015465315321e-05,
+      "proposed_donors": [
+        909,
+        908,
+        970,
+        911,
+        971
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 508,
+      "gap": 2.790947374501649e-05,
+      "proposed_donors": [
+        552,
+        556,
+        555,
+        601,
+        551
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 452,
+      "gap": 2.7568462464315023e-05,
+      "proposed_donors": [
+        495,
+        497,
+        498,
+        542,
+        541
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 701,
+      "gap": 2.7111763413180353e-05,
+      "proposed_donors": [
+        755,
+        754,
+        756,
+        753,
+        752
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 641,
+      "gap": 2.6600793629369965e-05,
+      "proposed_donors": [
+        804,
+        687,
+        686,
+        683,
+        689
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 327,
+      "gap": 2.64992759535595e-05,
+      "proposed_donors": [
+        364,
+        363,
+        362,
+        403,
+        402
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 407,
+      "gap": 2.6444978769614212e-05,
+      "proposed_donors": [
+        492,
+        447,
+        491,
+        536,
+        490
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 588,
+      "gap": 2.6415748303721552e-05,
+      "proposed_donors": [
+        742,
+        744,
+        637,
+        635,
+        636
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 626,
+      "gap": 2.5758372036274624e-05,
+      "proposed_donors": [
+        677,
+        678,
+        730,
+        731,
+        785
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 693,
+      "gap": 2.5254558150731667e-05,
+      "proposed_donors": [
+        746,
+        747,
+        745,
+        748,
+        803
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 915,
+      "gap": 2.4764541092702097e-05,
+      "proposed_donors": [
+        977,
+        976,
+        975,
+        983,
+        974
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 422,
+      "gap": 2.454308175682034e-05,
+      "proposed_donors": [
+        463,
+        464,
+        508,
+        506,
+        465
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 541,
+      "gap": 2.4222531031653044e-05,
+      "proposed_donors": [
+        589,
+        591,
+        639,
+        640,
+        593
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 343,
+      "gap": 2.3630478574162937e-05,
+      "proposed_donors": [
+        382,
+        381,
+        421,
+        422,
+        380
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 799,
+      "gap": 2.3193374917098228e-05,
+      "proposed_donors": [
+        857,
+        856,
+        917,
+        918,
+        978
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 603,
+      "gap": 2.3145446555545884e-05,
+      "proposed_donors": [
+        654,
+        653,
+        652,
+        655,
+        651
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 982,
+      "gap": 2.278257079067342e-05,
+      "proposed_donors": [],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 593,
+      "gap": 2.2743508276543716e-05,
+      "proposed_donors": [
+        640,
+        639,
+        642,
+        693,
+        692
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 937,
+      "gap": 2.241956442039884e-05,
+      "proposed_donors": [
+        998,
+        999,
+        997,
+        995,
+        996
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 743,
+      "gap": 2.2325455516830646e-05,
+      "proposed_donors": [
+        797,
+        796,
+        854,
+        795,
+        859
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 928,
+      "gap": 2.1746801063246506e-05,
+      "proposed_donors": [
+        991,
+        990,
+        988,
+        989,
+        992
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 843,
+      "gap": 2.148035114287536e-05,
+      "proposed_donors": [
+        902,
+        901,
+        903,
+        904,
+        963
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 690,
+      "gap": 2.129605878309337e-05,
+      "proposed_donors": [
+        745,
+        746,
+        747,
+        748,
+        802
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 503,
+      "gap": 2.1175652303904136e-05,
+      "proposed_donors": [
+        549,
+        548,
+        550,
+        551,
+        597
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 861,
+      "gap": 2.0168565051155945e-05,
+      "proposed_donors": [
+        982,
+        924,
+        918,
+        912,
+        917
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 803,
+      "gap": 1.9385741044831128e-05,
+      "proposed_donors": [
+        860,
+        862,
+        920,
+        979,
+        864
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 706,
+      "gap": 1.897589699364766e-05,
+      "proposed_donors": [
+        761,
+        760,
+        759,
+        762,
+        758
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 454,
+      "gap": 1.8954867752730032e-05,
+      "proposed_donors": [
+        497,
+        498,
+        542,
+        495,
+        543
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 583,
+      "gap": 1.8086034882307938e-05,
+      "proposed_donors": [
+        631,
+        683,
+        682,
+        686,
+        736
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 998,
+      "gap": 1.8065988623886122e-05,
+      "proposed_donors": [],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 851,
+      "gap": 1.785320671269024e-05,
+      "proposed_donors": [
+        910,
+        973,
+        912,
+        904,
+        903
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 696,
+      "gap": 1.7226624075258912e-05,
+      "proposed_donors": [
+        750,
+        749,
+        751,
+        806,
+        805
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 533,
+      "gap": 1.69876412018825e-05,
+      "proposed_donors": [
+        580,
+        629,
+        579,
+        628,
+        680
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 925,
+      "gap": 1.688139206135578e-05,
+      "proposed_donors": [
+        986,
+        985,
+        984,
+        988,
+        983
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 858,
+      "gap": 1.6784551914479475e-05,
+      "proposed_donors": [
+        982,
+        912,
+        917,
+        924,
+        910
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 597,
+      "gap": 1.598778361710617e-05,
+      "proposed_donors": [
+        648,
+        647,
+        649,
+        646,
+        700
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 809,
+      "gap": 1.4385077022901524e-05,
+      "proposed_donors": [
+        867,
+        866,
+        865,
+        868,
+        927
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 867,
+      "gap": 1.4147314129081134e-05,
+      "proposed_donors": [
+        927,
+        926,
+        928,
+        929,
+        922
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 990,
+      "gap": 1.3267321024954305e-05,
+      "proposed_donors": [],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 465,
+      "gap": 1.3008241139026458e-05,
+      "proposed_donors": [
+        509,
+        510,
+        508,
+        555,
+        506
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 868,
+      "gap": 1.191392682969539e-05,
+      "proposed_donors": [
+        930,
+        929,
+        928,
+        927,
+        931
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 485,
+      "gap": 1.1244644039394741e-05,
+      "proposed_donors": [
+        530,
+        577,
+        626,
+        627,
+        535
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 372,
+      "gap": 1.084173249733855e-05,
+      "proposed_donors": [
+        411,
+        412,
+        410,
+        413,
+        453
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 991,
+      "gap": 1.0698822808474917e-05,
+      "proposed_donors": [],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 911,
+      "gap": 1.06093428367352e-05,
+      "proposed_donors": [
+        972,
+        971,
+        974,
+        970,
+        969
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 442,
+      "gap": 1.0494659247414437e-05,
+      "proposed_donors": [
+        485,
+        530,
+        577,
+        490,
+        535
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 969,
+      "gap": 1.0296215922422773e-05,
+      "proposed_donors": [],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 862,
+      "gap": 9.09792671066739e-06,
+      "proposed_donors": [
+        920,
+        923,
+        979,
+        921,
+        984
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 815,
+      "gap": 8.9425292759162e-06,
+      "proposed_donors": [
+        873,
+        874,
+        871,
+        872,
+        870
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 964,
+      "gap": 8.918338208065415e-06,
+      "proposed_donors": [],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 909,
+      "gap": 8.51937933593889e-06,
+      "proposed_donors": [
+        970,
+        971,
+        969,
+        972,
+        974
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 869,
+      "gap": 8.345827866880592e-06,
+      "proposed_donors": [
+        930,
+        929,
+        931,
+        928,
+        933
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 864,
+      "gap": 8.130432901221182e-06,
+      "proposed_donors": [
+        923,
+        925,
+        986,
+        984,
+        985
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 505,
+      "gap": 7.489154677413377e-06,
+      "proposed_donors": [
+        550,
+        549,
+        551,
+        553,
+        554
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 691,
+      "gap": 6.856621094100946e-06,
+      "proposed_donors": [
+        745,
+        746,
+        747,
+        748,
+        802
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 963,
+      "gap": 6.851648542436913e-06,
+      "proposed_donors": [],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 902,
+      "gap": 6.779871350890384e-06,
+      "proposed_donors": [
+        963,
+        962,
+        964,
+        965,
+        973
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 817,
+      "gap": 6.735009129077641e-06,
+      "proposed_donors": [
+        875,
+        876,
+        874,
+        877,
+        873
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 684,
+      "gap": 5.095792129236925e-06,
+      "proposed_donors": [
+        737,
+        739,
+        793,
+        795,
+        791
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 907,
+      "gap": 4.6787245829807636e-06,
+      "proposed_donors": [
+        968,
+        969,
+        967,
+        970,
+        971
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 638,
+      "gap": 4.4931723705603275e-06,
+      "proposed_donors": [
+        687,
+        686,
+        683,
+        689,
+        682
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 874,
+      "gap": 4.134431828772817e-06,
+      "proposed_donors": [
+        934,
+        935,
+        932,
+        933,
+        936
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 500,
+      "gap": 3.846856345458974e-06,
+      "proposed_donors": [
+        546,
+        547,
+        594,
+        545,
+        544
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 686,
+      "gap": 3.840852114392812e-06,
+      "proposed_donors": [
+        738,
+        741,
+        740,
+        794,
+        736
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 807,
+      "gap": 3.7218009233349598e-06,
+      "proposed_donors": [
+        865,
+        864,
+        867,
+        866,
+        926
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 456,
+      "gap": 3.4050375769767878e-06,
+      "proposed_donors": [
+        500,
+        499,
+        546,
+        498,
+        547
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 973,
+      "gap": 3.2637822033804363e-06,
+      "proposed_donors": [],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 496,
+      "gap": 2.8922598403778617e-06,
+      "proposed_donors": [
+        590,
+        592,
+        536,
+        638,
+        538
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 549,
+      "gap": 2.625799317557248e-06,
+      "proposed_donors": [
+        597,
+        598,
+        596,
+        599,
+        595
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 746,
+      "gap": 2.568640133834302e-06,
+      "proposed_donors": [
+        802,
+        803,
+        860,
+        862,
+        920
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 206,
+      "gap": 2.3454396521959855e-06,
+      "proposed_donors": [
+        235,
+        267,
+        234,
+        301,
+        266
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 857,
+      "gap": 2.3409108702342924e-06,
+      "proposed_donors": [
+        917,
+        918,
+        978,
+        981,
+        912
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 509,
+      "gap": 2.325088544878545e-06,
+      "proposed_donors": [
+        555,
+        604,
+        603,
+        556,
+        552
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 811,
+      "gap": 1.9779786692514133e-06,
+      "proposed_donors": [
+        869,
+        868,
+        870,
+        871,
+        872
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 871,
+      "gap": 1.833528862049411e-06,
+      "proposed_donors": [
+        931,
+        930,
+        932,
+        933,
+        934
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 692,
+      "gap": 1.3331407787575197e-06,
+      "proposed_donors": [
+        746,
+        745,
+        747,
+        748,
+        802
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 382,
+      "gap": 1.3039673058472085e-06,
+      "proposed_donors": [
+        422,
+        421,
+        463,
+        423,
+        418
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    },
+    {
+      "n": 798,
+      "gap": 1.024461664290956e-06,
+      "proposed_donors": [
+        914,
+        919,
+        980,
+        856,
+        857
+      ],
+      "limit": "Geometry compatibility prior only; neither cut fit nor count is proved."
+    }
+  ]
+}

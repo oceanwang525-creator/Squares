@@ -1,0 +1,60 @@
+{
+  "stats": {
+    "589": {
+      "archive_same_d4": [
+        1,
+        5
+      ],
+      "false_blocked": 0,
+      "mirror_hits": 8,
+      "pairs": 1
+    },
+    "605": {
+      "archive_same_d4": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "false_blocked": 0,
+      "mirror_hits": 168,
+      "pairs": 21
+    }
+  },
+  "pool": 133,
+  "groups": [
+    303,
+    341,
+    401,
+    449,
+    499,
+    582,
+    602,
+    636,
+    641,
+    758,
+    804,
+    981,
+    989
+  ],
+  "picks": [
+    [
+      0,
+      401
+    ],
+    [
+      12,
+      636
+    ],
+    [
+      24,
+      758
+    ]
+  ],
+  "slot0_untouched": true,
+  "snapshot_ep": 48092,
+  "fixture": "fixture-269f566d"
+}

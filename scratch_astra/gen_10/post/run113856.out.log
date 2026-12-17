@@ -1,0 +1,93 @@
+788 inputs 78 selected lanes
+4 03 1 START pair303-2START pair989-1 START pair989-3
+
+2START pair989-5
+ START pair804-6
+
+4 DONE pair303-2 4.3476014602184786e-05 {'ipm': 75, 'ds': 0, 'failures': 0, 'accepted': 23, 'expired': False, 'seconds': 9.546000000002095} 0.030909425638148733 55
+COVERAGE {'processed': 49, 'expected': 78, 'wave_boards': 17, 'adaptive_boards': 7, 'adaptive_lanes': 15, 'raw_valid': 49, 'raw_better': ['wave1-341-14', 'pair341-3', 'wave1-449-old-12', 'wave1-341-old-13', 'wave1-449-13'], 'accepted': 758, 'expired': 2, 'unchanged': 0, 'failed_lp': 6, 'rms_above_04': ['pair499-4', 'pair641-1', 'wave1-641-old-9', 'pair641-0', 'wave1-499-27']}
+4 START pair303-6
+4 DONE pair303-6 4.365655722816274e-05 {'ipm': 101, 'ds': 0, 'failures': 0, 'accepted': 31, 'expired': False, 'seconds': 11.781000000002678} 0.03289846757675818 55
+COVERAGE {'processed': 50, 'expected': 78, 'wave_boards': 17, 'adaptive_boards': 7, 'adaptive_lanes': 16, 'raw_valid': 50, 'raw_better': ['wave1-341-14', 'pair341-3', 'wave1-449-old-12', 'wave1-341-old-13', 'wave1-449-13'], 'accepted': 789, 'expired': 2, 'unchanged': 0, 'failed_lp': 6, 'rms_above_04': ['pair499-4', 'pair641-1', 'wave1-641-old-9', 'pair641-0', 'wave1-499-27']}
+4 START pair303-1
+2 DONE pair804-6 1.321658186799063e-11 {'ipm': 18, 'ds': 0, 'failures': 0, 'accepted': 6, 'expired': False, 'seconds': 8.546000000002095} 0.025082162989642824 60
+COVERAGE {'processed': 51, 'expected': 78, 'wave_boards': 17, 'adaptive_boards': 7, 'adaptive_lanes': 17, 'raw_valid': 51, 'raw_better': ['wave1-341-14', 'pair341-3', 'wave1-449-old-12', 'wave1-341-old-13', 'wave1-449-13'], 'accepted': 795, 'expired': 2, 'unchanged': 0, 'failed_lp': 6, 'rms_above_04': ['pair499-4', 'pair641-1', 'wave1-641-old-9', 'pair641-0', 'wave1-499-27']}
+2 START pair303-5
+4 DONE pair303-1 4.463733632810643e-05 {'ipm': 79, 'ds': 0, 'failures': 0, 'accepted': 24, 'expired': False, 'seconds': 9.812000000005355} 0.034970697515422124 56
+COVERAGE {'processed': 52, 'expected': 78, 'wave_boards': 17, 'adaptive_boards': 7, 'adaptive_lanes': 18, 'raw_valid': 52, 'raw_better': ['wave1-341-14', 'pair341-3', 'wave1-449-old-12', 'wave1-341-old-13', 'wave1-449-13'], 'accepted': 819, 'expired': 2, 'unchanged': 0, 'failed_lp': 6, 'rms_above_04': ['pair499-4', 'pair641-1', 'wave1-641-old-9', 'pair641-0', 'wave1-499-27']}
+4 START pair804-2
+2 DONE pair303-5 4.699069918627376e-05 {'ipm': 106, 'ds': 0, 'failures': 0, 'accepted': 33, 'expired': False, 'seconds': 13.421000000002095} 0.02970362584963576 46
+COVERAGE {'processed': 53, 'expected': 78, 'wave_boards': 17, 'adaptive_boards': 7, 'adaptive_lanes': 19, 'raw_valid': 53, 'raw_better': ['wave1-341-14', 'pair341-3', 'wave1-449-old-12', 'wave1-341-old-13', 'wave1-449-13'], 'accepted': 852, 'expired': 2, 'unchanged': 0, 'failed_lp': 6, 'rms_above_04': ['pair499-4', 'pair641-1', 'wave1-641-old-9', 'pair641-0', 'wave1-499-27']}
+2 START pair499-5
+3 DONE pair989-1 3.355680220446049e-10 {'ipm': 51, 'ds': 0, 'failures': 1, 'accepted': 16, 'expired': True, 'seconds': 25.0} 0.005581954895414241 37
+COVERAGE {'processed': 54, 'expected': 78, 'wave_boards': 17, 'adaptive_boards': 7, 'adaptive_lanes': 20, 'raw_valid': 54, 'raw_better': ['wave1-341-14', 'pair341-3', 'wave1-449-old-12', 'wave1-341-old-13', 'wave1-449-13'], 'accepted': 868, 'expired': 3, 'unchanged': 0, 'failed_lp': 7, 'rms_above_04': ['pair499-4', 'pair641-1', 'wave1-641-old-9', 'pair641-0', 'wave1-499-27']}
+3 START pair499-6
+1 DONE pair989-3 2.896633885780586e-10 {'ipm': 51, 'ds': 0, 'failures': 1, 'accepted': 14, 'expired': True, 'seconds': 25.015999999988708} 0.01491519334308264 32
+COVERAGE {'processed': 55, 'expected': 78, 'wave_boards': 17, 'adaptive_boards': 7, 'adaptive_lanes': 21, 'raw_valid': 55, 'raw_better': ['wave1-341-14', 'pair341-3', 'wave1-449-old-12', 'wave1-341-old-13', 'wave1-449-13'], 'accepted': 882, 'expired': 4, 'unchanged': 0, 'failed_lp': 8, 'rms_above_04': ['pair499-4', 'pair641-1', 'wave1-641-old-9', 'pair641-0', 'wave1-499-27']}
+1 START pair499-0
+0 DONE pair989-5 1.3393442350889777e-06 {'ipm': 54, 'ds': 0, 'failures': 1, 'accepted': 15, 'expired': True, 'seconds': 25.01600000000326} 0.008873698664229096 22
+COVERAGE {'processed': 56, 'expected': 78, 'wave_boards': 17, 'adaptive_boards': 7, 'adaptive_lanes': 22, 'raw_valid': 56, 'raw_better': ['wave1-341-14', 'pair341-3', 'wave1-449-old-12', 'wave1-341-old-13', 'wave1-449-13'], 'accepted': 897, 'expired': 5, 'unchanged': 0, 'failed_lp': 9, 'rms_above_04': ['pair499-4', 'pair641-1', 'wave1-641-old-9', 'pair641-0', 'wave1-499-27']}
+0 START pair989-0
+1 DONE pair499-0 0.0013050650896870425 {'ipm': 79, 'ds': 0, 'failures': 0, 'accepted': 25, 'expired': False, 'seconds': 19.765999999988708} 0.05783633087736321 107
+COVERAGE {'processed': 57, 'expected': 78, 'wave_boards': 17, 'adaptive_boards': 7, 'adaptive_lanes': 23, 'raw_valid': 57, 'raw_better': ['wave1-341-14', 'pair341-3', 'wave1-449-old-12', 'wave1-341-old-13', 'wave1-449-13'], 'accepted': 922, 'expired': 5, 'unchanged': 0, 'failed_lp': 9, 'rms_above_04': ['pair499-4', 'pair641-1', 'wave1-641-old-9', 'pair641-0', 'wave1-499-27']}
+1 START pair499-2
+0 solver 989 4
+4 DONE pair804-2 2.8236110029732285e-12 {'ipm': 36, 'ds': 0, 'failures': 0, 'accepted': 4, 'expired': False, 'seconds': 13.531000000002678} 0.025405296122347272 89
+COVERAGE {'processed': 58, 'expected': 78, 'wave_boards': 17, 'adaptive_boards': 7, 'adaptive_lanes': 24, 'raw_valid': 58, 'raw_better': ['wave1-341-14', 'pair341-3', 'wave1-449-old-12', 'wave1-341-old-13', 'wave1-449-13'], 'accepted': 926, 'expired': 5, 'unchanged': 0, 'failed_lp': 9, 'rms_above_04': ['pair499-4', 'pair641-1', 'wave1-641-old-9', 'pair641-0', 'wave1-499-27']}
+4 START pair981-1
+3 DONE pair499-6 0.0006592915617265984 {'ipm': 104, 'ds': 0, 'failures': 0, 'accepted': 31, 'expired': False, 'seconds': 24.437999999994645} 0.04007513418437882 102
+COVERAGE {'processed': 59, 'expected': 78, 'wave_boards': 17, 'adaptive_boards': 7, 'adaptive_lanes': 25, 'raw_valid': 59, 'raw_better': ['wave1-341-14', 'pair341-3', 'wave1-449-old-12', 'wave1-341-old-13', 'wave1-449-13'], 'accepted': 957, 'expired': 5, 'unchanged': 0, 'failed_lp': 9, 'rms_above_04': ['pair499-4', 'pair641-1', 'wave1-641-old-9', 'pair641-0', 'wave1-499-27']}
+3 START pair981-4
+2 DONE pair499-5 0.000659298964597987 {'ipm': 107, 'ds': 0, 'failures': 0, 'accepted': 31, 'expired': False, 'seconds': 26.047000000005937} 0.037039385571765275 101
+COVERAGE {'processed': 60, 'expected': 78, 'wave_boards': 17, 'adaptive_boards': 7, 'adaptive_lanes': 26, 'raw_valid': 60, 'raw_better': ['wave1-341-14', 'pair341-3', 'wave1-449-old-12', 'wave1-341-old-13', 'wave1-449-13'], 'accepted': 988, 'expired': 5, 'unchanged': 0, 'failed_lp': 9, 'rms_above_04': ['pair499-4', 'pair641-1', 'wave1-641-old-9', 'pair641-0', 'wave1-499-27']}
+2 START pair341-4
+2 DONE pair341-4 0.05825989693008711 {'ipm': 6, 'ds': 0, 'failures': 0, 'accepted': 1, 'expired': False, 'seconds': 0.3129999999946449} 0.07371458646693549 62
+COVERAGE {'processed': 61, 'expected': 78, 'wave_boards': 17, 'adaptive_boards': 7, 'adaptive_lanes': 27, 'raw_valid': 61, 'raw_better': ['wave1-341-14', 'pair341-3', 'wave1-449-old-12', 'wave1-341-old-13', 'wave1-449-13'], 'accepted': 989, 'expired': 5, 'unchanged': 0, 'failed_lp': 9, 'rms_above_04': ['pair499-4', 'pair641-1', 'wave1-641-old-9', 'pair641-0', 'wave1-499-27']}
+2 START pair341-1
+2 DONE pair341-1 0.05825989692996034 {'ipm': 6, 'ds': 0, 'failures': 0, 'accepted': 1, 'expired': False, 'seconds': 0.23399999999674037} 0.05961252421285913 46
+COVERAGE {'processed': 62, 'expected': 78, 'wave_boards': 17, 'adaptive_boards': 7, 'adaptive_lanes': 28, 'raw_valid': 62, 'raw_better': ['wave1-341-14', 'pair341-3', 'wave1-449-old-12', 'wave1-341-old-13', 'wave1-449-13'], 'accepted': 990, 'expired': 5, 'unchanged': 0, 'failed_lp': 9, 'rms_above_04': ['pair499-4', 'pair641-1', 'wave1-641-old-9', 'pair641-0', 'wave1-499-27']}
+2 START pair341-2
+2 DONE pair341-2 0.05825989692998271 {'ipm': 6, 'ds': 0, 'failures': 0, 'accepted': 1, 'expired': False, 'seconds': 0.21899999999732245} 0.48423544779255684 408
+COVERAGE {'processed': 63, 'expected': 78, 'wave_boards': 17, 'adaptive_boards': 7, 'adaptive_lanes': 29, 'raw_valid': 63, 'raw_better': ['wave1-341-14', 'pair341-3', 'wave1-449-old-12', 'wave1-341-old-13', 'wave1-449-13'], 'accepted': 991, 'expired': 5, 'unchanged': 0, 'failed_lp': 9, 'rms_above_04': ['pair499-4', 'pair641-1', 'wave1-641-old-9', 'pair641-0', 'wave1-499-27']}
+2 START pair341-5
+2 DONE pair341-5 0.05825989694718251 {'ipm': 43, 'ds': 2, 'failures': 4, 'accepted': 14, 'expired': False, 'seconds': 3.7809999999881256} 0.5198161258667419 376
+COVERAGE {'processed': 64, 'expected': 78, 'wave_boards': 17, 'adaptive_boards': 7, 'adaptive_lanes': 30, 'raw_valid': 64, 'raw_better': ['wave1-341-14', 'pair341-3', 'wave1-449-old-12', 'wave1-341-old-13', 'wave1-449-13'], 'accepted': 1005, 'expired': 5, 'unchanged': 0, 'failed_lp': 13, 'rms_above_04': ['pair499-4', 'pair641-1', 'wave1-641-old-9', 'pair641-0', 'wave1-499-27']}
+2 START pair804-0
+0 DONE pair989-0 0.0013525482347482 {'ipm': 19, 'ds': 3, 'failures': 7, 'accepted': 7, 'expired': True, 'seconds': 25.01600000000326} 0.026575717516409112 74
+COVERAGE {'processed': 65, 'expected': 78, 'wave_boards': 17, 'adaptive_boards': 7, 'adaptive_lanes': 31, 'raw_valid': 65, 'raw_better': ['wave1-341-14', 'pair341-3', 'wave1-449-old-12', 'wave1-341-old-13', 'wave1-449-13'], 'accepted': 1012, 'expired': 6, 'unchanged': 0, 'failed_lp': 20, 'rms_above_04': ['pair499-4', 'pair641-1', 'wave1-641-old-9', 'pair641-0', 'wave1-499-27']}
+0 START pair303-3
+0 DONE pair303-3 0.09821072684847273 {'ipm': 6, 'ds': 0, 'failures': 0, 'accepted': 1, 'expired': False, 'seconds': 0.10899999999674037} 0.47816564156333624 356
+COVERAGE {'processed': 66, 'expected': 78, 'wave_boards': 17, 'adaptive_boards': 7, 'adaptive_lanes': 32, 'raw_valid': 66, 'raw_better': ['wave1-341-14', 'pair341-3', 'wave1-449-old-12', 'wave1-341-old-13', 'wave1-449-13'], 'accepted': 1013, 'expired': 6, 'unchanged': 0, 'failed_lp': 20, 'rms_above_04': ['pair499-4', 'pair641-1', 'wave1-641-old-9', 'pair641-0', 'wave1-499-27']}
+0 START pair303-7
+0 DONE pair303-7 0.09821072684836889 {'ipm': 31, 'ds': 1, 'failures': 2, 'accepted': 9, 'expired': False, 'seconds': 1.2660000000032596} 0.49863088878782796 364
+COVERAGE {'processed': 67, 'expected': 78, 'wave_boards': 17, 'adaptive_boards': 7, 'adaptive_lanes': 33, 'raw_valid': 67, 'raw_better': ['wave1-341-14', 'pair341-3', 'wave1-449-old-12', 'wave1-341-old-13', 'wave1-449-13'], 'accepted': 1022, 'expired': 6, 'unchanged': 0, 'failed_lp': 22, 'rms_above_04': ['pair499-4', 'pair641-1', 'wave1-641-old-9', 'pair641-0', 'wave1-499-27']}
+0 START pair804-4
+4 DONE pair981-1 0.0037281049669250226 {'ipm': 64, 'ds': 0, 'failures': 0, 'accepted': 20, 'expired': False, 'seconds': 19.702999999994063} 0.0433719462797707 172
+COVERAGE {'processed': 68, 'expected': 78, 'wave_boards': 17, 'adaptive_boards': 7, 'adaptive_lanes': 34, 'raw_valid': 68, 'raw_better': ['wave1-341-14', 'pair341-3', 'wave1-449-old-12', 'wave1-341-old-13', 'wave1-449-13'], 'accepted': 1042, 'expired': 6, 'unchanged': 0, 'failed_lp': 22, 'rms_above_04': ['pair499-4', 'pair641-1', 'wave1-641-old-9', 'pair641-0', 'wave1-499-27']}
+4 START pair499-3
+3 DONE pair981-4 0.007183902000423634 {'ipm': 71, 'ds': 0, 'failures': 0, 'accepted': 22, 'expired': False, 'seconds': 21.828000000008615} 0.028346059501469074 115
+COVERAGE {'processed': 69, 'expected': 78, 'wave_boards': 17, 'adaptive_boards': 7, 'adaptive_lanes': 35, 'raw_valid': 69, 'raw_better': ['wave1-341-14', 'pair341-3', 'wave1-449-old-12', 'wave1-341-old-13', 'wave1-449-13'], 'accepted': 1064, 'expired': 6, 'unchanged': 0, 'failed_lp': 22, 'rms_above_04': ['pair499-4', 'pair641-1', 'wave1-641-old-9', 'pair641-0', 'wave1-499-27']}
+3 START pair499-7
+1 DONE pair499-2 0.0006675775682603755 {'ipm': 119, 'ds': 0, 'failures': 0, 'accepted': 35, 'expired': False, 'seconds': 30.5} 0.045162087133346726 161
+COVERAGE {'processed': 70, 'expected': 78, 'wave_boards': 17, 'adaptive_boards': 7, 'adaptive_lanes': 36, 'raw_valid': 70, 'raw_better': ['wave1-341-14', 'pair341-3', 'wave1-449-old-12', 'wave1-341-old-13', 'wave1-449-13'], 'accepted': 1099, 'expired': 6, 'unchanged': 0, 'failed_lp': 22, 'rms_above_04': ['pair499-4', 'pair641-1', 'wave1-641-old-9', 'pair641-0', 'wave1-499-27']}
+1 START pair804-3
+4 DONE pair499-3 0.173496830293424 {'ipm': 6, 'ds': 0, 'failures': 0, 'accepted': 1, 'expired': False, 'seconds': 0.125} 0.4437401923725762 649
+COVERAGE {'processed': 71, 'expected': 78, 'wave_boards': 17, 'adaptive_boards': 7, 'adaptive_lanes': 37, 'raw_valid': 71, 'raw_better': ['wave1-341-14', 'pair341-3', 'wave1-449-old-12', 'wave1-341-old-13', 'wave1-449-13'], 'accepted': 1100, 'expired': 6, 'unchanged': 0, 'failed_lp': 22, 'rms_above_04': ['pair499-4', 'pair641-1', 'wave1-641-old-9', 'pair641-0', 'wave1-499-27']}
+4 START pair804-7
+3 DONE pair499-7 0.17349683029342378 {'ipm': 25, 'ds': 0, 'failures': 0, 'accepted': 6, 'expired': False, 'seconds': 2.2189999999973224} 0.4653692882948567 577
+COVERAGE {'processed': 72, 'expected': 78, 'wave_boards': 17, 'adaptive_boards': 7, 'adaptive_lanes': 38, 'raw_valid': 72, 'raw_better': ['wave1-341-14', 'pair341-3', 'wave1-449-old-12', 'wave1-341-old-13', 'wave1-449-13'], 'accepted': 1106, 'expired': 6, 'unchanged': 0, 'failed_lp': 22, 'rms_above_04': ['pair499-4', 'pair641-1', 'wave1-641-old-9', 'pair641-0', 'wave1-499-27']}
+3 START pair981-5
+2 DONE pair804-0 0.06875056799143035 {'ipm': 89, 'ds': 0, 'failures': 0, 'accepted': 26, 'expired': False, 'seconds': 19.625} 0.26002022224741594 484
+COVERAGE {'processed': 73, 'expected': 78, 'wave_boards': 17, 'adaptive_boards': 7, 'adaptive_lanes': 39, 'raw_valid': 73, 'raw_better': ['wave1-341-14', 'pair341-3', 'wave1-449-old-12', 'wave1-341-old-13', 'wave1-449-13'], 'accepted': 1132, 'expired': 6, 'unchanged': 0, 'failed_lp': 22, 'rms_above_04': ['pair499-4', 'pair641-1', 'wave1-641-old-9', 'pair641-0', 'wave1-499-27']}
+2 START pair981-2
+1 DONE pair804-3 0.17792474661725652 {'ipm': 32, 'ds': 0, 'failures': 0, 'accepted': 8, 'expired': False, 'seconds': 4.98399999999674} 0.47079056275798314 945
+COVERAGE {'processed': 74, 'expected': 78, 'wave_boards': 17, 'adaptive_boards': 7, 'adaptive_lanes': 40, 'raw_valid': 74, 'raw_better': ['wave1-341-14', 'pair341-3', 'wave1-449-old-12', 'wave1-341-old-13', 'wave1-449-13'], 'accepted': 1140, 'expired': 6, 'unchanged': 0, 'failed_lp': 22, 'rms_above_04': ['pair499-4', 'pair641-1', 'wave1-641-old-9', 'pair641-0', 'wave1-499-27']}
+4 DONE pair804-7 0.17792474661727073 {'ipm': 35, 'ds': 1, 'failures': 2, 'accepted': 8, 'expired': False, 'seconds': 7.515999999988708} 0.49353865794464075 845
+COVERAGE {'processed': 75, 'expected': 78, 'wave_boards': 17, 'adaptive_boards': 7, 'adaptive_lanes': 41, 'raw_valid': 75, 'raw_better': ['wave1-341-14', 'pair341-3', 'wave1-449-old-12', 'wave1-341-old-13', 'wave1-449-13'], 'accepted': 1148, 'expired': 6, 'unchanged': 0, 'failed_lp': 24, 'rms_above_04': ['pair499-4', 'pair641-1', 'wave1-641-old-9', 'pair641-0', 'wave1-499-27']}
+0 DONE pair804-4 0.08962678388205654 {'ipm': 76, 'ds': 0, 'failures': 0, 'accepted': 22, 'expired': False, 'seconds': 13.937999999994645} 0.256832647099102 512
+COVERAGE {'processed': 76, 'expected': 78, 'wave_boards': 17, 'adaptive_boards': 7, 'adaptive_lanes': 42, 'raw_valid': 76, 'raw_better': ['wave1-341-14', 'pair341-3', 'wave1-449-old-12', 'wave1-341-old-13', 'wave1-449-13'], 'accepted': 1170, 'expired': 6, 'unchanged': 0, 'failed_lp': 24, 'rms_above_04': ['pair499-4', 'pair641-1', 'wave1-641-old-9', 'pair641-0', 'wave1-499-27']}
+3 DONE pair981-5 0.2123434094574512 {'ipm': 51, 'ds': 0, 'failures': 0, 'accepted': 10, 'expired': False, 'seconds': 8.531000000002678} 0.47267381661891994 1160
+COVERAGE {'processed': 77, 'expected': 78, 'wave_boards': 17, 'adaptive_boards': 7, 'adaptive_lanes': 43, 'raw_valid': 77, 'raw_better': ['wave1-341-14', 'pair341-3', 'wave1-449-old-12', 'wave1-341-old-13', 'wave1-449-13'], 'accepted': 1180, 'expired': 6, 'unchanged': 0, 'failed_lp': 24, 'rms_above_04': ['pair499-4', 'pair641-1', 'wave1-641-old-9', 'pair641-0', 'wave1-499-27']}
+2 DONE pair981-2 0.21234340945748365 {'ipm': 31, 'ds': 1, 'failures': 2, 'accepted': 9, 'expired': False, 'seconds': 6.2189999999973224} 0.47158162537153264 1164
+COVERAGE {'processed': 78, 'expected': 78, 'wave_boards': 17, 'adaptive_boards': 7, 'adaptive_lanes': 44, 'raw_valid': 78, 'raw_better': ['wave1-341-14', 'pair341-3', 'wave1-449-old-12', 'wave1-341-old-13', 'wave1-449-13'], 'accepted': 1189, 'expired': 6, 'unchanged': 0, 'failed_lp': 26, 'rms_above_04': ['pair499-4', 'pair641-1', 'wave1-641-old-9', 'pair641-0', 'wave1-499-27']}
+FINISHED {'processed': 78, 'expected': 78, 'wave_boards': 17, 'adaptive_boards': 7, 'adaptive_lanes': 44, 'raw_valid': 78, 'raw_better': ['wave1-341-14', 'pair341-3', 'wave1-449-old-12', 'wave1-341-old-13', 'wave1-449-13'], 'accepted': 1189, 'expired': 6, 'unchanged': 0, 'failed_lp': 26, 'rms_above_04': ['pair499-4', 'pair641-1', 'wave1-641-old-9', 'pair641-0', 'wave1-499-27']}

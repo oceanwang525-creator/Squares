@@ -1,0 +1,8 @@
+archive 133 None
+SPEC 401 4 a25b8a4871a720ba ['gen_10/bridge/post-ab401A.npz:0', 'gen_10/post/post-wave1-401-old-0.npz:0', 'cut:0', 'cut:1']
+SPEC 582 3 297fc830b3b361e7 ['gen_10/bridge/post-ab582B.npz:0', 'cut:0', 'cut:1']
+SPEC 636 4 a6321260f8c7bc82 ['gen_10/post/post-wave1-636-old-15.npz:0', 'gen_10/post/post-wave1-636-13.npz:0', 'cut:0', 'cut:1']
+SPEC 758 4 7ac50680d9f07eff ['gen_10/post/post-wave1-758-3.npz:0', 'gen_10/post/post-wave1-758-old-1.npz:0', 'cut:0', 'cut:1']
+SPEC 989 4 30b2da0c19702c1d ['gen_10/post/post-wave1-989-13.npz:0', 'gen_10/post/post-pair989-2.npz:0', 'cut:0', 'cut:1']
+guard initial C/MiB (38.21, 2422.0) pid 28984
+guard peak C/MiB [38.21, 2422.0] samples 1

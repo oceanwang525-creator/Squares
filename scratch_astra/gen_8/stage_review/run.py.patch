@@ -1,0 +1,110 @@
+--- a/run.py
++++ b/run.py
+@@ -44,6 +44,46 @@
+ def solve_one(job):
+     if (ROOT/'STOP.txt').exists():return None
+     return polish_seed(job)
++
++def _init_v16_lp():
++    # Windows worker process only: pin the first HiGHS call, before Stage 2.
++    ipm_slow.IPM_OPTS=dict(ipm_slow.IPM_OPTS,threads=1)
++    ipm_slow.DS_OPTS=dict(ipm_slow.DS_OPTS,threads=1)
++
++def solve_v16(job):
++    stop=ROOT/'STOP.txt'
++    if stop.exists():return None
++    fallback=[]
++    result=polish_seed(job,stage4=fallback)
++    if not fallback:return result
++    if stop.exists():return None
++    try:
++        from corner_soc import _certify
++        path=best()
++        meta=json.loads(path.with_suffix('.json').read_bytes())
++        payload=path.read_bytes()
++        if meta.get('valid')!=[1000,1000] or hashlib.sha256(payload).hexdigest()!=meta.get('sha256'):
++            raise ValueError('uncertified Stage4 baseline')
++        _,n,arr,gain=result
++        txt=payload.decode('utf8')
++        proof=_certify((split(txt),split(transport(txt))),n,arr)
++        if stop.exists():return None
++        if proof is not None and best()==path:
++            # First return slot is private to the async LP pool. Keep four items.
++            return ('soc16',path.name,proof[0],meta['sha256'],fallback[0]),n,arr,gain
++    except Exception as exc:
++        print('Stage4 certificate skipped',job[0],str(exc),flush=True)
++    return fallback[0]
++
++def _publish_v16(tag,n,L_new,L_old,current):
++    if (ROOT/'STOP.txt').exists() or not L_new<L_old or tag[1]!=current.name or current!=best():
++        return False
++    meta=json.loads(current.with_suffix('.json').read_bytes())
++    if (meta.get('valid')!=[1000,1000] or meta.get('sha256')!=tag[3]
++            or hashlib.sha256(current.read_bytes()).hexdigest()!=tag[3]):return False
++    from corner_soc import _emit
++    _emit(DATA,n,tag[2],algorithm='soc16')
++    return True
+ 
+ for m in (pd,np,scipy,mp):
+     assert Path(m.__file__).resolve().is_relative_to(ROOT),m.__file__
+@@ -211,7 +251,7 @@
+     print(f'Self-Learning Async Engine v13.3 ready: Kink-Free 4-Corner Rigid-Body CUDA + Exact-Hessian IPM + Recency-ROI Scheduler + D4-Centered Elites + Gen-2 Memetic Reset + {lp_workers} LP + {cpu_workers} CPU-FIRE',flush=True)
+     print(learner.telemetry_summary(Ls),flush=True)
+ 
+-    lp_pool=futures.ProcessPoolExecutor(max_workers=lp_workers)
++    lp_pool=futures.ProcessPoolExecutor(max_workers=lp_workers,initializer=_init_v16_lp)
+     prefetch_pool=futures.ThreadPoolExecutor(max_workers=1)
+     urgent_gen=[0]
+     last_brick_save=[time.monotonic()]
+@@ -222,7 +262,7 @@
+             if len(inflight)>=cap or stop_event.is_set():
+                 return False
+             L_cur=Ls[n_val]
+-            fut=lp_pool.submit(solve_one,(op,q_arr,L_cur,trust))
++            fut=lp_pool.submit(solve_v16,(op,q_arr,L_cur,trust))
+             inflight[fut]=(n_val,op,reg,params,bucket_key)
+             return True
+ 
+@@ -240,18 +280,40 @@
+                 print(f'LP error n={n_val} ({op}):',exc,flush=True)
+                 continue
+             if res is None:continue
+-            _,n_res,arr,gain=res
++            tag16,n_res,arr,gain=res
++            soc16=isinstance(tag16,tuple) and len(tag16)==5 and tag16[0]=="soc16"
+             with state_lock:
+                 real_gain=0.0
+                 if arr is not None:
+                     new_L=float(extent(arr))
++                    if soc16:
++                        try:
++                            soc16=_publish_v16(tag16,n_res,new_L,Ls[n_res],current_best[0])
++                        except Exception as exc:
++                            print('Stage4 publish skipped',n_res,str(exc),flush=True)
++                            soc16=False
++                        if not soc16:
++                            _,_,arr,gain=tag16[4]
++                            if arr is None or (ROOT/'STOP.txt').exists():
++                                learner.record_lp_result(n_res,op,reg,params,bucket_key,real_gain)
++                                continue
++                            new_L=float(extent(arr))
++                    if soc16 and new_L>=Ls[n_res]-5e-7:
++                        # A certified micro-win need not reset elites or launch an L-shell cascade.
++                        dL=Ls[n_res]-new_L
++                        real_gain=dL/math.sqrt(n_res)
++                        Ls[n_res]=new_L;gs[n_res]=arr;tilts[n_res]=count_tilts(arr)
++                        pending_merges[0]+=1
++                        print(f'>>> SOC16 n={n_res} ({op}, {bucket_key}) dL={dL:.3e} gain={real_gain:.3e}',flush=True)
++                        learner.record_lp_result(n_res,op,reg,params,bucket_key,real_gain)
++                        continue
+                     if new_L<Ls[n_res]-5e-7:
+                         real_gain=(Ls[n_res]-new_L)/math.sqrt(n_res)
+                         dL=Ls[n_res]-new_L
+                         old_arr=gs[n_res].copy()
+                         Ls[n_res]=new_L;gs[n_res]=arr;tilts[n_res]=count_tilts(arr)
+                         tag=f'learn{secrets.randbits(28)}-{op[:6]}'
+-                        write_eligible_csv(n_res,arr,tag)
++                        if not soc16:write_eligible_csv(n_res,arr,tag)
+                         pending_merges[0]+=1
+                         learner.shift_elites_on_win(n_res,old_arr,arr,dL)
+                         learner.enqueue_causal(n_res,Ls,tilts,dL=dL)

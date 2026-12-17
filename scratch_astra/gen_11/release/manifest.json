@@ -1,0 +1,125 @@
+{
+  "version": "v17",
+  "gates": {
+    "real_gpu_integration": true,
+    "fixed_budget_no_regression": true,
+    "strict_candidates": [
+      {
+        "path": "d:\\Square\\Squares\\scratch_astra\\gen_11\\soc\\ab1-582-B.csv",
+        "sha256": "11c7a5f5db58843feb6cd5492d393f5eb952cc1871ee239fdb3fee46180a0c3c"
+      },
+      {
+        "path": "d:\\Square\\Squares\\scratch_astra\\gen_11\\soc\\ab1-989-B.csv",
+        "sha256": "0862917c954c232d9a7312951ac269075060ee7564794fc6dc606edd78a5c626"
+      }
+    ],
+    "gpu_groups": [
+      582,
+      758,
+      989
+    ],
+    "soc_groups": [
+      582,
+      636,
+      989
+    ],
+    "gpu_report": "D:\\Square\\Squares\\scratch_astra\\gen_11\\gpu\\summary.json",
+    "gpu_report_sha256": "538852d898820dfb7826e2347bd74be546c2bcda0afb914df9fd2f837c789c39",
+    "gpu_dual_report": "D:\\Square\\Squares\\scratch_astra\\gen_11\\gpu\\paired-dual.json",
+    "gpu_dual_sha256": "87914eeae000e04f92bdc030758143cefa31408255b66a7173ce51c3c2337dc4",
+    "soc_report": "D:\\Square\\Squares\\scratch_astra\\gen_11\\qa\\qa5-summary.jsonl",
+    "soc_report_sha256": "9da495c94e9830d7b3c17359d7152f91f1997c29d6a82a8ed5fd2a4df437c0cb"
+  },
+  "files": [
+    {
+      "dest": "run.py",
+      "src": "pipeline\\run.py",
+      "sha256": "babfb1eff9be985d8b7a57e9a5eeeeac3b4da011b502b87e706a3390b4f363bd",
+      "old_sha256": "6cb1151364179de142b90a926f6c19bce898f09b6123656478297d75eb0aac26"
+    },
+    {
+      "dest": ".public-merge-inputs\\corner_soc.py",
+      "src": "lp_integration\\corner_soc.py",
+      "sha256": "91f98bb99da2b826ee7fee47c4f50d90044e8d4a0dc81a34f8a98e544c621b36",
+      "old_sha256": "25ae79f41018bc3dae48c6104a98b41b980a95e3f6fcd7cc347401811aa0ba70"
+    },
+    {
+      "dest": ".public-merge-inputs\\corner_soc_sparse.py",
+      "src": "soc\\corner_soc_sparse.py",
+      "sha256": "bd4261985fc41150d74be6d4e53aedded6be6efdb09d3e09052d38615f48ab4d",
+      "old_sha256": "84d35c34c19713830dcd68e5f1851758f9af6a0786fd6e260c31598f9b917028"
+    },
+    {
+      "dest": ".public-merge-inputs\\long_ipm.py",
+      "src": "lp_integration\\long_ipm.py",
+      "sha256": "d82bd0c40c560bf3f1d5186d96389be3f95a85e17950d28f01a355a6760101d3",
+      "old_sha256": "c3eba5fe9b823acb65feaed4fcd137fdcd55e9d1f2c0e690f54f47f63a7e6187"
+    },
+    {
+      "dest": ".public-merge-inputs\\backbone_mincut.py",
+      "src": "mincut\\backbone_mincut.py",
+      "sha256": "9408880d3ffcb13aa41afb35a954990e3499caff007c43daf07dc68b6f2dd7a8",
+      "old_sha256": ""
+    },
+    {
+      "dest": ".public-merge-inputs\\backbone_surgery.py",
+      "src": "surgery\\backbone_surgery.py",
+      "sha256": "7544321edabc39a19e956724af329fbd7b99d90ebdc37b2a5beb2c47af106ef4",
+      "old_sha256": ""
+    },
+    {
+      "dest": ".public-merge-inputs\\fullspan_fault_slip.py",
+      "src": "fullspan\\fullspan_fault_slip.py",
+      "sha256": "9fc2759daf1404e5de4500be1e67f671425739c666f4c3e319147f662b7568fa",
+      "old_sha256": ""
+    },
+    {
+      "dest": ".public-merge-inputs\\topo_niche.py",
+      "src": "toponiche\\topo_niche.py",
+      "sha256": "3cf771cb574e242cd0dea36e1758c08de2b065cf6ca4a35991adbd5f3096acf4",
+      "old_sha256": ""
+    },
+    {
+      "dest": ".public-merge-inputs\\gpu_engine.py",
+      "src": "gpu\\gpu_engine.py",
+      "sha256": "520fa608b6d2302286fe717163d45b8a1aaa3be44173adc57c1f255ac89ce5ca",
+      "old_sha256": "7c6f97536ce9686108d3d4930645d11bcb08a83d91bd5d1aed0c434f2fa6a92c"
+    },
+    {
+      "dest": ".public-merge-inputs\\backbone_bridge.py",
+      "src": "gpu\\backbone_bridge.py",
+      "sha256": "8bb6b5459de1f27324df66fc18d7ce8574cad837efef0948ca20dcb4296fe926",
+      "old_sha256": ""
+    },
+    {
+      "dest": ".public-merge-inputs\\family_gpu_trust.cu",
+      "src": "gpu\\family_gpu_trust.cu",
+      "sha256": "4e1964e897e70198c28e52d44c73a574a05b412994e099c851980b3728f7938f",
+      "old_sha256": ""
+    },
+    {
+      "dest": ".public-merge-inputs\\self_learner.py",
+      "src": "learner\\self_learner.py",
+      "sha256": "ce3add8a87c6a26b1481bd45a687f7a3b167f393bc0205a6444c596b2c82358b",
+      "old_sha256": "06df204ff1fff0648dc4640e17d6eafece48d38530b4deb55482a41d68db1eaa"
+    },
+    {
+      "dest": ".public-merge-inputs\\d4_cooldown.py",
+      "src": "learner\\d4_cooldown.py",
+      "sha256": "cdda73188847a3afb5903de3cbc423fc8e7881844d56313d82f2fdcfc606965d",
+      "old_sha256": ""
+    },
+    {
+      "dest": "app\\SquaresApp.ps1",
+      "src": "desktop\\staged\\SquaresApp.ps1",
+      "sha256": "c5dfd3e4d06ab99e640f81464e83b2181ffcd8830b4b1f7ff1e6a3fcfe70af91",
+      "old_sha256": "17db5c80884e66028030c8fbb0b424c6d502fb8bf761f00b78e426c33cb804b1"
+    },
+    {
+      "dest": "app\\create_shortcut.ps1",
+      "src": "desktop\\staged\\create_shortcut.ps1",
+      "sha256": "0d2f7d844bd8f9e5124df0e63e9af34c0baa246531b9a26d314318b2107a19cf",
+      "old_sha256": "dbe87586e9e5fe18c1edf54d0dd931a0d3ee0e1be6f944866fce10c5d8947367"
+    }
+  ]
+}

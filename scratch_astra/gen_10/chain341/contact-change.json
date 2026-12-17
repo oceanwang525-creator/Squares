@@ -1,0 +1,79 @@
+{
+  "entries": [
+    {
+      "t": 0.015,
+      "old": 1015,
+      "seed": 1002,
+      "result": 1017,
+      "seed_delta": 41,
+      "result_delta": 18,
+      "retained_delta": 5,
+      "novel_vs_both": 13
+    },
+    {
+      "t": 0.005,
+      "old": 946,
+      "seed": 942,
+      "result": 957,
+      "seed_delta": 96,
+      "result_delta": 41,
+      "retained_delta": 31,
+      "novel_vs_both": 10
+    },
+    {
+      "t": 0.001,
+      "old": 929,
+      "seed": 868,
+      "result": 935,
+      "seed_delta": 163,
+      "result_delta": 44,
+      "retained_delta": 33,
+      "novel_vs_both": 11
+    },
+    {
+      "t": 0.0001,
+      "old": 929,
+      "seed": 724,
+      "result": 918,
+      "seed_delta": 263,
+      "result_delta": 53,
+      "retained_delta": 30,
+      "novel_vs_both": 23
+    },
+    {
+      "t": 1e-05,
+      "old": 919,
+      "seed": 693,
+      "result": 916,
+      "seed_delta": 290,
+      "result_delta": 47,
+      "retained_delta": 25,
+      "novel_vs_both": 22
+    },
+    {
+      "t": 1e-06,
+      "old": 917,
+      "seed": 627,
+      "result": 915,
+      "seed_delta": 336,
+      "result_delta": 46,
+      "retained_delta": 24,
+      "novel_vs_both": 22
+    },
+    {
+      "t": 1e-08,
+      "old": 914,
+      "seed": 558,
+      "result": 907,
+      "seed_delta": 394,
+      "result_delta": 49,
+      "retained_delta": 31,
+      "novel_vs_both": 18
+    }
+  ],
+  "seam_size": [
+    309,
+    134
+  ],
+  "permutation_consistent": true
+}

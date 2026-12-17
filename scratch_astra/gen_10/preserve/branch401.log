@@ -1,0 +1,4 @@
+START 401 parent 3.0956638781276524e-06 control 3.041783500634665e-06 N 79
+{"n": 401, "baseline": "optimized-22.065063689631834.csv", "source_gap": 3.0956638781276524e-06, "control_pred": 3.041783500634665e-06, "slot": 390, "choices": 79, "final": 3.0956638781276524e-06, "seconds": 5.73399999999674, "trials": 22, "improved": 0}
+START 582 parent -3.552713678800501e-15 control -1.9824142327706795e-12 N 23
+{"n": 582, "baseline": "optimized-22.065063689631834.csv", "source_gap": -3.552713678800501e-15, "control_pred": -1.9824142327706795e-12, "slot": 570, "choices": 23, "final": -3.552713678800501e-15, "seconds": 8.187999999994645, "trials": 22, "improved": 0}

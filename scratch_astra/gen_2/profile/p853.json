@@ -1,0 +1,269 @@
+{
+  "n": 853,
+  "inc": 29.699128025732723,
+  "L": 29.69539301286636,
+  "ab": [
+    {
+      "axis": 0,
+      "old_exact": 853,
+      "old_box": 852,
+      "grains": [
+        [
+          152,
+          22.189375562188975
+        ],
+        [
+          116,
+          -24.435866604393308
+        ]
+      ]
+    },
+    {
+      "axis": 1,
+      "old_exact": 853,
+      "old_box": 851,
+      "grains": [
+        [
+          152,
+          -22.189375562188975
+        ],
+        [
+          116,
+          24.435866604393308
+        ]
+      ]
+    }
+  ],
+  "seconds": 0.15822739999566693,
+  "seeds": [
+    {
+      "tag": "profile-853-a0-m0-j0",
+      "reflow": 27,
+      "pre_soft": 832,
+      "max_budget": 0.003,
+      "changed": [],
+      "max_sat": 0.019872968333701113,
+      "sq_sat": 0.0060711098153145675
+    },
+    {
+      "tag": "profile-853-a1-m1-j9",
+      "reflow": 230,
+      "pre_soft": 707,
+      "max_budget": 0.007,
+      "changed": [],
+      "max_sat": 0.02300301678463601,
+      "sq_sat": 0.005827282850086227
+    },
+    {
+      "tag": "profile-853-a0-m2-j10",
+      "reflow": 27,
+      "pre_soft": 836,
+      "max_budget": 0.025,
+      "changed": [],
+      "max_sat": 0.05083508430428352,
+      "sq_sat": 0.027259773270410938
+    },
+    {
+      "tag": "profile-853-a0-m3-j3",
+      "reflow": 27,
+      "pre_soft": 839,
+      "max_budget": 0.003,
+      "changed": [
+        103
+      ],
+      "max_sat": 0.1620496555145352,
+      "sq_sat": 0.04485962457526286
+    },
+    {
+      "tag": "profile-853-a1-m0-j4",
+      "reflow": 230,
+      "pre_soft": 730,
+      "max_budget": 0.014,
+      "changed": [],
+      "max_sat": 0.0185836166589588,
+      "sq_sat": 0.006355924592345821
+    },
+    {
+      "tag": "profile-853-a1-m1-j1",
+      "reflow": 230,
+      "pre_soft": 732,
+      "max_budget": 0.014,
+      "changed": [],
+      "max_sat": 0.024150418834572696,
+      "sq_sat": 0.006423204832372718
+    },
+    {
+      "tag": "profile-853-a1-m2-j6",
+      "reflow": 230,
+      "pre_soft": 714,
+      "max_budget": 0.014,
+      "changed": [],
+      "max_sat": 0.057204235163080264,
+      "sq_sat": 0.05110668419009968
+    },
+    {
+      "tag": "profile-853-a0-m3-j7",
+      "reflow": 27,
+      "pre_soft": 835,
+      "max_budget": 0.003,
+      "changed": [
+        103
+      ],
+      "max_sat": 0.1620496555145352,
+      "sq_sat": 0.0508294033017493
+    },
+    {
+      "tag": "profile-853-a1-m0-j0",
+      "reflow": 230,
+      "pre_soft": 714,
+      "max_budget": 0.014,
+      "changed": [],
+      "max_sat": 0.014258825360021321,
+      "sq_sat": 0.006662550007363631
+    },
+    {
+      "tag": "profile-853-a0-m1-j1",
+      "reflow": 27,
+      "pre_soft": 840,
+      "max_budget": 0.014,
+      "changed": [],
+      "max_sat": 0.02798353176597479,
+      "sq_sat": 0.007808586604379315
+    },
+    {
+      "tag": "profile-853-a1-m2-j10",
+      "reflow": 230,
+      "pre_soft": 727,
+      "max_budget": 0.014,
+      "changed": [],
+      "max_sat": 0.06858251149524364,
+      "sq_sat": 0.07781952088633058
+    },
+    {
+      "tag": "profile-853-a0-m3-j11",
+      "reflow": 27,
+      "pre_soft": 836,
+      "max_budget": 0.014,
+      "changed": [
+        103
+      ],
+      "max_sat": 0.1620496555145352,
+      "sq_sat": 0.059573471697041476
+    },
+    {
+      "tag": "profile-853-a0-m0-j4",
+      "reflow": 27,
+      "pre_soft": 838,
+      "max_budget": 0.007,
+      "changed": [],
+      "max_sat": 0.02538183311736164,
+      "sq_sat": 0.012416214137096534
+    },
+    {
+      "tag": "profile-853-a0-m1-j9",
+      "reflow": 27,
+      "pre_soft": 834,
+      "max_budget": 0.003,
+      "changed": [],
+      "max_sat": 0.026679833115205165,
+      "sq_sat": 0.008038529304866286
+    },
+    {
+      "tag": "profile-853-a1-m2-j2",
+      "reflow": 230,
+      "pre_soft": 695,
+      "max_budget": 0.044,
+      "changed": [],
+      "max_sat": 0.07490674438063627,
+      "sq_sat": 0.09062490905716386
+    },
+    {
+      "tag": "profile-853-a1-m3-j7",
+      "reflow": 230,
+      "pre_soft": 708,
+      "max_budget": 0.025,
+      "changed": [
+        114
+      ],
+      "max_sat": 0.15885719314078495,
+      "sq_sat": 0.06779801376418475
+    },
+    {
+      "tag": "profile-853-a0-m0-j8",
+      "reflow": 27,
+      "pre_soft": 838,
+      "max_budget": 0.003,
+      "changed": [],
+      "max_sat": 0.027687321004273846,
+      "sq_sat": 0.016160524427684782
+    },
+    {
+      "tag": "profile-853-a1-m1-j5",
+      "reflow": 230,
+      "pre_soft": 734,
+      "max_budget": 0.025,
+      "changed": [],
+      "max_sat": 0.030846548746159108,
+      "sq_sat": 0.015153616755729519
+    },
+    {
+      "tag": "profile-853-a0-m2-j6",
+      "reflow": 27,
+      "pre_soft": 834,
+      "max_budget": 0.003,
+      "changed": [],
+      "max_sat": 0.07532995424988509,
+      "sq_sat": 0.09819146266849069
+    },
+    {
+      "tag": "profile-853-a1-m3-j11",
+      "reflow": 230,
+      "pre_soft": 722,
+      "max_budget": 0.044,
+      "changed": [
+        114
+      ],
+      "max_sat": 0.16005214670894818,
+      "sq_sat": 0.0707377115172189
+    },
+    {
+      "tag": "profile-853-a1-m0-j8",
+      "reflow": 230,
+      "pre_soft": 703,
+      "max_budget": 0.014,
+      "changed": [],
+      "max_sat": 0.028099962179170768,
+      "sq_sat": 0.019310537081738355
+    },
+    {
+      "tag": "profile-853-a0-m1-j5",
+      "reflow": 27,
+      "pre_soft": 838,
+      "max_budget": 0.003,
+      "changed": [],
+      "max_sat": 0.035795914998893785,
+      "sq_sat": 0.015435831730780702
+    },
+    {
+      "tag": "profile-853-a0-m2-j2",
+      "reflow": 27,
+      "pre_soft": 834,
+      "max_budget": 0.003,
+      "changed": [],
+      "max_sat": 0.06928694902788268,
+      "sq_sat": 0.09868265305665581
+    },
+    {
+      "tag": "profile-853-a1-m3-j3",
+      "reflow": 230,
+      "pre_soft": 727,
+      "max_budget": 0.044,
+      "changed": [
+        36
+      ],
+      "max_sat": 0.15123135476306437,
+      "sq_sat": 0.0782184235514365
+    }
+  ],
+  "source": "optimized-22.065090033194635.csv"
+}

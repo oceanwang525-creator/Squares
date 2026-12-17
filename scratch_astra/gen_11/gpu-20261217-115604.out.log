@@ -1,0 +1,24 @@
+archive 133 None
+SPEC 401 4 a25b8a4871a720ba ['gen_10/bridge/post-ab401A.npz:0', 'gen_10/post/post-wave1-401-old-0.npz:0', 'cut:0', 'cut:1']
+SPEC 582 3 297fc830b3b361e7 ['gen_10/bridge/post-ab582B.npz:0', 'cut:0', 'cut:1']
+SPEC 636 4 a6321260f8c7bc82 ['gen_10/post/post-wave1-636-old-15.npz:0', 'gen_10/post/post-wave1-636-13.npz:0', 'cut:0', 'cut:1']
+SPEC 758 4 7ac50680d9f07eff ['gen_10/post/post-wave1-758-3.npz:0', 'gen_10/post/post-wave1-758-old-1.npz:0', 'cut:0', 'cut:1']
+SPEC 989 4 30b2da0c19702c1d ['gen_10/post/post-wave1-989-13.npz:0', 'gen_10/post/post-pair989-2.npz:0', 'cut:0', 'cut:1']
+guard initial C/MiB (39.77, 2380.0) pid 12148
+[bridge17] n=401 parents=4 seam=166 bhpt=24 fp64=2500+8000 mode=legacy box_miss=16 deficit=+2.91260481191e-05
+[bridge17] n=401 parents=4 seam=166 bhpt=24 fp64=2500+8000 mode=trust box_miss=0 deficit=+2.96523251109e-05
+PAIRED 401 control 2.910142184475717e-05 trust 2.96278792610849e-05 allow False
+[bridge17] n=582 parents=3 seam=149 bhpt=24 fp64=2500+8000 mode=trust box_miss=0 deficit=+1.80071620903e-06
+[bridge17] n=582 parents=3 seam=149 bhpt=24 fp64=2500+8000 mode=legacy box_miss=12 deficit=+3.02684546583e-06
+PAIRED 582 control 3.003021088687774e-06 trust 1.776224568317275e-06 allow True
+[bridge17] n=636 parents=4 seam=183 bhpt=24 fp64=2500+8000 mode=legacy box_miss=16 deficit=+1.15908173832e-05
+[bridge17] n=636 parents=4 seam=183 bhpt=24 fp64=2500+8000 mode=trust box_miss=0 deficit=+1.92784788027e-05
+PAIRED 636 control 1.1573788643914895e-05 trust 1.926021452192117e-05 allow False
+[bridge17] n=758 parents=4 seam=263 bhpt=24 fp64=2500+8000 mode=trust box_miss=0 deficit=+1.84270825585e-05
+[bridge17] n=758 parents=4 seam=263 bhpt=24 fp64=2500+8000 mode=legacy box_miss=16 deficit=+1.95917779813e-05
+PAIRED 758 control 1.955232554706754e-05 trust 1.8380523890471068e-05 allow True
+[bridge17] n=989 parents=4 seam=180 bhpt=24 fp64=2500+8000 mode=legacy box_miss=16 deficit=+1.02380662597e-05
+[bridge17] n=989 parents=4 seam=180 bhpt=24 fp64=2500+8000 mode=trust box_miss=0 deficit=+9.22838093231e-06
+PAIRED 989 control 1.0210303479141203e-05 trust 9.200840864309612e-06 allow True
+FINISHED [582, 758, 989] [44.71, 2567.0]
+guard peak C/MiB [44.71, 2567.0] samples 91

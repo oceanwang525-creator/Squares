@@ -1,0 +1,275 @@
+{
+  "n": 449,
+  "inc": 21.707055839384754,
+  "L": 21.704322428843668,
+  "ab": [
+    {
+      "axis": 0,
+      "old_exact": 279,
+      "old_box": 276,
+      "grains": [
+        [
+          113,
+          21.408278324091807
+        ],
+        [
+          32,
+          -32.62038804295341
+        ]
+      ]
+    },
+    {
+      "axis": 1,
+      "old_exact": 279,
+      "old_box": 273,
+      "grains": [
+        [
+          113,
+          -21.408278324091807
+        ],
+        [
+          32,
+          32.62038804295341
+        ]
+      ]
+    }
+  ],
+  "seconds": 0.18018389999633655,
+  "seeds": [
+    {
+      "tag": "profile-449-a1-m0-j4",
+      "reflow": 212,
+      "pre_soft": 347,
+      "max_budget": 0.014,
+      "changed": [],
+      "max_sat": 0.01606194300912378,
+      "sq_sat": 0.004176862855287501
+    },
+    {
+      "tag": "profile-449-a1-m1-j1",
+      "reflow": 212,
+      "pre_soft": 329,
+      "max_budget": 0.014,
+      "changed": [],
+      "max_sat": 0.02548325591179723,
+      "sq_sat": 0.006002889989058144
+    },
+    {
+      "tag": "profile-449-a1-m2-j6",
+      "reflow": 212,
+      "pre_soft": 332,
+      "max_budget": 0.044,
+      "changed": [],
+      "max_sat": 0.04400000000000048,
+      "sq_sat": 0.024848843848959624
+    },
+    {
+      "tag": "profile-449-a1-m3-j11",
+      "reflow": 212,
+      "pre_soft": 321,
+      "max_budget": 0.025,
+      "changed": [
+        169,
+        32
+      ],
+      "max_sat": 0.188370177111292,
+      "sq_sat": 0.0646538443995591
+    },
+    {
+      "tag": "profile-449-a1-m0-j0",
+      "reflow": 212,
+      "pre_soft": 321,
+      "max_budget": 0.014,
+      "changed": [],
+      "max_sat": 0.016299569758731147,
+      "sq_sat": 0.004715784140805674
+    },
+    {
+      "tag": "profile-449-a1-m1-j9",
+      "reflow": 212,
+      "pre_soft": 335,
+      "max_budget": 0.025,
+      "changed": [],
+      "max_sat": 0.031859994917626366,
+      "sq_sat": 0.012751120679577921
+    },
+    {
+      "tag": "profile-449-a1-m2-j2",
+      "reflow": 212,
+      "pre_soft": 367,
+      "max_budget": 0.075,
+      "changed": [],
+      "max_sat": 0.07500000000000062,
+      "sq_sat": 0.08564227090795859
+    },
+    {
+      "tag": "profile-449-a1-m3-j7",
+      "reflow": 212,
+      "pre_soft": 329,
+      "max_budget": 0.014,
+      "changed": [
+        166,
+        32
+      ],
+      "max_sat": 0.18805324544730362,
+      "sq_sat": 0.0748776440838961
+    },
+    {
+      "tag": "profile-449-a0-m0-j0",
+      "reflow": 242,
+      "pre_soft": 307,
+      "max_budget": 0.014,
+      "changed": [],
+      "max_sat": 0.014000000000002899,
+      "sq_sat": 0.01264015633164768
+    },
+    {
+      "tag": "profile-449-a1-m1-j5",
+      "reflow": 212,
+      "pre_soft": 321,
+      "max_budget": 0.025,
+      "changed": [],
+      "max_sat": 0.029665166779239693,
+      "sq_sat": 0.016003379794067015
+    },
+    {
+      "tag": "profile-449-a1-m2-j10",
+      "reflow": 212,
+      "pre_soft": 330,
+      "max_budget": 0.025,
+      "changed": [],
+      "max_sat": 0.08428444139368119,
+      "sq_sat": 0.10368148626462786
+    },
+    {
+      "tag": "profile-449-a0-m3-j7",
+      "reflow": 242,
+      "pre_soft": 298,
+      "max_budget": 0.014,
+      "changed": [
+        175,
+        38
+      ],
+      "max_sat": 0.18600815476115118,
+      "sq_sat": 0.07664303549588938
+    },
+    {
+      "tag": "profile-449-a0-m0-j8",
+      "reflow": 242,
+      "pre_soft": 294,
+      "max_budget": 0.014,
+      "changed": [],
+      "max_sat": 0.023939332787939138,
+      "sq_sat": 0.01344803926060081
+    },
+    {
+      "tag": "profile-449-a0-m1-j5",
+      "reflow": 242,
+      "pre_soft": 296,
+      "max_budget": 0.025,
+      "changed": [],
+      "max_sat": 0.028822215988365096,
+      "sq_sat": 0.01803759093487029
+    },
+    {
+      "tag": "profile-449-a0-m2-j2",
+      "reflow": 242,
+      "pre_soft": 303,
+      "max_budget": 0.12,
+      "changed": [],
+      "max_sat": 0.11234276266630916,
+      "sq_sat": 0.11363983412899015
+    },
+    {
+      "tag": "profile-449-a0-m3-j11",
+      "reflow": 242,
+      "pre_soft": 307,
+      "max_budget": 0.025,
+      "changed": [
+        178,
+        38
+      ],
+      "max_sat": 0.1864724424775428,
+      "sq_sat": 0.09183596889651077
+    },
+    {
+      "tag": "profile-449-a1-m0-j8",
+      "reflow": 212,
+      "pre_soft": 317,
+      "max_budget": 0.025,
+      "changed": [],
+      "max_sat": 0.026682188967998677,
+      "sq_sat": 0.020906555486100774
+    },
+    {
+      "tag": "profile-449-a0-m1-j1",
+      "reflow": 242,
+      "pre_soft": 310,
+      "max_budget": 0.025,
+      "changed": [],
+      "max_sat": 0.025000000000000355,
+      "sq_sat": 0.022192721620376638
+    },
+    {
+      "tag": "profile-449-a0-m2-j6",
+      "reflow": 242,
+      "pre_soft": 293,
+      "max_budget": 0.075,
+      "changed": [],
+      "max_sat": 0.07500000000000084,
+      "sq_sat": 0.1202193870459799
+    },
+    {
+      "tag": "profile-449-a0-m3-j3",
+      "reflow": 242,
+      "pre_soft": 295,
+      "max_budget": 0.025,
+      "changed": [
+        176,
+        32
+      ],
+      "max_sat": 0.18768236379634629,
+      "sq_sat": 0.0962545984959445
+    },
+    {
+      "tag": "profile-449-a0-m0-j4",
+      "reflow": 242,
+      "pre_soft": 292,
+      "max_budget": 0.025,
+      "changed": [],
+      "max_sat": 0.0272619078516132,
+      "sq_sat": 0.026282306406948647
+    },
+    {
+      "tag": "profile-449-a0-m1-j9",
+      "reflow": 242,
+      "pre_soft": 297,
+      "max_budget": 0.044,
+      "changed": [],
+      "max_sat": 0.04400000000000004,
+      "sq_sat": 0.024218038144668032
+    },
+    {
+      "tag": "profile-449-a0-m2-j10",
+      "reflow": 242,
+      "pre_soft": 286,
+      "max_budget": 0.075,
+      "changed": [],
+      "max_sat": 0.07500000000000284,
+      "sq_sat": 0.12432864604041098
+    },
+    {
+      "tag": "profile-449-a1-m3-j3",
+      "reflow": 212,
+      "pre_soft": 318,
+      "max_budget": 0.044,
+      "changed": [
+        175,
+        38
+      ],
+      "max_sat": 0.18617174696881023,
+      "sq_sat": 0.10429732433273932
+    }
+  ],
+  "source": "optimized-22.065090033194635.csv"
+}

@@ -1,0 +1,313 @@
+{
+  "pid": 31256,
+  "started": "2026-12-17T08:56:10+08:00",
+  "active": false,
+  "initial": {
+    "worst": "22.06506434183235108370533900",
+    "csv": "optimized-22.065064341832351.csv",
+    "dual": [
+      "22.06506434183235051781826318",
+      "22.06506434183235108370533900"
+    ],
+    "sha256": "f96c73829a03253cecb94b41eed01e04d628bc2b24245803fd383f1f85485b24"
+  },
+  "last": {
+    "worst": "22.06506433377737021866716990",
+    "csv": "optimized-22.065064333777370.csv",
+    "dual": [
+      "22.06506433377736965278009408",
+      "22.06506433377737021866716990"
+    ],
+    "sha256": "7ed4250e9ae57f5838a48910fe6d0bd9f570776a6b68409481290a8c20ceb429"
+  },
+  "checked": [
+    586,
+    589,
+    590,
+    704,
+    705,
+    708,
+    709,
+    934,
+    935,
+    936,
+    938,
+    939,
+    914,
+    917,
+    918,
+    922,
+    924,
+    695,
+    696,
+    698,
+    699,
+    728,
+    729,
+    731,
+    747,
+    748,
+    750,
+    790,
+    791,
+    792,
+    794,
+    795,
+    864,
+    865,
+    867,
+    958,
+    964,
+    859,
+    997,
+    800,
+    759,
+    703,
+    758,
+    856,
+    987,
+    976,
+    977,
+    650,
+    786,
+    903,
+    785,
+    875,
+    904,
+    975,
+    999,
+    752,
+    627,
+    965,
+    753,
+    876
+  ],
+  "batches": [
+    {
+      "n": [
+        586,
+        589,
+        590,
+        704
+      ],
+      "started": "2026-12-17T08:56:10+08:00",
+      "phase": "done",
+      "new_eligible": [],
+      "search_exit": 0,
+      "finished": "2026-12-17T08:56:21+08:00"
+    },
+    {
+      "n": [
+        705,
+        708,
+        709,
+        934
+      ],
+      "started": "2026-12-17T08:56:21+08:00",
+      "phase": "done",
+      "new_eligible": [],
+      "search_exit": 0,
+      "finished": "2026-12-17T08:56:33+08:00"
+    },
+    {
+      "n": [
+        935,
+        936,
+        938,
+        939
+      ],
+      "started": "2026-12-17T08:56:33+08:00",
+      "phase": "done",
+      "new_eligible": [],
+      "search_exit": 0,
+      "finished": "2026-12-17T08:56:48+08:00"
+    },
+    {
+      "n": [
+        914,
+        917,
+        918,
+        922
+      ],
+      "started": "2026-12-17T08:56:48+08:00",
+      "phase": "done",
+      "new_eligible": [
+        "eligible-cycle-astra-soc15ipm-50673cacfc6e8193adc97c39-914.csv"
+      ],
+      "search_exit": 0,
+      "finished": "2026-12-17T08:57:27+08:00"
+    },
+    {
+      "n": [
+        924,
+        695,
+        696,
+        698
+      ],
+      "started": "2026-12-17T08:57:27+08:00",
+      "phase": "done",
+      "new_eligible": [
+        "eligible-cycle-astra-soc15ipm-a6821376186b1bdfa724440a-698.csv",
+        "eligible-cycle-astra-soc15ipm-cca2dd1c654d19996bf0a4f0-696.csv"
+      ],
+      "search_exit": 0,
+      "finished": "2026-12-17T08:58:11+08:00"
+    },
+    {
+      "n": [
+        699,
+        728,
+        729,
+        731
+      ],
+      "started": "2026-12-17T08:58:11+08:00",
+      "phase": "done",
+      "new_eligible": [],
+      "search_exit": 0,
+      "finished": "2026-12-17T08:58:19+08:00"
+    },
+    {
+      "n": [
+        747,
+        748,
+        750,
+        790
+      ],
+      "started": "2026-12-17T08:58:19+08:00",
+      "phase": "done",
+      "new_eligible": [],
+      "search_exit": 0,
+      "finished": "2026-12-17T08:58:43+08:00"
+    },
+    {
+      "n": [
+        791,
+        792,
+        794,
+        795
+      ],
+      "started": "2026-12-17T08:58:43+08:00",
+      "phase": "done",
+      "new_eligible": [
+        "eligible-cycle-astra-soc15ipm-757bfbfa3fac99b07e015b9b-791.csv"
+      ],
+      "search_exit": 0,
+      "finished": "2026-12-17T08:59:21+08:00"
+    },
+    {
+      "n": [
+        864,
+        865,
+        867,
+        958
+      ],
+      "started": "2026-12-17T08:59:21+08:00",
+      "phase": "done",
+      "new_eligible": [
+        "eligible-cycle-astra-soc15ipm-97054fc7d127cf4f746ff37f-867.csv"
+      ],
+      "search_exit": 0,
+      "finished": "2026-12-17T09:00:06+08:00"
+    },
+    {
+      "n": [
+        964,
+        859,
+        997,
+        800
+      ],
+      "started": "2026-12-17T09:00:06+08:00",
+      "phase": "done",
+      "new_eligible": [
+        "eligible-cycle-astra-soc15ipm-5d3e9d7619565762d53cdd4a-964.csv"
+      ],
+      "search_exit": 0,
+      "finished": "2026-12-17T09:00:37+08:00"
+    },
+    {
+      "n": [
+        759,
+        703,
+        758,
+        856
+      ],
+      "started": "2026-12-17T09:00:37+08:00",
+      "phase": "done",
+      "new_eligible": [
+        "eligible-cycle-astra-soc15ipm-35e8ea11758578ba3d86c73f-758.csv"
+      ],
+      "search_exit": 0,
+      "finished": "2026-12-17T09:01:15+08:00"
+    },
+    {
+      "n": [
+        987,
+        976,
+        977,
+        650
+      ],
+      "started": "2026-12-17T09:01:15+08:00",
+      "phase": "done",
+      "new_eligible": [],
+      "search_exit": 0,
+      "finished": "2026-12-17T09:01:35+08:00"
+    },
+    {
+      "n": [
+        786,
+        903,
+        785,
+        875
+      ],
+      "started": "2026-12-17T09:01:35+08:00",
+      "phase": "done",
+      "new_eligible": [],
+      "search_exit": 0,
+      "finished": "2026-12-17T09:01:47+08:00"
+    },
+    {
+      "n": [
+        904,
+        975,
+        999,
+        752
+      ],
+      "started": "2026-12-17T09:01:47+08:00",
+      "phase": "done",
+      "new_eligible": [
+        "eligible-cycle-astra-soc15ipm-0159cce87333e04afddcf77f-999.csv",
+        "eligible-cycle-astra-soc15ipm-422df20f3bf5600add54b1d9-904.csv",
+        "eligible-cycle-astra-soc15ipm-e6a9dd0f58ae323a730b9dea-752.csv"
+      ],
+      "search_exit": 0,
+      "finished": "2026-12-17T09:02:48+08:00"
+    },
+    {
+      "n": [
+        627,
+        965,
+        753,
+        876
+      ],
+      "started": "2026-12-17T09:02:48+08:00",
+      "phase": "done",
+      "new_eligible": [
+        "eligible-cycle-astra-soc15ipm-5893f9744fa1e5c805cbdbc5-753.csv"
+      ],
+      "search_exit": 0,
+      "finished": "2026-12-17T09:03:26+08:00"
+    }
+  ],
+  "reason": "time cap",
+  "ended": "2026-12-17T09:03:26+08:00",
+  "tested": [
+    "1161bb9d396151bc1ff553fdadafd63408c182878b0cd65aa918697c5fd63fa4",
+    "1574def7bba9c23b812510a627fc2442905608675d53c82a32c1ce75537e3439",
+    "5e322d80d40971a61baa706f1fca93b9d99c67364cc53c167916b00bf928a713",
+    "7ed4250e9ae57f5838a48910fe6d0bd9f570776a6b68409481290a8c20ceb429",
+    "b8a1c551c2197c82305820fdcf3106f65f70e2a531b7fc9f60a0aa27a85d0a4c",
+    "e180bb646f494a70a2ee4edb5610ac3d5d2d2cec5d69573cb8794aae0a1a5b47",
+    "f57b8d7a5d8537f195c2b06c887c1e1c74c10cf5418c6aa99fc0f273e8944e40",
+    "fbcd08fcec7d77ccc57f9fc232e0049d723ca09f064b588b2178900543f1dd9b"
+  ]
+}

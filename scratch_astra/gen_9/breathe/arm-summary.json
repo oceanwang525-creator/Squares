@@ -1,0 +1,132 @@
+{
+  "g6_period": {
+    "slots": 12,
+    "n": 2,
+    "less": 11,
+    "minB": 0.09821081084778172,
+    "minC": 0.09821095919286549,
+    "median_delta": -0.0387736561814247,
+    "B_source": "cross/period303:0:2/1:5p-0.025a+0.00b+0.00",
+    "C_source": "cross/period_refill303:cross-refill-303-6-0"
+  },
+  "g7_anchor": {
+    "slots": 4,
+    "n": 1,
+    "less": 2,
+    "minB": 0.001954434909961833,
+    "minC": 0.0019735368760791516,
+    "median_delta": 0.00010832061063581477,
+    "B_source": "anchor/DK641:3",
+    "C_source": "anchor/DK641:2"
+  },
+  "g7_chain": {
+    "slots": 6,
+    "n": 2,
+    "less": 2,
+    "minB": 0.00035444423380681656,
+    "minC": 0.00029916622902703693,
+    "median_delta": 3.460785343634143e-06,
+    "B_source": "nonlocal/chain449:0",
+    "C_source": "nonlocal/chain636:0"
+  },
+  "g7_fixed": {
+    "slots": 10,
+    "n": 4,
+    "less": 7,
+    "minB": 0.0011360745616073586,
+    "minC": 0.0020252986722901767,
+    "median_delta": -0.0004446259846186962,
+    "B_source": "fixed/cross877:4",
+    "C_source": "fixed/cross877:4"
+  },
+  "g7_rook": {
+    "slots": 6,
+    "n": 2,
+    "less": 2,
+    "minB": 0.152477904980028,
+    "minC": 0.17575403191960248,
+    "median_delta": 8.074716006944982e-09,
+    "B_source": "nonlocal/rook449:5",
+    "C_source": "nonlocal/rook449:0"
+  },
+  "g7_saw": {
+    "slots": 24,
+    "n": 5,
+    "less": 23,
+    "minB": 0.026859866126734744,
+    "minC": 0.056158974932568384,
+    "median_delta": -0.030547060572102325,
+    "B_source": "anchor/sawDK303:fixed_saw",
+    "C_source": "anchor/sawDK602:fixed_anchor"
+  },
+  "g7_soft": {
+    "slots": 10,
+    "n": 2,
+    "less": 9,
+    "minB": 0.00114630869573773,
+    "minC": 0.012613875100612404,
+    "median_delta": -0.030550333961521403,
+    "B_source": "soft877:1",
+    "C_source": "soft654:1"
+  },
+  "g9_chain": {
+    "slots": 38,
+    "n": 11,
+    "less": 28,
+    "minB": 8.378999950053867e-05,
+    "minC": 0.00020128988917278434,
+    "median_delta": -0.0038521856389799325,
+    "B_source": "chain/chain341:0",
+    "C_source": "chain/chain401:0"
+  },
+  "g9_enum": {
+    "slots": 30,
+    "n": 10,
+    "less": 24,
+    "minB": 0.029103162158143903,
+    "minC": 0.029103164812539717,
+    "median_delta": -0.0224345941860431,
+    "B_source": "enum/enum602:A3@(1, 3)w8v3k9e0.018",
+    "C_source": "enum/enum602:A3@(1, 3)w8v3k9e0.018"
+  },
+  "g9_motif": {
+    "slots": 30,
+    "n": 10,
+    "less": 16,
+    "minB": 9.367020536643622e-05,
+    "minC": 6.5334350605184e-05,
+    "median_delta": -7.72844224883329e-06,
+    "B_source": "motif/motif758:md651",
+    "C_source": "motif/motif989:md596"
+  },
+  "g9_rect": {
+    "slots": 4,
+    "n": 2,
+    "less": 3,
+    "minB": 0.0019556476253015376,
+    "minC": 0.0011427398722076987,
+    "median_delta": -0.0002593406672151133,
+    "B_source": "rect/step_DK641:1",
+    "C_source": "rect/step_DK641:1"
+  },
+  "g9_zip": {
+    "slots": 12,
+    "n": 3,
+    "less": 11,
+    "minB": 0.05825993086374481,
+    "minC": 0.05952707541376867,
+    "median_delta": -0.0015291476925902714,
+    "B_source": "enum/zip341:4",
+    "C_source": "enum/zip341:11"
+  },
+  "all": {
+    "slots": 186,
+    "n": 15,
+    "less": 138,
+    "minB": 8.378999950053867e-05,
+    "minC": 6.5334350605184e-05,
+    "median_delta": -0.0032828046750879025,
+    "B_source": "chain/chain341:0",
+    "C_source": "motif/motif989:md596"
+  }
+}
