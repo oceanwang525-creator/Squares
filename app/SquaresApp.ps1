@@ -1,5 +1,5 @@
 ﻿param([switch]$StartBoth)
-# Squares Offline Solver Desktop App v20 (Native Windows WPF, 100% Offline)
+# Squares Offline Solver Desktop App v21 (Native Windows WPF, 100% Offline)
 # Requires Windows PowerShell 5.1+ (.NET Framework WPF, built into Windows)
 
 Add-Type -AssemblyName PresentationFramework
@@ -13,7 +13,7 @@ $mutex = New-Object System.Threading.Mutex($true, 'Local\SquaresOfflineSolverApp
 if (-not $createdNew) {
     [System.Windows.MessageBox]::Show(
         "Squares 离线求解器已经在运行中，请查看任务栏窗口。",
-        "Squares 离线求解器 v20",
+        "Squares 离线求解器 v21",
         [System.Windows.MessageBoxButton]::OK,
         [System.Windows.MessageBoxImage]::Information
     ) | Out-Null
@@ -55,7 +55,7 @@ function Save-AppSettings([string]$mode, [string]$target) {
 [xml]$xaml = @"
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Squares 离线求解器 v20"
+        Title="Squares 离线求解器 v21"
         Width="960" Height="700" MinWidth="860" MinHeight="600"
         WindowStartupLocation="CenterScreen"
         Background="#0D1117" Foreground="#E6EDF3"
@@ -171,10 +171,10 @@ function Save-AppSettings([string]$mode, [string]$target) {
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <TextBlock Text="Squares 离线求解器" FontSize="22" FontWeight="Bold" Foreground="#F0F6FC"/>
                     <Border Background="#1F6FEB" CornerRadius="5" Padding="7,2" Margin="10,4,0,2" VerticalAlignment="Center">
-                        <TextBlock Text="v20 · RTX 5090 Hyper" FontSize="11" FontWeight="SemiBold" Foreground="#FFFFFF"/>
+                        <TextBlock Text="v21 · RTX 5090 Full-Power" FontSize="11" FontWeight="SemiBold" Foreground="#FFFFFF"/>
                     </Border>
                 </StackPanel>
-                <TextBlock Text="v20 · FP64 四角 ALM-LBFGS + 无拒绝 ECMC + 分畴斜晶格阶梯接缝 + Fast Exact SOC + 10 步级联"
+                <TextBlock Text="v21 · FP64 四角 ALM-LBFGS + 等变 Lp 缺陷瞬移 + 双轴锯齿克隆 + ECMC + 斜晶格接缝 + 20 核极速精修"
                            FontSize="12" Foreground="#8B949E" Margin="0,3,0,0"/>
             </StackPanel>
             <Border x:Name="StatusBadge" Grid.Column="1" Background="#162A22" BorderBrush="#238636" BorderThickness="1"
@@ -336,7 +336,7 @@ $LogBox          = $window.FindName('LogBox')
 $FooterText      = $window.FindName('FooterText')
 $WorkDirText     = $window.FindName('WorkDirText')
 if ($WorkDirText) { $WorkDirText.Text = "工作目录: $RootDir" }
-if ($FooterText)  { $FooterText.Text  = "v20 就绪 · 每降低 0.001 自动双认证备份到 $ResultsDir" }
+if ($FooterText)  { $FooterText.Text  = "v21 就绪 · 每降低 0.001 自动双认证备份到 $ResultsDir" }
 
 # Restore mode/target
 $TargetInput.Text = $savedTarget
@@ -420,7 +420,7 @@ function Update-Dashboard {
             $BtnStart.IsEnabled = $false
             $BtnStop.IsEnabled  = $false
         } else {
-            $mlabel = switch ($info.Mode) { 'gpu' { '仅 GPU' } 'cpu' { '仅 CPU' } default { 'v20 Hyper 全速' } }
+            $mlabel = switch ($info.Mode) { 'gpu' { '仅 GPU' } 'cpu' { '仅 CPU' } default { 'v21 Hyper 全速' } }
             Set-BadgeStyle "● 正在计算 ($mlabel)" "#11243A" "#1F6FEB" "#58A6FF"
             $BtnStart.IsEnabled = $false
             $BtnStop.IsEnabled  = $true
@@ -608,7 +608,7 @@ function Start-Solver([switch]$FromShortcut) {
     if ($null -ne $extPid -and $mode -ne 'cpu') {
         if ($FromShortcut) {
             $FooterText.Text = "检测到外部 RTX 5090 研究引擎 (PID=$extPid) 正在运行，已自动跳过重复占用显卡"
-            $LogBox.AppendText("`r`n[v20 安全保护] 检测到后台 RTX 5090 研究引擎 (PID=$extPid) 正在运行；已避免双开冲突。可随时点击「🔄 同步研究板」查看最新成绩，或切换「仅 CPU 模式」。`r`n")
+            $LogBox.AppendText("`r`n[v21 安全保护] 检测到后台 RTX 5090 研究引擎 (PID=$extPid) 正在运行；已避免双开冲突。可随时点击「🔄 同步研究板」查看最新成绩，或切换「仅 CPU 模式」。`r`n")
             if ($ChkAutoScroll.IsChecked) { $LogBox.ScrollToEnd() }
             return
         }
@@ -640,7 +640,7 @@ function Start-Solver([switch]$FromShortcut) {
     $psi.CreateNoWindow = $true
     [void][System.Diagnostics.Process]::Start($psi)
 
-    $FooterText.Text = "正在启动 v20 离线求解器 (mode=$mode, target=$tgtStr) · 可随时点击「安全停止」释放显卡"
+    $FooterText.Text = "正在启动 v21 离线求解器 (mode=$mode, target=$tgtStr) · 可随时点击「安全停止」释放显卡"
     Set-BadgeStyle "● 正在启动..." "#11243A" "#1F6FEB" "#58A6FF"
     $BtnStart.IsEnabled = $false
     $BtnStop.IsEnabled  = $true
@@ -677,7 +677,7 @@ $window.Add_Closing({
     if ($null -ne $info) {
         $res = [System.Windows.MessageBox]::Show(
             "求解器正在后台计算中！`n`n点击「是」：先安全停止求解器并释放显卡，然后关闭窗口（去打游戏选这个）`n点击「否」：仅关闭窗口，求解器继续在后台挂机计算`n点击「取消」：留在当前窗口",
-            "Squares 离线求解器 v20",
+            "Squares 离线求解器 v21",
             [System.Windows.MessageBoxButton]::YesNoCancel,
             [System.Windows.MessageBoxImage]::Question
         )
@@ -709,7 +709,7 @@ $timer.Add_Tick({
 
 $skipAutoStart = (Test-Path -LiteralPath $PidFile) -or (Test-Path -LiteralPath $StopFile)
 if (-not (Test-Path $LogFile)) {
-    $LogBox.Text = "[Squares 离线求解器 v20 已就绪 · RTX 5090 FP64 ALM-LBFGS + ECMC + 分畴斜晶格接缝 + Fast Exact SOC]`r`n点击上方绿色按钮「开始离线计算」即可 100% 离线启动 v20 引擎；`r`n打游戏前点击红色按钮「安全停止 (释放显卡打游戏)」，约 3~6 秒内安全保存并完全释放显卡与 CPU。`r`n"
+    $LogBox.Text = "[Squares 离线求解器 v21 已就绪 · RTX 5090 FP64 ALM-LBFGS + 等变向列 Lp 缺陷瞬移 + 双轴锯齿克隆 + ECMC + 20 核 Fast Exact SOC]`r`n点击上方绿色按钮「开始离线计算」即可 100% 离线全速启动 v21 引擎（目标 <= 22.00）；`r`n打游戏前点击红色按钮「安全停止 (释放显卡打游戏)」，约 3~6 秒内安全保存并完全释放显卡与 CPU。`r`n"
 } else {
     Tail-SolverLog
 }

@@ -759,11 +759,14 @@ def run(mode):
     if mode=='test':
         _pin_bridge_highs()
         cpu_batch((secrets.randbits(31),True,p))
-        # Verify v20 Hyper-Engine & Oblique-Seam modules import cleanly (CPU-only check)
+        # Verify v21 Full-Power Hyper-Engine, Dual-Axis Cloner & Gen 51 CUDA source exist (CPU-only check)
         sys.path.insert(0,str(ROOT/'app'))
         import hyper_desktop_engine
         import seam_compiler
-        print('CPU, Node, and v20 Hyper-Engine modules OK',flush=True)
+        assert (ROOT/'scratch_codex'/'gen_51'/'gpu_equivariant_nematic_lp_5090.cu').is_file(),'missing Gen 51 CUDA kernel'
+        assert (ROOT/'scratch_codex'/'gen_47'/'gpu_alm_lbfgs_5090.cu').is_file(),'missing Gen 47 ALM CUDA kernel'
+        assert (ROOT/'scratch_codex'/'gen_49'/'gpu_ecmc_5090.cu').is_file(),'missing Gen 49 ECMC CUDA kernel'
+        print('CPU, Node, and v21 Hyper-Engine modules OK',flush=True)
         return
     if mode=='merge':
         merge_cycle.main()
@@ -781,7 +784,7 @@ def run(mode):
             from hyper_desktop_engine import run_desktop_cpu
             p=run_desktop_cpu()
         except Exception as exc:
-            print('v20 CPU engine fallback to classic CPU:',exc,flush=True)
+            print('v21 CPU engine fallback to classic CPU:',exc,flush=True)
             traceback.print_exc()
             p=run_cpu_only(p)
     elif mode=='gpu':
@@ -790,7 +793,7 @@ def run(mode):
             from hyper_desktop_engine import run_desktop_hyper
             p=run_desktop_hyper(mode='gpu')
         except Exception as exc:
-            print('v20 GPU Hyper-Engine fallback to v18 GPU:',exc,flush=True)
+            print('v21 GPU Hyper-Engine fallback to v18 GPU:',exc,flush=True)
             traceback.print_exc()
             p=run_async_self_learning(p,use_cpu_search=False)
     else:
@@ -799,7 +802,7 @@ def run(mode):
             from hyper_desktop_engine import run_desktop_hyper
             p=run_desktop_hyper(mode='both')
         except Exception as exc:
-            print('v20 Hyper-Engine fallback to v18/CPU:',exc,flush=True)
+            print('v21 Hyper-Engine fallback to v18/CPU:',exc,flush=True)
             traceback.print_exc()
             try:
                 p=run_async_self_learning(p,use_cpu_search=True)
