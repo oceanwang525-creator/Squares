@@ -20,7 +20,7 @@ if (-not $createdNew) {
     exit 0
 }
 
-$RootDir     = 'd:\Square\Squares'
+$RootDir     = Split-Path -Parent $PSScriptRoot
 $AppDir      = Join-Path $RootDir 'app'
 $ResultsDir  = Join-Path $RootDir 'results'
 $PythonW     = Join-Path $RootDir 'runtime\pythonw.exe'
@@ -54,7 +54,7 @@ function Save-AppSettings([string]$mode, [string]$target) {
 [xml]$xaml = @"
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Squares 离线求解器 v17"
+        Title="Squares 离线求解器 v18"
         Width="920" Height="690" MinWidth="820" MinHeight="600"
         WindowStartupLocation="CenterScreen"
         Background="#0D1117" Foreground="#E6EDF3"
@@ -170,10 +170,10 @@ function Save-AppSettings([string]$mode, [string]$target) {
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <TextBlock Text="Squares 离线求解器" FontSize="22" FontWeight="Bold" Foreground="#F0F6FC"/>
                     <Border Background="#1F6FEB" CornerRadius="5" Padding="7,2" Margin="10,4,0,2" VerticalAlignment="Center">
-                        <TextBlock Text="v17 · 100% 离线" FontSize="11" FontWeight="SemiBold" Foreground="#FFFFFF"/>
+                        <TextBlock Text="v18 · 100% 离线" FontSize="11" FontWeight="SemiBold" Foreground="#FFFFFF"/>
                     </Border>
                 </StackPanel>
-                <TextBlock Text="v17 · 对偶主拱重构与有界稀疏 SOC-IPM"
+                <TextBlock Text="v18 · 53组异构母本池 + 跨壳晶格移植 + 有界稀疏 SOC-IPM"
                            FontSize="12" Foreground="#8B949E" Margin="0,3,0,0"/>
             </StackPanel>
             <Border x:Name="StatusBadge" Grid.Column="1" Background="#162A22" BorderBrush="#238636" BorderThickness="1"
@@ -290,9 +290,9 @@ function Save-AppSettings([string]$mode, [string]$target) {
 
         <!-- Row 4: Footer -->
         <Grid Grid.Row="4" Margin="2,8,2,0">
-            <TextBlock x:Name="FooterText" Text="就绪 · 每降低 0.001 自动双认证备份到 d:\Square\Squares\results\"
+            <TextBlock x:Name="FooterText" Text="就绪 · 每降低 0.001 自动双认证备份到 results\"
                        FontSize="11.5" Foreground="#6E7681"/>
-            <TextBlock Text="工作目录: d:\Square\Squares" FontSize="11.5" Foreground="#6E7681" HorizontalAlignment="Right"/>
+            <TextBlock x:Name="WorkDirText" Text="工作目录: ." FontSize="11.5" Foreground="#6E7681" HorizontalAlignment="Right"/>
         </Grid>
     </Grid>
 </Window>
@@ -331,6 +331,9 @@ $BtnClearLog   = $window.FindName('BtnClearLog')
 $ChkAutoScroll = $window.FindName('ChkAutoScroll')
 $LogBox        = $window.FindName('LogBox')
 $FooterText    = $window.FindName('FooterText')
+$WorkDirText   = $window.FindName('WorkDirText')
+if ($WorkDirText) { $WorkDirText.Text = "工作目录: $RootDir" }
+if ($FooterText)  { $FooterText.Text  = "就绪 · 每降低 0.001 自动双认证备份到 $ResultsDir" }
 
 # Restore mode/target
 $TargetInput.Text = $savedTarget
@@ -623,7 +626,7 @@ $timer.Add_Tick({
 $skipAutoStart = (Test-Path -LiteralPath $PidFile) -or (Test-Path -LiteralPath $StopFile)
 # Initial render
 if (-not (Test-Path $LogFile)) {
-    $LogBox.Text = "[Squares 离线求解器 v17 已就绪 · 对偶主拱重构与有界稀疏 SOC-IPM]`r`n点击上方绿色按钮「开始离线计算」即可 100% 离线启动 GPU+CPU 自学习求解；`r`n打游戏前点击红色按钮「安全停止 (释放显卡打游戏)」，约 3~6 秒内安全保存并完全释放显卡与 CPU。`r`n"
+    $LogBox.Text = "[Squares 离线求解器 v18 已就绪 · 53组异构母本池 + 跨壳晶格移植 + 有界稀疏 SOC-IPM]`r`n点击上方绿色按钮「开始离线计算」即可 100% 离线启动 GPU+CPU 自学习求解；`r`n打游戏前点击红色按钮「安全停止 (释放显卡打游戏)」，约 3~6 秒内安全保存并完全释放显卡与 CPU。`r`n"
 } else {
     Tail-SolverLog
 }

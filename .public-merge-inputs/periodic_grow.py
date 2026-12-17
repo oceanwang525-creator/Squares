@@ -202,8 +202,35 @@ def _grow_single_band(q, Lm, px, py, is_v, mult=1, tol=0.018):
     return m, L_new
 
 
-def build_periodic_donor_bank(gs, Ls, leader_ref=None, max_per_group=3):
-    """Precompute exact periodic-grown cross-shell donor crystals for all target groups (~3s on CPU, 100% offline)."""
+def _grow_ach1(q, Lm, dk, tol=0.022):
+    """v18 fast diagonal-chain + wall-arm (ACH1) cross-shell crystal transplant."""
+    L_new = Lm + float(dk)
+    if L_new < 8.0 or L_new > 32.4:
+        return None
+    sgn = 1 if dk > 0 else -1
+    adk = abs(dk)
+    parts = [
+        _filter_in_box(q + [0.0, float(dk), 0.0], L_new, wtol=0.020),
+        _filter_in_box(q + [float(dk), 0.0, 0.0], L_new, wtol=0.020),
+    ]
+    for t in range(1, adk):
+        parts.append(_filter_in_box(q + [float(sgn * t), float(sgn * t), 0.0], L_new, wtol=0.020))
+    if adk >= 2:
+        parts.append(_filter_in_box(q + [0.0, float(sgn), 0.0], L_new, wtol=0.020))
+        parts.append(_filter_in_box(q + [float(sgn), 0.0, 0.0], L_new, wtol=0.020))
+    parts.append(_filter_in_box(q + [float(dk), float(dk), 0.0], L_new, wtol=0.020))
+    parts.append(_filter_in_box(q, L_new, wtol=0.020))
+    acc = parts[0]
+    for pt in parts[1:]:
+        if len(pt):
+            acc = _konig_mis_merge(acc, pt, tol=tol)
+    if len(acc) > int(L_new * L_new) + 2:
+        return None
+    return acc, L_new
+
+
+def build_periodic_donor_bank(gs, Ls, leader_ref=None, max_per_group=4):
+    """Precompute exact periodic-grown + ACH1 cross-shell donor crystals for target groups (~4s on CPU, 100% offline)."""
     ref = leader_ref or {}
     wr = [m for m in range(100, 1001) if m in gs and m in Ls and (Ls[m] - ref.get(m, Ls[m])) <= 0.0018]
     bank = {}
@@ -219,16 +246,25 @@ def build_periodic_donor_bank(gs, Ls, leader_ref=None, max_per_group=3):
             lb, bb = (pos_t, neg_t) if float(pos_t[:, 0].mean()) < float(neg_t[:, 0].mean()) else (neg_t, pos_t)
             p_lb = _find_band_period(lb, True)
             p_bb = _find_band_period(bb, False)
-            if p_lb is None or p_bb is None:
-                continue
-            for mult in (-2, -1, 1, 2):
-                res = _grow_dual_4piece(q, Lm, p_lb[0], p_lb[1], p_bb[0], p_bb[1], mult=mult, tol=0.018)
+            if p_lb is not None and p_bb is not None:
+                for mult in (-2, -1, 1, 2):
+                    res = _grow_dual_4piece(q, Lm, p_lb[0], p_lb[1], p_bb[0], p_bb[1], mult=mult, tol=0.018)
+                    if res is None:
+                        continue
+                    arr, L_new = res
+                    ng = len(arr)
+                    for tgt in range(max(100, ng - 2), min(1000, ng + 3)):
+                        if tgt in Ls and L_new < Ls[tgt] + 0.015:
+                            bank.setdefault(tgt, []).append((L_new - Ls[tgt], arr))
+            # v18: Fast ACH1 cross-shell transplant for dk in (-2, -1, 1, 2) on high-quality dual donors
+            for dk in (-2, -1, 1, 2):
+                res = _grow_ach1(q, Lm, dk, tol=0.022)
                 if res is None:
                     continue
                 arr, L_new = res
                 ng = len(arr)
-                for tgt in range(max(100, ng - 2), min(1000, ng + 3)):
-                    if tgt in Ls and L_new < Ls[tgt] + 0.015:
+                for tgt in range(max(100, ng - 1), min(1000, ng + 2)):
+                    if tgt in Ls and L_new < Ls[tgt] + 0.010:
                         bank.setdefault(tgt, []).append((L_new - Ls[tgt], arr))
         else:
             tb = pos_t if len(pos_t) >= len(neg_t) else neg_t

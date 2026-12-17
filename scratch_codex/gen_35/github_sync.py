@@ -138,6 +138,7 @@ def main():
             or rel.startswith('.public-merge-inputs/eligible-cycle-codex-')
             or rel.startswith('.public-merge-inputs/experimental-stepping-stones/')
             or (rel.startswith(('.public-merge-inputs/', 'app/')) and p.suffix in ('.py', '.cu', '.ps1', '.json'))
+            or (rel.startswith('.public-merge-inputs/checked-') and p.suffix == '.jsonl')
             or rel in ('run.py',)
         ):
             stage_paths.append(rel)

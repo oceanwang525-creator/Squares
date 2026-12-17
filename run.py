@@ -52,9 +52,12 @@ def _init_v16_lp():
 
 # Release canaries: expand only after matched-budget A/B. The read-only niche
 # may cover more groups; they do not thereby qualify for a GPU/SOC rollout.
-V17_GPU_GROUPS=(582,758,989)
-V17_SOC_GROUPS=frozenset((582,636,989))
-V17_FULLSPAN_GROUPS=frozenset()
+V18_GPU_GROUPS=(499,303,401,341,602,853,636,530,449,585,461,582,758,789,989)
+V18_SOC_GROUPS=frozenset((304,449,499,530,582,585,636,703,853,856,989))
+V18_FULLSPAN_GROUPS=frozenset()
+V17_GPU_GROUPS=V18_GPU_GROUPS
+V17_SOC_GROUPS=V18_SOC_GROUPS
+V17_FULLSPAN_GROUPS=V18_FULLSPAN_GROUPS
 BRIDGE_OP='backbone_bridge_crush'
 
 def _pin_bridge_highs():
@@ -72,9 +75,9 @@ def _configure_bridge(learner,gs,Ls):
     bank=learner.topo_niche
     # The promoted winner may itself be an archived seed. Prune exhausted
     # groups against the live book, then start the rotating canary at 758.
-    eligible=[n for n in V17_GPU_GROUPS if n in gs and
+    eligible=[n for n in V18_GPU_GROUPS if n in gs and
               bank.sample(n,Ls[n],limit=1,inc_arr=gs[n])]
-    eligible.sort(key=lambda n:n!=758)
+    eligible.sort(key=lambda n:n!=499)
     return learner.configure_bridge(eligible)
 
 def _relax_cut(z,target):
@@ -122,7 +125,7 @@ def _prepare_bridge(bank,n,q,L_cur,phase=0):
             for _,seed in ranked[:2]:
                 seeds.append(seed)
                 kkt+=1
-        if n in V17_FULLSPAN_GROUPS and not stop():
+        if n in V18_FULLSPAN_GROUPS and not stop():
             from fullspan_fault_slip import fullspan_seed
             item=fullspan_seed(parent,L_cur,seed=phase)
             if item is not None:seeds=seeds[:5]+[item]
@@ -135,7 +138,7 @@ def solve_v16(job):
     stop=ROOT/'STOP.txt'
     if stop.exists():return None
     fallback=[]
-    canary=len(job[1]) in V17_SOC_GROUPS
+    canary=len(job[1]) in V18_SOC_GROUPS
     result=polish_seed(job,stage4=fallback,stage4_v17=canary)
     if not fallback:return result
     if stop.exists():return None
@@ -299,8 +302,8 @@ def run_async_self_learning(p,use_cpu_search=True):
     except Exception as exc:
         print('Bridge disabled:',exc,flush=True)
         bridge_groups=learner.configure_bridge(())
-    print(f'[niche17] protected={bank.count} groups={len(bank.groups)} bridge={bridge_groups} '
-          f'soc={sorted(V17_SOC_GROUPS)} error={bank.error}',flush=True)
+    print(f'[niche18] protected={bank.count} groups={len(bank.groups)} bridge={bridge_groups} '
+          f'soc={sorted(V18_SOC_GROUPS)} error={bank.error}',flush=True)
     gpu=GPUEngine(DATA/'packing_gpu_fire.cu')
     try:
         rep_g,rep_rm=learner.repair_stale_elites(gs,Ls)
@@ -339,7 +342,7 @@ def run_async_self_learning(p,use_cpu_search=True):
     max_inflight=lp_workers*2
     inflight={}  # future -> (n, op, reg, params, bucket, optional D4 failure ticket)
 
-    print(f'Self-Learning Async Engine v17 ready: Guarded 4-Corner CUDA + KKT Backbone Bridge + Exact-Hessian IPM + Stage-4 Sparse SOC-IPM + Protected Niches + D4 Cooldown + {lp_workers} LP + {cpu_workers} CPU-FIRE',flush=True)
+    print(f'Self-Learning Async Engine v18 ready: Guarded 4-Corner CUDA + 53-Group Protected Niches + ACH1 Cross-Shell Bank + Fixed Brick Factory + KKT Backbone Bridge + Exact-Hessian IPM + Stage-4 Sparse SOC-IPM + D4 Cooldown + {lp_workers} LP + {cpu_workers} CPU-FIRE',flush=True)
     print(learner.telemetry_summary(Ls),flush=True)
 
     lp_pool=futures.ProcessPoolExecutor(max_workers=lp_workers,initializer=_init_v16_lp)

@@ -612,7 +612,7 @@ def compute_lp_dual_load(p):
         bounds = [(-0.002, 0.002), (-0.002, 0.002), (-0.0007, 0.0007)] * n + [(-0.05, 0.05)]
         res = linprog(
             obj, A_ub=mat, b_ub=np.concatenate(rhs), bounds=bounds, method='highs-ipm',
-            options={'primal_feasibility_tolerance': 1e-9, 'dual_feasibility_tolerance': 1e-9, 'time_limit': 4.0},
+            options={'primal_feasibility_tolerance': 1e-9, 'dual_feasibility_tolerance': 1e-9, 'time_limit': 4.0, 'threads': 1},
         )
         if res.success and res.ineqlin is not None and res.ineqlin.marginals is not None:
             lam = np.abs(res.ineqlin.marginals[:len(rows)])
@@ -1098,8 +1098,8 @@ class GPUEngine:
 
             cand_shapes = []
             if S == 1:
-                for w_c in (max(7, m // 2 - 2), max(8, m // 2), max(9, m // 2 + 1)):
-                    if w_c * m + 1 <= 480:
+                for w_c in sorted(set((max(10, int(0.50 * m)), max(12, int(0.58 * m)), max(13, int(0.65 * m))))):
+                    if w_c < m and w_c * m + 1 <= 480:
                         cand_shapes.append((min(w_c, m), max(w_c, m), 1))
             else:
                 g_cands = sorted(set([max(1, S // 2), max(1, (S + 1) // 2), max(1, (S + 2) // 2)]))
@@ -1187,7 +1187,7 @@ class GPUEngine:
             if g_res and not stop_path.exists():
                 f_g, q_g, tg_g = g_res[0]
                 if f_g < min(old_f, f_n + 0.008):
-                    fp, qp = ipm_exact_hessian_polish(q_g, w_base=float(w), h_base=float(h), max_outer=18, time_limit=1.2)
+                    fp, qp = ipm_exact_hessian_polish(q_g, w_base=float(w), h_base=float(h), max_iters=24, do_buckling=True)
                     if qp is not None and fp < best_f - 1e-6:
                         best_f, best_q, best_tg = fp, qp, tg_g
             if best_q is not None and best_f < old_f - 1e-5:

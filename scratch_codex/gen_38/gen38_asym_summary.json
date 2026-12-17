@@ -1,0 +1,65 @@
+{
+  "elapsed_sec": 899.7,
+  "final_book": "optimized-22.062685744091296.csv",
+  "final_worse": "22.06268574409129658544240842",
+  "wins": [
+    {
+      "book": "optimized-22.062763775186787.csv",
+      "sha256": "c1b36206ed161f470eb6c11de5ab347bb4ea01b682c5f51a16379ece3be2e9b8",
+      "wins": [
+        375,
+        863
+      ],
+      "old_worse": "22.06296666443513026346952976",
+      "new_raw": "22.06276377518678733162501548",
+      "new_tr": "22.06276377518678788297367038",
+      "total_gain": "0.00020288924834238049585938",
+      "eligible": [
+        "eligible-cycle-codex-375bae4fa9fa204ecadb-375.csv",
+        "eligible-cycle-codex-f63b425dde9c674b3419-863.csv"
+      ]
+    },
+    {
+      "book": "optimized-22.062735719848475.csv",
+      "sha256": "a3668906536c2ec6071c464e7a8aa280aaed98f3049bebe25e1675e7bc494214",
+      "wins": [
+        644
+      ],
+      "old_worse": "22.06273571985043591276358770",
+      "new_raw": "22.06273571984847508932959716",
+      "new_tr": "22.06273571984847564067825206",
+      "total_gain": "1.96027208533564E-12",
+      "eligible": [
+        "eligible-cycle-codex-e101c49aa53ce3b31ca4-644.csv"
+      ]
+    },
+    {
+      "book": "optimized-22.062723971957270.csv",
+      "sha256": "e70bcbbd5e1c95f97247e45ffb5ed1c6939bf734b5cc14bd5666fa6917b85fe9",
+      "wins": [
+        413
+      ],
+      "old_worse": "22.06273571984216539003921950",
+      "new_raw": "22.06272397195726958642053628",
+      "new_tr": "22.06272397195727013776919118",
+      "total_gain": "0.00001174788489525227002832",
+      "eligible": [
+        "eligible-cycle-codex-3f4674c0414b008bcb03-413.csv"
+      ]
+    },
+    {
+      "book": "optimized-22.062690483340523.csv",
+      "sha256": "0da11a23950d4bb04ccfd3226d670d6260897f22b97484fd2657f4709b27c12b",
+      "wins": [
+        876
+      ],
+      "old_worse": "22.06271092338855721277210052",
+      "new_raw": "22.06269048334052290001502436",
+      "new_tr": "22.06269048334052345136367926",
+      "total_gain": "0.00002044004803376140842126",
+      "eligible": [
+        "eligible-cycle-codex-5ff69b65d0bc8c23866e-876.csv"
+      ]
+    }
+  ]
+}

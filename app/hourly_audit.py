@@ -10,7 +10,7 @@ import time
 from collections import Counter, defaultdict
 from pathlib import Path
 
-ROOT = Path(r'd:\Square\Squares')
+ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / '.public-merge-inputs'
 APP = ROOT / 'app'
 for _p in (DATA, ROOT, ROOT / '.cert-runtime', ROOT / '.optimization-deps'):
