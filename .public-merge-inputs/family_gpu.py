@@ -31,6 +31,7 @@ for _p in (DATA, ROOT, ROOT / '.cert-runtime', ROOT / '.optimization-deps'):
 import numpy as np
 from gpu_runtime import rtc, drv, ptr, size, check, upload, download
 from gpu_engine import ThermalGuard, normalize_pose
+from thermal_guard import gpu_guard
 from family_bricks import rect_bbox, half_extent, sat_max_overlap, sat_total_penalty, make_brick, d4_brick
 
 CU_PATH = DATA / 'family_gpu_kernels.cu'
@@ -50,6 +51,7 @@ RATIONAL_ANGLES = [
 
 def _launch_smem(kernel, batches: int, threads: int, smem_bytes: int, *args):
     params = (ptr * len(args))(*(c.addressof(arg) for arg in args))
+    gpu_guard.check()
     check(drv.cuLaunchKernel(kernel, batches, 1, 1, threads, 1, 1, smem_bytes, None, params, None))
     check(drv.cuCtxSynchronize())
 
@@ -162,7 +164,8 @@ def seed_liquid_crystal_brick(w: int, h: int, g: int, theta: float, nem_mode: in
 class FamilyGPUEngine:
     def __init__(self, cu_path: Path = CU_PATH):
         self.cu_path = Path(cu_path)
-        self.thermal = ThermalGuard()
+        self.thermal = gpu_guard
+        self.thermal.check()
         self.rng = np.random.default_rng()
         self._compile()
 

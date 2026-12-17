@@ -1,4 +1,5 @@
-﻿# Squares Offline Solver Desktop App (Native Windows WPF, 100% Offline)
+﻿param([switch]$StartBoth)
+# Squares Offline Solver Desktop App (Native Windows WPF, 100% Offline)
 # Requires Windows PowerShell 5.1+ (.NET Framework WPF, built into Windows)
 
 Add-Type -AssemblyName PresentationFramework
@@ -53,7 +54,7 @@ function Save-AppSettings([string]$mode, [string]$target) {
 [xml]$xaml = @"
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Squares 离线求解器 v13"
+        Title="Squares 离线求解器 v17"
         Width="920" Height="690" MinWidth="820" MinHeight="600"
         WindowStartupLocation="CenterScreen"
         Background="#0D1117" Foreground="#E6EDF3"
@@ -169,10 +170,10 @@ function Save-AppSettings([string]$mode, [string]$target) {
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <TextBlock Text="Squares 离线求解器" FontSize="22" FontWeight="Bold" Foreground="#F0F6FC"/>
                     <Border Background="#1F6FEB" CornerRadius="5" Padding="7,2" Margin="10,4,0,2" VerticalAlignment="Center">
-                        <TextBlock Text="v13 · 100% 离线" FontSize="11" FontWeight="SemiBold" Foreground="#FFFFFF"/>
+                        <TextBlock Text="v17 · 100% 离线" FontSize="11" FontWeight="SemiBold" Foreground="#FFFFFF"/>
                     </Border>
                 </StackPanel>
-                <TextBlock Text="无折点4角刚体CUDA + 精确Hessian-IPM(SOC/屈曲) + 统一断层线/风车DP + K2=25深筛 + 分梯队DEL1-BHPT"
+                <TextBlock Text="v17 · 对偶主拱重构与有界稀疏 SOC-IPM"
                            FontSize="12" Foreground="#8B949E" Margin="0,3,0,0"/>
             </StackPanel>
             <Border x:Name="StatusBadge" Grid.Column="1" Background="#162A22" BorderBrush="#238636" BorderThickness="1"
@@ -187,9 +188,9 @@ function Save-AppSettings([string]$mode, [string]$target) {
             <Border Style="{StaticResource CardBorder}" Margin="0,0,8,0">
                 <StackPanel>
                     <TextBlock Text="当前双认证最优分" FontSize="12" Foreground="#8B949E"/>
-                    <TextBlock x:Name="ScoreText" Text="22.06610204" FontSize="22" FontWeight="Bold"
+                    <TextBlock x:Name="ScoreText" Text="22.065064333777" FontSize="19.5" FontWeight="Bold"
                                FontFamily="Consolas" Foreground="#58A6FF" Margin="0,5,0,3"/>
-                    <TextBlock x:Name="ScoreSubText" Text="较初始已降 -0.000156" FontSize="11.5" Foreground="#3FB950"/>
+                    <TextBlock x:Name="ScoreSubText" Text="较初始基线已降 -0.002422" FontSize="11.5" Foreground="#3FB950"/>
                 </StackPanel>
             </Border>
 
@@ -418,7 +419,7 @@ function Update-Dashboard {
         }
         if ($bestFile) {
             $script:CurrentBestCsv = $bestFile
-            $ScoreText.Text = $bestScore.ToString('F10')
+            $ScoreText.Text = $bestScore.ToString('F12')
             $drop = $BaselineVal - $bestScore
             $ScoreSubText.Text = "较初始基线已降 -{0:F6}" -f $drop
 
@@ -524,7 +525,7 @@ function Tail-SolverLog {
     } catch {}
 }
 
-function Start-Solver {
+function Start-Solver([switch]$FromShortcut) {
     $info = Get-SolverProcessInfo
     if ($null -ne $info) { return }
 
@@ -535,14 +536,18 @@ function Start-Solver {
         $tgtStr = '22.05'
         $TargetInput.Text = '22.05'
     }
-    Save-AppSettings $mode $tgtStr
+    if (-not $FromShortcut) { Save-AppSettings $mode $tgtStr }
 
     $script:StoppingRequested = $false
-    Remove-Item $StopFile -ErrorAction SilentlyContinue
+    if ($FromShortcut) {
+        if ((Test-Path -LiteralPath $StopFile) -or (Test-Path -LiteralPath $PidFile)) { return }
+    } else {
+        Remove-Item $StopFile -ErrorAction SilentlyContinue
+    }
 
     $psi = New-Object System.Diagnostics.ProcessStartInfo
     $psi.FileName = $PythonW
-    $psi.Arguments = "`"$WorkerPy`" $mode $tgtStr"
+    $psi.Arguments = "-I -B -X utf8 -u `"$WorkerPy`" $mode $tgtStr"
     $psi.WorkingDirectory = $RootDir
     $psi.UseShellExecute = $false
     $psi.CreateNoWindow = $true
@@ -614,15 +619,22 @@ $timer.Add_Tick({
     }
 })
 
+# Explicit desktop option only. Keep persisted manual mode and target untouched.
+$skipAutoStart = (Test-Path -LiteralPath $PidFile) -or (Test-Path -LiteralPath $StopFile)
 # Initial render
 if (-not (Test-Path $LogFile)) {
-    $LogBox.Text = "[Squares 离线求解器 v13 已就绪 · 无折点4角刚体CUDA + 精确Hessian-IPM(SOC+屈曲逃逸) + 统一断层线/风车DP + K2=25深筛 + 分梯队DEL1-BHPT + 零洪泛砖块工厂]`r`n点击上方绿色按钮「开始离线计算」即可 100% 离线启动 GPU+CPU 自学习求解；`r`n打游戏前点击红色按钮「安全停止 (释放显卡打游戏)」，约 3~6 秒内安全保存并完全释放显卡与 CPU。`r`n"
+    $LogBox.Text = "[Squares 离线求解器 v17 已就绪 · 对偶主拱重构与有界稀疏 SOC-IPM]`r`n点击上方绿色按钮「开始离线计算」即可 100% 离线启动 GPU+CPU 自学习求解；`r`n打游戏前点击红色按钮「安全停止 (释放显卡打游戏)」，约 3~6 秒内安全保存并完全释放显卡与 CPU。`r`n"
 } else {
     Tail-SolverLog
 }
 Update-Dashboard
 Poll-GpuNonBlocking
 $timer.Start()
+if ($StartBoth -and -not $skipAutoStart -and -not (Test-Path -LiteralPath $StopFile) -and -not (Test-Path -LiteralPath $PidFile)) {
+    $ModeBoth.IsChecked = $true
+    $TargetInput.Text = '22.05'
+    Start-Solver -FromShortcut
+}
 
 try {
     [void]$window.ShowDialog()

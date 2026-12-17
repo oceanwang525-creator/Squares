@@ -1,15 +1,15 @@
 {
  "schema_version": 5,
- "episodes": 45859,
- "total_gain": 0.0014463793017007113,
+ "episodes": 48139,
+ "total_gain": 0.0014534177135632645,
  "legacy_gain": 0.00023248848234989192,
  "varL_buckets": {
   "beat_Ln": [
-   199,
-   92
+   200,
+   93
   ],
   "beat_inc": [
-   2158,
+   2161,
    24
   ],
   "near_dist": [
@@ -17,36 +17,36 @@
    0
   ],
   "cpu": [
-   6632,
+   7224,
    7
   ],
   "diff_topo": [
-   1660,
+   1699,
    16
   ]
  },
  "op_stats": {
   "orth_or_45": {
    "konig_crush": {
-    "trials": 249,
-    "gpu_sec": 481.32999999977983,
-    "hits": 201,
-    "novel_eps": 248,
-    "lp_sent": 221,
+    "trials": 252,
+    "gpu_sec": 493.40799999978844,
+    "hits": 202,
+    "novel_eps": 251,
+    "lp_sent": 222,
     "lp_wins": 0,
     "real_gain": 0.0,
-    "dense_ema": 0.41162811177885433,
+    "dense_ema": 0.3605297005220158,
     "gain_rate_ema": 0.0
    },
    "memetic_konig_bhpt": {
-    "trials": 88,
-    "gpu_sec": 241.39400000008027,
-    "hits": 66,
-    "novel_eps": 88,
-    "lp_sent": 75,
+    "trials": 92,
+    "gpu_sec": 254.12800000006246,
+    "hits": 69,
+    "novel_eps": 92,
+    "lp_sent": 78,
     "lp_wins": 0,
     "real_gain": 0.0,
-    "dense_ema": 0.2941107723661146,
+    "dense_ema": 0.31864624882215725,
     "gain_rate_ema": 0.0
    },
    "fp64_bhpt_crush": {
@@ -94,36 +94,36 @@
     "gain_rate_ema": 0.0
    },
    "sa_epitaxial_crush": {
-    "trials": 156,
-    "gpu_sec": 503.83599999999933,
-    "hits": 119,
-    "novel_eps": 146,
-    "lp_sent": 117,
+    "trials": 157,
+    "gpu_sec": 510.117000000002,
+    "hits": 120,
+    "novel_eps": 147,
+    "lp_sent": 118,
     "lp_wins": 0,
     "real_gain": 0.0,
-    "dense_ema": 0.4110302309751592,
+    "dense_ema": 0.41814719370892584,
     "gain_rate_ema": 0.0
    },
    "elite_bhpt_crush": {
-    "trials": 97,
-    "gpu_sec": 270.4190000000053,
-    "hits": 58,
-    "novel_eps": 82,
-    "lp_sent": 65,
+    "trials": 108,
+    "gpu_sec": 319.37000000000626,
+    "hits": 63,
+    "novel_eps": 92,
+    "lp_sent": 70,
     "lp_wins": 0,
     "real_gain": 0.0,
-    "dense_ema": 0.3925316566424246,
+    "dense_ema": 0.3868360659647584,
     "gain_rate_ema": 0.0
    },
    "family_brick_melt": {
-    "trials": 455,
-    "gpu_sec": 1844.2259999999442,
+    "trials": 456,
+    "gpu_sec": 1848.1009999999442,
     "hits": 207,
-    "novel_eps": 376,
+    "novel_eps": 377,
     "lp_sent": 208,
     "lp_wins": 0,
     "real_gain": 0.0,
-    "dense_ema": 0.2824208412794274,
+    "dense_ema": 0.2598271739770732,
     "gain_rate_ema": 0.0
    },
    "brick_factory_synth": {
@@ -136,29 +136,40 @@
     "real_gain": 0.0,
     "dense_ema": 0.32,
     "gain_rate_ema": 0.0
+   },
+   "backbone_bridge_crush": {
+    "trials": 0,
+    "gpu_sec": 0.0,
+    "hits": 0,
+    "novel_eps": 0,
+    "lp_sent": 0,
+    "lp_wins": 0,
+    "real_gain": 0.0,
+    "dense_ema": 0.08,
+    "gain_rate_ema": 0.0
    }
   },
   "n_300_500": {
    "konig_crush": {
-    "trials": 3537,
-    "gpu_sec": 6191.307000000517,
-    "hits": 191,
-    "novel_eps": 3519,
-    "lp_sent": 212,
+    "trials": 3738,
+    "gpu_sec": 6603.862000000481,
+    "hits": 193,
+    "novel_eps": 3716,
+    "lp_sent": 215,
     "lp_wins": 7,
     "real_gain": 9.539771036632885e-05,
-    "dense_ema": 0.4558138875103469,
-    "gain_rate_ema": 2.344625629837716e-06
+    "dense_ema": 0.4038352785041293,
+    "gain_rate_ema": 2.2406921856836584e-06
    },
    "memetic_konig_bhpt": {
-    "trials": 1328,
-    "gpu_sec": 3107.3819999996267,
+    "trials": 1380,
+    "gpu_sec": 3230.3799999996045,
     "hits": 90,
-    "novel_eps": 1320,
+    "novel_eps": 1372,
     "lp_sent": 98,
     "lp_wins": 2,
     "real_gain": 1.001616046140531e-05,
-    "dense_ema": 0.456204861673351,
+    "dense_ema": 0.39383165458451347,
     "gain_rate_ema": 1.2855047003807565e-07
    },
    "fp64_bhpt_crush": {
@@ -206,71 +217,82 @@
     "gain_rate_ema": 0.0
    },
    "sa_epitaxial_crush": {
-    "trials": 2111,
-    "gpu_sec": 4613.698000000051,
+    "trials": 2167,
+    "gpu_sec": 4753.841000000135,
     "hits": 154,
-    "novel_eps": 1761,
+    "novel_eps": 1814,
     "lp_sent": 156,
     "lp_wins": 4,
     "real_gain": 1.680320715049221e-05,
-    "dense_ema": 0.4232660649565533,
+    "dense_ema": 0.43075316644160855,
     "gain_rate_ema": 8.854111312237078e-08
    },
    "elite_bhpt_crush": {
-    "trials": 1548,
-    "gpu_sec": 2458.8300000001,
-    "hits": 149,
-    "novel_eps": 1000,
-    "lp_sent": 149,
+    "trials": 1639,
+    "gpu_sec": 2651.793000000147,
+    "hits": 151,
+    "novel_eps": 1080,
+    "lp_sent": 151,
     "lp_wins": 3,
     "real_gain": 4.732523253455905e-06,
-    "dense_ema": 0.4044508715950014,
-    "gain_rate_ema": 2.8503907323559776e-07
+    "dense_ema": 0.3830293963130048,
+    "gain_rate_ema": 2.7655203483000784e-07
    },
    "family_brick_melt": {
-    "trials": 785,
-    "gpu_sec": 1464.3530000000246,
+    "trials": 896,
+    "gpu_sec": 1734.4720000000743,
     "hits": 11,
-    "novel_eps": 780,
+    "novel_eps": 891,
     "lp_sent": 15,
     "lp_wins": 3,
     "real_gain": 0.00010381182570317291,
-    "dense_ema": 0.07823820278761656,
+    "dense_ema": 0.1503492034980964,
     "gain_rate_ema": 6.466332201925592e-06
    },
    "brick_factory_synth": {
-    "trials": 78,
-    "gpu_sec": 384.1870000000199,
+    "trials": 80,
+    "gpu_sec": 393.4060000000318,
     "hits": 0,
-    "novel_eps": 75,
+    "novel_eps": 77,
     "lp_sent": 0,
     "lp_wins": 0,
     "real_gain": 0.0,
-    "dense_ema": 0.15219918386042305,
+    "dense_ema": 0.12882138921946207,
+    "gain_rate_ema": 0.0
+   },
+   "backbone_bridge_crush": {
+    "trials": 0,
+    "gpu_sec": 0.0,
+    "hits": 0,
+    "novel_eps": 0,
+    "lp_sent": 0,
+    "lp_wins": 0,
+    "real_gain": 0.0,
+    "dense_ema": 0.08,
     "gain_rate_ema": 0.0
    }
   },
   "n_500_750": {
    "konig_crush": {
-    "trials": 5186,
-    "gpu_sec": 11956.525999999241,
-    "hits": 324,
-    "novel_eps": 5115,
-    "lp_sent": 335,
+    "trials": 5437,
+    "gpu_sec": 12711.69799999932,
+    "hits": 330,
+    "novel_eps": 5364,
+    "lp_sent": 342,
     "lp_wins": 9,
     "real_gain": 3.281165436738539e-05,
-    "dense_ema": 0.472663180077957,
-    "gain_rate_ema": 6.388542446293534e-07
+    "dense_ema": 0.4203942921877644,
+    "gain_rate_ema": 5.747187924244635e-07
    },
    "memetic_konig_bhpt": {
-    "trials": 2220,
-    "gpu_sec": 7419.637000000421,
+    "trials": 2384,
+    "gpu_sec": 7992.146000000383,
     "hits": 157,
-    "novel_eps": 2200,
+    "novel_eps": 2363,
     "lp_sent": 166,
     "lp_wins": 4,
     "real_gain": 2.8196101915756896e-05,
-    "dense_ema": 0.4174271208548194,
+    "dense_ema": 0.4302040583818853,
     "gain_rate_ema": 5.238820001993412e-07
    },
    "fp64_bhpt_crush": {
@@ -318,72 +340,83 @@
     "gain_rate_ema": 0.0
    },
    "sa_epitaxial_crush": {
-    "trials": 2989,
-    "gpu_sec": 9564.84400000022,
+    "trials": 3043,
+    "gpu_sec": 9753.020000000328,
     "hits": 154,
-    "novel_eps": 2644,
+    "novel_eps": 2696,
     "lp_sent": 178,
     "lp_wins": 7,
     "real_gain": 1.185927272410332e-05,
-    "dense_ema": 0.43261950180777625,
+    "dense_ema": 0.4064368200344466,
     "gain_rate_ema": 1.2203676068747417e-07
    },
    "elite_bhpt_crush": {
-    "trials": 2992,
-    "gpu_sec": 6710.195000000425,
-    "hits": 201,
-    "novel_eps": 1800,
-    "lp_sent": 221,
-    "lp_wins": 7,
-    "real_gain": 0.00021689028582965033,
-    "dense_ema": 0.3652190664905268,
-    "gain_rate_ema": 3.4444084637461787e-06
+    "trials": 3242,
+    "gpu_sec": 7466.904000000355,
+    "hits": 205,
+    "novel_eps": 2027,
+    "lp_sent": 225,
+    "lp_wins": 8,
+    "real_gain": 0.00022392869769220352,
+    "dense_ema": 0.40890615182898205,
+    "gain_rate_ema": 3.2561982771366767e-06
    },
    "family_brick_melt": {
-    "trials": 1384,
-    "gpu_sec": 3378.7729999999465,
+    "trials": 1412,
+    "gpu_sec": 3476.0700000000106,
     "hits": 67,
-    "novel_eps": 1362,
+    "novel_eps": 1390,
     "lp_sent": 65,
     "lp_wins": 0,
     "real_gain": 0.0,
-    "dense_ema": 0.08578825113333426,
+    "dense_ema": 0.1326647736568531,
     "gain_rate_ema": 0.0
    },
    "brick_factory_synth": {
-    "trials": 149,
-    "gpu_sec": 922.2119999999995,
+    "trials": 159,
+    "gpu_sec": 983.352000000028,
     "hits": 7,
-    "novel_eps": 134,
+    "novel_eps": 143,
     "lp_sent": 7,
     "lp_wins": 0,
     "real_gain": 0.0,
-    "dense_ema": 0.11672113575352584,
+    "dense_ema": 0.09313672143627912,
+    "gain_rate_ema": 0.0
+   },
+   "backbone_bridge_crush": {
+    "trials": 0,
+    "gpu_sec": 0.0,
+    "hits": 0,
+    "novel_eps": 0,
+    "lp_sent": 0,
+    "lp_wins": 0,
+    "real_gain": 0.0,
+    "dense_ema": 0.08,
     "gain_rate_ema": 0.0
    }
   },
   "n_750_1000": {
    "konig_crush": {
-    "trials": 7098,
-    "gpu_sec": 23321.501000000637,
-    "hits": 559,
-    "novel_eps": 6860,
-    "lp_sent": 588,
+    "trials": 7245,
+    "gpu_sec": 23907.82800000064,
+    "hits": 565,
+    "novel_eps": 7007,
+    "lp_sent": 595,
     "lp_wins": 29,
     "real_gain": 0.00016394485002184186,
-    "dense_ema": 0.4477069774414335,
-    "gain_rate_ema": 2.5302599576968324e-07
+    "dense_ema": 0.453855804083107,
+    "gain_rate_ema": 2.2762436966372196e-07
    },
    "memetic_konig_bhpt": {
-    "trials": 2917,
-    "gpu_sec": 13407.759000000875,
-    "hits": 271,
-    "novel_eps": 2836,
-    "lp_sent": 280,
+    "trials": 3066,
+    "gpu_sec": 14091.689000000912,
+    "hits": 274,
+    "novel_eps": 2985,
+    "lp_sent": 283,
     "lp_wins": 14,
     "real_gain": 5.5833104796648416e-05,
-    "dense_ema": 0.41960696641433587,
-    "gain_rate_ema": 6.197570347966196e-07
+    "dense_ema": 0.4477899773957499,
+    "gain_rate_ema": 5.92284212549267e-07
    },
    "fp64_bhpt_crush": {
     "trials": 47,
@@ -430,60 +463,71 @@
     "gain_rate_ema": 0.0
    },
    "sa_epitaxial_crush": {
-    "trials": 4094,
-    "gpu_sec": 17272.04699999979,
-    "hits": 306,
-    "novel_eps": 3766,
-    "lp_sent": 301,
+    "trials": 4183,
+    "gpu_sec": 17697.627999999826,
+    "hits": 308,
+    "novel_eps": 3853,
+    "lp_sent": 302,
     "lp_wins": 19,
     "real_gain": 7.602885779301819e-05,
-    "dense_ema": 0.42638558355922274,
-    "gain_rate_ema": 1.6325066380833567e-08
+    "dense_ema": 0.42160206916105886,
+    "gain_rate_ema": 1.6080190385121062e-08
    },
    "elite_bhpt_crush": {
-    "trials": 3616,
-    "gpu_sec": 10303.929000000138,
-    "hits": 451,
-    "novel_eps": 2107,
-    "lp_sent": 447,
+    "trials": 4013,
+    "gpu_sec": 11788.011000000148,
+    "hits": 456,
+    "novel_eps": 2462,
+    "lp_sent": 452,
     "lp_wins": 19,
     "real_gain": 0.000180443535718454,
-    "dense_ema": 0.3508324648599037,
-    "gain_rate_ema": 1.8959629747124327e-06
+    "dense_ema": 0.3416349884638672,
+    "gain_rate_ema": 1.7579681580275877e-06
    },
    "family_brick_melt": {
-    "trials": 1957,
-    "gpu_sec": 6017.898999999903,
-    "hits": 90,
-    "novel_eps": 1930,
-    "lp_sent": 92,
+    "trials": 2144,
+    "gpu_sec": 6781.113999999856,
+    "hits": 91,
+    "novel_eps": 2116,
+    "lp_sent": 93,
     "lp_wins": 5,
     "real_gain": 0.00016152670225940866,
-    "dense_ema": 0.15230058339682054,
-    "gain_rate_ema": 6.7920292789006654e-06
+    "dense_ema": 0.17983830452414096,
+    "gain_rate_ema": 6.690148839717155e-06
    },
    "brick_factory_synth": {
-    "trials": 145,
-    "gpu_sec": 1065.3220000000292,
+    "trials": 155,
+    "gpu_sec": 1152.9790000000357,
     "hits": 6,
-    "novel_eps": 128,
+    "novel_eps": 138,
     "lp_sent": 6,
     "lp_wins": 0,
     "real_gain": 0.0,
-    "dense_ema": 0.17249752353684286,
+    "dense_ema": 0.1023254047606749,
+    "gain_rate_ema": 0.0
+   },
+   "backbone_bridge_crush": {
+    "trials": 2,
+    "gpu_sec": 7.610000000000582,
+    "hits": 0,
+    "novel_eps": 2,
+    "lp_sent": 0,
+    "lp_wins": 0,
+    "real_gain": 0.0,
+    "dense_ema": 0.14377101182787888,
     "gain_rate_ema": 0.0
    }
   },
   "n_small": {
    "konig_crush": {
-    "trials": 66,
-    "gpu_sec": 140.41199999987293,
+    "trials": 67,
+    "gpu_sec": 141.48999999988155,
     "hits": 10,
-    "novel_eps": 65,
+    "novel_eps": 66,
     "lp_sent": 10,
     "lp_wins": 0,
     "real_gain": 0.0,
-    "dense_ema": 0.47775900136511795,
+    "dense_ema": 0.47948664453463935,
     "gain_rate_ema": 0.0
    },
    "memetic_konig_bhpt": {
@@ -542,36 +586,36 @@
     "gain_rate_ema": 0.0
    },
    "sa_epitaxial_crush": {
-    "trials": 69,
-    "gpu_sec": 134.51400000003196,
+    "trials": 70,
+    "gpu_sec": 136.67000000002008,
     "hits": 12,
-    "novel_eps": 63,
+    "novel_eps": 64,
     "lp_sent": 12,
     "lp_wins": 0,
     "real_gain": 0.0,
-    "dense_ema": 0.48098210783853046,
+    "dense_ema": 0.4815883390106685,
     "gain_rate_ema": 0.0
    },
    "elite_bhpt_crush": {
-    "trials": 51,
-    "gpu_sec": 48.51500000005399,
+    "trials": 55,
+    "gpu_sec": 54.312000000059925,
     "hits": 0,
-    "novel_eps": 35,
+    "novel_eps": 39,
     "lp_sent": 0,
     "lp_wins": 0,
     "real_gain": 0.0,
-    "dense_ema": 0.40242826021982925,
+    "dense_ema": 0.4266102142126567,
     "gain_rate_ema": 0.0
    },
    "family_brick_melt": {
-    "trials": 22,
-    "gpu_sec": 32.76699999999255,
+    "trials": 25,
+    "gpu_sec": 38.220000000015716,
     "hits": 0,
-    "novel_eps": 22,
+    "novel_eps": 25,
     "lp_sent": 0,
     "lp_wins": 0,
     "real_gain": 0.0,
-    "dense_ema": 0.2146905946538507,
+    "dense_ema": 0.264867602099166,
     "gain_rate_ema": 0.0
    },
    "brick_factory_synth": {
@@ -584,26 +628,37 @@
     "real_gain": 0.0,
     "dense_ema": 0.37813872362544493,
     "gain_rate_ema": 0.0
+   },
+   "backbone_bridge_crush": {
+    "trials": 0,
+    "gpu_sec": 0.0,
+    "hits": 0,
+    "novel_eps": 0,
+    "lp_sent": 0,
+    "lp_wins": 0,
+    "real_gain": 0.0,
+    "dense_ema": 0.08,
+    "gain_rate_ema": 0.0
    }
   }
  },
  "params": {
   "konig_crush": {
    "scale": {
-    "mean": 1.3244715275046244,
-    "std": 0.11246664445349248
+    "mean": 1.322612855232035,
+    "std": 0.1131054644908598
    },
    "rad": {
-    "mean": 0.519747236599662,
-    "std": 0.09952731712152874
+    "mean": 0.5318206647525761,
+    "std": 0.10154074231948153
    },
    "breathe": {
-    "mean": 0.040502751559030443,
-    "std": 0.008268198797026179
+    "mean": 0.04240208890704664,
+    "std": 0.00859658293099009
    },
    "delta": {
-    "mean": 0.511077664546495,
-    "std": 0.05973652139065378
+    "mean": 0.5130616692301799,
+    "std": 0.05789786173724542
    }
   },
   "memetic_konig_bhpt": {
@@ -716,20 +771,20 @@
   },
   "elite_bhpt_crush": {
    "scale": {
-    "mean": 1.285851344627303,
-    "std": 0.12183213334119185
+    "mean": 1.1607293261080953,
+    "std": 0.15101391059412778
    },
    "rad": {
-    "mean": 0.6481728840663317,
-    "std": 0.06533936209865439
+    "mean": 0.6308633337347349,
+    "std": 0.06256875110789129
    },
    "breathe": {
-    "mean": 0.05500622100704609,
-    "std": 0.010463216487280581
+    "mean": 0.05678153812378613,
+    "std": 0.010164327053296632
    },
    "delta": {
-    "mean": 0.7064466661540415,
-    "std": 0.0830690775311992
+    "mean": 0.651328601504338,
+    "std": 0.08500548426767461
    }
   },
   "family_brick_melt": {
@@ -767,7 +822,8 @@
     "mean": 1.0,
     "std": 0.15
    }
-  }
+  },
+  "backbone_bridge_crush": {}
  },
  "n_stats": {
   "105": {
@@ -1139,17 +1195,17 @@
    }
   },
   "199": {
-   "trials": 151,
-   "dense_ema": 0.48090516221604834,
+   "trials": 156,
+   "dense_ema": 0.467073801696727,
    "real_gain": 0.0,
-   "dry": 133,
-   "last_ep": 45763,
+   "dry": 138,
+   "last_ep": 47877,
    "op_dry": {
-    "sa_epitaxial_crush": 31,
-    "konig_crush": 34,
+    "sa_epitaxial_crush": 32,
+    "konig_crush": 35,
     "memetic_konig_bhpt": 24,
-    "elite_bhpt_crush": 31,
-    "family_brick_melt": 11
+    "elite_bhpt_crush": 33,
+    "family_brick_melt": 12
    }
   },
   "200": {
@@ -1297,18 +1353,18 @@
    "op_dry": {}
   },
   "232": {
-   "trials": 95,
-   "dense_ema": 0.4544890674708613,
+   "trials": 99,
+   "dense_ema": 0.475073280342294,
    "real_gain": 0.0,
-   "dry": 93,
-   "last_ep": 45607,
+   "dry": 97,
+   "last_ep": 48010,
    "op_dry": {
     "memetic_konig_bhpt": 15,
     "fp64_bhpt_crush": 1,
     "sa_epitaxial_crush": 22,
     "konig_crush": 22,
-    "elite_bhpt_crush": 20,
-    "family_brick_melt": 11,
+    "elite_bhpt_crush": 22,
+    "family_brick_melt": 13,
     "brick_factory_synth": 2
    }
   },
@@ -1655,31 +1711,31 @@
    "op_dry": {}
   },
   "303": {
-   "trials": 860,
-   "dense_ema": 0.27018053560941063,
+   "trials": 886,
+   "dense_ema": 0.43770600305269014,
    "real_gain": 0.0,
-   "dry": 145,
-   "last_ep": 45839,
+   "dry": 171,
+   "last_ep": 48023,
    "op_dry": {
-    "sa_epitaxial_crush": 43,
-    "memetic_konig_bhpt": 32,
-    "konig_crush": 36,
-    "family_brick_melt": 18,
-    "elite_bhpt_crush": 26
+    "sa_epitaxial_crush": 48,
+    "memetic_konig_bhpt": 34,
+    "konig_crush": 47,
+    "family_brick_melt": 24,
+    "elite_bhpt_crush": 28
    }
   },
   "304": {
-   "trials": 214,
-   "dense_ema": 0.2154433033425081,
+   "trials": 228,
+   "dense_ema": 0.2162864670064064,
    "real_gain": 0.0,
-   "dry": 168,
-   "last_ep": 45802,
+   "dry": 12,
+   "last_ep": 48073,
    "op_dry": {
-    "konig_crush": 40,
-    "sa_epitaxial_crush": 38,
-    "memetic_konig_bhpt": 34,
-    "elite_bhpt_crush": 39,
-    "family_brick_melt": 20,
+    "konig_crush": 1,
+    "sa_epitaxial_crush": 42,
+    "memetic_konig_bhpt": 35,
+    "elite_bhpt_crush": 1,
+    "family_brick_melt": 24,
     "brick_factory_synth": 3
    }
   },
@@ -1795,17 +1851,17 @@
    }
   },
   "334": {
-   "trials": 202,
-   "dense_ema": 0.403420934993881,
+   "trials": 214,
+   "dense_ema": 0.4321899763673535,
    "real_gain": 0.0,
-   "dry": 92,
-   "last_ep": 45732,
+   "dry": 104,
+   "last_ep": 47960,
    "op_dry": {
-    "konig_crush": 17,
-    "memetic_konig_bhpt": 30,
-    "sa_epitaxial_crush": 36,
-    "elite_bhpt_crush": 29,
-    "family_brick_melt": 22,
+    "konig_crush": 21,
+    "memetic_konig_bhpt": 33,
+    "sa_epitaxial_crush": 38,
+    "elite_bhpt_crush": 31,
+    "family_brick_melt": 23,
     "brick_factory_synth": 3
    }
   },
@@ -1839,33 +1895,33 @@
    }
   },
   "338": {
-   "trials": 259,
-   "dense_ema": 0.3237892177714335,
+   "trials": 275,
+   "dense_ema": 0.4731835107982116,
    "real_gain": 0.0,
-   "dry": 17,
-   "last_ep": 45373,
+   "dry": 18,
+   "last_ep": 48127,
    "op_dry": {
-    "sa_epitaxial_crush": 36,
+    "sa_epitaxial_crush": 39,
     "fp64_bhpt_crush": 1,
     "memetic_konig_bhpt": 0,
-    "konig_crush": 2,
-    "elite_bhpt_crush": 5,
-    "family_brick_melt": 17
+    "konig_crush": 3,
+    "elite_bhpt_crush": 3,
+    "family_brick_melt": 19
    }
   },
   "339": {
-   "trials": 93,
-   "dense_ema": 0.29206372331607944,
+   "trials": 101,
+   "dense_ema": 0.3080529696589942,
    "real_gain": 0.0,
-   "dry": 18,
-   "last_ep": 45730,
+   "dry": 26,
+   "last_ep": 47274,
    "op_dry": {
     "fp64_bhpt_crush": 1,
-    "konig_crush": 3,
+    "konig_crush": 5,
     "sa_epitaxial_crush": 18,
-    "memetic_konig_bhpt": 0,
-    "elite_bhpt_crush": 21,
-    "family_brick_melt": 13
+    "memetic_konig_bhpt": 1,
+    "elite_bhpt_crush": 22,
+    "family_brick_melt": 17
    }
   },
   "340": {
@@ -1881,47 +1937,47 @@
    }
   },
   "341": {
-   "trials": 693,
-   "dense_ema": 0.45672611988160106,
+   "trials": 739,
+   "dense_ema": 0.19826430032604345,
    "real_gain": 5.987299263818972e-06,
-   "dry": 47,
-   "last_ep": 45859,
+   "dry": 30,
+   "last_ep": 48061,
    "op_dry": {
-    "sa_epitaxial_crush": 4,
-    "konig_crush": 15,
-    "memetic_konig_bhpt": 5,
-    "elite_bhpt_crush": 10,
-    "family_brick_melt": 24,
+    "sa_epitaxial_crush": 10,
+    "konig_crush": 7,
+    "memetic_konig_bhpt": 11,
+    "elite_bhpt_crush": 5,
+    "family_brick_melt": 34,
     "brick_factory_synth": 3
    }
   },
   "342": {
-   "trials": 153,
-   "dense_ema": 0.457378646338932,
+   "trials": 166,
+   "dense_ema": 0.29012775029245574,
    "real_gain": 0.0,
-   "dry": 20,
-   "last_ep": 45798,
+   "dry": 16,
+   "last_ep": 48122,
    "op_dry": {
-    "memetic_konig_bhpt": 0,
+    "memetic_konig_bhpt": 2,
     "fp64_keystone_crush": 1,
-    "konig_crush": 5,
-    "sa_epitaxial_crush": 28,
-    "elite_bhpt_crush": 4,
-    "family_brick_melt": 17
+    "konig_crush": 0,
+    "sa_epitaxial_crush": 30,
+    "elite_bhpt_crush": 2,
+    "family_brick_melt": 19
    }
   },
   "343": {
-   "trials": 65,
-   "dense_ema": 0.2207278896001443,
+   "trials": 72,
+   "dense_ema": 0.26970612772887614,
    "real_gain": 0.0,
-   "dry": 15,
-   "last_ep": 45438,
+   "dry": 17,
+   "last_ep": 47128,
    "op_dry": {
     "memetic_konig_bhpt": 1,
     "sa_epitaxial_crush": 10,
-    "konig_crush": 1,
-    "elite_bhpt_crush": 4,
-    "family_brick_melt": 11,
+    "konig_crush": 3,
+    "elite_bhpt_crush": 3,
+    "family_brick_melt": 12,
     "brick_factory_synth": 2
    }
   },
@@ -2019,44 +2075,44 @@
    }
   },
   "370": {
-   "trials": 148,
-   "dense_ema": 0.3644929115159162,
+   "trials": 156,
+   "dense_ema": 0.3583666853217458,
    "real_gain": 0.0,
-   "dry": 131,
-   "last_ep": 45384,
+   "dry": 139,
+   "last_ep": 47692,
    "op_dry": {
     "sa_epitaxial_crush": 30,
-    "memetic_konig_bhpt": 21,
-    "konig_crush": 31,
-    "elite_bhpt_crush": 29,
-    "family_brick_melt": 16,
+    "memetic_konig_bhpt": 22,
+    "konig_crush": 32,
+    "elite_bhpt_crush": 31,
+    "family_brick_melt": 20,
     "brick_factory_synth": 2
    }
   },
   "371": {
-   "trials": 251,
-   "dense_ema": 0.41496128135331456,
+   "trials": 266,
+   "dense_ema": 0.27367440851680125,
    "real_gain": 0.0,
-   "dry": 37,
-   "last_ep": 45719,
+   "dry": 52,
+   "last_ep": 48124,
    "op_dry": {
-    "memetic_konig_bhpt": 37,
-    "sa_epitaxial_crush": 35,
+    "memetic_konig_bhpt": 38,
+    "sa_epitaxial_crush": 36,
     "fp64_bhpt_crush": 1,
-    "konig_crush": 8,
-    "elite_bhpt_crush": 9,
-    "family_brick_melt": 12,
-    "brick_factory_synth": 1
+    "konig_crush": 13,
+    "elite_bhpt_crush": 11,
+    "family_brick_melt": 17,
+    "brick_factory_synth": 2
    }
   },
   "372": {
-   "trials": 52,
-   "dense_ema": 0.4128302677457867,
+   "trials": 53,
+   "dense_ema": 0.4301160543315121,
    "real_gain": 0.0,
-   "dry": 51,
-   "last_ep": 44825,
+   "dry": 52,
+   "last_ep": 46938,
    "op_dry": {
-    "konig_crush": 13,
+    "konig_crush": 14,
     "fp64_bhpt_crush": 1,
     "sa_epitaxial_crush": 8,
     "elite_bhpt_crush": 14,
@@ -2065,17 +2121,17 @@
    }
   },
   "373": {
-   "trials": 254,
-   "dense_ema": 0.48715092177240427,
+   "trials": 272,
+   "dense_ema": 0.4653888576174179,
    "real_gain": 0.0,
-   "dry": 150,
-   "last_ep": 45720,
+   "dry": 168,
+   "last_ep": 47950,
    "op_dry": {
-    "sa_epitaxial_crush": 36,
-    "memetic_konig_bhpt": 33,
-    "konig_crush": 39,
+    "sa_epitaxial_crush": 39,
+    "memetic_konig_bhpt": 36,
+    "konig_crush": 44,
     "elite_bhpt_crush": 34,
-    "family_brick_melt": 15,
+    "family_brick_melt": 22,
     "brick_factory_synth": 1
    }
   },
@@ -2090,18 +2146,18 @@
    }
   },
   "375": {
-   "trials": 264,
-   "dense_ema": 0.20025461272470446,
+   "trials": 279,
+   "dense_ema": 0.3703965233309334,
    "real_gain": 0.0,
-   "dry": 153,
-   "last_ep": 45606,
+   "dry": 168,
+   "last_ep": 48079,
    "op_dry": {
-    "konig_crush": 37,
+    "konig_crush": 43,
     "fp64_bhpt_crush": 1,
-    "memetic_konig_bhpt": 38,
-    "sa_epitaxial_crush": 36,
-    "elite_bhpt_crush": 30,
-    "family_brick_melt": 20,
+    "memetic_konig_bhpt": 40,
+    "sa_epitaxial_crush": 37,
+    "elite_bhpt_crush": 34,
+    "family_brick_melt": 22,
     "brick_factory_synth": 2
    }
   },
@@ -2116,35 +2172,35 @@
    }
   },
   "377": {
-   "trials": 88,
-   "dense_ema": 0.43485429518800467,
+   "trials": 98,
+   "dense_ema": 0.3610177837120823,
    "real_gain": 0.0,
-   "dry": 86,
-   "last_ep": 44255,
+   "dry": 17,
+   "last_ep": 48058,
    "op_dry": {
     "memetic_konig_bhpt": 12,
-    "konig_crush": 23,
+    "konig_crush": 5,
     "fp64_keystone_crush": 1,
     "sa_epitaxial_crush": 18,
-    "elite_bhpt_crush": 19,
-    "family_brick_melt": 13
+    "elite_bhpt_crush": 2,
+    "family_brick_melt": 14
    }
   },
   "378": {
-   "trials": 175,
-   "dense_ema": 0.35802697661077965,
+   "trials": 190,
+   "dense_ema": 0.33813243763138456,
    "real_gain": 0.0,
-   "dry": 91,
-   "last_ep": 45726,
+   "dry": 106,
+   "last_ep": 47869,
    "op_dry": {
-    "memetic_konig_bhpt": 31,
+    "memetic_konig_bhpt": 32,
     "fp64_bhpt_crush": 2,
     "insert1_niche": 1,
     "fp64_keystone_crush": 1,
-    "sa_epitaxial_crush": 38,
-    "konig_crush": 14,
-    "elite_bhpt_crush": 30,
-    "family_brick_melt": 16,
+    "sa_epitaxial_crush": 40,
+    "konig_crush": 22,
+    "elite_bhpt_crush": 33,
+    "family_brick_melt": 17,
     "brick_factory_synth": 2
    }
   },
@@ -2173,17 +2229,17 @@
    }
   },
   "381": {
-   "trials": 117,
-   "dense_ema": 0.2560044657763436,
+   "trials": 125,
+   "dense_ema": 0.3522335547630434,
    "real_gain": 0.0,
-   "dry": 47,
-   "last_ep": 42850,
+   "dry": 55,
+   "last_ep": 48068,
    "op_dry": {
     "fp64_keystone_crush": 1,
-    "konig_crush": 9,
+    "konig_crush": 14,
     "sa_epitaxial_crush": 21,
-    "memetic_konig_bhpt": 16,
-    "elite_bhpt_crush": 16,
+    "memetic_konig_bhpt": 17,
+    "elite_bhpt_crush": 18,
     "family_brick_melt": 11,
     "brick_factory_synth": 1
    }
@@ -2203,18 +2259,18 @@
    }
   },
   "401": {
-   "trials": 670,
-   "dense_ema": 0.345627196127852,
+   "trials": 689,
+   "dense_ema": 0.3394836618042142,
    "real_gain": 0.0,
-   "dry": 138,
-   "last_ep": 45769,
+   "dry": 157,
+   "last_ep": 48053,
    "op_dry": {
-    "sa_epitaxial_crush": 36,
-    "konig_crush": 38,
-    "memetic_konig_bhpt": 32,
-    "family_brick_melt": 19,
-    "elite_bhpt_crush": 21,
-    "brick_factory_synth": 2
+    "sa_epitaxial_crush": 39,
+    "konig_crush": 42,
+    "memetic_konig_bhpt": 36,
+    "family_brick_melt": 22,
+    "elite_bhpt_crush": 25,
+    "brick_factory_synth": 3
    }
   },
   "402": {
@@ -2249,19 +2305,19 @@
    }
   },
   "405": {
-   "trials": 178,
-   "dense_ema": 0.4386047606187884,
+   "trials": 188,
+   "dense_ema": 0.4621125219633233,
    "real_gain": 0.0,
-   "dry": 41,
-   "last_ep": 44855,
+   "dry": 51,
+   "last_ep": 47995,
    "op_dry": {
-    "konig_crush": 11,
+    "konig_crush": 18,
     "grain_flip_anneal": 1,
     "fp64_keystone_crush": 1,
     "sa_epitaxial_crush": 36,
     "memetic_konig_bhpt": 24,
-    "elite_bhpt_crush": 10,
-    "family_brick_melt": 11,
+    "elite_bhpt_crush": 11,
+    "family_brick_melt": 13,
     "brick_factory_synth": 2
    }
   },
@@ -2276,13 +2332,13 @@
    }
   },
   "407": {
-   "trials": 69,
-   "dense_ema": 0.29121352304617676,
+   "trials": 71,
+   "dense_ema": 0.18637665474955314,
    "real_gain": 0.0,
-   "dry": 63,
-   "last_ep": 44955,
+   "dry": 65,
+   "last_ep": 47924,
    "op_dry": {
-    "konig_crush": 10,
+    "konig_crush": 12,
     "sa_epitaxial_crush": 12,
     "elite_bhpt_crush": 22,
     "family_brick_melt": 7,
@@ -2290,59 +2346,59 @@
    }
   },
   "409": {
-   "trials": 126,
-   "dense_ema": 0.30766454141683325,
+   "trials": 129,
+   "dense_ema": 0.23595982461661205,
    "real_gain": 0.0,
-   "dry": 116,
-   "last_ep": 45752,
+   "dry": 119,
+   "last_ep": 47406,
    "op_dry": {
-    "memetic_konig_bhpt": 14,
-    "sa_epitaxial_crush": 29,
-    "konig_crush": 30,
+    "memetic_konig_bhpt": 15,
+    "sa_epitaxial_crush": 30,
+    "konig_crush": 31,
     "elite_bhpt_crush": 25,
     "family_brick_melt": 16,
     "brick_factory_synth": 1
    }
   },
   "410": {
-   "trials": 170,
-   "dense_ema": 0.20892062405140158,
+   "trials": 178,
+   "dense_ema": 0.26621809632937915,
    "real_gain": 0.0,
-   "dry": 71,
-   "last_ep": 45741,
+   "dry": 79,
+   "last_ep": 47602,
    "op_dry": {
-    "sa_epitaxial_crush": 28,
-    "memetic_konig_bhpt": 18,
-    "konig_crush": 17,
-    "elite_bhpt_crush": 24,
-    "family_brick_melt": 15,
+    "sa_epitaxial_crush": 29,
+    "memetic_konig_bhpt": 20,
+    "konig_crush": 18,
+    "elite_bhpt_crush": 26,
+    "family_brick_melt": 17,
     "brick_factory_synth": 5
    }
   },
   "411": {
-   "trials": 208,
-   "dense_ema": 0.46872295655422014,
+   "trials": 222,
+   "dense_ema": 0.4977095735214839,
    "real_gain": 0.0,
-   "dry": 34,
-   "last_ep": 45778,
+   "dry": 48,
+   "last_ep": 47935,
    "op_dry": {
-    "sa_epitaxial_crush": 36,
-    "konig_crush": 6,
+    "sa_epitaxial_crush": 37,
+    "konig_crush": 15,
     "memetic_konig_bhpt": 29,
-    "elite_bhpt_crush": 11,
-    "family_brick_melt": 14,
+    "elite_bhpt_crush": 14,
+    "family_brick_melt": 15,
     "brick_factory_synth": 4
    }
   },
   "412": {
-   "trials": 104,
-   "dense_ema": 0.3734051272731343,
+   "trials": 107,
+   "dense_ema": 0.43464829224485413,
    "real_gain": 0.0,
-   "dry": 97,
-   "last_ep": 44432,
+   "dry": 100,
+   "last_ep": 47279,
    "op_dry": {
     "sa_epitaxial_crush": 22,
-    "konig_crush": 21,
+    "konig_crush": 24,
     "memetic_konig_bhpt": 13,
     "elite_bhpt_crush": 25,
     "family_brick_melt": 13,
@@ -2350,17 +2406,17 @@
    }
   },
   "413": {
-   "trials": 165,
-   "dense_ema": 0.3497610638998043,
+   "trials": 171,
+   "dense_ema": 0.30352088686895173,
    "real_gain": 0.0,
-   "dry": 43,
-   "last_ep": 45827,
+   "dry": 49,
+   "last_ep": 47997,
    "op_dry": {
     "sa_epitaxial_crush": 31,
-    "konig_crush": 9,
-    "memetic_konig_bhpt": 22,
+    "konig_crush": 11,
+    "memetic_konig_bhpt": 23,
     "elite_bhpt_crush": 11,
-    "family_brick_melt": 18,
+    "family_brick_melt": 21,
     "brick_factory_synth": 3
    }
   },
@@ -2383,31 +2439,31 @@
    "op_dry": {}
   },
   "416": {
-   "trials": 205,
-   "dense_ema": 0.2633378138728076,
+   "trials": 214,
+   "dense_ema": 0.45225751085734234,
    "real_gain": 0.0,
-   "dry": 167,
-   "last_ep": 45624,
+   "dry": 176,
+   "last_ep": 48036,
    "op_dry": {
-    "sa_epitaxial_crush": 44,
-    "konig_crush": 40,
-    "memetic_konig_bhpt": 35,
+    "sa_epitaxial_crush": 46,
+    "konig_crush": 44,
+    "memetic_konig_bhpt": 36,
     "family_brick_melt": 18,
-    "elite_bhpt_crush": 35
+    "elite_bhpt_crush": 37
    }
   },
   "417": {
-   "trials": 225,
-   "dense_ema": 0.4230209652373971,
+   "trials": 235,
+   "dense_ema": 0.41828419836621034,
    "real_gain": 0.0,
-   "dry": 42,
-   "last_ep": 45413,
+   "dry": 52,
+   "last_ep": 47751,
    "op_dry": {
-    "sa_epitaxial_crush": 37,
+    "sa_epitaxial_crush": 38,
     "memetic_konig_bhpt": 24,
-    "konig_crush": 9,
-    "elite_bhpt_crush": 16,
-    "family_brick_melt": 18,
+    "konig_crush": 14,
+    "elite_bhpt_crush": 19,
+    "family_brick_melt": 19,
     "brick_factory_synth": 2
    }
   },
@@ -2423,18 +2479,18 @@
    }
   },
   "419": {
-   "trials": 149,
-   "dense_ema": 0.29027498240572214,
+   "trials": 153,
+   "dense_ema": 0.3264523465721928,
    "real_gain": 0.0,
-   "dry": 78,
-   "last_ep": 45854,
+   "dry": 82,
+   "last_ep": 47882,
    "op_dry": {
     "fp64_keystone_crush": 1,
-    "konig_crush": 15,
+    "konig_crush": 17,
     "sa_epitaxial_crush": 26,
     "memetic_konig_bhpt": 10,
-    "family_brick_melt": 12,
-    "elite_bhpt_crush": 30,
+    "family_brick_melt": 13,
+    "elite_bhpt_crush": 31,
     "brick_factory_synth": 1
    }
   },
@@ -2450,32 +2506,32 @@
    }
   },
   "421": {
-   "trials": 158,
-   "dense_ema": 0.35156128216123245,
+   "trials": 164,
+   "dense_ema": 0.3584418433122851,
    "real_gain": 1.679365896922191e-07,
-   "dry": 73,
-   "last_ep": 45766,
+   "dry": 79,
+   "last_ep": 48046,
    "op_dry": {
-    "konig_crush": 14,
+    "konig_crush": 18,
     "memetic_konig_bhpt": 9,
     "sa_epitaxial_crush": 14,
     "elite_bhpt_crush": 26,
-    "family_brick_melt": 14,
+    "family_brick_melt": 16,
     "brick_factory_synth": 1
    }
   },
   "422": {
-   "trials": 90,
-   "dense_ema": 0.29683183676133695,
+   "trials": 95,
+   "dense_ema": 0.3074145583958219,
    "real_gain": 0.0,
-   "dry": 23,
-   "last_ep": 44666,
+   "dry": 28,
+   "last_ep": 47888,
    "op_dry": {
-    "sa_epitaxial_crush": 11,
+    "sa_epitaxial_crush": 12,
     "elite_bhpt_crush": 4,
-    "konig_crush": 4,
+    "konig_crush": 7,
     "memetic_konig_bhpt": 6,
-    "family_brick_melt": 12
+    "family_brick_melt": 13
    }
   },
   "423": {
@@ -2491,14 +2547,14 @@
    }
   },
   "442": {
-   "trials": 50,
-   "dense_ema": 0.3339724274712562,
+   "trials": 52,
+   "dense_ema": 0.36421934264266376,
    "real_gain": 0.0,
-   "dry": 46,
-   "last_ep": 44793,
+   "dry": 48,
+   "last_ep": 46540,
    "op_dry": {
-    "sa_epitaxial_crush": 9,
-    "elite_bhpt_crush": 14,
+    "sa_epitaxial_crush": 10,
+    "elite_bhpt_crush": 15,
     "memetic_konig_bhpt": 6,
     "konig_crush": 8,
     "family_brick_melt": 8,
@@ -2548,34 +2604,34 @@
    "op_dry": {}
   },
   "448": {
-   "trials": 179,
-   "dense_ema": 0.47886484515944205,
+   "trials": 188,
+   "dense_ema": 0.45603344209604163,
    "real_gain": 0.0,
-   "dry": 156,
-   "last_ep": 45749,
+   "dry": 165,
+   "last_ep": 47860,
    "op_dry": {
-    "sa_epitaxial_crush": 42,
-    "konig_crush": 36,
-    "memetic_konig_bhpt": 19,
+    "sa_epitaxial_crush": 43,
+    "konig_crush": 42,
+    "memetic_konig_bhpt": 20,
     "elite_bhpt_crush": 36,
-    "family_brick_melt": 15,
+    "family_brick_melt": 16,
     "brick_factory_synth": 2
    }
   },
   "450": {
-   "trials": 107,
-   "dense_ema": 0.17727448439372823,
+   "trials": 113,
+   "dense_ema": 0.2838344552694292,
    "real_gain": 0.0,
-   "dry": 21,
-   "last_ep": 45340,
+   "dry": 27,
+   "last_ep": 47976,
    "op_dry": {
     "fp64_keystone_crush": 1,
     "insert1_niche": 1,
-    "memetic_konig_bhpt": 11,
-    "sa_epitaxial_crush": 20,
-    "konig_crush": 4,
+    "memetic_konig_bhpt": 12,
+    "sa_epitaxial_crush": 22,
+    "konig_crush": 6,
     "elite_bhpt_crush": 3,
-    "family_brick_melt": 12,
+    "family_brick_melt": 13,
     "brick_factory_synth": 1
    }
   },
@@ -2594,19 +2650,19 @@
    }
   },
   "452": {
-   "trials": 73,
-   "dense_ema": 0.17981908344857758,
+   "trials": 80,
+   "dense_ema": 0.2571529601598219,
    "real_gain": 0.0,
-   "dry": 20,
-   "last_ep": 45618,
+   "dry": 16,
+   "last_ep": 47943,
    "op_dry": {
     "fp64_bhpt_crush": 1,
     "fp64_keystone_crush": 1,
     "sa_epitaxial_crush": 13,
     "konig_crush": 2,
-    "elite_bhpt_crush": 1,
+    "elite_bhpt_crush": 3,
     "memetic_konig_bhpt": 7,
-    "family_brick_melt": 15,
+    "family_brick_melt": 17,
     "brick_factory_synth": 1
    }
   },
@@ -2626,33 +2682,33 @@
    }
   },
   "454": {
-   "trials": 63,
-   "dense_ema": 0.3149180140913299,
+   "trials": 65,
+   "dense_ema": 0.3219332997064591,
    "real_gain": 0.0,
-   "dry": 60,
-   "last_ep": 43094,
+   "dry": 62,
+   "last_ep": 47592,
    "op_dry": {
     "insert1_niche": 1,
     "sa_epitaxial_crush": 13,
-    "konig_crush": 9,
+    "konig_crush": 10,
     "elite_bhpt_crush": 17,
     "memetic_konig_bhpt": 7,
-    "family_brick_melt": 12,
+    "family_brick_melt": 13,
     "brick_factory_synth": 1
    }
   },
   "455": {
-   "trials": 146,
-   "dense_ema": 0.3206551620322171,
+   "trials": 151,
+   "dense_ema": 0.30891856303673915,
    "real_gain": 0.0,
-   "dry": 42,
-   "last_ep": 45849,
+   "dry": 47,
+   "last_ep": 47962,
    "op_dry": {
-    "konig_crush": 10,
-    "sa_epitaxial_crush": 27,
+    "konig_crush": 12,
+    "sa_epitaxial_crush": 28,
     "memetic_konig_bhpt": 3,
     "elite_bhpt_crush": 28,
-    "family_brick_melt": 16,
+    "family_brick_melt": 18,
     "brick_factory_synth": 2
    }
   },
@@ -2672,303 +2728,303 @@
    }
   },
   "457": {
-   "trials": 177,
-   "dense_ema": 0.08799662759558692,
+   "trials": 187,
+   "dense_ema": 0.2593868967514626,
    "real_gain": 0.0,
-   "dry": 13,
-   "last_ep": 45717,
+   "dry": 23,
+   "last_ep": 47837,
    "op_dry": {
-    "memetic_konig_bhpt": 4,
+    "memetic_konig_bhpt": 5,
     "grain_flip_anneal": 1,
     "fp64_bhpt_crush": 1,
-    "konig_crush": 2,
-    "sa_epitaxial_crush": 30,
-    "elite_bhpt_crush": 1,
-    "family_brick_melt": 21,
+    "konig_crush": 6,
+    "sa_epitaxial_crush": 31,
+    "elite_bhpt_crush": 2,
+    "family_brick_melt": 24,
     "brick_factory_synth": 1
    }
   },
   "458": {
-   "trials": 215,
-   "dense_ema": 0.28602444711275954,
+   "trials": 230,
+   "dense_ema": 0.44293022439114516,
    "real_gain": 3.408920023571261e-05,
-   "dry": 43,
-   "last_ep": 45833,
+   "dry": 58,
+   "last_ep": 47991,
    "op_dry": {
-    "sa_epitaxial_crush": 39,
-    "memetic_konig_bhpt": 7,
-    "konig_crush": 12,
-    "elite_bhpt_crush": 13,
-    "family_brick_melt": 18,
+    "sa_epitaxial_crush": 40,
+    "memetic_konig_bhpt": 8,
+    "konig_crush": 21,
+    "elite_bhpt_crush": 16,
+    "family_brick_melt": 19,
     "brick_factory_synth": 4
    }
   },
   "459": {
-   "trials": 201,
-   "dense_ema": 0.41013033394007614,
+   "trials": 209,
+   "dense_ema": 0.4790702906955388,
    "real_gain": 0.0,
-   "dry": 46,
-   "last_ep": 45855,
+   "dry": 54,
+   "last_ep": 48045,
    "op_dry": {
     "sa_epitaxial_crush": 36,
-    "memetic_konig_bhpt": 3,
-    "konig_crush": 14,
+    "memetic_konig_bhpt": 6,
+    "konig_crush": 18,
     "family_brick_melt": 22,
-    "elite_bhpt_crush": 33,
+    "elite_bhpt_crush": 34,
     "brick_factory_synth": 3
    }
   },
   "460": {
-   "trials": 27,
-   "dense_ema": 0.34183176602874754,
+   "trials": 29,
+   "dense_ema": 0.3793446870788133,
    "real_gain": 0.0,
-   "dry": 18,
-   "last_ep": 45782,
+   "dry": 20,
+   "last_ep": 47344,
    "op_dry": {
-    "sa_epitaxial_crush": 4,
+    "sa_epitaxial_crush": 5,
     "elite_bhpt_crush": 7,
-    "konig_crush": 4,
+    "konig_crush": 5,
     "family_brick_melt": 3,
     "memetic_konig_bhpt": 1
    }
   },
   "461": {
-   "trials": 369,
-   "dense_ema": 0.04290565478095734,
+   "trials": 383,
+   "dense_ema": 0.10600274304196791,
    "real_gain": 0.0,
-   "dry": 32,
-   "last_ep": 45801,
+   "dry": 46,
+   "last_ep": 48126,
    "op_dry": {
     "sa_epitaxial_crush": 33,
-    "konig_crush": 7,
-    "memetic_konig_bhpt": 5,
-    "elite_bhpt_crush": 7,
-    "family_brick_melt": 13,
+    "konig_crush": 13,
+    "memetic_konig_bhpt": 7,
+    "elite_bhpt_crush": 9,
+    "family_brick_melt": 17,
     "brick_factory_synth": 1
    }
   },
   "462": {
-   "trials": 182,
-   "dense_ema": 0.3390620433424173,
+   "trials": 192,
+   "dense_ema": 0.3644446685409056,
    "real_gain": 0.0,
-   "dry": 167,
-   "last_ep": 45807,
+   "dry": 177,
+   "last_ep": 48125,
    "op_dry": {
-    "konig_crush": 41,
+    "konig_crush": 46,
     "sa_epitaxial_crush": 39,
-    "memetic_konig_bhpt": 31,
-    "family_brick_melt": 18,
-    "elite_bhpt_crush": 37,
+    "memetic_konig_bhpt": 33,
+    "family_brick_melt": 20,
+    "elite_bhpt_crush": 38,
     "brick_factory_synth": 3
    }
   },
   "463": {
-   "trials": 29,
-   "dense_ema": 0.4055630200782659,
+   "trials": 31,
+   "dense_ema": 0.4256600226758446,
    "real_gain": 0.0,
-   "dry": 23,
-   "last_ep": 43238,
+   "dry": 25,
+   "last_ep": 48017,
    "op_dry": {
     "sa_epitaxial_crush": 2,
-    "konig_crush": 6,
+    "konig_crush": 7,
     "family_brick_melt": 6,
     "memetic_konig_bhpt": 4,
-    "elite_bhpt_crush": 4
+    "elite_bhpt_crush": 5
    }
   },
   "464": {
-   "trials": 34,
-   "dense_ema": 0.2737469931633724,
+   "trials": 37,
+   "dense_ema": 0.23882268823588404,
    "real_gain": 0.0,
-   "dry": 28,
-   "last_ep": 45576,
+   "dry": 31,
+   "last_ep": 47845,
    "op_dry": {
-    "konig_crush": 2,
-    "elite_bhpt_crush": 8,
+    "konig_crush": 3,
+    "elite_bhpt_crush": 9,
     "memetic_konig_bhpt": 3,
     "sa_epitaxial_crush": 4,
-    "family_brick_melt": 5,
+    "family_brick_melt": 6,
     "brick_factory_synth": 1
    }
   },
   "465": {
-   "trials": 53,
-   "dense_ema": 0.0460624774474535,
+   "trials": 54,
+   "dense_ema": 0.0368499819579628,
    "real_gain": 0.0,
-   "dry": 52,
-   "last_ep": 42224,
+   "dry": 53,
+   "last_ep": 46209,
    "op_dry": {
     "memetic_konig_bhpt": 6,
     "fp64_keystone_crush": 1,
     "sa_epitaxial_crush": 6,
     "elite_bhpt_crush": 17,
     "konig_crush": 11,
-    "family_brick_melt": 9,
+    "family_brick_melt": 10,
     "brick_factory_synth": 2
    }
   },
   "485": {
-   "trials": 43,
-   "dense_ema": 0.21221394244294084,
+   "trials": 45,
+   "dense_ema": 0.31489412352417234,
    "real_gain": 0.0,
-   "dry": 42,
-   "last_ep": 45536,
+   "dry": 44,
+   "last_ep": 46866,
    "op_dry": {
     "memetic_konig_bhpt": 5,
     "fp64_bhpt_crush": 1,
     "fp64_keystone_crush": 1,
     "elite_bhpt_crush": 15,
     "sa_epitaxial_crush": 6,
-    "konig_crush": 6,
+    "konig_crush": 8,
     "family_brick_melt": 7,
     "brick_factory_synth": 1
    }
   },
   "486": {
-   "trials": 33,
-   "dense_ema": 0.49930102064517345,
+   "trials": 36,
+   "dense_ema": 0.4996240305394155,
    "real_gain": 0.0,
-   "dry": 15,
-   "last_ep": 45672,
+   "dry": 18,
+   "last_ep": 47919,
    "op_dry": {
-    "elite_bhpt_crush": 6,
+    "elite_bhpt_crush": 7,
     "memetic_konig_bhpt": 0,
     "konig_crush": 2,
-    "family_brick_melt": 5,
+    "family_brick_melt": 7,
     "sa_epitaxial_crush": 7
    }
   },
   "487": {
-   "trials": 24,
-   "dense_ema": 0.4116904602749996,
+   "trials": 27,
+   "dense_ema": 0.40674873815786583,
    "real_gain": 0.0,
-   "dry": 14,
-   "last_ep": 45535,
+   "dry": 17,
+   "last_ep": 47514,
    "op_dry": {
-    "elite_bhpt_crush": 5,
-    "sa_epitaxial_crush": 4,
+    "elite_bhpt_crush": 6,
+    "sa_epitaxial_crush": 5,
     "konig_crush": 0,
-    "family_brick_melt": 5,
+    "family_brick_melt": 6,
     "memetic_konig_bhpt": 0,
     "brick_factory_synth": 1
    }
   },
   "488": {
-   "trials": 29,
-   "dense_ema": 0.41185477276396454,
+   "trials": 31,
+   "dense_ema": 0.3241465004353278,
    "real_gain": 0.0,
-   "dry": 13,
-   "last_ep": 44729,
+   "dry": 15,
+   "last_ep": 47930,
    "op_dry": {
     "elite_bhpt_crush": 7,
-    "konig_crush": 1,
-    "sa_epitaxial_crush": 5,
+    "konig_crush": 2,
+    "sa_epitaxial_crush": 6,
     "family_brick_melt": 5,
     "memetic_konig_bhpt": 0
    }
   },
   "489": {
-   "trials": 35,
-   "dense_ema": 0.4730880404676873,
+   "trials": 42,
+   "dense_ema": 0.4098459901457929,
    "real_gain": 8.911403597154619e-05,
-   "dry": 7,
-   "last_ep": 44999,
+   "dry": 14,
+   "last_ep": 47582,
    "op_dry": {
-    "elite_bhpt_crush": 3,
+    "elite_bhpt_crush": 6,
     "konig_crush": 1,
     "sa_epitaxial_crush": 4,
-    "family_brick_melt": 1,
-    "memetic_konig_bhpt": 1
+    "family_brick_melt": 4,
+    "memetic_konig_bhpt": 2
    }
   },
   "490": {
-   "trials": 76,
-   "dense_ema": 0.41845107268675735,
+   "trials": 83,
+   "dense_ema": 0.44090830844456175,
    "real_gain": 0.0,
-   "dry": 15,
-   "last_ep": 45416,
+   "dry": 22,
+   "last_ep": 47947,
    "op_dry": {
-    "konig_crush": 1,
+    "konig_crush": 5,
     "fp64_keystone_crush": 1,
     "sa_epitaxial_crush": 14,
-    "memetic_konig_bhpt": 1,
+    "memetic_konig_bhpt": 2,
     "elite_bhpt_crush": 16,
-    "family_brick_melt": 10,
+    "family_brick_melt": 12,
     "brick_factory_synth": 2
    }
   },
   "491": {
-   "trials": 22,
-   "dense_ema": 0.39092022759793993,
+   "trials": 25,
+   "dense_ema": 0.3792862976411664,
    "real_gain": 0.0,
-   "dry": 12,
-   "last_ep": 42792,
+   "dry": 15,
+   "last_ep": 46554,
    "op_dry": {
     "konig_crush": 0,
     "elite_bhpt_crush": 6,
     "sa_epitaxial_crush": 4,
-    "family_brick_melt": 5,
-    "memetic_konig_bhpt": 0
+    "family_brick_melt": 6,
+    "memetic_konig_bhpt": 2
    }
   },
   "492": {
-   "trials": 147,
-   "dense_ema": 0.3012402107916221,
+   "trials": 161,
+   "dense_ema": 0.31525316345295146,
    "real_gain": 0.0,
-   "dry": 16,
-   "last_ep": 45837,
+   "dry": 30,
+   "last_ep": 47952,
    "op_dry": {
-    "sa_epitaxial_crush": 26,
-    "memetic_konig_bhpt": 0,
-    "konig_crush": 3,
-    "elite_bhpt_crush": 2,
-    "family_brick_melt": 16,
+    "sa_epitaxial_crush": 27,
+    "memetic_konig_bhpt": 3,
+    "konig_crush": 7,
+    "elite_bhpt_crush": 4,
+    "family_brick_melt": 20,
     "brick_factory_synth": 2
    }
   },
   "494": {
-   "trials": 34,
-   "dense_ema": 0.457788499491345,
+   "trials": 36,
+   "dense_ema": 0.3729122987996001,
    "real_gain": 0.0,
-   "dry": 29,
-   "last_ep": 45785,
+   "dry": 31,
+   "last_ep": 47658,
    "op_dry": {
-    "elite_bhpt_crush": 7,
-    "konig_crush": 7,
+    "elite_bhpt_crush": 8,
+    "konig_crush": 8,
     "memetic_konig_bhpt": 4,
     "family_brick_melt": 4,
     "sa_epitaxial_crush": 4
    }
   },
   "495": {
-   "trials": 102,
-   "dense_ema": 0.3011926862803197,
+   "trials": 106,
+   "dense_ema": 0.2627668937124685,
    "real_gain": 0.0,
-   "dry": 99,
-   "last_ep": 45367,
+   "dry": 103,
+   "last_ep": 47315,
    "op_dry": {
-    "konig_crush": 27,
+    "konig_crush": 28,
     "fp64_bhpt_crush": 1,
     "memetic_konig_bhpt": 13,
-    "sa_epitaxial_crush": 21,
+    "sa_epitaxial_crush": 23,
     "elite_bhpt_crush": 22,
-    "family_brick_melt": 14,
+    "family_brick_melt": 15,
     "brick_factory_synth": 1
    }
   },
   "496": {
-   "trials": 29,
-   "dense_ema": 0.36002324231519,
+   "trials": 31,
+   "dense_ema": 0.37374689575736536,
    "real_gain": 0.0,
-   "dry": 27,
-   "last_ep": 45804,
+   "dry": 29,
+   "last_ep": 46327,
    "op_dry": {
     "memetic_konig_bhpt": 5,
     "fp64_keystone_crush": 1,
     "elite_bhpt_crush": 8,
     "sa_epitaxial_crush": 4,
-    "konig_crush": 2,
-    "family_brick_melt": 5
+    "konig_crush": 3,
+    "family_brick_melt": 6
    }
   },
   "497": {
@@ -2986,57 +3042,57 @@
    }
   },
   "498": {
-   "trials": 31,
-   "dense_ema": 0.4503081194103131,
+   "trials": 33,
+   "dense_ema": 0.45805033659290434,
    "real_gain": 0.0,
-   "dry": 15,
-   "last_ep": 44464,
+   "dry": 17,
+   "last_ep": 47736,
    "op_dry": {
-    "elite_bhpt_crush": 4,
+    "elite_bhpt_crush": 5,
     "sa_epitaxial_crush": 3,
-    "memetic_konig_bhpt": 3,
+    "memetic_konig_bhpt": 4,
     "family_brick_melt": 4,
     "konig_crush": 1
    }
   },
   "499": {
-   "trials": 725,
-   "dense_ema": 0.22257036233596442,
+   "trials": 749,
+   "dense_ema": 0.2031195973865752,
    "real_gain": 0.0,
-   "dry": 151,
-   "last_ep": 45824,
+   "dry": 175,
+   "last_ep": 47813,
    "op_dry": {
     "fp64_bhpt_crush": 1,
-    "sa_epitaxial_crush": 31,
+    "sa_epitaxial_crush": 34,
     "memetic_konig_bhpt": 32,
-    "konig_crush": 48,
-    "elite_bhpt_crush": 29,
-    "family_brick_melt": 20,
+    "konig_crush": 57,
+    "elite_bhpt_crush": 34,
+    "family_brick_melt": 27,
     "brick_factory_synth": 1
    }
   },
   "500": {
-   "trials": 30,
-   "dense_ema": 0.3512065628407719,
+   "trials": 32,
+   "dense_ema": 0.3780485958678846,
    "real_gain": 0.0,
-   "dry": 28,
-   "last_ep": 44874,
+   "dry": 30,
+   "last_ep": 47990,
    "op_dry": {
     "memetic_konig_bhpt": 8,
     "konig_crush": 6,
-    "sa_epitaxial_crush": 6,
-    "elite_bhpt_crush": 4,
+    "sa_epitaxial_crush": 7,
+    "elite_bhpt_crush": 5,
     "family_brick_melt": 4
    }
   },
   "501": {
-   "trials": 31,
-   "dense_ema": 0.4016739073800977,
+   "trials": 32,
+   "dense_ema": 0.41569691473350623,
    "real_gain": 0.0,
-   "dry": 26,
-   "last_ep": 45412,
+   "dry": 27,
+   "last_ep": 46708,
    "op_dry": {
-    "sa_epitaxial_crush": 6,
+    "sa_epitaxial_crush": 7,
     "konig_crush": 5,
     "memetic_konig_bhpt": 5,
     "family_brick_melt": 6,
@@ -3044,134 +3100,134 @@
    }
   },
   "502": {
-   "trials": 191,
-   "dense_ema": 0.3372062219372718,
+   "trials": 199,
+   "dense_ema": 0.4505458150154648,
    "real_gain": 0.0,
-   "dry": 162,
-   "last_ep": 45559,
+   "dry": 170,
+   "last_ep": 47987,
    "op_dry": {
     "sa_epitaxial_crush": 35,
-    "konig_crush": 38,
-    "memetic_konig_bhpt": 28,
-    "elite_bhpt_crush": 40,
+    "konig_crush": 42,
+    "memetic_konig_bhpt": 30,
+    "elite_bhpt_crush": 42,
     "family_brick_melt": 18,
     "brick_factory_synth": 2
    }
   },
   "503": {
-   "trials": 64,
-   "dense_ema": 0.2539100207152373,
+   "trials": 65,
+   "dense_ema": 0.29015114897540123,
    "real_gain": 0.0,
-   "dry": 47,
-   "last_ep": 45234,
+   "dry": 48,
+   "last_ep": 46743,
    "op_dry": {
     "memetic_konig_bhpt": 5,
     "fp64_bhpt_crush": 1,
     "sa_epitaxial_crush": 11,
     "konig_crush": 7,
-    "elite_bhpt_crush": 15,
+    "elite_bhpt_crush": 16,
     "family_brick_melt": 7,
     "brick_factory_synth": 2
    }
   },
   "504": {
-   "trials": 129,
-   "dense_ema": 0.28371212823230973,
+   "trials": 135,
+   "dense_ema": 0.4014685281106792,
    "real_gain": 0.0,
-   "dry": 59,
-   "last_ep": 45490,
+   "dry": 65,
+   "last_ep": 48093,
    "op_dry": {
-    "memetic_konig_bhpt": 5,
+    "memetic_konig_bhpt": 6,
     "fp64_bhpt_crush": 1,
-    "sa_epitaxial_crush": 17,
-    "konig_crush": 12,
-    "elite_bhpt_crush": 22,
+    "sa_epitaxial_crush": 18,
+    "konig_crush": 15,
+    "elite_bhpt_crush": 23,
     "family_brick_melt": 13,
     "brick_factory_synth": 2
    }
   },
   "505": {
-   "trials": 31,
-   "dense_ema": 0.2908370420029214,
+   "trials": 33,
+   "dense_ema": 0.3633548061989837,
    "real_gain": 0.0,
-   "dry": 27,
-   "last_ep": 45645,
+   "dry": 29,
+   "last_ep": 47678,
    "op_dry": {
-    "konig_crush": 5,
+    "konig_crush": 6,
     "grain_flip_anneal": 1,
     "fp64_keystone_crush": 1,
     "sa_epitaxial_crush": 3,
     "memetic_konig_bhpt": 3,
-    "elite_bhpt_crush": 6,
+    "elite_bhpt_crush": 7,
     "family_brick_melt": 3
    }
   },
   "506": {
-   "trials": 55,
-   "dense_ema": 0.2414243708034525,
+   "trials": 57,
+   "dense_ema": 0.3323135594322514,
    "real_gain": 1.8888540278278953e-05,
-   "dry": 28,
-   "last_ep": 44243,
+   "dry": 30,
+   "last_ep": 47694,
    "op_dry": {
     "sa_epitaxial_crush": 7,
     "memetic_konig_bhpt": 3,
-    "konig_crush": 7,
+    "konig_crush": 9,
     "elite_bhpt_crush": 9,
     "family_brick_melt": 8,
     "brick_factory_synth": 1
    }
   },
   "507": {
-   "trials": 34,
-   "dense_ema": 0.35531527275827,
+   "trials": 35,
+   "dense_ema": 0.3836410238806511,
    "real_gain": 0.0,
-   "dry": 30,
-   "last_ep": 45589,
+   "dry": 31,
+   "last_ep": 48128,
    "op_dry": {
     "sa_epitaxial_crush": 5,
     "konig_crush": 4,
-    "memetic_konig_bhpt": 2,
+    "memetic_konig_bhpt": 3,
     "family_brick_melt": 6,
     "elite_bhpt_crush": 5
    }
   },
   "508": {
-   "trials": 86,
-   "dense_ema": 0.3660557634595441,
+   "trials": 89,
+   "dense_ema": 0.3667644456651378,
    "real_gain": 0.0,
-   "dry": 54,
-   "last_ep": 45781,
+   "dry": 57,
+   "last_ep": 46637,
    "op_dry": {
     "memetic_konig_bhpt": 6,
     "sa_epitaxial_crush": 10,
-    "konig_crush": 13,
-    "elite_bhpt_crush": 17,
+    "konig_crush": 15,
+    "elite_bhpt_crush": 18,
     "family_brick_melt": 9
    }
   },
   "509": {
-   "trials": 41,
-   "dense_ema": 0.2365891226858715,
+   "trials": 42,
+   "dense_ema": 0.28900780635024303,
    "real_gain": 1.7879917341123386e-11,
-   "dry": 27,
-   "last_ep": 44750,
+   "dry": 28,
+   "last_ep": 46319,
    "op_dry": {
     "memetic_konig_bhpt": 3,
     "sa_epitaxial_crush": 8,
-    "konig_crush": 3,
+    "konig_crush": 4,
     "family_brick_melt": 5,
     "elite_bhpt_crush": 6
    }
   },
   "510": {
-   "trials": 94,
-   "dense_ema": 0.09021275524064103,
+   "trials": 96,
+   "dense_ema": 0.057736163354010266,
    "real_gain": 0.0,
-   "dry": 65,
-   "last_ep": 45761,
+   "dry": 67,
+   "last_ep": 48104,
    "op_dry": {
-    "konig_crush": 12,
-    "memetic_konig_bhpt": 13,
+    "konig_crush": 13,
+    "memetic_konig_bhpt": 14,
     "sa_epitaxial_crush": 14,
     "elite_bhpt_crush": 19,
     "family_brick_melt": 12,
@@ -3179,29 +3235,29 @@
    }
   },
   "530": {
-   "trials": 439,
-   "dense_ema": 0.4663089341699872,
+   "trials": 457,
+   "dense_ema": 0.47772799079216327,
    "real_gain": 0.0,
-   "dry": 144,
-   "last_ep": 45771,
+   "dry": 162,
+   "last_ep": 48041,
    "op_dry": {
-    "konig_crush": 38,
-    "sa_epitaxial_crush": 34,
-    "memetic_konig_bhpt": 36,
-    "elite_bhpt_crush": 31,
+    "konig_crush": 46,
+    "sa_epitaxial_crush": 36,
+    "memetic_konig_bhpt": 40,
+    "elite_bhpt_crush": 35,
     "family_brick_melt": 15
    }
   },
   "531": {
-   "trials": 27,
-   "dense_ema": 0.43106427960425947,
+   "trials": 28,
+   "dense_ema": 0.4448453091555606,
    "real_gain": 0.0,
-   "dry": 21,
-   "last_ep": 40721,
+   "dry": 22,
+   "last_ep": 47595,
    "op_dry": {
     "memetic_konig_bhpt": 3,
     "sa_epitaxial_crush": 5,
-    "konig_crush": 6,
+    "konig_crush": 7,
     "family_brick_melt": 4,
     "elite_bhpt_crush": 3
    }
@@ -3223,30 +3279,30 @@
    }
   },
   "533": {
-   "trials": 56,
-   "dense_ema": 0.49291640910354173,
+   "trials": 60,
+   "dense_ema": 0.4939893085343419,
    "real_gain": 0.0,
-   "dry": 55,
-   "last_ep": 45704,
+   "dry": 59,
+   "last_ep": 47741,
    "op_dry": {
     "memetic_konig_bhpt": 7,
     "fp64_bhpt_crush": 1,
-    "konig_crush": 10,
-    "sa_epitaxial_crush": 11,
-    "elite_bhpt_crush": 18,
+    "konig_crush": 12,
+    "sa_epitaxial_crush": 12,
+    "elite_bhpt_crush": 19,
     "family_brick_melt": 6,
     "brick_factory_synth": 2
    }
   },
   "534": {
-   "trials": 32,
-   "dense_ema": 0.31202401650011247,
+   "trials": 33,
+   "dense_ema": 0.34948847879130984,
    "real_gain": 0.0,
-   "dry": 21,
-   "last_ep": 45609,
+   "dry": 22,
+   "last_ep": 48095,
    "op_dry": {
     "memetic_konig_bhpt": 2,
-    "konig_crush": 3,
+    "konig_crush": 4,
     "sa_epitaxial_crush": 4,
     "elite_bhpt_crush": 4,
     "family_brick_melt": 5,
@@ -3254,14 +3310,14 @@
    }
   },
   "535": {
-   "trials": 32,
-   "dense_ema": 0.29465063897219385,
+   "trials": 33,
+   "dense_ema": 0.3351403870225227,
    "real_gain": 0.0,
-   "dry": 28,
-   "last_ep": 45517,
+   "dry": 29,
+   "last_ep": 46372,
    "op_dry": {
     "fp64_bhpt_crush": 1,
-    "konig_crush": 4,
+    "konig_crush": 5,
     "memetic_konig_bhpt": 5,
     "sa_epitaxial_crush": 5,
     "elite_bhpt_crush": 4,
@@ -3269,13 +3325,13 @@
    }
   },
   "536": {
-   "trials": 23,
-   "dense_ema": 0.3172773884076293,
+   "trials": 24,
+   "dense_ema": 0.34445086513118794,
    "real_gain": 0.0,
-   "dry": 21,
-   "last_ep": 44881,
+   "dry": 22,
+   "last_ep": 47898,
    "op_dry": {
-    "sa_epitaxial_crush": 4,
+    "sa_epitaxial_crush": 5,
     "memetic_konig_bhpt": 2,
     "konig_crush": 1,
     "elite_bhpt_crush": 3,
@@ -3283,123 +3339,123 @@
    }
   },
   "537": {
-   "trials": 35,
-   "dense_ema": 0.4492300439671446,
+   "trials": 38,
+   "dense_ema": 0.45352074369851936,
    "real_gain": 0.0,
-   "dry": 15,
-   "last_ep": 45207,
+   "dry": 18,
+   "last_ep": 47445,
    "op_dry": {
     "sa_epitaxial_crush": 4,
     "fp64_bhpt_crush": 1,
-    "konig_crush": 2,
+    "konig_crush": 3,
     "memetic_konig_bhpt": 1,
     "family_brick_melt": 6,
-    "elite_bhpt_crush": 2
+    "elite_bhpt_crush": 4
    }
   },
   "538": {
-   "trials": 130,
-   "dense_ema": 0.4783099292013682,
+   "trials": 137,
+   "dense_ema": 0.4149845221913251,
    "real_gain": 0.0,
-   "dry": 33,
-   "last_ep": 45634,
+   "dry": 40,
+   "last_ep": 47788,
    "op_dry": {
     "fp64_bhpt_crush": 1,
     "sa_epitaxial_crush": 19,
-    "memetic_konig_bhpt": 9,
-    "konig_crush": 7,
-    "elite_bhpt_crush": 9,
-    "family_brick_melt": 11,
+    "memetic_konig_bhpt": 11,
+    "konig_crush": 10,
+    "elite_bhpt_crush": 10,
+    "family_brick_melt": 12,
     "brick_factory_synth": 3
    }
   },
   "539": {
-   "trials": 277,
-   "dense_ema": 0.2701656872965814,
+   "trials": 289,
+   "dense_ema": 0.32015625816175075,
    "real_gain": 2.3316265608154003e-08,
-   "dry": 125,
-   "last_ep": 45735,
+   "dry": 137,
+   "last_ep": 48022,
    "op_dry": {
-    "memetic_konig_bhpt": 19,
+    "memetic_konig_bhpt": 21,
     "sa_epitaxial_crush": 36,
-    "konig_crush": 23,
-    "elite_bhpt_crush": 51,
+    "konig_crush": 29,
+    "elite_bhpt_crush": 55,
     "family_brick_melt": 23,
     "brick_factory_synth": 4
    }
   },
   "540": {
-   "trials": 31,
-   "dense_ema": 0.3417058711488621,
+   "trials": 35,
+   "dense_ema": 0.3780443594921873,
    "real_gain": 0.0,
-   "dry": 12,
-   "last_ep": 45520,
+   "dry": 14,
+   "last_ep": 48040,
    "op_dry": {
-    "konig_crush": 0,
+    "konig_crush": 1,
     "sa_epitaxial_crush": 6,
-    "memetic_konig_bhpt": 2,
+    "memetic_konig_bhpt": 3,
     "elite_bhpt_crush": 1,
-    "family_brick_melt": 2
+    "family_brick_melt": 3
    }
   },
   "541": {
-   "trials": 64,
-   "dense_ema": 0.44512767907281514,
+   "trials": 71,
+   "dense_ema": 0.435463746705504,
    "real_gain": 0.0,
-   "dry": 17,
-   "last_ep": 44792,
+   "dry": 24,
+   "last_ep": 48037,
    "op_dry": {
     "fp64_bhpt_crush": 1,
     "fp64_keystone_crush": 1,
-    "konig_crush": 3,
-    "sa_epitaxial_crush": 12,
+    "konig_crush": 6,
+    "sa_epitaxial_crush": 13,
     "memetic_konig_bhpt": 6,
-    "elite_bhpt_crush": 2,
-    "family_brick_melt": 6,
+    "elite_bhpt_crush": 4,
+    "family_brick_melt": 7,
     "brick_factory_synth": 1
    }
   },
   "542": {
-   "trials": 129,
-   "dense_ema": 0.38579615663039213,
+   "trials": 132,
+   "dense_ema": 0.4068379174276684,
    "real_gain": 0.0,
-   "dry": 65,
-   "last_ep": 45850,
+   "dry": 68,
+   "last_ep": 47932,
    "op_dry": {
-    "konig_crush": 13,
+    "konig_crush": 14,
     "memetic_konig_bhpt": 8,
-    "sa_epitaxial_crush": 22,
-    "elite_bhpt_crush": 23,
+    "sa_epitaxial_crush": 23,
+    "elite_bhpt_crush": 24,
     "family_brick_melt": 14
    }
   },
   "543": {
-   "trials": 27,
-   "dense_ema": 0.24319411688553957,
+   "trials": 28,
+   "dense_ema": 0.29412211214505957,
    "real_gain": 0.0,
-   "dry": 26,
-   "last_ep": 44662,
+   "dry": 27,
+   "last_ep": 47060,
    "op_dry": {
     "sa_epitaxial_crush": 4,
     "memetic_konig_bhpt": 6,
-    "konig_crush": 7,
+    "konig_crush": 8,
     "elite_bhpt_crush": 4,
     "family_brick_melt": 4,
     "brick_factory_synth": 1
    }
   },
   "544": {
-   "trials": 37,
-   "dense_ema": 0.3069232688602704,
+   "trials": 39,
+   "dense_ema": 0.36879816191166753,
    "real_gain": 0.0,
-   "dry": 19,
-   "last_ep": 42929,
+   "dry": 21,
+   "last_ep": 47504,
    "op_dry": {
     "memetic_konig_bhpt": 4,
     "fp64_bhpt_crush": 1,
-    "konig_crush": 3,
+    "konig_crush": 4,
     "sa_epitaxial_crush": 7,
-    "elite_bhpt_crush": 2,
+    "elite_bhpt_crush": 3,
     "family_brick_melt": 4
    }
   },
@@ -3432,41 +3488,41 @@
    }
   },
   "547": {
-   "trials": 172,
-   "dense_ema": 0.32768702663042193,
+   "trials": 182,
+   "dense_ema": 0.47033452127386377,
    "real_gain": 0.0,
-   "dry": 84,
-   "last_ep": 45731,
+   "dry": 94,
+   "last_ep": 47621,
    "op_dry": {
-    "memetic_konig_bhpt": 22,
+    "memetic_konig_bhpt": 27,
     "fp64_keystone_crush": 1,
-    "konig_crush": 17,
+    "konig_crush": 20,
     "sa_epitaxial_crush": 31,
     "fp64_bhpt_crush": 1,
-    "elite_bhpt_crush": 33,
+    "elite_bhpt_crush": 35,
     "family_brick_melt": 18
    }
   },
   "548": {
-   "trials": 31,
-   "dense_ema": 0.4734824267854082,
+   "trials": 33,
+   "dense_ema": 0.48127906618509,
    "real_gain": 0.0,
-   "dry": 26,
-   "last_ep": 45360,
+   "dry": 28,
+   "last_ep": 47936,
    "op_dry": {
     "sa_epitaxial_crush": 6,
-    "konig_crush": 6,
+    "konig_crush": 8,
     "memetic_konig_bhpt": 3,
     "family_brick_melt": 3,
     "elite_bhpt_crush": 8
    }
   },
   "549": {
-   "trials": 36,
-   "dense_ema": 0.20541560715356955,
+   "trials": 38,
+   "dense_ema": 0.3062460144939557,
    "real_gain": 0.0,
-   "dry": 35,
-   "last_ep": 45440,
+   "dry": 37,
+   "last_ep": 46859,
    "op_dry": {
     "konig_crush": 7,
     "fp64_keystone_crush": 1,
@@ -3474,160 +3530,160 @@
     "sa_epitaxial_crush": 5,
     "memetic_konig_bhpt": 5,
     "family_brick_melt": 5,
-    "elite_bhpt_crush": 10,
+    "elite_bhpt_crush": 12,
     "brick_factory_synth": 1
    }
   },
   "550": {
-   "trials": 27,
-   "dense_ema": 0.4368524393383989,
+   "trials": 29,
+   "dense_ema": 0.43989881451112345,
    "real_gain": 0.0,
-   "dry": 24,
-   "last_ep": 45097,
+   "dry": 26,
+   "last_ep": 47337,
    "op_dry": {
     "fp64_keystone_crush": 1,
-    "sa_epitaxial_crush": 6,
+    "sa_epitaxial_crush": 7,
     "konig_crush": 4,
     "memetic_konig_bhpt": 5,
-    "elite_bhpt_crush": 7,
+    "elite_bhpt_crush": 8,
     "family_brick_melt": 1
    }
   },
   "551": {
-   "trials": 140,
-   "dense_ema": 0.4305414736344625,
+   "trials": 142,
+   "dense_ema": 0.4466942392309877,
    "real_gain": 0.0,
-   "dry": 60,
-   "last_ep": 45687,
+   "dry": 62,
+   "last_ep": 47983,
    "op_dry": {
     "memetic_konig_bhpt": 16,
-    "konig_crush": 15,
+    "konig_crush": 16,
     "sa_epitaxial_crush": 27,
-    "elite_bhpt_crush": 23,
+    "elite_bhpt_crush": 24,
     "family_brick_melt": 10,
     "brick_factory_synth": 1
    }
   },
   "552": {
-   "trials": 177,
-   "dense_ema": 0.3019179809628272,
+   "trials": 190,
+   "dense_ema": 0.36906669356410315,
    "real_gain": 0.0,
-   "dry": 27,
-   "last_ep": 45697,
+   "dry": 40,
+   "last_ep": 48109,
    "op_dry": {
     "fp64_bhpt_crush": 1,
     "sa_epitaxial_crush": 35,
-    "memetic_konig_bhpt": 15,
-    "konig_crush": 5,
-    "elite_bhpt_crush": 9,
-    "family_brick_melt": 21,
+    "memetic_konig_bhpt": 17,
+    "konig_crush": 10,
+    "elite_bhpt_crush": 13,
+    "family_brick_melt": 23,
     "brick_factory_synth": 1
    }
   },
   "553": {
-   "trials": 267,
-   "dense_ema": 0.227468863588064,
+   "trials": 277,
+   "dense_ema": 0.3316242391263346,
    "real_gain": 0.0,
-   "dry": 40,
-   "last_ep": 45706,
+   "dry": 50,
+   "last_ep": 47740,
    "op_dry": {
-    "memetic_konig_bhpt": 38,
-    "sa_epitaxial_crush": 36,
-    "konig_crush": 4,
-    "elite_bhpt_crush": 12,
+    "memetic_konig_bhpt": 41,
+    "sa_epitaxial_crush": 37,
+    "konig_crush": 7,
+    "elite_bhpt_crush": 15,
     "family_brick_melt": 19,
     "brick_factory_synth": 5
    }
   },
   "554": {
-   "trials": 27,
-   "dense_ema": 0.23247102459552932,
+   "trials": 28,
+   "dense_ema": 0.18597681967642346,
    "real_gain": 0.0,
-   "dry": 25,
-   "last_ep": 44345,
+   "dry": 26,
+   "last_ep": 47708,
    "op_dry": {
     "sa_epitaxial_crush": 6,
     "memetic_konig_bhpt": 3,
     "konig_crush": 5,
     "family_brick_melt": 5,
-    "elite_bhpt_crush": 6
+    "elite_bhpt_crush": 7
    }
   },
   "555": {
-   "trials": 112,
-   "dense_ema": 0.22966668804336515,
+   "trials": 117,
+   "dense_ema": 0.2948892069485691,
    "real_gain": 0.0,
-   "dry": 109,
-   "last_ep": 45450,
+   "dry": 114,
+   "last_ep": 47921,
    "op_dry": {
     "fp64_keystone_crush": 1,
     "fp64_bhpt_crush": 1,
-    "konig_crush": 31,
+    "konig_crush": 32,
     "sa_epitaxial_crush": 22,
-    "memetic_konig_bhpt": 18,
+    "memetic_konig_bhpt": 20,
     "family_brick_melt": 14,
-    "elite_bhpt_crush": 21,
+    "elite_bhpt_crush": 23,
     "brick_factory_synth": 1
    }
   },
   "556": {
-   "trials": 161,
-   "dense_ema": 0.3244167457992631,
+   "trials": 169,
+   "dense_ema": 0.19674226044309417,
    "real_gain": 0.0,
-   "dry": 30,
-   "last_ep": 45848,
+   "dry": 38,
+   "last_ep": 48086,
    "op_dry": {
     "fp64_keystone_crush": 1,
     "sa_epitaxial_crush": 26,
-    "konig_crush": 4,
-    "memetic_konig_bhpt": 22,
-    "elite_bhpt_crush": 10,
+    "konig_crush": 6,
+    "memetic_konig_bhpt": 23,
+    "elite_bhpt_crush": 14,
     "family_brick_melt": 16,
-    "brick_factory_synth": 1
+    "brick_factory_synth": 2
    }
   },
   "577": {
-   "trials": 90,
-   "dense_ema": 0.40910858072345146,
+   "trials": 95,
+   "dense_ema": 0.45055616521724323,
    "real_gain": 0.0,
-   "dry": 83,
-   "last_ep": 45831,
+   "dry": 88,
+   "last_ep": 47414,
    "op_dry": {
-    "konig_crush": 20,
+    "konig_crush": 23,
     "sa_epitaxial_crush": 19,
     "memetic_konig_bhpt": 10,
     "elite_bhpt_crush": 20,
-    "family_brick_melt": 12,
+    "family_brick_melt": 14,
     "brick_factory_synth": 1
    }
   },
   "578": {
-   "trials": 82,
-   "dense_ema": 0.49990042748040514,
+   "trials": 84,
+   "dense_ema": 0.49992297875638625,
    "real_gain": 0.0,
-   "dry": 76,
-   "last_ep": 45224,
+   "dry": 78,
+   "last_ep": 48011,
    "op_dry": {
     "fp64_bhpt_crush": 1,
     "sa_epitaxial_crush": 15,
-    "konig_crush": 18,
+    "konig_crush": 19,
     "memetic_konig_bhpt": 16,
-    "elite_bhpt_crush": 15,
+    "elite_bhpt_crush": 16,
     "family_brick_melt": 11
    }
   },
   "579": {
-   "trials": 36,
-   "dense_ema": 0.39565501408410075,
+   "trials": 39,
+   "dense_ema": 0.43459336737992166,
    "real_gain": 0.0,
-   "dry": 16,
-   "last_ep": 45506,
+   "dry": 19,
+   "last_ep": 47495,
    "op_dry": {
     "memetic_konig_bhpt": 4,
-    "sa_epitaxial_crush": 3,
+    "sa_epitaxial_crush": 4,
     "konig_crush": 2,
     "family_brick_melt": 6,
-    "elite_bhpt_crush": 4
+    "elite_bhpt_crush": 6
    }
   },
   "580": {
@@ -3645,43 +3701,43 @@
    }
   },
   "581": {
-   "trials": 155,
-   "dense_ema": 0.49253399519648744,
+   "trials": 160,
+   "dense_ema": 0.4459306908292635,
    "real_gain": 0.0,
-   "dry": 66,
-   "last_ep": 45748,
+   "dry": 71,
+   "last_ep": 47923,
    "op_dry": {
     "sa_epitaxial_crush": 32,
-    "konig_crush": 16,
-    "memetic_konig_bhpt": 20,
-    "elite_bhpt_crush": 19,
+    "konig_crush": 18,
+    "memetic_konig_bhpt": 21,
+    "elite_bhpt_crush": 21,
     "family_brick_melt": 10
    }
   },
   "582": {
-   "trials": 594,
-   "dense_ema": 0.4923956175222929,
+   "trials": 605,
+   "dense_ema": 0.3686603501783106,
    "real_gain": 0.0,
-   "dry": 26,
-   "last_ep": 45846,
+   "dry": 37,
+   "last_ep": 47974,
    "op_dry": {
     "sa_epitaxial_crush": 33,
-    "konig_crush": 4,
+    "konig_crush": 10,
     "memetic_konig_bhpt": 34,
-    "elite_bhpt_crush": 6,
+    "elite_bhpt_crush": 11,
     "family_brick_melt": 15,
     "brick_factory_synth": 2
    }
   },
   "583": {
-   "trials": 56,
-   "dense_ema": 0.3554977765355276,
+   "trials": 58,
+   "dense_ema": 0.2275185769827377,
    "real_gain": 0.0,
-   "dry": 55,
-   "last_ep": 45108,
+   "dry": 57,
+   "last_ep": 46284,
    "op_dry": {
     "grain_flip_anneal": 1,
-    "konig_crush": 11,
+    "konig_crush": 13,
     "sa_epitaxial_crush": 9,
     "memetic_konig_bhpt": 9,
     "elite_bhpt_crush": 18,
@@ -3689,92 +3745,92 @@
    }
   },
   "584": {
-   "trials": 28,
-   "dense_ema": 0.40917160304426275,
+   "trials": 32,
+   "dense_ema": 0.4554643446076188,
    "real_gain": 0.0,
-   "dry": 18,
-   "last_ep": 45698,
+   "dry": 22,
+   "last_ep": 47531,
    "op_dry": {
     "fp64_keystone_crush": 1,
-    "konig_crush": 0,
+    "konig_crush": 2,
     "sa_epitaxial_crush": 4,
-    "memetic_konig_bhpt": 1,
+    "memetic_konig_bhpt": 2,
     "family_brick_melt": 3,
-    "elite_bhpt_crush": 7
+    "elite_bhpt_crush": 8
    }
   },
   "585": {
-   "trials": 334,
-   "dense_ema": 0.43143177471663696,
+   "trials": 352,
+   "dense_ema": 0.4844097777066575,
    "real_gain": 0.0,
-   "dry": 39,
-   "last_ep": 45668,
+   "dry": 57,
+   "last_ep": 48051,
    "op_dry": {
-    "memetic_konig_bhpt": 2,
+    "memetic_konig_bhpt": 5,
     "fp64_bhpt_crush": 1,
-    "sa_epitaxial_crush": 34,
-    "konig_crush": 7,
+    "sa_epitaxial_crush": 37,
+    "konig_crush": 14,
     "family_brick_melt": 13,
-    "elite_bhpt_crush": 14,
+    "elite_bhpt_crush": 19,
     "brick_factory_synth": 3
    }
   },
   "587": {
-   "trials": 277,
-   "dense_ema": 0.30775078221143215,
+   "trials": 294,
+   "dense_ema": 0.40057233819169114,
    "real_gain": 7.570117166993501e-05,
-   "dry": 55,
-   "last_ep": 45585,
+   "dry": 72,
+   "last_ep": 48069,
    "op_dry": {
-    "memetic_konig_bhpt": 12,
-    "sa_epitaxial_crush": 36,
-    "konig_crush": 7,
-    "elite_bhpt_crush": 20,
+    "memetic_konig_bhpt": 15,
+    "sa_epitaxial_crush": 37,
+    "konig_crush": 12,
+    "elite_bhpt_crush": 27,
     "family_brick_melt": 17,
-    "brick_factory_synth": 1
+    "brick_factory_synth": 2
    }
   },
   "588": {
-   "trials": 77,
-   "dense_ema": 0.32977939460063693,
+   "trials": 83,
+   "dense_ema": 0.45352554885122487,
    "real_gain": 0.0,
-   "dry": 27,
-   "last_ep": 45599,
+   "dry": 16,
+   "last_ep": 47466,
    "op_dry": {
     "fp64_bhpt_crush": 1,
-    "konig_crush": 6,
-    "memetic_konig_bhpt": 1,
+    "konig_crush": 0,
+    "memetic_konig_bhpt": 3,
     "sa_epitaxial_crush": 16,
-    "elite_bhpt_crush": 20,
+    "elite_bhpt_crush": 4,
     "family_brick_melt": 11,
     "brick_factory_synth": 1
    }
   },
   "589": {
-   "trials": 94,
-   "dense_ema": 0.4928170995640288,
+   "trials": 99,
+   "dense_ema": 0.4938746545967848,
    "real_gain": 0.0,
-   "dry": 30,
-   "last_ep": 45825,
+   "dry": 35,
+   "last_ep": 47169,
    "op_dry": {
     "fp64_bhpt_crush": 1,
     "fp64_keystone_crush": 1,
-    "konig_crush": 5,
+    "konig_crush": 6,
     "sa_epitaxial_crush": 18,
-    "memetic_konig_bhpt": 4,
-    "elite_bhpt_crush": 24,
+    "memetic_konig_bhpt": 6,
+    "elite_bhpt_crush": 26,
     "family_brick_melt": 11,
     "brick_factory_synth": 3
    }
   },
   "590": {
-   "trials": 164,
-   "dense_ema": 0.496969955966961,
+   "trials": 168,
+   "dense_ema": 0.49782455086958205,
    "real_gain": 0.0,
-   "dry": 35,
-   "last_ep": 45765,
+   "dry": 39,
+   "last_ep": 46919,
    "op_dry": {
-    "konig_crush": 6,
+    "konig_crush": 10,
     "sa_epitaxial_crush": 33,
     "memetic_konig_bhpt": 3,
     "elite_bhpt_crush": 13,
@@ -3783,43 +3839,43 @@
    }
   },
   "591": {
-   "trials": 216,
-   "dense_ema": 0.42184617508480043,
+   "trials": 227,
+   "dense_ema": 0.4290358150434423,
    "real_gain": 0.0,
-   "dry": 67,
-   "last_ep": 45578,
+   "dry": 78,
+   "last_ep": 48113,
    "op_dry": {
-    "sa_epitaxial_crush": 28,
-    "konig_crush": 11,
-    "memetic_konig_bhpt": 28,
-    "elite_bhpt_crush": 29,
-    "family_brick_melt": 19,
+    "sa_epitaxial_crush": 29,
+    "konig_crush": 14,
+    "memetic_konig_bhpt": 29,
+    "elite_bhpt_crush": 34,
+    "family_brick_melt": 20,
     "brick_factory_synth": 2
    }
   },
   "592": {
-   "trials": 89,
-   "dense_ema": 0.4114918424386541,
+   "trials": 94,
+   "dense_ema": 0.46555199633365263,
    "real_gain": 0.0,
-   "dry": 80,
-   "last_ep": 43262,
+   "dry": 85,
+   "last_ep": 47931,
    "op_dry": {
     "sa_epitaxial_crush": 19,
     "konig_crush": 21,
-    "memetic_konig_bhpt": 10,
-    "elite_bhpt_crush": 19,
+    "memetic_konig_bhpt": 13,
+    "elite_bhpt_crush": 21,
     "family_brick_melt": 9,
     "brick_factory_synth": 1
    }
   },
   "593": {
-   "trials": 62,
-   "dense_ema": 0.3267119577337023,
+   "trials": 63,
+   "dense_ema": 0.344925980595132,
    "real_gain": 0.0,
-   "dry": 58,
-   "last_ep": 45511,
+   "dry": 59,
+   "last_ep": 46242,
    "op_dry": {
-    "sa_epitaxial_crush": 15,
+    "sa_epitaxial_crush": 16,
     "memetic_konig_bhpt": 7,
     "konig_crush": 8,
     "elite_bhpt_crush": 21,
@@ -3828,255 +3884,255 @@
    }
   },
   "594": {
-   "trials": 31,
-   "dense_ema": 0.3882450303824902,
+   "trials": 32,
+   "dense_ema": 0.4071892688800831,
    "real_gain": 0.0,
-   "dry": 29,
-   "last_ep": 44917,
+   "dry": 30,
+   "last_ep": 46447,
    "op_dry": {
     "konig_crush": 9,
     "sa_epitaxial_crush": 6,
     "memetic_konig_bhpt": 5,
-    "elite_bhpt_crush": 5,
+    "elite_bhpt_crush": 6,
     "family_brick_melt": 4
    }
   },
   "595": {
-   "trials": 25,
-   "dense_ema": 0.13483553877666718,
+   "trials": 28,
+   "dense_ema": 0.267659705973181,
    "real_gain": 0.0,
-   "dry": 24,
-   "last_ep": 42310,
+   "dry": 27,
+   "last_ep": 47677,
    "op_dry": {
     "fp64_bhpt_crush": 1,
-    "sa_epitaxial_crush": 5,
+    "sa_epitaxial_crush": 7,
     "konig_crush": 7,
     "memetic_konig_bhpt": 1,
-    "elite_bhpt_crush": 4,
+    "elite_bhpt_crush": 5,
     "family_brick_melt": 6
    }
   },
   "596": {
-   "trials": 31,
-   "dense_ema": 0.339304314025771,
+   "trials": 34,
+   "dense_ema": 0.41561326248717256,
    "real_gain": 0.0,
-   "dry": 28,
-   "last_ep": 43517,
+   "dry": 13,
+   "last_ep": 47829,
    "op_dry": {
-    "memetic_konig_bhpt": 3,
+    "memetic_konig_bhpt": 4,
     "sa_epitaxial_crush": 5,
-    "konig_crush": 9,
+    "konig_crush": 1,
     "family_brick_melt": 3,
-    "elite_bhpt_crush": 7,
+    "elite_bhpt_crush": 1,
     "brick_factory_synth": 1
    }
   },
   "597": {
-   "trials": 62,
-   "dense_ema": 0.20576928991866317,
+   "trials": 64,
+   "dense_ema": 0.30976518537676656,
    "real_gain": 0.0,
-   "dry": 59,
-   "last_ep": 45838,
+   "dry": 61,
+   "last_ep": 47061,
    "op_dry": {
-    "konig_crush": 13,
+    "konig_crush": 14,
     "sa_epitaxial_crush": 14,
     "elite_bhpt_crush": 14,
-    "memetic_konig_bhpt": 8,
+    "memetic_konig_bhpt": 9,
     "family_brick_melt": 9,
     "brick_factory_synth": 1
    }
   },
   "598": {
-   "trials": 33,
-   "dense_ema": 0.30902171682474766,
+   "trials": 35,
+   "dense_ema": 0.3733859381970618,
    "real_gain": 0.0,
-   "dry": 27,
-   "last_ep": 45359,
+   "dry": 29,
+   "last_ep": 47543,
    "op_dry": {
-    "konig_crush": 4,
+    "konig_crush": 5,
     "sa_epitaxial_crush": 4,
     "memetic_konig_bhpt": 7,
-    "elite_bhpt_crush": 6,
+    "elite_bhpt_crush": 7,
     "family_brick_melt": 6
    }
   },
   "599": {
-   "trials": 25,
-   "dense_ema": 0.4065354147773015,
+   "trials": 29,
+   "dense_ema": 0.4571128134362865,
    "real_gain": 0.0,
-   "dry": 23,
-   "last_ep": 42430,
+   "dry": 27,
+   "last_ep": 46903,
    "op_dry": {
-    "memetic_konig_bhpt": 3,
+    "memetic_konig_bhpt": 4,
     "sa_epitaxial_crush": 5,
     "konig_crush": 9,
     "family_brick_melt": 4,
-    "elite_bhpt_crush": 2
+    "elite_bhpt_crush": 5
    }
   },
   "600": {
-   "trials": 29,
-   "dense_ema": 0.3054297073235558,
+   "trials": 31,
+   "dense_ema": 0.3684429203834153,
    "real_gain": 0.0,
-   "dry": 27,
-   "last_ep": 44037,
+   "dry": 29,
+   "last_ep": 47773,
    "op_dry": {
     "sa_epitaxial_crush": 6,
     "konig_crush": 6,
     "memetic_konig_bhpt": 2,
-    "elite_bhpt_crush": 7,
+    "elite_bhpt_crush": 9,
     "family_brick_melt": 5,
     "brick_factory_synth": 1
    }
   },
   "601": {
-   "trials": 177,
-   "dense_ema": 0.27654739315136906,
+   "trials": 191,
+   "dense_ema": 0.4176887752321166,
    "real_gain": 0.0,
-   "dry": 14,
-   "last_ep": 45627,
+   "dry": 28,
+   "last_ep": 48029,
    "op_dry": {
     "sa_epitaxial_crush": 30,
-    "memetic_konig_bhpt": 23,
-    "konig_crush": 0,
-    "elite_bhpt_crush": 4,
+    "memetic_konig_bhpt": 25,
+    "konig_crush": 3,
+    "elite_bhpt_crush": 13,
     "family_brick_melt": 16,
     "brick_factory_synth": 1
    }
   },
   "602": {
-   "trials": 318,
-   "dense_ema": 0.3826796369196854,
+   "trials": 335,
+   "dense_ema": 0.26313989284392186,
    "real_gain": 0.0,
-   "dry": 149,
-   "last_ep": 45449,
+   "dry": 166,
+   "last_ep": 47879,
    "op_dry": {
-    "memetic_konig_bhpt": 37,
-    "sa_epitaxial_crush": 37,
-    "konig_crush": 41,
-    "elite_bhpt_crush": 28,
+    "memetic_konig_bhpt": 41,
+    "sa_epitaxial_crush": 41,
+    "konig_crush": 47,
+    "elite_bhpt_crush": 31,
     "family_brick_melt": 13,
     "brick_factory_synth": 3
    }
   },
   "603": {
-   "trials": 66,
-   "dense_ema": 0.3605424126110576,
+   "trials": 73,
+   "dense_ema": 0.2355774854934805,
    "real_gain": 0.0,
-   "dry": 14,
-   "last_ep": 45666,
+   "dry": 21,
+   "last_ep": 48006,
    "op_dry": {
-    "memetic_konig_bhpt": 7,
-    "konig_crush": 2,
+    "memetic_konig_bhpt": 8,
+    "konig_crush": 3,
     "fp64_keystone_crush": 1,
     "sa_epitaxial_crush": 9,
-    "elite_bhpt_crush": 2,
+    "elite_bhpt_crush": 7,
     "family_brick_melt": 13,
     "brick_factory_synth": 1
    }
   },
   "604": {
-   "trials": 85,
-   "dense_ema": 0.14949735969682565,
+   "trials": 87,
+   "dense_ema": 0.09567831020596843,
    "real_gain": 0.0,
-   "dry": 81,
-   "last_ep": 45775,
+   "dry": 83,
+   "last_ep": 46901,
    "op_dry": {
     "konig_crush": 21,
     "memetic_konig_bhpt": 13,
-    "sa_epitaxial_crush": 20,
-    "elite_bhpt_crush": 16,
+    "sa_epitaxial_crush": 21,
+    "elite_bhpt_crush": 17,
     "family_brick_melt": 11
    }
   },
   "626": {
-   "trials": 80,
-   "dense_ema": 0.4772381450280845,
+   "trials": 82,
+   "dense_ema": 0.48167041430159496,
    "real_gain": 0.0,
-   "dry": 22,
-   "last_ep": 45631,
+   "dry": 24,
+   "last_ep": 47459,
    "op_dry": {
     "memetic_konig_bhpt": 9,
     "sa_epitaxial_crush": 11,
-    "konig_crush": 2,
-    "elite_bhpt_crush": 8,
+    "konig_crush": 3,
+    "elite_bhpt_crush": 9,
     "family_brick_melt": 12,
     "brick_factory_synth": 1
    }
   },
   "627": {
-   "trials": 145,
-   "dense_ema": 0.3770809166594939,
+   "trials": 154,
+   "dense_ema": 0.46747701740778924,
    "real_gain": 0.0,
-   "dry": 143,
-   "last_ep": 45685,
+   "dry": 152,
+   "last_ep": 48008,
    "op_dry": {
-    "konig_crush": 34,
+    "konig_crush": 38,
     "memetic_konig_bhpt": 22,
     "insert1_niche": 1,
     "sa_epitaxial_crush": 31,
     "fp64_keystone_crush": 1,
-    "elite_bhpt_crush": 37,
+    "elite_bhpt_crush": 42,
     "family_brick_melt": 16
    }
   },
   "628": {
-   "trials": 28,
-   "dense_ema": 0.49886029792518627,
+   "trials": 30,
+   "dense_ema": 0.4992605825045505,
    "real_gain": 0.0,
-   "dry": 27,
-   "last_ep": 44589,
+   "dry": 29,
+   "last_ep": 47319,
    "op_dry": {
     "fp64_keystone_crush": 1,
     "memetic_konig_bhpt": 2,
     "konig_crush": 8,
     "sa_epitaxial_crush": 5,
-    "elite_bhpt_crush": 6,
+    "elite_bhpt_crush": 8,
     "family_brick_melt": 5
    }
   },
   "629": {
-   "trials": 29,
-   "dense_ema": 0.3499250067221603,
+   "trials": 30,
+   "dense_ema": 0.37856404819338935,
    "real_gain": 0.0,
-   "dry": 27,
-   "last_ep": 44895,
+   "dry": 28,
+   "last_ep": 47606,
    "op_dry": {
     "fp64_bhpt_crush": 1,
     "sa_epitaxial_crush": 6,
     "konig_crush": 7,
     "memetic_konig_bhpt": 5,
-    "elite_bhpt_crush": 4,
+    "elite_bhpt_crush": 5,
     "family_brick_melt": 2,
     "brick_factory_synth": 2
    }
   },
   "630": {
-   "trials": 99,
-   "dense_ema": 0.4922103022295003,
+   "trials": 101,
+   "dense_ema": 0.48991049989321767,
    "real_gain": 0.0,
-   "dry": 65,
-   "last_ep": 45546,
+   "dry": 67,
+   "last_ep": 47970,
    "op_dry": {
-    "konig_crush": 14,
+    "konig_crush": 15,
     "memetic_konig_bhpt": 14,
     "sa_epitaxial_crush": 24,
     "elite_bhpt_crush": 15,
-    "family_brick_melt": 10
+    "family_brick_melt": 11
    }
   },
   "631": {
-   "trials": 30,
-   "dense_ema": 0.487949486711537,
+   "trials": 31,
+   "dense_ema": 0.47399015831827784,
    "real_gain": 0.0,
-   "dry": 23,
-   "last_ep": 45460,
+   "dry": 24,
+   "last_ep": 47986,
    "op_dry": {
     "konig_crush": 8,
     "sa_epitaxial_crush": 6,
     "memetic_konig_bhpt": 2,
     "elite_bhpt_crush": 6,
-    "family_brick_melt": 1
+    "family_brick_melt": 2
    }
   },
   "632": {
@@ -4094,515 +4150,515 @@
    }
   },
   "633": {
-   "trials": 33,
-   "dense_ema": 0.461446692425252,
+   "trials": 34,
+   "dense_ema": 0.46915127277529667,
    "real_gain": 0.0,
-   "dry": 27,
-   "last_ep": 44966,
+   "dry": 28,
+   "last_ep": 48033,
    "op_dry": {
     "sa_epitaxial_crush": 4,
-    "konig_crush": 7,
+    "konig_crush": 8,
     "memetic_konig_bhpt": 5,
     "elite_bhpt_crush": 7,
     "family_brick_melt": 4
    }
   },
   "634": {
-   "trials": 189,
-   "dense_ema": 0.33166235308729064,
+   "trials": 206,
+   "dense_ema": 0.42862548076713025,
    "real_gain": 0.0,
-   "dry": 14,
-   "last_ep": 45795,
+   "dry": 17,
+   "last_ep": 48085,
    "op_dry": {
-    "memetic_konig_bhpt": 29,
-    "konig_crush": 0,
+    "memetic_konig_bhpt": 31,
+    "konig_crush": 3,
     "insert1_niche": 1,
-    "sa_epitaxial_crush": 33,
+    "sa_epitaxial_crush": 34,
     "fp64_keystone_crush": 1,
-    "elite_bhpt_crush": 3,
-    "family_brick_melt": 16,
+    "elite_bhpt_crush": 2,
+    "family_brick_melt": 17,
     "brick_factory_synth": 3
    }
   },
   "635": {
-   "trials": 239,
-   "dense_ema": 0.33852789290540025,
+   "trials": 255,
+   "dense_ema": 0.4312330242430451,
    "real_gain": 0.0,
-   "dry": 19,
-   "last_ep": 45519,
+   "dry": 35,
+   "last_ep": 48137,
    "op_dry": {
     "fp64_keystone_crush": 1,
-    "sa_epitaxial_crush": 38,
+    "sa_epitaxial_crush": 40,
     "memetic_konig_bhpt": 35,
-    "konig_crush": 1,
-    "elite_bhpt_crush": 3,
-    "family_brick_melt": 15,
-    "brick_factory_synth": 6
+    "konig_crush": 8,
+    "elite_bhpt_crush": 7,
+    "family_brick_melt": 17,
+    "brick_factory_synth": 7
    }
   },
   "636": {
-   "trials": 465,
-   "dense_ema": 0.4672423001052403,
+   "trials": 488,
+   "dense_ema": 0.34059780580309934,
    "real_gain": 0.0,
-   "dry": 45,
-   "last_ep": 45718,
+   "dry": 68,
+   "last_ep": 48020,
    "op_dry": {
-    "konig_crush": 13,
+    "konig_crush": 17,
     "fp64_keystone_crush": 1,
     "sa_epitaxial_crush": 37,
-    "memetic_konig_bhpt": 37,
-    "elite_bhpt_crush": 14,
-    "family_brick_melt": 18,
+    "memetic_konig_bhpt": 44,
+    "elite_bhpt_crush": 22,
+    "family_brick_melt": 22,
     "brick_factory_synth": 1
    }
   },
   "637": {
-   "trials": 300,
-   "dense_ema": 0.2740738440539771,
+   "trials": 313,
+   "dense_ema": 0.4096357334848507,
    "real_gain": 0.0,
-   "dry": 158,
-   "last_ep": 45811,
+   "dry": 171,
+   "last_ep": 47771,
    "op_dry": {
     "sa_epitaxial_crush": 34,
-    "memetic_konig_bhpt": 38,
-    "konig_crush": 42,
-    "elite_bhpt_crush": 28,
-    "family_brick_melt": 22,
-    "brick_factory_synth": 4
+    "memetic_konig_bhpt": 41,
+    "konig_crush": 47,
+    "elite_bhpt_crush": 31,
+    "family_brick_melt": 23,
+    "brick_factory_synth": 5
    }
   },
   "638": {
-   "trials": 23,
-   "dense_ema": 0.2894086327689531,
+   "trials": 27,
+   "dense_ema": 0.3317207653786022,
    "real_gain": 0.0,
-   "dry": 21,
-   "last_ep": 44505,
+   "dry": 13,
+   "last_ep": 47705,
    "op_dry": {
     "memetic_konig_bhpt": 2,
     "sa_epitaxial_crush": 6,
-    "konig_crush": 4,
+    "konig_crush": 1,
     "family_brick_melt": 5,
-    "elite_bhpt_crush": 4
+    "elite_bhpt_crush": 2
    }
   },
   "639": {
-   "trials": 90,
-   "dense_ema": 0.290438129001854,
+   "trials": 100,
+   "dense_ema": 0.4603439268900978,
    "real_gain": 0.0,
-   "dry": 83,
-   "last_ep": 44921,
+   "dry": 93,
+   "last_ep": 48077,
    "op_dry": {
-    "sa_epitaxial_crush": 20,
-    "memetic_konig_bhpt": 14,
+    "sa_epitaxial_crush": 21,
+    "memetic_konig_bhpt": 20,
     "konig_crush": 18,
-    "elite_bhpt_crush": 20,
+    "elite_bhpt_crush": 23,
     "family_brick_melt": 9,
     "brick_factory_synth": 1
    }
   },
   "640": {
-   "trials": 309,
-   "dense_ema": 0.381060660972941,
+   "trials": 321,
+   "dense_ema": 0.42192707489328574,
    "real_gain": 0.0,
-   "dry": 14,
-   "last_ep": 45745,
+   "dry": 22,
+   "last_ep": 47791,
    "op_dry": {
-    "konig_crush": 1,
+    "konig_crush": 2,
     "sa_epitaxial_crush": 33,
-    "memetic_konig_bhpt": 38,
-    "elite_bhpt_crush": 2,
+    "memetic_konig_bhpt": 41,
+    "elite_bhpt_crush": 6,
     "family_brick_melt": 16,
-    "brick_factory_synth": 2
+    "brick_factory_synth": 3
    }
   },
   "641": {
-   "trials": 63,
-   "dense_ema": 0.2629393656048729,
+   "trials": 66,
+   "dense_ema": 0.34295477135003427,
    "real_gain": 0.0,
-   "dry": 62,
-   "last_ep": 43989,
+   "dry": 65,
+   "last_ep": 47568,
    "op_dry": {
     "grain_flip_anneal": 1,
     "memetic_konig_bhpt": 6,
     "fp64_bhpt_crush": 1,
-    "sa_epitaxial_crush": 10,
-    "konig_crush": 13,
-    "elite_bhpt_crush": 15,
+    "sa_epitaxial_crush": 11,
+    "konig_crush": 14,
+    "elite_bhpt_crush": 16,
     "family_brick_melt": 12,
     "brick_factory_synth": 4
    }
   },
   "642": {
-   "trials": 153,
-   "dense_ema": 0.3353855901261559,
+   "trials": 158,
+   "dense_ema": 0.4210898077336546,
    "real_gain": 0.0,
-   "dry": 92,
-   "last_ep": 45655,
+   "dry": 97,
+   "last_ep": 48049,
    "op_dry": {
     "fp64_keystone_crush": 1,
-    "memetic_konig_bhpt": 18,
+    "memetic_konig_bhpt": 19,
     "sa_epitaxial_crush": 26,
-    "konig_crush": 18,
-    "elite_bhpt_crush": 31,
+    "konig_crush": 20,
+    "elite_bhpt_crush": 33,
     "family_brick_melt": 16,
     "brick_factory_synth": 2
    }
   },
   "643": {
-   "trials": 368,
-   "dense_ema": 0.3563407706193389,
+   "trials": 382,
+   "dense_ema": 0.33521053376415305,
    "real_gain": 0.0,
-   "dry": 49,
-   "last_ep": 45844,
+   "dry": 63,
+   "last_ep": 48094,
    "op_dry": {
-    "konig_crush": 11,
+    "konig_crush": 15,
     "fp64_bhpt_crush": 1,
-    "sa_epitaxial_crush": 34,
-    "memetic_konig_bhpt": 32,
-    "elite_bhpt_crush": 22,
+    "sa_epitaxial_crush": 35,
+    "memetic_konig_bhpt": 39,
+    "elite_bhpt_crush": 24,
     "family_brick_melt": 13,
     "brick_factory_synth": 1
    }
   },
   "644": {
-   "trials": 152,
-   "dense_ema": 0.37487315023548234,
+   "trials": 157,
+   "dense_ema": 0.3946574308907603,
    "real_gain": 0.0,
-   "dry": 142,
-   "last_ep": 45800,
+   "dry": 147,
+   "last_ep": 47789,
    "op_dry": {
     "sa_epitaxial_crush": 27,
-    "memetic_konig_bhpt": 28,
-    "konig_crush": 35,
-    "elite_bhpt_crush": 36,
+    "memetic_konig_bhpt": 29,
+    "konig_crush": 36,
+    "elite_bhpt_crush": 39,
     "family_brick_melt": 13,
     "brick_factory_synth": 2
    }
   },
   "645": {
-   "trials": 32,
-   "dense_ema": 0.38093793815990995,
+   "trials": 33,
+   "dense_ema": 0.4035329301130791,
    "real_gain": 0.0,
-   "dry": 29,
-   "last_ep": 45478,
+   "dry": 30,
+   "last_ep": 46797,
    "op_dry": {
     "memetic_konig_bhpt": 4,
     "sa_epitaxial_crush": 7,
-    "konig_crush": 5,
+    "konig_crush": 6,
     "elite_bhpt_crush": 8,
     "family_brick_melt": 5
    }
   },
   "646": {
-   "trials": 28,
-   "dense_ema": 0.22428187189276608,
+   "trials": 29,
+   "dense_ema": 0.17942549751421288,
    "real_gain": 0.0,
-   "dry": 26,
-   "last_ep": 45658,
+   "dry": 27,
+   "last_ep": 46876,
    "op_dry": {
     "sa_epitaxial_crush": 6,
     "fp64_keystone_crush": 1,
     "memetic_konig_bhpt": 2,
-    "konig_crush": 6,
+    "konig_crush": 7,
     "elite_bhpt_crush": 6,
     "family_brick_melt": 5
    }
   },
   "647": {
-   "trials": 35,
-   "dense_ema": 0.3463145838816897,
+   "trials": 39,
+   "dense_ema": 0.42835770274071017,
    "real_gain": 0.0,
-   "dry": 13,
-   "last_ep": 45343,
+   "dry": 17,
+   "last_ep": 47971,
    "op_dry": {
     "sa_epitaxial_crush": 3,
-    "konig_crush": 1,
+    "konig_crush": 2,
     "memetic_konig_bhpt": 5,
     "family_brick_melt": 4,
-    "elite_bhpt_crush": 1,
+    "elite_bhpt_crush": 4,
     "brick_factory_synth": 1
    }
   },
   "648": {
-   "trials": 26,
-   "dense_ema": 0.26026208308046883,
+   "trials": 30,
+   "dense_ema": 0.3104301755214008,
    "real_gain": 0.0,
-   "dry": 24,
-   "last_ep": 42730,
+   "dry": 28,
+   "last_ep": 48105,
    "op_dry": {
     "grain_flip_anneal": 1,
-    "konig_crush": 6,
+    "konig_crush": 8,
     "sa_epitaxial_crush": 6,
-    "memetic_konig_bhpt": 4,
-    "family_brick_melt": 3,
+    "memetic_konig_bhpt": 5,
+    "family_brick_melt": 4,
     "elite_bhpt_crush": 4
    }
   },
   "649": {
-   "trials": 28,
-   "dense_ema": 0.26729654302993233,
+   "trials": 30,
+   "dense_ema": 0.22563186753156803,
    "real_gain": 0.0,
-   "dry": 27,
-   "last_ep": 44762,
+   "dry": 29,
+   "last_ep": 47505,
    "op_dry": {
-    "memetic_konig_bhpt": 4,
+    "memetic_konig_bhpt": 5,
     "sa_epitaxial_crush": 7,
     "konig_crush": 8,
-    "elite_bhpt_crush": 6,
+    "elite_bhpt_crush": 7,
     "family_brick_melt": 2
    }
   },
   "650": {
-   "trials": 188,
-   "dense_ema": 0.39841590848359987,
+   "trials": 198,
+   "dense_ema": 0.2816593349985829,
    "real_gain": 0.0,
-   "dry": 91,
-   "last_ep": 45857,
+   "dry": 101,
+   "last_ep": 48117,
    "op_dry": {
-    "sa_epitaxial_crush": 31,
-    "memetic_konig_bhpt": 27,
-    "konig_crush": 16,
-    "elite_bhpt_crush": 37,
+    "sa_epitaxial_crush": 32,
+    "memetic_konig_bhpt": 29,
+    "konig_crush": 22,
+    "elite_bhpt_crush": 38,
     "family_brick_melt": 16,
     "brick_factory_synth": 1
    }
   },
   "651": {
-   "trials": 32,
-   "dense_ema": 0.3693929261623691,
+   "trials": 35,
+   "dense_ema": 0.4112223616156189,
    "real_gain": 0.0,
-   "dry": 29,
-   "last_ep": 43739,
+   "dry": 32,
+   "last_ep": 47622,
    "op_dry": {
     "memetic_konig_bhpt": 7,
-    "sa_epitaxial_crush": 5,
-    "konig_crush": 7,
+    "sa_epitaxial_crush": 6,
+    "konig_crush": 8,
     "family_brick_melt": 4,
-    "elite_bhpt_crush": 6
+    "elite_bhpt_crush": 7
    }
   },
   "652": {
-   "trials": 72,
-   "dense_ema": 0.3003254119921426,
+   "trials": 76,
+   "dense_ema": 0.3107960530940089,
    "real_gain": 0.0,
-   "dry": 71,
-   "last_ep": 43688,
+   "dry": 75,
+   "last_ep": 47913,
    "op_dry": {
-    "konig_crush": 19,
+    "konig_crush": 20,
     "fp64_bhpt_crush": 1,
-    "memetic_konig_bhpt": 10,
-    "sa_epitaxial_crush": 14,
+    "memetic_konig_bhpt": 11,
+    "sa_epitaxial_crush": 16,
     "elite_bhpt_crush": 17,
     "family_brick_melt": 8,
     "brick_factory_synth": 2
    }
   },
   "653": {
-   "trials": 289,
-   "dense_ema": 0.33492222854288495,
+   "trials": 298,
+   "dense_ema": 0.34678582332949515,
    "real_gain": 0.0,
-   "dry": 14,
-   "last_ep": 45548,
+   "dry": 17,
+   "last_ep": 48115,
    "op_dry": {
-    "konig_crush": 0,
-    "memetic_konig_bhpt": 35,
-    "sa_epitaxial_crush": 35,
-    "elite_bhpt_crush": 1,
+    "konig_crush": 3,
+    "memetic_konig_bhpt": 36,
+    "sa_epitaxial_crush": 36,
+    "elite_bhpt_crush": 3,
     "family_brick_melt": 16,
     "brick_factory_synth": 2
    }
   },
   "654": {
-   "trials": 96,
-   "dense_ema": 0.2622838649186393,
+   "trials": 99,
+   "dense_ema": 0.2137824446172868,
    "real_gain": 0.0,
-   "dry": 94,
-   "last_ep": 45008,
+   "dry": 97,
+   "last_ep": 47555,
    "op_dry": {
-    "memetic_konig_bhpt": 11,
+    "memetic_konig_bhpt": 13,
     "konig_crush": 34,
     "fp64_bhpt_crush": 1,
     "sa_epitaxial_crush": 18,
-    "elite_bhpt_crush": 17,
+    "elite_bhpt_crush": 18,
     "family_brick_melt": 13
    }
   },
   "655": {
-   "trials": 111,
-   "dense_ema": 0.30038939896832995,
+   "trials": 119,
+   "dense_ema": 0.26134669307163017,
    "real_gain": 0.0,
-   "dry": 109,
-   "last_ep": 45818,
+   "dry": 117,
+   "last_ep": 48123,
    "op_dry": {
     "fp64_bhpt_crush": 1,
     "fp64_keystone_crush": 1,
-    "memetic_konig_bhpt": 20,
-    "konig_crush": 24,
+    "memetic_konig_bhpt": 24,
+    "konig_crush": 25,
     "sa_epitaxial_crush": 20,
-    "elite_bhpt_crush": 21,
-    "family_brick_melt": 6,
+    "elite_bhpt_crush": 23,
+    "family_brick_melt": 7,
     "brick_factory_synth": 1
    }
   },
   "677": {
-   "trials": 98,
-   "dense_ema": 0.481965793804509,
+   "trials": 101,
+   "dense_ema": 0.44201874386251944,
    "real_gain": 0.0,
-   "dry": 91,
-   "last_ep": 43388,
+   "dry": 94,
+   "last_ep": 47485,
    "op_dry": {
-    "konig_crush": 21,
+    "konig_crush": 22,
     "fp64_keystone_crush": 1,
-    "sa_epitaxial_crush": 21,
+    "sa_epitaxial_crush": 22,
     "memetic_konig_bhpt": 17,
-    "elite_bhpt_crush": 21,
+    "elite_bhpt_crush": 22,
     "family_brick_melt": 9,
     "brick_factory_synth": 1
    }
   },
   "678": {
-   "trials": 88,
-   "dense_ema": 0.4078692476745338,
+   "trials": 96,
+   "dense_ema": 0.475955565807851,
    "real_gain": 0.0,
-   "dry": 81,
-   "last_ep": 44526,
+   "dry": 89,
+   "last_ep": 47957,
    "op_dry": {
     "sa_epitaxial_crush": 15,
-    "konig_crush": 22,
-    "memetic_konig_bhpt": 13,
-    "elite_bhpt_crush": 20,
+    "konig_crush": 25,
+    "memetic_konig_bhpt": 16,
+    "elite_bhpt_crush": 22,
     "family_brick_melt": 10
    }
   },
   "679": {
-   "trials": 31,
-   "dense_ema": 0.49826428723018523,
+   "trials": 33,
+   "dense_ema": 0.49887835534911884,
    "real_gain": 0.0,
-   "dry": 25,
-   "last_ep": 45604,
+   "dry": 27,
+   "last_ep": 48130,
    "op_dry": {
-    "memetic_konig_bhpt": 3,
-    "konig_crush": 7,
+    "memetic_konig_bhpt": 4,
+    "konig_crush": 8,
     "sa_epitaxial_crush": 4,
     "elite_bhpt_crush": 9,
     "family_brick_melt": 2
    }
   },
   "680": {
-   "trials": 26,
-   "dense_ema": 0.4208368950789843,
+   "trials": 29,
+   "dense_ema": 0.45841025016138015,
    "real_gain": 0.0,
-   "dry": 16,
-   "last_ep": 45664,
+   "dry": 19,
+   "last_ep": 47904,
    "op_dry": {
-    "memetic_konig_bhpt": 0,
+    "memetic_konig_bhpt": 1,
     "sa_epitaxial_crush": 3,
     "konig_crush": 3,
-    "elite_bhpt_crush": 4,
+    "elite_bhpt_crush": 6,
     "family_brick_melt": 2
    }
   },
   "681": {
-   "trials": 33,
-   "dense_ema": 0.37792110916291566,
+   "trials": 36,
+   "dense_ema": 0.4373672665356063,
    "real_gain": 0.0,
-   "dry": 19,
-   "last_ep": 43566,
+   "dry": 22,
+   "last_ep": 47945,
    "op_dry": {
     "konig_crush": 1,
     "sa_epitaxial_crush": 3,
-    "memetic_konig_bhpt": 1,
+    "memetic_konig_bhpt": 4,
     "elite_bhpt_crush": 7,
     "family_brick_melt": 6
    }
   },
   "682": {
-   "trials": 164,
-   "dense_ema": 0.47670078213675704,
+   "trials": 171,
+   "dense_ema": 0.4174382942168757,
    "real_gain": 0.0,
-   "dry": 37,
-   "last_ep": 45512,
+   "dry": 44,
+   "last_ep": 47820,
    "op_dry": {
-    "konig_crush": 8,
-    "sa_epitaxial_crush": 29,
+    "konig_crush": 9,
+    "sa_epitaxial_crush": 30,
     "memetic_konig_bhpt": 3,
-    "elite_bhpt_crush": 31,
+    "elite_bhpt_crush": 36,
     "family_brick_melt": 14,
     "brick_factory_synth": 2
    }
   },
   "683": {
-   "trials": 157,
-   "dense_ema": 0.4777360466237044,
+   "trials": 167,
+   "dense_ema": 0.49148684625519035,
    "real_gain": 8.831404139621856e-06,
-   "dry": 25,
-   "last_ep": 45676,
+   "dry": 35,
+   "last_ep": 47823,
    "op_dry": {
-    "konig_crush": 7,
+    "konig_crush": 12,
     "insert1_niche": 1,
     "sa_epitaxial_crush": 19,
-    "memetic_konig_bhpt": 1,
-    "elite_bhpt_crush": 17,
+    "memetic_konig_bhpt": 5,
+    "elite_bhpt_crush": 18,
     "family_brick_melt": 15,
     "brick_factory_synth": 1
    }
   },
   "684": {
-   "trials": 34,
-   "dense_ema": 0.27439654488675264,
+   "trials": 37,
+   "dense_ema": 0.23972635221844857,
    "real_gain": 0.0,
-   "dry": 16,
-   "last_ep": 44946,
+   "dry": 19,
+   "last_ep": 47079,
    "op_dry": {
     "sa_epitaxial_crush": 5,
     "fp64_bhpt_crush": 1,
-    "memetic_konig_bhpt": 0,
+    "memetic_konig_bhpt": 1,
     "konig_crush": 0,
-    "family_brick_melt": 4,
-    "elite_bhpt_crush": 5
+    "family_brick_melt": 5,
+    "elite_bhpt_crush": 6
    }
   },
   "685": {
-   "trials": 325,
-   "dense_ema": 0.466980519117821,
+   "trials": 332,
+   "dense_ema": 0.4684639707239232,
    "real_gain": 3.369748254211526e-05,
-   "dry": 56,
-   "last_ep": 45840,
+   "dry": 63,
+   "last_ep": 47905,
    "op_dry": {
-    "sa_epitaxial_crush": 36,
-    "memetic_konig_bhpt": 12,
-    "konig_crush": 13,
-    "elite_bhpt_crush": 20,
+    "sa_epitaxial_crush": 37,
+    "memetic_konig_bhpt": 14,
+    "konig_crush": 15,
+    "elite_bhpt_crush": 22,
     "family_brick_melt": 22,
     "brick_factory_synth": 1
    }
   },
   "686": {
-   "trials": 33,
-   "dense_ema": 0.4431910203801408,
+   "trials": 35,
+   "dense_ema": 0.4612609273768562,
    "real_gain": 0.0,
-   "dry": 13,
-   "last_ep": 43814,
+   "dry": 15,
+   "last_ep": 46782,
    "op_dry": {
     "sa_epitaxial_crush": 6,
     "konig_crush": 1,
-    "memetic_konig_bhpt": 0,
+    "memetic_konig_bhpt": 2,
     "elite_bhpt_crush": 2,
     "family_brick_melt": 4
    }
   },
   "687": {
-   "trials": 249,
-   "dense_ema": 0.36511527186999493,
+   "trials": 268,
+   "dense_ema": 0.43972939735588107,
    "real_gain": 0.0,
-   "dry": 40,
-   "last_ep": 45777,
+   "dry": 59,
+   "last_ep": 48065,
    "op_dry": {
-    "sa_epitaxial_crush": 33,
-    "konig_crush": 9,
-    "memetic_konig_bhpt": 8,
-    "elite_bhpt_crush": 42,
-    "family_brick_melt": 20,
+    "sa_epitaxial_crush": 36,
+    "konig_crush": 12,
+    "memetic_konig_bhpt": 12,
+    "elite_bhpt_crush": 50,
+    "family_brick_melt": 21,
     "brick_factory_synth": 3
    }
   },
@@ -4621,95 +4677,95 @@
    }
   },
   "689": {
-   "trials": 129,
-   "dense_ema": 0.4595032944437418,
+   "trials": 133,
+   "dense_ema": 0.4688109576047282,
    "real_gain": 0.0,
-   "dry": 53,
-   "last_ep": 45598,
+   "dry": 57,
+   "last_ep": 47240,
    "op_dry": {
     "sa_epitaxial_crush": 24,
     "memetic_konig_bhpt": 17,
     "konig_crush": 10,
-    "elite_bhpt_crush": 15,
+    "elite_bhpt_crush": 19,
     "family_brick_melt": 14,
     "brick_factory_synth": 1
    }
   },
   "690": {
-   "trials": 68,
-   "dense_ema": 0.3255707046591258,
+   "trials": 72,
+   "dense_ema": 0.3903579414418656,
    "real_gain": 0.0,
-   "dry": 12,
-   "last_ep": 45834,
+   "dry": 16,
+   "last_ep": 48063,
    "op_dry": {
-    "konig_crush": 0,
-    "sa_epitaxial_crush": 13,
+    "konig_crush": 2,
+    "sa_epitaxial_crush": 14,
     "memetic_konig_bhpt": 10,
-    "elite_bhpt_crush": 1,
+    "elite_bhpt_crush": 2,
     "family_brick_melt": 9,
     "brick_factory_synth": 1
    }
   },
   "691": {
-   "trials": 35,
-   "dense_ema": 0.3785398552804943,
+   "trials": 37,
+   "dense_ema": 0.42122938117879744,
    "real_gain": 0.0,
-   "dry": 22,
-   "last_ep": 44030,
+   "dry": 24,
+   "last_ep": 47805,
    "op_dry": {
     "konig_crush": 3,
     "sa_epitaxial_crush": 4,
-    "memetic_konig_bhpt": 3,
-    "elite_bhpt_crush": 5,
+    "memetic_konig_bhpt": 4,
+    "elite_bhpt_crush": 6,
     "family_brick_melt": 3
    }
   },
   "692": {
-   "trials": 30,
-   "dense_ema": 0.22499930744340207,
+   "trials": 31,
+   "dense_ema": 0.2750418179369821,
    "real_gain": 0.0,
-   "dry": 29,
-   "last_ep": 44987,
+   "dry": 30,
+   "last_ep": 46123,
    "op_dry": {
     "fp64_bhpt_crush": 1,
     "sa_epitaxial_crush": 2,
     "memetic_konig_bhpt": 3,
-    "konig_crush": 10,
+    "konig_crush": 11,
     "elite_bhpt_crush": 6,
     "family_brick_melt": 6,
     "brick_factory_synth": 1
    }
   },
   "693": {
-   "trials": 67,
-   "dense_ema": 0.25697439520051635,
+   "trials": 69,
+   "dense_ema": 0.33384092441438745,
    "real_gain": 0.0,
-   "dry": 53,
-   "last_ep": 45202,
+   "dry": 55,
+   "last_ep": 47202,
    "op_dry": {
     "grain_flip_anneal": 1,
-    "memetic_konig_bhpt": 6,
+    "memetic_konig_bhpt": 7,
     "sa_epitaxial_crush": 10,
     "konig_crush": 10,
-    "elite_bhpt_crush": 15,
+    "elite_bhpt_crush": 16,
     "family_brick_melt": 10,
     "brick_factory_synth": 2
    }
   },
   "694": {
-   "trials": 96,
-   "dense_ema": 0.3033653156834826,
+   "trials": 101,
+   "dense_ema": 0.33364544883715114,
    "real_gain": 0.0,
-   "dry": 95,
-   "last_ep": 45414,
+   "dry": 100,
+   "last_ep": 47839,
    "op_dry": {
     "fp64_bhpt_crush": 1,
     "fp64_keystone_crush": 1,
     "sa_epitaxial_crush": 16,
-    "memetic_konig_bhpt": 10,
-    "konig_crush": 25,
-    "elite_bhpt_crush": 26,
-    "family_brick_melt": 15,
+    "memetic_konig_bhpt": 11,
+    "konig_crush": 27,
+    "elite_bhpt_crush": 27,
+    "family_brick_melt": 16,
     "brick_factory_synth": 1
    }
   },
@@ -4728,109 +4784,109 @@
    }
   },
   "696": {
-   "trials": 70,
-   "dense_ema": 0.2645818664711,
+   "trials": 72,
+   "dense_ema": 0.31382383863125396,
    "real_gain": 1.059108252155837e-05,
-   "dry": 64,
-   "last_ep": 45107,
+   "dry": 66,
+   "last_ep": 46874,
    "op_dry": {
     "fp64_bhpt_crush": 1,
     "grain_flip_anneal": 1,
-    "sa_epitaxial_crush": 14,
+    "sa_epitaxial_crush": 15,
     "konig_crush": 16,
-    "memetic_konig_bhpt": 8,
+    "memetic_konig_bhpt": 9,
     "elite_bhpt_crush": 16,
     "family_brick_melt": 9,
     "brick_factory_synth": 2
    }
   },
   "697": {
-   "trials": 292,
-   "dense_ema": 0.4695858436349877,
+   "trials": 304,
+   "dense_ema": 0.5761939760963033,
    "real_gain": 1.1655485535916952e-05,
-   "dry": 72,
-   "last_ep": 45812,
+   "dry": 84,
+   "last_ep": 48101,
    "op_dry": {
-    "memetic_konig_bhpt": 32,
-    "konig_crush": 12,
+    "memetic_konig_bhpt": 34,
+    "konig_crush": 16,
     "fp64_bhpt_crush": 1,
-    "sa_epitaxial_crush": 43,
-    "elite_bhpt_crush": 30,
+    "sa_epitaxial_crush": 44,
+    "elite_bhpt_crush": 35,
     "family_brick_melt": 20,
     "brick_factory_synth": 4
    }
   },
   "698": {
-   "trials": 234,
-   "dense_ema": 0.3662596395707801,
+   "trials": 250,
+   "dense_ema": 0.4246123118067511,
    "real_gain": 0.0,
-   "dry": 46,
-   "last_ep": 45616,
+   "dry": 62,
+   "last_ep": 47800,
    "op_dry": {
     "fp64_bhpt_crush": 1,
-    "konig_crush": 9,
-    "memetic_konig_bhpt": 34,
-    "sa_epitaxial_crush": 41,
-    "elite_bhpt_crush": 18,
+    "konig_crush": 15,
+    "memetic_konig_bhpt": 37,
+    "sa_epitaxial_crush": 43,
+    "elite_bhpt_crush": 23,
     "family_brick_melt": 17,
     "brick_factory_synth": 3
    }
   },
   "699": {
-   "trials": 24,
-   "dense_ema": 0.23335262876296656,
+   "trials": 27,
+   "dense_ema": 0.35955037495426856,
    "real_gain": 0.0,
-   "dry": 23,
-   "last_ep": 45227,
+   "dry": 26,
+   "last_ep": 48039,
    "op_dry": {
-    "memetic_konig_bhpt": 3,
+    "memetic_konig_bhpt": 4,
     "sa_epitaxial_crush": 3,
-    "konig_crush": 7,
-    "elite_bhpt_crush": 4,
+    "konig_crush": 8,
+    "elite_bhpt_crush": 5,
     "family_brick_melt": 5,
     "brick_factory_synth": 1
    }
   },
   "700": {
-   "trials": 35,
-   "dense_ema": 0.30711451470755635,
+   "trials": 36,
+   "dense_ema": 0.34323038672479106,
    "real_gain": 0.0,
-   "dry": 29,
-   "last_ep": 45351,
+   "dry": 30,
+   "last_ep": 47781,
    "op_dry": {
     "memetic_konig_bhpt": 3,
     "sa_epitaxial_crush": 7,
-    "konig_crush": 9,
+    "konig_crush": 10,
     "family_brick_melt": 4,
     "elite_bhpt_crush": 4,
     "brick_factory_synth": 2
    }
   },
   "701": {
-   "trials": 72,
-   "dense_ema": 0.30386266596245487,
+   "trials": 74,
+   "dense_ema": 0.3726904859043646,
    "real_gain": 0.0,
-   "dry": 47,
-   "last_ep": 44397,
+   "dry": 49,
+   "last_ep": 47572,
    "op_dry": {
     "fp64_bhpt_crush": 1,
-    "memetic_konig_bhpt": 4,
+    "memetic_konig_bhpt": 5,
     "konig_crush": 7,
     "sa_epitaxial_crush": 13,
-    "elite_bhpt_crush": 14,
+    "elite_bhpt_crush": 15,
     "family_brick_melt": 12,
     "brick_factory_synth": 1
    }
   },
   "702": {
-   "trials": 31,
-   "dense_ema": 0.4705924964977918,
+   "trials": 33,
+   "dense_ema": 0.48028673760693985,
    "real_gain": 0.0,
-   "dry": 29,
-   "last_ep": 42431,
+   "dry": 31,
+   "last_ep": 47502,
    "op_dry": {
     "fp64_keystone_crush": 1,
-    "memetic_konig_bhpt": 5,
+    "memetic_konig_bhpt": 7,
     "sa_epitaxial_crush": 6,
     "konig_crush": 9,
     "family_brick_melt": 3,
@@ -4838,105 +4894,106 @@
    }
   },
   "703": {
-   "trials": 317,
-   "dense_ema": 0.4758954138056734,
+   "trials": 329,
+   "dense_ema": 0.4791869907276266,
    "real_gain": 0.0,
    "dry": 16,
-   "last_ep": 45836,
+   "last_ep": 47782,
    "op_dry": {
     "konig_crush": 2,
     "sa_epitaxial_crush": 31,
-    "memetic_konig_bhpt": 2,
-    "elite_bhpt_crush": 19,
+    "memetic_konig_bhpt": 0,
+    "elite_bhpt_crush": 24,
     "family_brick_melt": 14,
     "brick_factory_synth": 2
    }
   },
   "704": {
-   "trials": 157,
-   "dense_ema": 0.1682326070224208,
+   "trials": 166,
+   "dense_ema": 0.36818611095293485,
    "real_gain": 0.0,
-   "dry": 17,
-   "last_ep": 45558,
+   "dry": 16,
+   "last_ep": 48096,
    "op_dry": {
-    "konig_crush": 0,
-    "memetic_konig_bhpt": 0,
+    "konig_crush": 2,
+    "memetic_konig_bhpt": 2,
     "sa_epitaxial_crush": 22,
-    "elite_bhpt_crush": 30,
+    "elite_bhpt_crush": 32,
     "family_brick_melt": 17,
     "brick_factory_synth": 1
    }
   },
   "705": {
-   "trials": 118,
-   "dense_ema": 0.3669627295731206,
+   "trials": 126,
+   "dense_ema": 0.41975395175024904,
    "real_gain": 0.0,
    "dry": 16,
-   "last_ep": 45501,
+   "last_ep": 48015,
    "op_dry": {
     "konig_crush": 1,
-    "memetic_konig_bhpt": 0,
-    "sa_epitaxial_crush": 21,
+    "memetic_konig_bhpt": 1,
+    "sa_epitaxial_crush": 23,
     "elite_bhpt_crush": 30,
-    "family_brick_melt": 11,
+    "family_brick_melt": 12,
     "brick_factory_synth": 3
    }
   },
   "706": {
-   "trials": 210,
-   "dense_ema": 0.3331746559561757,
-   "real_gain": 2.274760240575299e-05,
-   "dry": 14,
-   "last_ep": 45759,
+   "trials": 219,
+   "dense_ema": 0.33745529248239214,
+   "real_gain": 2.9786014268306167e-05,
+   "dry": 6,
+   "last_ep": 47910,
    "op_dry": {
-    "konig_crush": 4,
+    "konig_crush": 2,
     "memetic_konig_bhpt": 1,
     "fp64_bhpt_crush": 1,
-    "sa_epitaxial_crush": 36,
-    "elite_bhpt_crush": 6,
+    "sa_epitaxial_crush": 37,
+    "elite_bhpt_crush": 2,
     "family_brick_melt": 17,
     "brick_factory_synth": 3
    }
   },
   "707": {
-   "trials": 241,
-   "dense_ema": 0.24101596758490051,
+   "trials": 254,
+   "dense_ema": 0.3162439572125644,
    "real_gain": 0.00011075935720897148,
-   "dry": 17,
-   "last_ep": 45556,
+   "dry": 16,
+   "last_ep": 47812,
    "op_dry": {
-    "konig_crush": 2,
+    "konig_crush": 3,
     "fp64_bhpt_crush": 1,
     "sa_epitaxial_crush": 7,
-    "memetic_konig_bhpt": 0,
-    "elite_bhpt_crush": 20,
+    "memetic_konig_bhpt": 1,
+    "elite_bhpt_crush": 24,
     "family_brick_melt": 16,
     "brick_factory_synth": 1
    }
   },
   "730": {
-   "trials": 39,
-   "dense_ema": 0.2694312591740289,
+   "trials": 41,
+   "dense_ema": 0.25176233878091125,
    "real_gain": 0.0,
-   "dry": 25,
-   "last_ep": 45513,
+   "dry": 27,
+   "last_ep": 47267,
    "op_dry": {
-    "memetic_konig_bhpt": 3,
+    "memetic_konig_bhpt": 4,
     "sa_epitaxial_crush": 3,
     "konig_crush": 4,
     "family_brick_melt": 6,
-    "elite_bhpt_crush": 8
+    "elite_bhpt_crush": 8,
+    "brick_factory_synth": 1
    }
   },
   "731": {
-   "trials": 111,
-   "dense_ema": 0.4008010181437611,
+   "trials": 113,
+   "dense_ema": 0.435217966777644,
    "real_gain": 0.0,
-   "dry": 53,
-   "last_ep": 45770,
+   "dry": 55,
+   "last_ep": 46958,
    "op_dry": {
     "fp64_bhpt_crush": 1,
-    "konig_crush": 11,
+    "konig_crush": 13,
     "sa_epitaxial_crush": 17,
     "memetic_konig_bhpt": 15,
     "elite_bhpt_crush": 23,
@@ -4945,108 +5002,108 @@
    }
   },
   "732": {
-   "trials": 30,
-   "dense_ema": 0.4972790723238524,
+   "trials": 33,
+   "dense_ema": 0.49858939043712247,
    "real_gain": 0.0,
-   "dry": 23,
-   "last_ep": 44106,
+   "dry": 26,
+   "last_ep": 47491,
    "op_dry": {
-    "memetic_konig_bhpt": 5,
+    "memetic_konig_bhpt": 7,
     "konig_crush": 5,
-    "sa_epitaxial_crush": 5,
+    "sa_epitaxial_crush": 6,
     "family_brick_melt": 3,
     "elite_bhpt_crush": 5
    }
   },
   "733": {
-   "trials": 29,
-   "dense_ema": 0.4259830255066209,
+   "trials": 31,
+   "dense_ema": 0.45211838731552145,
    "real_gain": 0.0,
-   "dry": 24,
-   "last_ep": 44648,
+   "dry": 26,
+   "last_ep": 47244,
    "op_dry": {
     "konig_crush": 4,
     "memetic_konig_bhpt": 2,
     "sa_epitaxial_crush": 5,
     "family_brick_melt": 3,
-    "elite_bhpt_crush": 3,
+    "elite_bhpt_crush": 5,
     "brick_factory_synth": 1
    }
   },
   "734": {
-   "trials": 39,
-   "dense_ema": 0.22248349155931854,
+   "trials": 42,
+   "dense_ema": 0.25737203313551077,
    "real_gain": 0.0,
-   "dry": 17,
-   "last_ep": 43827,
+   "dry": 20,
+   "last_ep": 47166,
    "op_dry": {
     "konig_crush": 1,
-    "memetic_konig_bhpt": 0,
+    "memetic_konig_bhpt": 2,
     "sa_epitaxial_crush": 6,
-    "elite_bhpt_crush": 3,
+    "elite_bhpt_crush": 4,
     "family_brick_melt": 6
    }
   },
   "735": {
-   "trials": 170,
-   "dense_ema": 0.04736698584864376,
+   "trials": 177,
+   "dense_ema": 0.009933576910645501,
    "real_gain": 0.0,
-   "dry": 44,
-   "last_ep": 45768,
+   "dry": 51,
+   "last_ep": 47635,
    "op_dry": {
-    "konig_crush": 4,
+    "konig_crush": 6,
     "fp64_bhpt_crush": 1,
-    "memetic_konig_bhpt": 12,
+    "memetic_konig_bhpt": 14,
     "sa_epitaxial_crush": 27,
-    "elite_bhpt_crush": 16,
+    "elite_bhpt_crush": 17,
     "family_brick_melt": 19,
-    "brick_factory_synth": 3
+    "brick_factory_synth": 5
    }
   },
   "736": {
-   "trials": 175,
-   "dense_ema": 0.4453735917750773,
+   "trials": 185,
+   "dense_ema": 0.42851188263446915,
    "real_gain": 4.112932085343832e-05,
-   "dry": 20,
-   "last_ep": 45835,
+   "dry": 30,
+   "last_ep": 48090,
    "op_dry": {
     "fp64_bhpt_crush": 1,
-    "sa_epitaxial_crush": 29,
-    "konig_crush": 2,
-    "memetic_konig_bhpt": 10,
+    "sa_epitaxial_crush": 30,
+    "konig_crush": 7,
+    "memetic_konig_bhpt": 11,
     "family_brick_melt": 16,
-    "elite_bhpt_crush": 3,
+    "elite_bhpt_crush": 6,
     "brick_factory_synth": 2
    }
   },
   "737": {
-   "trials": 28,
-   "dense_ema": 0.32741372980766925,
+   "trials": 29,
+   "dense_ema": 0.3603629993030416,
    "real_gain": 0.0,
-   "dry": 23,
-   "last_ep": 45297,
+   "dry": 24,
+   "last_ep": 46457,
    "op_dry": {
     "fp64_bhpt_crush": 1,
     "sa_epitaxial_crush": 4,
     "konig_crush": 5,
     "memetic_konig_bhpt": 1,
     "family_brick_melt": 3,
-    "elite_bhpt_crush": 2,
+    "elite_bhpt_crush": 3,
     "brick_factory_synth": 1
    }
   },
   "738": {
-   "trials": 144,
-   "dense_ema": 0.19476012322675587,
+   "trials": 149,
+   "dense_ema": 0.3743121077155668,
    "real_gain": 0.0,
-   "dry": 71,
-   "last_ep": 44524,
+   "dry": 76,
+   "last_ep": 47585,
    "op_dry": {
-    "konig_crush": 12,
-    "memetic_konig_bhpt": 6,
+    "konig_crush": 14,
+    "memetic_konig_bhpt": 8,
     "fp64_bhpt_crush": 1,
     "sa_epitaxial_crush": 26,
-    "elite_bhpt_crush": 28,
+    "elite_bhpt_crush": 29,
     "family_brick_melt": 13,
     "brick_factory_synth": 3
    }
@@ -5066,72 +5123,73 @@
    }
   },
   "740": {
-   "trials": 182,
-   "dense_ema": 0.486220673562586,
+   "trials": 191,
+   "dense_ema": 0.495705400478904,
    "real_gain": 0.0,
-   "dry": 32,
-   "last_ep": 45388,
+   "dry": 41,
+   "last_ep": 48057,
    "op_dry": {
     "sa_epitaxial_crush": 29,
     "memetic_konig_bhpt": 25,
-    "konig_crush": 6,
-    "elite_bhpt_crush": 8,
+    "konig_crush": 12,
+    "elite_bhpt_crush": 11,
     "family_brick_melt": 15,
     "brick_factory_synth": 2
    }
   },
   "741": {
-   "trials": 32,
-   "dense_ema": 0.42600355451134914,
+   "trials": 35,
+   "dense_ema": 0.45991244884371796,
    "real_gain": 0.0,
-   "dry": 25,
-   "last_ep": 40021,
+   "dry": 28,
+   "last_ep": 47426,
    "op_dry": {
-    "sa_epitaxial_crush": 6,
+    "sa_epitaxial_crush": 7,
     "konig_crush": 7,
-    "memetic_konig_bhpt": 3,
+    "memetic_konig_bhpt": 5,
     "elite_bhpt_crush": 6,
     "family_brick_melt": 3
    }
   },
   "742": {
-   "trials": 37,
-   "dense_ema": 0.49132184553893843,
+   "trials": 38,
+   "dense_ema": 0.4820477192890362,
    "real_gain": 0.0,
-   "dry": 26,
-   "last_ep": 44128,
+   "dry": 27,
+   "last_ep": 46792,
    "op_dry": {
     "fp64_bhpt_crush": 1,
     "sa_epitaxial_crush": 4,
     "konig_crush": 3,
     "memetic_konig_bhpt": 2,
-    "elite_bhpt_crush": 8,
+    "elite_bhpt_crush": 9,
     "family_brick_melt": 4,
     "brick_factory_synth": 1
    }
   },
   "743": {
-   "trials": 75,
-   "dense_ema": 0.42635640031085237,
+   "trials": 79,
+   "dense_ema": 0.41077886009179704,
    "real_gain": 0.0,
-   "dry": 34,
-   "last_ep": 45675,
+   "dry": 38,
+   "last_ep": 47660,
    "op_dry": {
-    "konig_crush": 6,
-    "memetic_konig_bhpt": 9,
+    "konig_crush": 7,
+    "memetic_konig_bhpt": 10,
     "sa_epitaxial_crush": 8,
-    "elite_bhpt_crush": 10,
-    "family_brick_melt": 11
+    "elite_bhpt_crush": 11,
+    "family_brick_melt": 11,
+    "brick_factory_synth": 1
    }
   },
   "744": {
-   "trials": 36,
-   "dense_ema": 0.4598071393289689,
+   "trials": 37,
+   "dense_ema": 0.4676825550719629,
    "real_gain": 0.0,
-   "dry": 28,
-   "last_ep": 45256,
+   "dry": 29,
+   "last_ep": 46758,
    "op_dry": {
-    "konig_crush": 4,
+    "konig_crush": 5,
     "memetic_konig_bhpt": 4,
     "sa_epitaxial_crush": 3,
     "elite_bhpt_crush": 7,
@@ -5139,633 +5197,635 @@
    }
   },
   "745": {
-   "trials": 38,
-   "dense_ema": 0.32796728768982414,
+   "trials": 41,
+   "dense_ema": 0.4037935175155528,
    "real_gain": 0.0,
-   "dry": 26,
-   "last_ep": 44996,
+   "dry": 29,
+   "last_ep": 47284,
    "op_dry": {
     "fp64_keystone_crush": 1,
     "grain_flip_anneal": 1,
-    "konig_crush": 6,
-    "memetic_konig_bhpt": 2,
+    "konig_crush": 7,
+    "memetic_konig_bhpt": 4,
     "sa_epitaxial_crush": 4,
     "elite_bhpt_crush": 6,
     "family_brick_melt": 6
    }
   },
   "746": {
-   "trials": 25,
-   "dense_ema": 0.30962760376030984,
+   "trials": 28,
+   "dense_ema": 0.3203754384017705,
    "real_gain": 0.0,
-   "dry": 24,
-   "last_ep": 45659,
+   "dry": 27,
+   "last_ep": 47170,
    "op_dry": {
     "konig_crush": 9,
-    "memetic_konig_bhpt": 3,
+    "memetic_konig_bhpt": 4,
     "sa_epitaxial_crush": 3,
-    "elite_bhpt_crush": 5,
-    "family_brick_melt": 4
+    "elite_bhpt_crush": 6,
+    "family_brick_melt": 5
    }
   },
   "747": {
-   "trials": 136,
-   "dense_ema": 0.40380994150107064,
+   "trials": 144,
+   "dense_ema": 0.4743643349074498,
    "real_gain": 0.0,
-   "dry": 43,
-   "last_ep": 45361,
+   "dry": 51,
+   "last_ep": 48042,
    "op_dry": {
     "fp64_bhpt_crush": 1,
     "fp64_keystone_crush": 1,
-    "sa_epitaxial_crush": 20,
+    "sa_epitaxial_crush": 21,
     "memetic_konig_bhpt": 17,
-    "konig_crush": 8,
-    "elite_bhpt_crush": 14,
+    "konig_crush": 10,
+    "elite_bhpt_crush": 18,
     "family_brick_melt": 18,
-    "brick_factory_synth": 1
+    "brick_factory_synth": 2
    }
   },
   "748": {
-   "trials": 275,
-   "dense_ema": 0.11034632496985664,
+   "trials": 285,
+   "dense_ema": 0.09892614261528308,
    "real_gain": 0.0,
-   "dry": 155,
-   "last_ep": 45772,
+   "dry": 165,
+   "last_ep": 48119,
    "op_dry": {
-    "konig_crush": 39,
+    "konig_crush": 41,
     "grain_flip_anneal": 1,
     "insert1_niche": 1,
-    "memetic_konig_bhpt": 38,
+    "memetic_konig_bhpt": 44,
     "sa_epitaxial_crush": 37,
     "fp64_bhpt_crush": 1,
-    "elite_bhpt_crush": 35,
-    "family_brick_melt": 15,
+    "elite_bhpt_crush": 36,
+    "family_brick_melt": 16,
     "brick_factory_synth": 1
    }
   },
   "749": {
-   "trials": 502,
-   "dense_ema": 0.4692786313499475,
+   "trials": 514,
+   "dense_ema": 0.3425512072185632,
    "real_gain": 2.5163437499971225e-07,
-   "dry": 179,
-   "last_ep": 45779,
+   "dry": 191,
+   "last_ep": 47852,
    "op_dry": {
     "sa_epitaxial_crush": 37,
-    "konig_crush": 47,
-    "memetic_konig_bhpt": 37,
-    "elite_bhpt_crush": 47,
-    "family_brick_melt": 20,
+    "konig_crush": 50,
+    "memetic_konig_bhpt": 40,
+    "elite_bhpt_crush": 51,
+    "family_brick_melt": 22,
     "brick_factory_synth": 1
    }
   },
   "750": {
-   "trials": 44,
-   "dense_ema": 0.4104313824747553,
+   "trials": 51,
+   "dense_ema": 0.1955307194043596,
    "real_gain": 0.0,
-   "dry": 15,
-   "last_ep": 45507,
+   "dry": 22,
+   "last_ep": 47838,
    "op_dry": {
     "fp64_bhpt_crush": 1,
     "konig_crush": 2,
-    "sa_epitaxial_crush": 6,
+    "sa_epitaxial_crush": 8,
     "memetic_konig_bhpt": 4,
-    "elite_bhpt_crush": 3,
-    "family_brick_melt": 5
+    "elite_bhpt_crush": 4,
+    "family_brick_melt": 9
    }
   },
   "751": {
-   "trials": 258,
-   "dense_ema": 0.43795899526646775,
+   "trials": 279,
+   "dense_ema": 0.42151858594457714,
    "real_gain": 0.0,
-   "dry": 88,
-   "last_ep": 45563,
+   "dry": 109,
+   "last_ep": 48134,
    "op_dry": {
-    "sa_epitaxial_crush": 36,
-    "memetic_konig_bhpt": 29,
-    "konig_crush": 16,
-    "elite_bhpt_crush": 34,
-    "family_brick_melt": 23
+    "sa_epitaxial_crush": 37,
+    "memetic_konig_bhpt": 30,
+    "konig_crush": 22,
+    "elite_bhpt_crush": 42,
+    "family_brick_melt": 28
    }
   },
   "752": {
-   "trials": 155,
-   "dense_ema": 0.3428236821976598,
+   "trials": 165,
+   "dense_ema": 0.2700331261307801,
    "real_gain": 0.0,
-   "dry": 26,
-   "last_ep": 45822,
+   "dry": 36,
+   "last_ep": 48108,
    "op_dry": {
     "fp64_keystone_crush": 1,
     "sa_epitaxial_crush": 30,
-    "konig_crush": 6,
-    "memetic_konig_bhpt": 16,
-    "elite_bhpt_crush": 3,
-    "family_brick_melt": 22,
+    "konig_crush": 7,
+    "memetic_konig_bhpt": 17,
+    "elite_bhpt_crush": 9,
+    "family_brick_melt": 24,
     "brick_factory_synth": 2
    }
   },
   "753": {
-   "trials": 220,
-   "dense_ema": 0.1386452690609746,
+   "trials": 226,
+   "dense_ema": 0.29062206197132445,
    "real_gain": 1.2322994894956618e-09,
-   "dry": 30,
-   "last_ep": 45784,
+   "dry": 36,
+   "last_ep": 48047,
    "op_dry": {
-    "memetic_konig_bhpt": 29,
-    "konig_crush": 7,
+    "memetic_konig_bhpt": 30,
+    "konig_crush": 10,
     "grain_flip_anneal": 1,
     "fp64_bhpt_crush": 1,
     "sa_epitaxial_crush": 36,
-    "elite_bhpt_crush": 5,
+    "elite_bhpt_crush": 7,
     "family_brick_melt": 22,
     "brick_factory_synth": 2
    }
   },
   "754": {
-   "trials": 90,
-   "dense_ema": 0.2385708148872584,
+   "trials": 106,
+   "dense_ema": 0.3107881991618582,
    "real_gain": 0.0,
-   "dry": 84,
-   "last_ep": 44733,
+   "dry": 23,
+   "last_ep": 47985,
    "op_dry": {
     "fp64_bhpt_crush": 1,
     "sa_epitaxial_crush": 15,
-    "konig_crush": 17,
+    "konig_crush": 5,
     "memetic_konig_bhpt": 12,
-    "elite_bhpt_crush": 25,
-    "family_brick_melt": 13,
+    "elite_bhpt_crush": 5,
+    "family_brick_melt": 16,
     "brick_factory_synth": 1
    }
   },
   "755": {
-   "trials": 36,
-   "dense_ema": 0.2640361851427774,
+   "trials": 37,
+   "dense_ema": 0.2736271030955205,
    "real_gain": 0.0,
-   "dry": 34,
-   "last_ep": 43147,
+   "dry": 35,
+   "last_ep": 46045,
    "op_dry": {
     "memetic_konig_bhpt": 4,
     "fp64_bhpt_crush": 1,
     "sa_epitaxial_crush": 6,
     "konig_crush": 8,
     "family_brick_melt": 5,
-    "elite_bhpt_crush": 10
+    "elite_bhpt_crush": 11
    }
   },
   "756": {
-   "trials": 51,
-   "dense_ema": 0.34583519355506825,
+   "trials": 54,
+   "dense_ema": 0.4137411377236525,
    "real_gain": 0.0,
-   "dry": 14,
-   "last_ep": 45151,
+   "dry": 17,
+   "last_ep": 47780,
    "op_dry": {
     "konig_crush": 2,
     "fp64_bhpt_crush": 1,
     "sa_epitaxial_crush": 9,
     "memetic_konig_bhpt": 4,
     "family_brick_melt": 6,
-    "elite_bhpt_crush": 2,
+    "elite_bhpt_crush": 5,
     "brick_factory_synth": 1
    }
   },
   "757": {
-   "trials": 37,
-   "dense_ema": 0.40409011029812836,
+   "trials": 40,
+   "dense_ema": 0.398551062241967,
    "real_gain": 0.0,
-   "dry": 34,
-   "last_ep": 45470,
+   "dry": 37,
+   "last_ep": 47969,
    "op_dry": {
     "memetic_konig_bhpt": 5,
-    "sa_epitaxial_crush": 6,
+    "sa_epitaxial_crush": 7,
     "konig_crush": 8,
-    "family_brick_melt": 4,
-    "elite_bhpt_crush": 9,
+    "family_brick_melt": 5,
+    "elite_bhpt_crush": 10,
     "brick_factory_synth": 2
    }
   },
   "758": {
-   "trials": 263,
-   "dense_ema": 0.20547961122438838,
+   "trials": 270,
+   "dense_ema": 0.3077853090951149,
    "real_gain": 0.0,
-   "dry": 49,
-   "last_ep": 45788,
+   "dry": 56,
+   "last_ep": 48121,
    "op_dry": {
-    "sa_epitaxial_crush": 38,
+    "sa_epitaxial_crush": 40,
     "konig_crush": 12,
     "memetic_konig_bhpt": 36,
-    "elite_bhpt_crush": 16,
-    "family_brick_melt": 13
+    "elite_bhpt_crush": 19,
+    "family_brick_melt": 14,
+    "backbone_bridge_crush": 1
    }
   },
   "759": {
-   "trials": 235,
-   "dense_ema": 0.333529173612652,
+   "trials": 243,
+   "dense_ema": 0.1359098275380942,
    "real_gain": 0.0,
-   "dry": 88,
-   "last_ep": 45756,
+   "dry": 96,
+   "last_ep": 48129,
    "op_dry": {
     "fp64_keystone_crush": 1,
     "memetic_konig_bhpt": 35,
     "grain_flip_anneal": 1,
     "sa_epitaxial_crush": 39,
-    "konig_crush": 17,
-    "elite_bhpt_crush": 24,
-    "family_brick_melt": 23,
+    "konig_crush": 18,
+    "elite_bhpt_crush": 26,
+    "family_brick_melt": 28,
     "brick_factory_synth": 1
    }
   },
   "760": {
-   "trials": 53,
-   "dense_ema": 0.1690354966829451,
+   "trials": 56,
+   "dense_ema": 0.2875682196409282,
    "real_gain": 0.0,
-   "dry": 30,
-   "last_ep": 45150,
+   "dry": 33,
+   "last_ep": 47584,
    "op_dry": {
     "fp64_bhpt_crush": 1,
     "konig_crush": 3,
     "sa_epitaxial_crush": 7,
     "memetic_konig_bhpt": 5,
-    "elite_bhpt_crush": 7,
+    "elite_bhpt_crush": 10,
     "family_brick_melt": 11
    }
   },
   "761": {
-   "trials": 77,
-   "dense_ema": 0.23849975164451467,
+   "trials": 79,
+   "dense_ema": 0.2205148122837858,
    "real_gain": 0.0,
-   "dry": 74,
-   "last_ep": 44755,
+   "dry": 76,
+   "last_ep": 46906,
    "op_dry": {
-    "memetic_konig_bhpt": 15,
+    "memetic_konig_bhpt": 16,
     "konig_crush": 20,
     "fp64_keystone_crush": 1,
-    "sa_epitaxial_crush": 11,
+    "sa_epitaxial_crush": 12,
     "family_brick_melt": 9,
     "elite_bhpt_crush": 16,
     "brick_factory_synth": 2
    }
   },
   "785": {
-   "trials": 171,
-   "dense_ema": 0.23310637070594345,
+   "trials": 174,
+   "dense_ema": 0.2985947819671797,
    "real_gain": 0.0,
-   "dry": 49,
-   "last_ep": 45754,
+   "dry": 52,
+   "last_ep": 47581,
    "op_dry": {
     "memetic_konig_bhpt": 22,
     "grain_flip_anneal": 1,
     "fp64_keystone_crush": 1,
     "sa_epitaxial_crush": 31,
-    "konig_crush": 11,
+    "konig_crush": 13,
     "elite_bhpt_crush": 16,
-    "family_brick_melt": 20,
+    "family_brick_melt": 21,
     "brick_factory_synth": 1
    }
   },
   "786": {
-   "trials": 151,
-   "dense_ema": 0.4254441735335839,
+   "trials": 165,
+   "dense_ema": 0.44729995326437555,
    "real_gain": 0.0,
-   "dry": 149,
-   "last_ep": 45694,
+   "dry": 163,
+   "last_ep": 47871,
    "op_dry": {
-    "konig_crush": 36,
+    "konig_crush": 41,
     "grain_flip_anneal": 1,
     "fp64_bhpt_crush": 1,
-    "memetic_konig_bhpt": 21,
+    "memetic_konig_bhpt": 22,
     "sa_epitaxial_crush": 32,
-    "elite_bhpt_crush": 31,
-    "family_brick_melt": 20,
+    "elite_bhpt_crush": 36,
+    "family_brick_melt": 23,
     "brick_factory_synth": 3
    }
   },
   "787": {
-   "trials": 34,
-   "dense_ema": 0.4988367638515373,
+   "trials": 36,
+   "dense_ema": 0.4992424234396168,
    "real_gain": 0.0,
-   "dry": 29,
-   "last_ep": 45298,
+   "dry": 31,
+   "last_ep": 46809,
    "op_dry": {
     "sa_epitaxial_crush": 5,
     "konig_crush": 8,
     "memetic_konig_bhpt": 4,
-    "elite_bhpt_crush": 7,
+    "elite_bhpt_crush": 9,
     "family_brick_melt": 4,
     "brick_factory_synth": 1
    }
   },
   "788": {
-   "trials": 38,
-   "dense_ema": 0.39555996561600243,
+   "trials": 42,
+   "dense_ema": 0.38640422831016874,
    "real_gain": 0.0,
-   "dry": 18,
-   "last_ep": 45424,
+   "dry": 22,
+   "last_ep": 47961,
    "op_dry": {
     "konig_crush": 3,
     "memetic_konig_bhpt": 1,
-    "sa_epitaxial_crush": 4,
-    "elite_bhpt_crush": 8,
-    "family_brick_melt": 6,
+    "sa_epitaxial_crush": 5,
+    "elite_bhpt_crush": 9,
+    "family_brick_melt": 8,
     "brick_factory_synth": 1
    }
   },
   "789": {
-   "trials": 298,
-   "dense_ema": 0.25413893466951337,
+   "trials": 311,
+   "dense_ema": 0.2649731686774356,
    "real_gain": 0.0,
-   "dry": 44,
-   "last_ep": 45810,
+   "dry": 57,
+   "last_ep": 48106,
    "op_dry": {
-    "konig_crush": 6,
-    "sa_epitaxial_crush": 31,
-    "memetic_konig_bhpt": 5,
-    "elite_bhpt_crush": 17,
-    "family_brick_melt": 16,
-    "brick_factory_synth": 2
-   }
-  },
-  "790": {
-   "trials": 178,
-   "dense_ema": 0.2513896767317804,
-   "real_gain": 0.0,
-   "dry": 36,
-   "last_ep": 45753,
-   "op_dry": {
-    "konig_crush": 4,
-    "memetic_konig_bhpt": 4,
-    "sa_epitaxial_crush": 25,
-    "elite_bhpt_crush": 30,
-    "family_brick_melt": 21,
-    "brick_factory_synth": 1
-   }
-  },
-  "791": {
-   "trials": 173,
-   "dense_ema": 0.21519029466137207,
-   "real_gain": 0.00010055032166487367,
-   "dry": 15,
-   "last_ep": 45344,
-   "op_dry": {
-    "memetic_konig_bhpt": 3,
-    "konig_crush": 3,
-    "sa_epitaxial_crush": 28,
-    "elite_bhpt_crush": 6,
-    "family_brick_melt": 18,
-    "brick_factory_synth": 1
-   }
-  },
-  "792": {
-   "trials": 476,
-   "dense_ema": 0.4815420906723642,
-   "real_gain": 0.0,
-   "dry": 18,
-   "last_ep": 44588,
-   "op_dry": {
-    "sa_epitaxial_crush": 31,
-    "konig_crush": 2,
-    "memetic_konig_bhpt": 0,
-    "family_brick_melt": 1,
-    "elite_bhpt_crush": 4
-   }
-  },
-  "793": {
-   "trials": 97,
-   "dense_ema": 0.4164598176110583,
-   "real_gain": 0.0,
-   "dry": 28,
-   "last_ep": 45637,
-   "op_dry": {
-    "fp64_keystone_crush": 1,
-    "konig_crush": 7,
-    "sa_epitaxial_crush": 17,
-    "memetic_konig_bhpt": 2,
-    "elite_bhpt_crush": 20,
-    "family_brick_melt": 13,
-    "brick_factory_synth": 1
-   }
-  },
-  "794": {
-   "trials": 147,
-   "dense_ema": 0.30490158001569545,
-   "real_gain": 0.0,
-   "dry": 26,
-   "last_ep": 45464,
-   "op_dry": {
-    "insert1_niche": 1,
-    "sa_epitaxial_crush": 27,
-    "memetic_konig_bhpt": 0,
-    "konig_crush": 4,
-    "elite_bhpt_crush": 23,
-    "family_brick_melt": 11,
-    "brick_factory_synth": 2
-   }
-  },
-  "795": {
-   "trials": 236,
-   "dense_ema": 0.4899510782975257,
-   "real_gain": 0.0,
-   "dry": 60,
-   "last_ep": 45632,
-   "op_dry": {
-    "sa_epitaxial_crush": 38,
-    "memetic_konig_bhpt": 35,
-    "konig_crush": 11,
-    "elite_bhpt_crush": 19,
-    "family_brick_melt": 24,
-    "brick_factory_synth": 1
-   }
-  },
-  "796": {
-   "trials": 232,
-   "dense_ema": 0.37571809515111076,
-   "real_gain": 0.0,
-   "dry": 45,
-   "last_ep": 45828,
-   "op_dry": {
-    "sa_epitaxial_crush": 35,
-    "memetic_konig_bhpt": 10,
-    "konig_crush": 7,
-    "elite_bhpt_crush": 16,
-    "family_brick_melt": 16,
-    "brick_factory_synth": 1
-   }
-  },
-  "797": {
-   "trials": 158,
-   "dense_ema": 0.37349870046842704,
-   "real_gain": 0.0,
-   "dry": 39,
-   "last_ep": 45147,
-   "op_dry": {
-    "memetic_konig_bhpt": 9,
-    "sa_epitaxial_crush": 25,
-    "konig_crush": 7,
-    "elite_bhpt_crush": 15,
+    "konig_crush": 9,
+    "sa_epitaxial_crush": 33,
+    "memetic_konig_bhpt": 7,
+    "elite_bhpt_crush": 22,
     "family_brick_melt": 17,
     "brick_factory_synth": 2
    }
   },
-  "798": {
-   "trials": 43,
-   "dense_ema": 0.12910555776243654,
+  "790": {
+   "trials": 186,
+   "dense_ema": 0.42512695935758665,
    "real_gain": 0.0,
-   "dry": 13,
-   "last_ep": 45349,
+   "dry": 44,
+   "last_ep": 47959,
+   "op_dry": {
+    "konig_crush": 4,
+    "memetic_konig_bhpt": 6,
+    "sa_epitaxial_crush": 25,
+    "elite_bhpt_crush": 35,
+    "family_brick_melt": 22,
+    "brick_factory_synth": 1
+   }
+  },
+  "791": {
+   "trials": 180,
+   "dense_ema": 0.20612526096503717,
+   "real_gain": 0.00010055032166487367,
+   "dry": 22,
+   "last_ep": 48018,
+   "op_dry": {
+    "memetic_konig_bhpt": 3,
+    "konig_crush": 5,
+    "sa_epitaxial_crush": 28,
+    "elite_bhpt_crush": 10,
+    "family_brick_melt": 18,
+    "brick_factory_synth": 2
+   }
+  },
+  "792": {
+   "trials": 480,
+   "dense_ema": 0.47743217115427883,
+   "real_gain": 0.0,
+   "dry": 22,
+   "last_ep": 46972,
+   "op_dry": {
+    "sa_epitaxial_crush": 32,
+    "konig_crush": 3,
+    "memetic_konig_bhpt": 0,
+    "family_brick_melt": 1,
+    "elite_bhpt_crush": 6
+   }
+  },
+  "793": {
+   "trials": 102,
+   "dense_ema": 0.23090188052569616,
+   "real_gain": 0.0,
+   "dry": 33,
+   "last_ep": 47819,
+   "op_dry": {
+    "fp64_keystone_crush": 1,
+    "konig_crush": 7,
+    "sa_epitaxial_crush": 18,
+    "memetic_konig_bhpt": 2,
+    "elite_bhpt_crush": 22,
+    "family_brick_melt": 15,
+    "brick_factory_synth": 1
+   }
+  },
+  "794": {
+   "trials": 158,
+   "dense_ema": 0.3915041549624169,
+   "real_gain": 0.0,
+   "dry": 37,
+   "last_ep": 48025,
+   "op_dry": {
+    "insert1_niche": 1,
+    "sa_epitaxial_crush": 28,
+    "memetic_konig_bhpt": 4,
+    "konig_crush": 5,
+    "elite_bhpt_crush": 27,
+    "family_brick_melt": 12,
+    "brick_factory_synth": 2
+   }
+  },
+  "795": {
+   "trials": 244,
+   "dense_ema": 0.4822178600438046,
+   "real_gain": 0.0,
+   "dry": 68,
+   "last_ep": 48120,
+   "op_dry": {
+    "sa_epitaxial_crush": 38,
+    "memetic_konig_bhpt": 37,
+    "konig_crush": 12,
+    "elite_bhpt_crush": 21,
+    "family_brick_melt": 27,
+    "brick_factory_synth": 1
+   }
+  },
+  "796": {
+   "trials": 251,
+   "dense_ema": 0.3020816428778994,
+   "real_gain": 0.0,
+   "dry": 19,
+   "last_ep": 48005,
+   "op_dry": {
+    "sa_epitaxial_crush": 38,
+    "memetic_konig_bhpt": 12,
+    "konig_crush": 1,
+    "elite_bhpt_crush": 4,
+    "family_brick_melt": 20,
+    "brick_factory_synth": 2
+   }
+  },
+  "797": {
+   "trials": 161,
+   "dense_ema": 0.35477955685120355,
+   "real_gain": 0.0,
+   "dry": 42,
+   "last_ep": 47286,
+   "op_dry": {
+    "memetic_konig_bhpt": 9,
+    "sa_epitaxial_crush": 25,
+    "konig_crush": 9,
+    "elite_bhpt_crush": 15,
+    "family_brick_melt": 18,
+    "brick_factory_synth": 2
+   }
+  },
+  "798": {
+   "trials": 46,
+   "dense_ema": 0.13383485043532642,
+   "real_gain": 0.0,
+   "dry": 16,
+   "last_ep": 47181,
    "op_dry": {
     "sa_epitaxial_crush": 9,
-    "memetic_konig_bhpt": 0,
-    "konig_crush": 1,
+    "memetic_konig_bhpt": 1,
+    "konig_crush": 2,
     "family_brick_melt": 6,
-    "elite_bhpt_crush": 2
+    "elite_bhpt_crush": 3
    }
   },
   "799": {
-   "trials": 171,
-   "dense_ema": 0.33868116133944437,
+   "trials": 175,
+   "dense_ema": 0.3301329534438273,
    "real_gain": 2.9587180972141388e-08,
-   "dry": 31,
-   "last_ep": 45625,
+   "dry": 35,
+   "last_ep": 48072,
    "op_dry": {
     "memetic_konig_bhpt": 4,
     "konig_crush": 5,
     "fp64_bhpt_crush": 1,
-    "sa_epitaxial_crush": 8,
-    "elite_bhpt_crush": 15,
+    "sa_epitaxial_crush": 9,
+    "elite_bhpt_crush": 17,
     "family_brick_melt": 16,
-    "brick_factory_synth": 3
+    "brick_factory_synth": 4
    }
   },
   "800": {
-   "trials": 256,
-   "dense_ema": 0.31643549508187496,
+   "trials": 273,
+   "dense_ema": 0.39952030032900576,
    "real_gain": 0.0,
-   "dry": 48,
-   "last_ep": 45843,
+   "dry": 13,
+   "last_ep": 48112,
    "op_dry": {
-    "konig_crush": 8,
-    "sa_epitaxial_crush": 37,
-    "memetic_konig_bhpt": 4,
-    "elite_bhpt_crush": 22,
-    "family_brick_melt": 21,
+    "konig_crush": 0,
+    "sa_epitaxial_crush": 38,
+    "memetic_konig_bhpt": 7,
+    "elite_bhpt_crush": 2,
+    "family_brick_melt": 24,
     "brick_factory_synth": 4
    }
   },
   "801": {
-   "trials": 213,
-   "dense_ema": 0.4904228072557806,
+   "trials": 221,
+   "dense_ema": 0.4941082858922171,
    "real_gain": 3.546508429763079e-05,
-   "dry": 48,
-   "last_ep": 45841,
+   "dry": 56,
+   "last_ep": 48138,
    "op_dry": {
-    "memetic_konig_bhpt": 6,
-    "sa_epitaxial_crush": 33,
-    "konig_crush": 10,
-    "elite_bhpt_crush": 16,
-    "family_brick_melt": 14,
+    "memetic_konig_bhpt": 9,
+    "sa_epitaxial_crush": 34,
+    "konig_crush": 11,
+    "elite_bhpt_crush": 18,
+    "family_brick_melt": 15,
     "brick_factory_synth": 1
    }
   },
   "802": {
-   "trials": 339,
-   "dense_ema": 0.369161162452886,
+   "trials": 356,
+   "dense_ema": 0.4825590982467466,
    "real_gain": 3.91287589106138e-06,
-   "dry": 61,
-   "last_ep": 45797,
+   "dry": 78,
+   "last_ep": 47968,
    "op_dry": {
-    "sa_epitaxial_crush": 48,
-    "konig_crush": 9,
-    "memetic_konig_bhpt": 6,
-    "elite_bhpt_crush": 20,
-    "family_brick_melt": 46,
+    "sa_epitaxial_crush": 49,
+    "konig_crush": 10,
+    "memetic_konig_bhpt": 12,
+    "elite_bhpt_crush": 27,
+    "family_brick_melt": 48,
     "brick_factory_synth": 3
    }
   },
   "803": {
-   "trials": 70,
-   "dense_ema": 0.34224134469323053,
+   "trials": 73,
+   "dense_ema": 0.4003307583303416,
    "real_gain": 0.0,
-   "dry": 24,
-   "last_ep": 45441,
+   "dry": 27,
+   "last_ep": 46857,
    "op_dry": {
     "memetic_konig_bhpt": 1,
-    "konig_crush": 3,
+    "konig_crush": 4,
     "sa_epitaxial_crush": 10,
-    "elite_bhpt_crush": 14,
+    "elite_bhpt_crush": 16,
     "family_brick_melt": 13,
     "brick_factory_synth": 1
    }
   },
   "804": {
-   "trials": 1321,
-   "dense_ema": 0.3613463337803905,
+   "trials": 1348,
+   "dense_ema": 0.4083419531719957,
    "real_gain": 0.0,
-   "dry": 69,
-   "last_ep": 45820,
+   "dry": 96,
+   "last_ep": 48055,
    "op_dry": {
-    "konig_crush": 15,
+    "konig_crush": 21,
     "fp64_bhpt_crush": 1,
-    "sa_epitaxial_crush": 34,
-    "memetic_konig_bhpt": 5,
-    "elite_bhpt_crush": 21,
-    "family_brick_melt": 22,
+    "sa_epitaxial_crush": 35,
+    "memetic_konig_bhpt": 12,
+    "elite_bhpt_crush": 30,
+    "family_brick_melt": 26,
     "brick_factory_synth": 3
    }
   },
   "805": {
-   "trials": 78,
-   "dense_ema": 0.37212848803279075,
+   "trials": 83,
+   "dense_ema": 0.41106183021556064,
    "real_gain": 0.0,
-   "dry": 61,
-   "last_ep": 45136,
+   "dry": 66,
+   "last_ep": 47726,
    "op_dry": {
-    "konig_crush": 8,
+    "konig_crush": 10,
     "fp64_bhpt_crush": 1,
     "sa_epitaxial_crush": 11,
     "memetic_konig_bhpt": 8,
-    "elite_bhpt_crush": 25,
-    "family_brick_melt": 10
+    "elite_bhpt_crush": 27,
+    "family_brick_melt": 10,
+    "brick_factory_synth": 1
    }
   },
   "806": {
-   "trials": 121,
-   "dense_ema": 0.18989619626115087,
+   "trials": 126,
+   "dense_ema": 0.255880982865747,
    "real_gain": 0.0,
-   "dry": 34,
-   "last_ep": 45271,
+   "dry": 39,
+   "last_ep": 47073,
    "op_dry": {
-    "konig_crush": 4,
+    "konig_crush": 5,
     "fp64_bhpt_crush": 1,
     "sa_epitaxial_crush": 22,
     "memetic_konig_bhpt": 13,
-    "elite_bhpt_crush": 9,
+    "elite_bhpt_crush": 13,
     "family_brick_melt": 18
    }
   },
   "807": {
-   "trials": 38,
-   "dense_ema": 0.36260570935202563,
+   "trials": 42,
+   "dense_ema": 0.2688658752151286,
    "real_gain": 0.0,
-   "dry": 26,
-   "last_ep": 45537,
+   "dry": 14,
+   "last_ep": 47520,
    "op_dry": {
-    "konig_crush": 5,
-    "memetic_konig_bhpt": 7,
+    "konig_crush": 0,
+    "memetic_konig_bhpt": 8,
     "sa_epitaxial_crush": 7,
     "family_brick_melt": 4,
-    "elite_bhpt_crush": 5
+    "elite_bhpt_crush": 3
    }
   },
   "808": {
-   "trials": 193,
-   "dense_ema": 0.27210715588725193,
+   "trials": 196,
+   "dense_ema": 0.2877283225746005,
    "real_gain": 7.423153002497315e-06,
-   "dry": 67,
-   "last_ep": 45845,
+   "dry": 70,
+   "last_ep": 47463,
    "op_dry": {
     "sa_epitaxial_crush": 40,
-    "memetic_konig_bhpt": 28,
+    "memetic_konig_bhpt": 29,
     "konig_crush": 15,
-    "elite_bhpt_crush": 22,
-    "family_brick_melt": 15,
+    "elite_bhpt_crush": 23,
+    "family_brick_melt": 16,
     "brick_factory_synth": 1
    }
   },
@@ -5784,16 +5844,16 @@
    }
   },
   "810": {
-   "trials": 65,
-   "dense_ema": 0.3794304033117963,
+   "trials": 69,
+   "dense_ema": 0.348785001975095,
    "real_gain": 0.00010091044752191642,
-   "dry": 41,
-   "last_ep": 45646,
+   "dry": 45,
+   "last_ep": 47087,
    "op_dry": {
     "sa_epitaxial_crush": 10,
     "konig_crush": 15,
-    "memetic_konig_bhpt": 5,
-    "elite_bhpt_crush": 8,
+    "memetic_konig_bhpt": 8,
+    "elite_bhpt_crush": 9,
     "family_brick_melt": 3
    }
   },
@@ -5813,13 +5873,13 @@
    }
   },
   "812": {
-   "trials": 33,
-   "dense_ema": 0.41448970566008986,
+   "trials": 34,
+   "dense_ema": 0.33159176452807193,
    "real_gain": 0.0,
-   "dry": 29,
-   "last_ep": 44234,
+   "dry": 30,
+   "last_ep": 46210,
    "op_dry": {
-    "konig_crush": 11,
+    "konig_crush": 12,
     "sa_epitaxial_crush": 6,
     "memetic_konig_bhpt": 4,
     "elite_bhpt_crush": 5,
@@ -5827,297 +5887,298 @@
    }
   },
   "813": {
-   "trials": 47,
-   "dense_ema": 0.25098678337524544,
+   "trials": 48,
+   "dense_ema": 0.279090343643297,
    "real_gain": 0.0,
-   "dry": 26,
-   "last_ep": 45080,
+   "dry": 27,
+   "last_ep": 45975,
    "op_dry": {
     "sa_epitaxial_crush": 6,
     "memetic_konig_bhpt": 7,
     "konig_crush": 3,
-    "elite_bhpt_crush": 6,
+    "elite_bhpt_crush": 7,
     "family_brick_melt": 6
    }
   },
   "814": {
-   "trials": 92,
-   "dense_ema": 0.26437736548851104,
+   "trials": 95,
+   "dense_ema": 0.21165635087082732,
    "real_gain": 0.0,
-   "dry": 52,
-   "last_ep": 44983,
+   "dry": 55,
+   "last_ep": 47184,
    "op_dry": {
     "memetic_konig_bhpt": 11,
     "sa_epitaxial_crush": 17,
     "konig_crush": 11,
-    "elite_bhpt_crush": 20,
-    "family_brick_melt": 7,
+    "elite_bhpt_crush": 21,
+    "family_brick_melt": 9,
     "brick_factory_synth": 3
    }
   },
   "815": {
-   "trials": 46,
-   "dense_ema": 0.35906237915946604,
+   "trials": 48,
+   "dense_ema": 0.3797629669192475,
    "real_gain": 0.0,
-   "dry": 22,
-   "last_ep": 44918,
+   "dry": 24,
+   "last_ep": 46425,
    "op_dry": {
     "fp64_keystone_crush": 1,
     "konig_crush": 4,
-    "sa_epitaxial_crush": 8,
+    "sa_epitaxial_crush": 9,
     "memetic_konig_bhpt": 5,
     "family_brick_melt": 5,
-    "elite_bhpt_crush": 5
+    "elite_bhpt_crush": 6
    }
   },
   "816": {
-   "trials": 140,
-   "dense_ema": 0.22543816434383737,
+   "trials": 142,
+   "dense_ema": 0.23829920043138506,
    "real_gain": 0.0,
-   "dry": 73,
-   "last_ep": 45794,
+   "dry": 75,
+   "last_ep": 47329,
    "op_dry": {
     "sa_epitaxial_crush": 26,
     "konig_crush": 13,
     "memetic_konig_bhpt": 15,
-    "elite_bhpt_crush": 26,
-    "family_brick_melt": 14
+    "elite_bhpt_crush": 27,
+    "family_brick_melt": 15
    }
   },
   "817": {
-   "trials": 37,
-   "dense_ema": 0.14215665307521358,
+   "trials": 40,
+   "dense_ema": 0.11773120395814818,
    "real_gain": 0.0,
-   "dry": 36,
-   "last_ep": 43954,
+   "dry": 39,
+   "last_ep": 48110,
    "op_dry": {
     "konig_crush": 7,
     "sa_epitaxial_crush": 6,
     "memetic_konig_bhpt": 7,
-    "family_brick_melt": 6,
-    "elite_bhpt_crush": 10
+    "family_brick_melt": 7,
+    "elite_bhpt_crush": 12
    }
   },
   "818": {
-   "trials": 71,
-   "dense_ema": 0.1557244070615335,
+   "trials": 73,
+   "dense_ema": 0.09966362051938145,
    "real_gain": 0.0,
-   "dry": 69,
-   "last_ep": 43710,
+   "dry": 71,
+   "last_ep": 47298,
    "op_dry": {
     "konig_crush": 18,
     "fp64_bhpt_crush": 1,
     "sa_epitaxial_crush": 14,
     "memetic_konig_bhpt": 13,
     "elite_bhpt_crush": 13,
-    "family_brick_melt": 9,
+    "family_brick_melt": 11,
     "brick_factory_synth": 1
    }
   },
   "842": {
-   "trials": 133,
-   "dense_ema": 0.4547164539375673,
+   "trials": 144,
+   "dense_ema": 0.45902394978583966,
    "real_gain": 4.2682123824250255e-09,
-   "dry": 73,
-   "last_ep": 44181,
+   "dry": 84,
+   "last_ep": 47512,
    "op_dry": {
-    "memetic_konig_bhpt": 10,
+    "memetic_konig_bhpt": 12,
     "fp64_bhpt_crush": 1,
     "sa_epitaxial_crush": 16,
-    "konig_crush": 13,
-    "elite_bhpt_crush": 26,
-    "family_brick_melt": 18,
+    "konig_crush": 14,
+    "elite_bhpt_crush": 32,
+    "family_brick_melt": 20,
     "brick_factory_synth": 1
    }
   },
   "843": {
-   "trials": 74,
-   "dense_ema": 0.2877080288326838,
+   "trials": 81,
+   "dense_ema": 0.43083985832522576,
    "real_gain": 0.0,
-   "dry": 48,
-   "last_ep": 45034,
+   "dry": 55,
+   "last_ep": 47979,
    "op_dry": {
     "fp64_bhpt_crush": 1,
-    "memetic_konig_bhpt": 7,
-    "sa_epitaxial_crush": 12,
-    "konig_crush": 8,
-    "elite_bhpt_crush": 17,
+    "memetic_konig_bhpt": 9,
+    "sa_epitaxial_crush": 13,
+    "konig_crush": 10,
+    "elite_bhpt_crush": 19,
     "family_brick_melt": 13,
     "brick_factory_synth": 1
    }
   },
   "844": {
-   "trials": 141,
-   "dense_ema": 0.4998386038916256,
+   "trials": 148,
+   "dense_ema": 0.49993686178172153,
    "real_gain": 0.0,
-   "dry": 68,
-   "last_ep": 45172,
+   "dry": 75,
+   "last_ep": 48004,
    "op_dry": {
     "grain_flip_anneal": 1,
     "konig_crush": 17,
-    "sa_epitaxial_crush": 28,
-    "memetic_konig_bhpt": 7,
-    "elite_bhpt_crush": 27,
-    "family_brick_melt": 15,
+    "sa_epitaxial_crush": 29,
+    "memetic_konig_bhpt": 8,
+    "elite_bhpt_crush": 31,
+    "family_brick_melt": 16,
     "brick_factory_synth": 1
    }
   },
   "845": {
-   "trials": 47,
-   "dense_ema": 0.26229425612398727,
+   "trials": 48,
+   "dense_ema": 0.30875317165365174,
    "real_gain": 0.0,
-   "dry": 14,
-   "last_ep": 44026,
+   "dry": 15,
+   "last_ep": 47842,
    "op_dry": {
     "sa_epitaxial_crush": 5,
     "konig_crush": 0,
     "memetic_konig_bhpt": 3,
-    "elite_bhpt_crush": 1,
+    "elite_bhpt_crush": 2,
     "family_brick_melt": 6,
     "brick_factory_synth": 1
    }
   },
   "846": {
-   "trials": 35,
-   "dense_ema": 0.4226823232421222,
+   "trials": 37,
+   "dense_ema": 0.2705166868749582,
    "real_gain": 0.0,
-   "dry": 12,
-   "last_ep": 45651,
+   "dry": 14,
+   "last_ep": 47749,
    "op_dry": {
     "sa_epitaxial_crush": 5,
     "konig_crush": 0,
     "memetic_konig_bhpt": 5,
-    "elite_bhpt_crush": 2,
-    "family_brick_melt": 3
-   }
-  },
-  "847": {
-   "trials": 154,
-   "dense_ema": 0.4945131041190228,
-   "real_gain": 0.0,
-   "dry": 140,
-   "last_ep": 45707,
-   "op_dry": {
-    "memetic_konig_bhpt": 17,
-    "konig_crush": 37,
-    "sa_epitaxial_crush": 33,
-    "elite_bhpt_crush": 31,
-    "family_brick_melt": 13,
-    "brick_factory_synth": 4
-   }
-  },
-  "848": {
-   "trials": 49,
-   "dense_ema": 0.43109915549270483,
-   "real_gain": 0.0,
-   "dry": 21,
-   "last_ep": 45534,
-   "op_dry": {
-    "sa_epitaxial_crush": 9,
-    "memetic_konig_bhpt": 4,
-    "konig_crush": 1,
-    "elite_bhpt_crush": 6,
+    "elite_bhpt_crush": 3,
     "family_brick_melt": 3,
     "brick_factory_synth": 1
    }
   },
-  "849": {
-   "trials": 143,
-   "dense_ema": 0.41742268233876995,
+  "847": {
+   "trials": 158,
+   "dense_ema": 0.4944221189606955,
    "real_gain": 0.0,
-   "dry": 40,
-   "last_ep": 45628,
+   "dry": 144,
+   "last_ep": 48054,
    "op_dry": {
-    "konig_crush": 11,
-    "memetic_konig_bhpt": 14,
-    "sa_epitaxial_crush": 26,
-    "elite_bhpt_crush": 11,
+    "memetic_konig_bhpt": 18,
+    "konig_crush": 37,
+    "sa_epitaxial_crush": 34,
+    "elite_bhpt_crush": 32,
+    "family_brick_melt": 14,
+    "brick_factory_synth": 4
+   }
+  },
+  "848": {
+   "trials": 52,
+   "dense_ema": 0.37787304873415384,
+   "real_gain": 0.0,
+   "dry": 24,
+   "last_ep": 47770,
+   "op_dry": {
+    "sa_epitaxial_crush": 9,
+    "memetic_konig_bhpt": 5,
+    "konig_crush": 1,
+    "elite_bhpt_crush": 6,
+    "family_brick_melt": 5,
+    "brick_factory_synth": 1
+   }
+  },
+  "849": {
+   "trials": 153,
+   "dense_ema": 0.48303561764965985,
+   "real_gain": 0.0,
+   "dry": 50,
+   "last_ep": 47850,
+   "op_dry": {
+    "konig_crush": 12,
+    "memetic_konig_bhpt": 17,
+    "sa_epitaxial_crush": 27,
+    "elite_bhpt_crush": 16,
     "family_brick_melt": 14,
     "brick_factory_synth": 1
    }
   },
   "850": {
-   "trials": 236,
-   "dense_ema": 0.32698074100558033,
+   "trials": 257,
+   "dense_ema": 0.46772041715806023,
    "real_gain": 6.979034463621957e-06,
-   "dry": 19,
-   "last_ep": 45842,
+   "dry": 21,
+   "last_ep": 47889,
    "op_dry": {
-    "sa_epitaxial_crush": 31,
-    "konig_crush": 1,
-    "memetic_konig_bhpt": 30,
-    "elite_bhpt_crush": 4,
-    "family_brick_melt": 10
+    "sa_epitaxial_crush": 33,
+    "konig_crush": 3,
+    "memetic_konig_bhpt": 31,
+    "elite_bhpt_crush": 6,
+    "family_brick_melt": 11
    }
   },
   "851": {
-   "trials": 65,
-   "dense_ema": 0.33727019508266204,
+   "trials": 71,
+   "dense_ema": 0.3997245053439666,
    "real_gain": 0.0,
-   "dry": 19,
-   "last_ep": 45773,
+   "dry": 25,
+   "last_ep": 47693,
    "op_dry": {
     "konig_crush": 1,
     "sa_epitaxial_crush": 8,
-    "memetic_konig_bhpt": 6,
-    "elite_bhpt_crush": 4,
+    "memetic_konig_bhpt": 7,
+    "elite_bhpt_crush": 8,
     "family_brick_melt": 9,
-    "brick_factory_synth": 2
+    "brick_factory_synth": 3
    }
   },
   "852": {
-   "trials": 126,
-   "dense_ema": 0.42428380484029504,
+   "trials": 145,
+   "dense_ema": 0.45120488141492276,
    "real_gain": 0.0,
-   "dry": 119,
-   "last_ep": 45808,
+   "dry": 24,
+   "last_ep": 48098,
    "op_dry": {
     "fp64_bhpt_crush": 1,
-    "sa_epitaxial_crush": 30,
-    "memetic_konig_bhpt": 14,
-    "konig_crush": 25,
-    "elite_bhpt_crush": 30,
-    "family_brick_melt": 18,
+    "sa_epitaxial_crush": 31,
+    "memetic_konig_bhpt": 16,
+    "konig_crush": 3,
+    "elite_bhpt_crush": 6,
+    "family_brick_melt": 22,
     "brick_factory_synth": 1
    }
   },
   "853": {
-   "trials": 471,
-   "dense_ema": 0.47553275535883754,
+   "trials": 491,
+   "dense_ema": 0.4032505675194782,
    "real_gain": 0.0,
-   "dry": 65,
-   "last_ep": 45817,
+   "dry": 85,
+   "last_ep": 48014,
    "op_dry": {
-    "sa_epitaxial_crush": 35,
-    "memetic_konig_bhpt": 37,
-    "konig_crush": 12,
-    "elite_bhpt_crush": 22,
-    "family_brick_melt": 10,
+    "sa_epitaxial_crush": 36,
+    "memetic_konig_bhpt": 40,
+    "konig_crush": 17,
+    "elite_bhpt_crush": 29,
+    "family_brick_melt": 14,
     "brick_factory_synth": 2
    }
   },
   "854": {
-   "trials": 41,
-   "dense_ema": 0.5786331568042545,
+   "trials": 44,
+   "dense_ema": 0.6037754377201786,
    "real_gain": 0.0,
-   "dry": 25,
-   "last_ep": 45531,
+   "dry": 28,
+   "last_ep": 47340,
    "op_dry": {
-    "konig_crush": 5,
+    "konig_crush": 7,
     "sa_epitaxial_crush": 5,
     "memetic_konig_bhpt": 3,
-    "elite_bhpt_crush": 6,
+    "elite_bhpt_crush": 7,
     "family_brick_melt": 3
    }
   },
   "855": {
-   "trials": 43,
-   "dense_ema": 0.08811404159171908,
+   "trials": 44,
+   "dense_ema": 0.1696586026372332,
    "real_gain": 0.0,
-   "dry": 36,
-   "last_ep": 45134,
+   "dry": 37,
+   "last_ep": 46829,
    "op_dry": {
-    "memetic_konig_bhpt": 4,
+    "memetic_konig_bhpt": 5,
     "sa_epitaxial_crush": 9,
     "konig_crush": 9,
     "elite_bhpt_crush": 6,
@@ -6125,18 +6186,18 @@
    }
   },
   "856": {
-   "trials": 219,
-   "dense_ema": 0.4360451537921327,
+   "trials": 232,
+   "dense_ema": 0.4665095148151661,
    "real_gain": 0.0,
-   "dry": 18,
-   "last_ep": 45852,
+   "dry": 31,
+   "last_ep": 47958,
    "op_dry": {
-    "konig_crush": 1,
+    "konig_crush": 2,
     "fp64_bhpt_crush": 1,
-    "sa_epitaxial_crush": 41,
-    "memetic_konig_bhpt": 28,
-    "elite_bhpt_crush": 4,
-    "family_brick_melt": 18
+    "sa_epitaxial_crush": 45,
+    "memetic_konig_bhpt": 29,
+    "elite_bhpt_crush": 7,
+    "family_brick_melt": 22
    }
   },
   "857": {
@@ -6155,406 +6216,407 @@
    }
   },
   "858": {
-   "trials": 54,
-   "dense_ema": 0.34229008990282234,
+   "trials": 57,
+   "dense_ema": 0.3839263784144966,
    "real_gain": 0.0,
-   "dry": 53,
-   "last_ep": 44437,
+   "dry": 56,
+   "last_ep": 47951,
    "op_dry": {
-    "konig_crush": 13,
+    "konig_crush": 14,
     "fp64_bhpt_crush": 1,
     "sa_epitaxial_crush": 10,
     "memetic_konig_bhpt": 5,
-    "elite_bhpt_crush": 13,
-    "family_brick_melt": 11
+    "elite_bhpt_crush": 14,
+    "family_brick_melt": 12
    }
   },
   "859": {
-   "trials": 343,
-   "dense_ema": 0.2371750772451494,
+   "trials": 360,
+   "dense_ema": 0.19226687072207138,
    "real_gain": 0.0,
-   "dry": 144,
-   "last_ep": 45823,
+   "dry": 161,
+   "last_ep": 48048,
    "op_dry": {
-    "konig_crush": 41,
-    "sa_epitaxial_crush": 33,
-    "memetic_konig_bhpt": 38,
-    "elite_bhpt_crush": 23,
-    "family_brick_melt": 17,
+    "konig_crush": 43,
+    "sa_epitaxial_crush": 36,
+    "memetic_konig_bhpt": 39,
+    "elite_bhpt_crush": 31,
+    "family_brick_melt": 20,
     "brick_factory_synth": 2
    }
   },
   "860": {
-   "trials": 251,
-   "dense_ema": 0.4721093067359955,
+   "trials": 264,
+   "dense_ema": 0.4582356819350386,
    "real_gain": 0.0,
-   "dry": 86,
-   "last_ep": 45762,
+   "dry": 99,
+   "last_ep": 48099,
    "op_dry": {
-    "memetic_konig_bhpt": 35,
-    "sa_epitaxial_crush": 35,
-    "konig_crush": 18,
-    "elite_bhpt_crush": 28,
+    "memetic_konig_bhpt": 36,
+    "sa_epitaxial_crush": 38,
+    "konig_crush": 21,
+    "elite_bhpt_crush": 34,
     "family_brick_melt": 19,
     "brick_factory_synth": 1
    }
   },
   "861": {
-   "trials": 70,
-   "dense_ema": 0.4416474375703899,
+   "trials": 74,
+   "dense_ema": 0.4335857161423897,
    "real_gain": 0.0,
-   "dry": 25,
-   "last_ep": 44066,
+   "dry": 29,
+   "last_ep": 47901,
    "op_dry": {
     "memetic_konig_bhpt": 5,
     "konig_crush": 5,
     "sa_epitaxial_crush": 13,
-    "elite_bhpt_crush": 7,
-    "family_brick_melt": 7,
+    "elite_bhpt_crush": 8,
+    "family_brick_melt": 10,
     "brick_factory_synth": 1
    }
   },
   "862": {
-   "trials": 37,
-   "dense_ema": 0.368073742980979,
+   "trials": 40,
+   "dense_ema": 0.18845375640626127,
    "real_gain": 0.0,
-   "dry": 36,
-   "last_ep": 45727,
+   "dry": 39,
+   "last_ep": 47388,
    "op_dry": {
     "grain_flip_anneal": 1,
     "sa_epitaxial_crush": 7,
     "memetic_konig_bhpt": 4,
     "konig_crush": 8,
-    "family_brick_melt": 7,
+    "family_brick_melt": 10,
     "elite_bhpt_crush": 9
    }
   },
   "863": {
-   "trials": 262,
-   "dense_ema": 0.4320259654287164,
+   "trials": 275,
+   "dense_ema": 0.44514184042671,
    "real_gain": 0.0,
-   "dry": 30,
-   "last_ep": 45678,
+   "dry": 43,
+   "last_ep": 48136,
    "op_dry": {
-    "konig_crush": 8,
+    "konig_crush": 12,
     "memetic_konig_bhpt": 33,
-    "sa_epitaxial_crush": 33,
-    "elite_bhpt_crush": 5,
-    "family_brick_melt": 21,
+    "sa_epitaxial_crush": 34,
+    "elite_bhpt_crush": 12,
+    "family_brick_melt": 22,
     "brick_factory_synth": 3
    }
   },
   "864": {
-   "trials": 48,
-   "dense_ema": 0.265824853491988,
+   "trials": 49,
+   "dense_ema": 0.3020290563433373,
    "real_gain": 0.0,
-   "dry": 21,
-   "last_ep": 45352,
+   "dry": 22,
+   "last_ep": 46779,
    "op_dry": {
     "konig_crush": 2,
     "sa_epitaxial_crush": 10,
     "memetic_konig_bhpt": 7,
-    "elite_bhpt_crush": 4,
+    "elite_bhpt_crush": 5,
     "family_brick_melt": 5
    }
   },
   "865": {
-   "trials": 94,
-   "dense_ema": 0.30063055192461763,
+   "trials": 105,
+   "dense_ema": 0.19312834357155406,
    "real_gain": 0.0,
-   "dry": 12,
-   "last_ep": 45684,
+   "dry": 23,
+   "last_ep": 47872,
    "op_dry": {
     "fp64_keystone_crush": 1,
     "fp64_bhpt_crush": 1,
-    "sa_epitaxial_crush": 20,
-    "konig_crush": 0,
+    "sa_epitaxial_crush": 21,
+    "konig_crush": 2,
     "memetic_konig_bhpt": 13,
-    "elite_bhpt_crush": 2,
-    "family_brick_melt": 12,
+    "elite_bhpt_crush": 9,
+    "family_brick_melt": 13,
     "brick_factory_synth": 1
    }
   },
   "866": {
-   "trials": 101,
-   "dense_ema": 0.4333836873909936,
+   "trials": 108,
+   "dense_ema": 0.40176580203080076,
    "real_gain": 0.0,
-   "dry": 11,
-   "last_ep": 45858,
+   "dry": 18,
+   "last_ep": 47999,
    "op_dry": {
-    "konig_crush": 1,
+    "konig_crush": 2,
     "memetic_konig_bhpt": 18,
     "fp64_bhpt_crush": 1,
-    "sa_epitaxial_crush": 17,
-    "elite_bhpt_crush": 0,
-    "family_brick_melt": 9,
+    "sa_epitaxial_crush": 18,
+    "elite_bhpt_crush": 4,
+    "family_brick_melt": 10,
     "brick_factory_synth": 2
    }
   },
   "867": {
-   "trials": 63,
-   "dense_ema": 0.4014872329958977,
+   "trials": 64,
+   "dense_ema": 0.3864309194890193,
    "real_gain": 0.0,
-   "dry": 44,
-   "last_ep": 45161,
+   "dry": 45,
+   "last_ep": 46626,
    "op_dry": {
     "konig_crush": 8,
     "sa_epitaxial_crush": 11,
     "memetic_konig_bhpt": 8,
-    "elite_bhpt_crush": 11,
+    "elite_bhpt_crush": 12,
     "family_brick_melt": 8
    }
   },
   "868": {
-   "trials": 65,
-   "dense_ema": 0.25097032392227403,
+   "trials": 66,
+   "dense_ema": 0.2649810167022055,
    "real_gain": 0.0,
-   "dry": 33,
-   "last_ep": 44863,
+   "dry": 34,
+   "last_ep": 46794,
    "op_dry": {
     "fp64_bhpt_crush": 1,
     "konig_crush": 4,
-    "sa_epitaxial_crush": 12,
+    "sa_epitaxial_crush": 13,
     "memetic_konig_bhpt": 4,
     "elite_bhpt_crush": 13,
     "family_brick_melt": 8
    }
   },
   "869": {
-   "trials": 32,
-   "dense_ema": 0.3624808430691492,
+   "trials": 35,
+   "dense_ema": 0.3457057144144079,
    "real_gain": 0.0,
-   "dry": 31,
-   "last_ep": 43264,
+   "dry": 34,
+   "last_ep": 47457,
    "op_dry": {
-    "memetic_konig_bhpt": 3,
+    "memetic_konig_bhpt": 4,
     "konig_crush": 11,
     "fp64_keystone_crush": 1,
     "sa_epitaxial_crush": 3,
-    "family_brick_melt": 5,
-    "elite_bhpt_crush": 8
+    "family_brick_melt": 6,
+    "elite_bhpt_crush": 9
    }
   },
   "870": {
-   "trials": 35,
-   "dense_ema": 0.36098116522890555,
+   "trials": 36,
+   "dense_ema": 0.28878493218312445,
    "real_gain": 0.0,
-   "dry": 32,
-   "last_ep": 45371,
+   "dry": 33,
+   "last_ep": 47213,
    "op_dry": {
     "fp64_bhpt_crush": 1,
     "konig_crush": 9,
     "sa_epitaxial_crush": 7,
     "memetic_konig_bhpt": 5,
     "elite_bhpt_crush": 5,
-    "family_brick_melt": 5
+    "family_brick_melt": 6
    }
   },
   "871": {
-   "trials": 36,
-   "dense_ema": 0.12251073294734052,
+   "trials": 37,
+   "dense_ema": 0.09800858635787242,
    "real_gain": 0.0,
-   "dry": 35,
-   "last_ep": 45405,
+   "dry": 36,
+   "last_ep": 47684,
    "op_dry": {
     "konig_crush": 10,
     "sa_epitaxial_crush": 4,
     "memetic_konig_bhpt": 6,
-    "elite_bhpt_crush": 6,
+    "elite_bhpt_crush": 7,
     "family_brick_melt": 7,
     "brick_factory_synth": 2
    }
   },
   "872": {
-   "trials": 37,
-   "dense_ema": 0.23627045815175116,
+   "trials": 41,
+   "dense_ema": 0.22345119999554447,
    "real_gain": 0.0,
-   "dry": 34,
-   "last_ep": 44475,
+   "dry": 13,
+   "last_ep": 48012,
    "op_dry": {
-    "memetic_konig_bhpt": 4,
+    "memetic_konig_bhpt": 6,
     "sa_epitaxial_crush": 7,
-    "konig_crush": 11,
+    "konig_crush": 0,
     "family_brick_melt": 5,
-    "elite_bhpt_crush": 7
+    "elite_bhpt_crush": 2
    }
   },
   "873": {
-   "trials": 133,
-   "dense_ema": 0.1840338696381604,
+   "trials": 135,
+   "dense_ema": 0.17818560398869207,
    "real_gain": 0.0,
-   "dry": 54,
-   "last_ep": 45521,
+   "dry": 56,
+   "last_ep": 47428,
    "op_dry": {
     "memetic_konig_bhpt": 13,
-    "sa_epitaxial_crush": 25,
+    "sa_epitaxial_crush": 26,
     "konig_crush": 9,
-    "elite_bhpt_crush": 19,
+    "elite_bhpt_crush": 20,
     "family_brick_melt": 10,
     "brick_factory_synth": 2
    }
   },
   "874": {
-   "trials": 41,
-   "dense_ema": 0.2538036304294325,
+   "trials": 42,
+   "dense_ema": 0.29732441040886864,
    "real_gain": 0.0,
-   "dry": 21,
-   "last_ep": 44305,
+   "dry": 22,
+   "last_ep": 47980,
    "op_dry": {
     "sa_epitaxial_crush": 8,
     "memetic_konig_bhpt": 4,
-    "konig_crush": 2,
+    "konig_crush": 3,
     "family_brick_melt": 6,
     "elite_bhpt_crush": 4,
     "brick_factory_synth": 1
    }
   },
   "875": {
-   "trials": 175,
-   "dense_ema": 0.197681968770418,
+   "trials": 182,
+   "dense_ema": 0.12311779288063232,
    "real_gain": 0.0,
-   "dry": 84,
-   "last_ep": 45575,
+   "dry": 91,
+   "last_ep": 48088,
    "op_dry": {
     "grain_flip_anneal": 2,
-    "memetic_konig_bhpt": 23,
-    "konig_crush": 18,
+    "memetic_konig_bhpt": 24,
+    "konig_crush": 19,
     "sa_epitaxial_crush": 28,
-    "elite_bhpt_crush": 30,
-    "family_brick_melt": 14,
+    "elite_bhpt_crush": 32,
+    "family_brick_melt": 17,
     "brick_factory_synth": 3
    }
   },
   "876": {
-   "trials": 149,
-   "dense_ema": 0.07746875078239729,
+   "trials": 158,
+   "dense_ema": 0.208662199319767,
    "real_gain": 0.0,
-   "dry": 91,
-   "last_ep": 44204,
+   "dry": 100,
+   "last_ep": 48038,
    "op_dry": {
-    "memetic_konig_bhpt": 16,
+    "memetic_konig_bhpt": 17,
     "fp64_bhpt_crush": 2,
-    "konig_crush": 21,
-    "sa_epitaxial_crush": 32,
-    "elite_bhpt_crush": 30,
-    "family_brick_melt": 17,
+    "konig_crush": 23,
+    "sa_epitaxial_crush": 33,
+    "elite_bhpt_crush": 33,
+    "family_brick_melt": 19,
     "brick_factory_synth": 2
    }
   },
   "901": {
-   "trials": 93,
-   "dense_ema": 0.3289577590416917,
+   "trials": 102,
+   "dense_ema": 0.38569892070290424,
    "real_gain": 0.0,
-   "dry": 33,
-   "last_ep": 45029,
+   "dry": 42,
+   "last_ep": 47574,
    "op_dry": {
-    "memetic_konig_bhpt": 5,
-    "konig_crush": 7,
+    "memetic_konig_bhpt": 6,
+    "konig_crush": 8,
     "fp64_keystone_crush": 1,
-    "sa_epitaxial_crush": 23,
-    "elite_bhpt_crush": 7,
-    "family_brick_melt": 9,
+    "sa_epitaxial_crush": 25,
+    "elite_bhpt_crush": 11,
+    "family_brick_melt": 10,
     "brick_factory_synth": 1
    }
   },
   "902": {
-   "trials": 50,
-   "dense_ema": 0.4374560736112404,
+   "trials": 53,
+   "dense_ema": 0.4243112899426155,
    "real_gain": 0.0,
-   "dry": 22,
-   "last_ep": 43101,
+   "dry": 25,
+   "last_ep": 48091,
    "op_dry": {
     "memetic_konig_bhpt": 3,
     "konig_crush": 3,
     "sa_epitaxial_crush": 5,
-    "elite_bhpt_crush": 6,
-    "family_brick_melt": 8
+    "elite_bhpt_crush": 8,
+    "family_brick_melt": 9
    }
   },
   "903": {
-   "trials": 185,
-   "dense_ema": 0.27722148211213954,
+   "trials": 195,
+   "dense_ema": 0.4602611830239128,
    "real_gain": 0.0,
-   "dry": 42,
-   "last_ep": 45695,
+   "dry": 52,
+   "last_ep": 48080,
    "op_dry": {
-    "memetic_konig_bhpt": 5,
-    "konig_crush": 8,
+    "memetic_konig_bhpt": 8,
+    "konig_crush": 10,
     "fp64_keystone_crush": 1,
     "fp64_bhpt_crush": 1,
     "sa_epitaxial_crush": 36,
-    "family_brick_melt": 19,
-    "elite_bhpt_crush": 13,
+    "family_brick_melt": 20,
+    "elite_bhpt_crush": 17,
     "brick_factory_synth": 1
    }
   },
   "904": {
-   "trials": 276,
-   "dense_ema": 0.454546873210966,
+   "trials": 291,
+   "dense_ema": 0.47963853395931577,
    "real_gain": 3.2607749865492046e-06,
-   "dry": 86,
-   "last_ep": 45830,
+   "dry": 101,
+   "last_ep": 48031,
    "op_dry": {
     "sa_epitaxial_crush": 17,
-    "konig_crush": 17,
-    "memetic_konig_bhpt": 12,
-    "elite_bhpt_crush": 37,
-    "family_brick_melt": 26,
+    "konig_crush": 20,
+    "memetic_konig_bhpt": 18,
+    "elite_bhpt_crush": 41,
+    "family_brick_melt": 28,
     "brick_factory_synth": 3
    }
   },
   "905": {
-   "trials": 39,
-   "dense_ema": 0.20127085565601988,
+   "trials": 41,
+   "dense_ema": 0.3074975759780487,
    "real_gain": 0.0,
-   "dry": 23,
-   "last_ep": 41524,
+   "dry": 25,
+   "last_ep": 47215,
    "op_dry": {
-    "konig_crush": 3,
+    "konig_crush": 4,
     "sa_epitaxial_crush": 6,
     "memetic_konig_bhpt": 2,
     "family_brick_melt": 5,
-    "elite_bhpt_crush": 5
+    "elite_bhpt_crush": 6
    }
   },
   "906": {
-   "trials": 44,
-   "dense_ema": 0.478888054788452,
+   "trials": 47,
+   "dense_ema": 0.48462305343031625,
    "real_gain": 0.0,
-   "dry": 12,
-   "last_ep": 45429,
+   "dry": 15,
+   "last_ep": 47944,
    "op_dry": {
     "konig_crush": 0,
     "sa_epitaxial_crush": 5,
-    "memetic_konig_bhpt": 2,
+    "memetic_konig_bhpt": 3,
     "elite_bhpt_crush": 1,
-    "family_brick_melt": 4
-   }
-  },
-  "907": {
-   "trials": 42,
-   "dense_ema": 0.26702247318862593,
-   "real_gain": 0.0,
-   "dry": 26,
-   "last_ep": 44504,
-   "op_dry": {
-    "memetic_konig_bhpt": 1,
-    "konig_crush": 5,
-    "sa_epitaxial_crush": 5,
-    "elite_bhpt_crush": 10,
     "family_brick_melt": 6
    }
   },
-  "908": {
-   "trials": 41,
-   "dense_ema": 0.42532701079723023,
+  "907": {
+   "trials": 46,
+   "dense_ema": 0.26985642832778756,
    "real_gain": 0.0,
    "dry": 30,
-   "last_ep": 44236,
+   "last_ep": 46886,
    "op_dry": {
-    "sa_epitaxial_crush": 4,
+    "memetic_konig_bhpt": 2,
+    "konig_crush": 5,
+    "sa_epitaxial_crush": 5,
+    "elite_bhpt_crush": 11,
+    "family_brick_melt": 7,
+    "brick_factory_synth": 1
+   }
+  },
+  "908": {
+   "trials": 43,
+   "dense_ema": 0.41359997723943787,
+   "real_gain": 0.0,
+   "dry": 32,
+   "last_ep": 48003,
+   "op_dry": {
+    "sa_epitaxial_crush": 5,
     "memetic_konig_bhpt": 6,
-    "konig_crush": 6,
+    "konig_crush": 7,
     "elite_bhpt_crush": 7,
     "family_brick_melt": 6
    }
@@ -6575,17 +6637,17 @@
    }
   },
   "910": {
-   "trials": 117,
-   "dense_ema": 0.033487088326408974,
+   "trials": 123,
+   "dense_ema": 0.13035350366992735,
    "real_gain": 0.0,
-   "dry": 32,
-   "last_ep": 45792,
+   "dry": 38,
+   "last_ep": 47942,
    "op_dry": {
-    "konig_crush": 3,
+    "konig_crush": 4,
     "sa_epitaxial_crush": 19,
-    "memetic_konig_bhpt": 15,
-    "elite_bhpt_crush": 8,
-    "family_brick_melt": 17,
+    "memetic_konig_bhpt": 17,
+    "elite_bhpt_crush": 9,
+    "family_brick_melt": 19,
     "brick_factory_synth": 3
    }
   },
@@ -6604,86 +6666,86 @@
    }
   },
   "912": {
-   "trials": 153,
-   "dense_ema": 0.27969962741522225,
+   "trials": 160,
+   "dense_ema": 0.28783904349700873,
    "real_gain": 0.0,
-   "dry": 38,
-   "last_ep": 45683,
+   "dry": 45,
+   "last_ep": 47811,
    "op_dry": {
-    "memetic_konig_bhpt": 8,
+    "memetic_konig_bhpt": 10,
     "konig_crush": 4,
     "sa_epitaxial_crush": 28,
-    "elite_bhpt_crush": 13,
+    "elite_bhpt_crush": 18,
     "family_brick_melt": 16,
     "brick_factory_synth": 2
    }
   },
   "913": {
-   "trials": 368,
-   "dense_ema": 0.22096147689707024,
+   "trials": 373,
+   "dense_ema": 0.21158769149072576,
    "real_gain": 0.0,
-   "dry": 14,
-   "last_ep": 45212,
+   "dry": 19,
+   "last_ep": 47844,
    "op_dry": {
     "sa_epitaxial_crush": 33,
-    "memetic_konig_bhpt": 0,
+    "memetic_konig_bhpt": 1,
     "konig_crush": 0,
-    "elite_bhpt_crush": 5,
-    "family_brick_melt": 4
+    "elite_bhpt_crush": 7,
+    "family_brick_melt": 6
    }
   },
   "914": {
-   "trials": 38,
-   "dense_ema": 0.18135729605383788,
+   "trials": 44,
+   "dense_ema": 0.1863478941496495,
    "real_gain": 0.0,
-   "dry": 13,
-   "last_ep": 45225,
+   "dry": 14,
+   "last_ep": 47912,
    "op_dry": {
-    "memetic_konig_bhpt": 0,
+    "memetic_konig_bhpt": 1,
     "fp64_bhpt_crush": 1,
-    "sa_epitaxial_crush": 6,
+    "sa_epitaxial_crush": 8,
     "konig_crush": 0,
-    "family_brick_melt": 6,
-    "elite_bhpt_crush": 7
+    "family_brick_melt": 7,
+    "elite_bhpt_crush": 2
    }
   },
   "915": {
-   "trials": 165,
-   "dense_ema": 0.28638299629642927,
+   "trials": 173,
+   "dense_ema": 0.3552924271883974,
    "real_gain": 3.5529859314542576e-05,
-   "dry": 15,
-   "last_ep": 45190,
+   "dry": 23,
+   "last_ep": 47672,
    "op_dry": {
     "sa_epitaxial_crush": 13,
-    "konig_crush": 1,
-    "memetic_konig_bhpt": 0,
-    "elite_bhpt_crush": 15,
-    "family_brick_melt": 16
+    "konig_crush": 2,
+    "memetic_konig_bhpt": 4,
+    "elite_bhpt_crush": 17,
+    "family_brick_melt": 17
    }
   },
   "916": {
-   "trials": 166,
-   "dense_ema": 0.4550294275923573,
+   "trials": 171,
+   "dense_ema": 0.38353628779535415,
    "real_gain": 0.00012371678161335448,
-   "dry": 10,
-   "last_ep": 45505,
+   "dry": 15,
+   "last_ep": 47548,
    "op_dry": {
-    "memetic_konig_bhpt": 2,
+    "memetic_konig_bhpt": 3,
     "sa_epitaxial_crush": 33,
     "konig_crush": 1,
-    "elite_bhpt_crush": 2,
-    "family_brick_melt": 6,
+    "elite_bhpt_crush": 5,
+    "family_brick_melt": 7,
     "brick_factory_synth": 1
    }
   },
   "917": {
-   "trials": 41,
-   "dense_ema": 0.4917800343022384,
+   "trials": 42,
+   "dense_ema": 0.49111898820527056,
    "real_gain": 0.0,
-   "dry": 12,
-   "last_ep": 44563,
+   "dry": 13,
+   "last_ep": 46980,
    "op_dry": {
-    "konig_crush": 0,
+    "konig_crush": 1,
     "sa_epitaxial_crush": 4,
     "memetic_konig_bhpt": 0,
     "elite_bhpt_crush": 7,
@@ -6691,63 +6753,63 @@
    }
   },
   "918": {
-   "trials": 181,
-   "dense_ema": 0.2872911935489646,
+   "trials": 192,
+   "dense_ema": 0.30227041694031415,
    "real_gain": 0.0,
-   "dry": 16,
-   "last_ep": 45671,
+   "dry": 27,
+   "last_ep": 48107,
    "op_dry": {
-    "sa_epitaxial_crush": 26,
-    "konig_crush": 1,
-    "memetic_konig_bhpt": 0,
-    "elite_bhpt_crush": 30,
-    "family_brick_melt": 16,
+    "sa_epitaxial_crush": 28,
+    "konig_crush": 2,
+    "memetic_konig_bhpt": 3,
+    "elite_bhpt_crush": 33,
+    "family_brick_melt": 18,
     "brick_factory_synth": 2
    }
   },
   "919": {
-   "trials": 393,
-   "dense_ema": 0.16590715178226892,
+   "trials": 412,
+   "dense_ema": 0.2150795305343993,
    "real_gain": 5.220175071206271e-05,
-   "dry": 32,
-   "last_ep": 45743,
+   "dry": 51,
+   "last_ep": 48139,
    "op_dry": {
     "fp64_bhpt_crush": 1,
     "sa_epitaxial_crush": 37,
-    "memetic_konig_bhpt": 4,
-    "konig_crush": 4,
-    "elite_bhpt_crush": 21,
-    "family_brick_melt": 24
+    "memetic_konig_bhpt": 10,
+    "konig_crush": 5,
+    "elite_bhpt_crush": 29,
+    "family_brick_melt": 28
    }
   },
   "920": {
-   "trials": 143,
-   "dense_ema": 0.24504974627507092,
+   "trials": 154,
+   "dense_ema": 0.38117948108658034,
    "real_gain": 0.0,
-   "dry": 29,
-   "last_ep": 45737,
+   "dry": 40,
+   "last_ep": 48078,
    "op_dry": {
-    "konig_crush": 3,
+    "konig_crush": 6,
     "fp64_bhpt_crush": 1,
-    "memetic_konig_bhpt": 3,
+    "memetic_konig_bhpt": 5,
     "sa_epitaxial_crush": 25,
-    "elite_bhpt_crush": 5,
-    "family_brick_melt": 16,
+    "elite_bhpt_crush": 8,
+    "family_brick_melt": 19,
     "brick_factory_synth": 3
    }
   },
   "921": {
-   "trials": 194,
-   "dense_ema": 0.12443146273282811,
+   "trials": 213,
+   "dense_ema": 0.37867901175584934,
    "real_gain": 0.0,
-   "dry": 37,
-   "last_ep": 45729,
+   "dry": 56,
+   "last_ep": 48059,
    "op_dry": {
-    "memetic_konig_bhpt": 2,
-    "sa_epitaxial_crush": 35,
-    "konig_crush": 5,
-    "elite_bhpt_crush": 32,
-    "family_brick_melt": 16,
+    "memetic_konig_bhpt": 7,
+    "sa_epitaxial_crush": 36,
+    "konig_crush": 7,
+    "elite_bhpt_crush": 41,
+    "family_brick_melt": 18,
     "brick_factory_synth": 1
    }
   },
@@ -6767,134 +6829,134 @@
    }
   },
   "923": {
-   "trials": 295,
-   "dense_ema": 0.2310578901951602,
+   "trials": 304,
+   "dense_ema": 0.11525601472481961,
    "real_gain": 9.663592192052881e-05,
-   "dry": 51,
-   "last_ep": 45847,
+   "dry": 60,
+   "last_ep": 47519,
    "op_dry": {
     "fp64_keystone_crush": 9,
     "konig_crush": 10,
     "memetic_konig_bhpt": 14,
-    "sa_epitaxial_crush": 45,
+    "sa_epitaxial_crush": 46,
     "fp64_bhpt_crush": 7,
-    "elite_bhpt_crush": 16,
-    "family_brick_melt": 28,
+    "elite_bhpt_crush": 19,
+    "family_brick_melt": 33,
     "brick_factory_synth": 1
    }
   },
   "924": {
-   "trials": 309,
-   "dense_ema": 0.35929816401476233,
+   "trials": 324,
+   "dense_ema": 0.3296275905213678,
    "real_gain": 0.0,
-   "dry": 16,
-   "last_ep": 45809,
+   "dry": 31,
+   "last_ep": 47926,
    "op_dry": {
-    "konig_crush": 3,
-    "memetic_konig_bhpt": 10,
+    "konig_crush": 5,
+    "memetic_konig_bhpt": 12,
     "sa_epitaxial_crush": 32,
-    "elite_bhpt_crush": 2,
-    "family_brick_melt": 17,
+    "elite_bhpt_crush": 9,
+    "family_brick_melt": 21,
     "brick_factory_synth": 2
    }
   },
   "925": {
-   "trials": 94,
-   "dense_ema": 0.23104479182633245,
+   "trials": 96,
+   "dense_ema": 0.22378662029438254,
    "real_gain": 1.991035939160419e-06,
-   "dry": 53,
-   "last_ep": 45265,
+   "dry": 55,
+   "last_ep": 47569,
    "op_dry": {
     "konig_crush": 10,
-    "sa_epitaxial_crush": 16,
+    "sa_epitaxial_crush": 17,
     "memetic_konig_bhpt": 9,
-    "elite_bhpt_crush": 14,
+    "elite_bhpt_crush": 15,
     "family_brick_melt": 11,
     "brick_factory_synth": 3
    }
   },
   "926": {
-   "trials": 43,
-   "dense_ema": 0.162908552112905,
+   "trials": 47,
+   "dense_ema": 0.11221809292623751,
    "real_gain": 0.0,
-   "dry": 37,
-   "last_ep": 45475,
+   "dry": 41,
+   "last_ep": 47802,
    "op_dry": {
     "fp64_keystone_crush": 1,
     "konig_crush": 7,
     "sa_epitaxial_crush": 7,
-    "memetic_konig_bhpt": 3,
-    "elite_bhpt_crush": 8,
-    "family_brick_melt": 4
+    "memetic_konig_bhpt": 5,
+    "elite_bhpt_crush": 9,
+    "family_brick_melt": 5
    }
   },
   "927": {
-   "trials": 48,
-   "dense_ema": 0.20396713395606178,
+   "trials": 52,
+   "dense_ema": 0.23420225476383685,
    "real_gain": 0.0,
    "dry": 14,
-   "last_ep": 45318,
+   "last_ep": 47624,
    "op_dry": {
     "konig_crush": 1,
     "sa_epitaxial_crush": 10,
-    "memetic_konig_bhpt": 2,
+    "memetic_konig_bhpt": 3,
     "elite_bhpt_crush": 1,
-    "family_brick_melt": 6
+    "family_brick_melt": 7
    }
   },
   "928": {
-   "trials": 85,
-   "dense_ema": 0.1382497316455917,
+   "trials": 88,
+   "dense_ema": 0.15163089154095621,
    "real_gain": 0.0,
-   "dry": 34,
-   "last_ep": 45480,
+   "dry": 37,
+   "last_ep": 47648,
    "op_dry": {
-    "konig_crush": 3,
-    "sa_epitaxial_crush": 14,
+    "konig_crush": 4,
+    "sa_epitaxial_crush": 15,
     "memetic_konig_bhpt": 7,
-    "elite_bhpt_crush": 12,
+    "elite_bhpt_crush": 13,
     "family_brick_melt": 11,
     "brick_factory_synth": 1
    }
   },
   "929": {
-   "trials": 30,
-   "dense_ema": 0.3233050542434113,
+   "trials": 35,
+   "dense_ema": 0.2955615568707744,
    "real_gain": 0.0,
-   "dry": 28,
-   "last_ep": 43078,
+   "dry": 33,
+   "last_ep": 47787,
    "op_dry": {
     "memetic_konig_bhpt": 6,
-    "sa_epitaxial_crush": 5,
-    "konig_crush": 7,
-    "elite_bhpt_crush": 5,
-    "family_brick_melt": 5
+    "sa_epitaxial_crush": 6,
+    "konig_crush": 8,
+    "elite_bhpt_crush": 7,
+    "family_brick_melt": 6
    }
   },
   "930": {
-   "trials": 41,
-   "dense_ema": 0.327810056216597,
+   "trials": 42,
+   "dense_ema": 0.3288937510479451,
    "real_gain": 0.0,
-   "dry": 35,
-   "last_ep": 45581,
+   "dry": 36,
+   "last_ep": 46445,
    "op_dry": {
     "memetic_konig_bhpt": 4,
     "sa_epitaxial_crush": 7,
     "konig_crush": 11,
-    "elite_bhpt_crush": 9,
+    "elite_bhpt_crush": 10,
     "family_brick_melt": 4
    }
   },
   "931": {
-   "trials": 35,
-   "dense_ema": 0.2706731437542568,
+   "trials": 36,
+   "dense_ema": 0.31549190917947284,
    "real_gain": 0.0,
-   "dry": 33,
-   "last_ep": 45572,
+   "dry": 34,
+   "last_ep": 45886,
    "op_dry": {
     "konig_crush": 9,
     "sa_epitaxial_crush": 4,
-    "memetic_konig_bhpt": 8,
+    "memetic_konig_bhpt": 9,
     "elite_bhpt_crush": 7,
     "family_brick_melt": 5
    }
@@ -6914,87 +6976,88 @@
    }
   },
   "933": {
-   "trials": 33,
-   "dense_ema": 0.38852060466242644,
+   "trials": 34,
+   "dense_ema": 0.40947675872878186,
    "real_gain": 0.0,
-   "dry": 30,
-   "last_ep": 45123,
+   "dry": 31,
+   "last_ep": 46108,
    "op_dry": {
     "memetic_konig_bhpt": 4,
     "sa_epitaxial_crush": 8,
-    "konig_crush": 8,
+    "konig_crush": 9,
     "elite_bhpt_crush": 6,
     "family_brick_melt": 4
    }
   },
   "934": {
-   "trials": 152,
-   "dense_ema": 0.34359811829994497,
+   "trials": 166,
+   "dense_ema": 0.3048555889422225,
    "real_gain": 0.0,
-   "dry": 24,
-   "last_ep": 45626,
+   "dry": 38,
+   "last_ep": 47734,
    "op_dry": {
-    "konig_crush": 5,
+    "konig_crush": 6,
     "insert1_niche": 1,
-    "sa_epitaxial_crush": 26,
-    "memetic_konig_bhpt": 3,
-    "elite_bhpt_crush": 29,
-    "family_brick_melt": 18,
+    "sa_epitaxial_crush": 28,
+    "memetic_konig_bhpt": 7,
+    "elite_bhpt_crush": 35,
+    "family_brick_melt": 19,
     "brick_factory_synth": 1
    }
   },
   "935": {
-   "trials": 59,
-   "dense_ema": 0.24639111133208882,
+   "trials": 61,
+   "dense_ema": 0.2800952781563453,
    "real_gain": 0.0,
-   "dry": 12,
-   "last_ep": 45379,
+   "dry": 14,
+   "last_ep": 47266,
    "op_dry": {
     "sa_epitaxial_crush": 5,
     "konig_crush": 1,
-    "memetic_konig_bhpt": 1,
-    "elite_bhpt_crush": 1,
+    "memetic_konig_bhpt": 2,
+    "elite_bhpt_crush": 2,
     "family_brick_melt": 6
    }
   },
   "936": {
-   "trials": 49,
-   "dense_ema": 0.16620256365867767,
+   "trials": 53,
+   "dense_ema": 0.09473746170784161,
    "real_gain": 0.0,
-   "dry": 16,
-   "last_ep": 45246,
+   "dry": 12,
+   "last_ep": 46283,
    "op_dry": {
-    "konig_crush": 2,
+    "konig_crush": 0,
     "sa_epitaxial_crush": 7,
-    "memetic_konig_bhpt": 1,
+    "memetic_konig_bhpt": 2,
     "family_brick_melt": 3,
-    "elite_bhpt_crush": 8
+    "elite_bhpt_crush": 1
    }
   },
   "937": {
-   "trials": 331,
-   "dense_ema": 0.2283988968707591,
+   "trials": 336,
+   "dense_ema": 0.276749314091852,
    "real_gain": 4.913915321444426e-05,
-   "dry": 14,
-   "last_ep": 45590,
+   "dry": 19,
+   "last_ep": 47725,
    "op_dry": {
     "konig_crush": 3,
-    "memetic_konig_bhpt": 3,
+    "memetic_konig_bhpt": 6,
     "fp64_bhpt_crush": 3,
     "fp64_keystone_crush": 3,
     "sa_epitaxial_crush": 40,
-    "elite_bhpt_crush": 5,
-    "family_brick_melt": 14
+    "elite_bhpt_crush": 6,
+    "family_brick_melt": 14,
+    "brick_factory_synth": 1
    }
   },
   "962": {
-   "trials": 88,
-   "dense_ema": 0.21055199276325037,
+   "trials": 89,
+   "dense_ema": 0.26816005766689255,
    "real_gain": 0.0,
-   "dry": 85,
-   "last_ep": 45799,
+   "dry": 86,
+   "last_ep": 46490,
    "op_dry": {
-    "memetic_konig_bhpt": 14,
+    "memetic_konig_bhpt": 15,
     "konig_crush": 22,
     "fp64_keystone_crush": 1,
     "sa_epitaxial_crush": 16,
@@ -7004,138 +7067,138 @@
    }
   },
   "963": {
-   "trials": 35,
-   "dense_ema": 0.22690584236853625,
+   "trials": 36,
+   "dense_ema": 0.18152467389482901,
    "real_gain": 0.0,
-   "dry": 33,
-   "last_ep": 40214,
+   "dry": 34,
+   "last_ep": 45983,
    "op_dry": {
     "memetic_konig_bhpt": 6,
     "sa_epitaxial_crush": 8,
     "konig_crush": 10,
-    "family_brick_melt": 4,
+    "family_brick_melt": 5,
     "elite_bhpt_crush": 5
    }
   },
   "964": {
-   "trials": 34,
-   "dense_ema": 0.4144727408148701,
+   "trials": 37,
+   "dense_ema": 0.3452661725601005,
    "real_gain": 0.0,
-   "dry": 33,
-   "last_ep": 41651,
+   "dry": 36,
+   "last_ep": 48067,
    "op_dry": {
     "memetic_konig_bhpt": 2,
     "fp64_bhpt_crush": 1,
-    "sa_epitaxial_crush": 8,
-    "konig_crush": 9,
-    "elite_bhpt_crush": 9,
+    "sa_epitaxial_crush": 9,
+    "konig_crush": 10,
+    "elite_bhpt_crush": 10,
     "family_brick_melt": 4
    }
   },
   "965": {
-   "trials": 165,
-   "dense_ema": 0.3393566631609408,
+   "trials": 175,
+   "dense_ema": 0.40796905162862895,
    "real_gain": 0.0,
-   "dry": 63,
-   "last_ep": 44915,
+   "dry": 73,
+   "last_ep": 48075,
    "op_dry": {
     "fp64_bhpt_crush": 1,
-    "memetic_konig_bhpt": 23,
+    "memetic_konig_bhpt": 24,
     "sa_epitaxial_crush": 25,
-    "konig_crush": 13,
-    "elite_bhpt_crush": 22,
-    "family_brick_melt": 11,
+    "konig_crush": 16,
+    "elite_bhpt_crush": 25,
+    "family_brick_melt": 14,
     "brick_factory_synth": 3
    }
   },
   "966": {
-   "trials": 186,
-   "dense_ema": 0.32629869843553366,
+   "trials": 194,
+   "dense_ema": 0.41138053576078076,
    "real_gain": 0.0,
-   "dry": 167,
-   "last_ep": 45600,
+   "dry": 175,
+   "last_ep": 48087,
    "op_dry": {
     "fp64_bhpt_crush": 1,
-    "konig_crush": 35,
-    "memetic_konig_bhpt": 25,
+    "konig_crush": 37,
+    "memetic_konig_bhpt": 26,
     "sa_epitaxial_crush": 39,
-    "elite_bhpt_crush": 41,
-    "family_brick_melt": 23,
-    "brick_factory_synth": 2
+    "elite_bhpt_crush": 44,
+    "family_brick_melt": 24,
+    "brick_factory_synth": 3
    }
   },
   "967": {
-   "trials": 128,
-   "dense_ema": 0.4877914792487706,
+   "trials": 137,
+   "dense_ema": 0.49203174406168176,
    "real_gain": 0.0,
-   "dry": 26,
-   "last_ep": 45653,
+   "dry": 35,
+   "last_ep": 47967,
    "op_dry": {
     "fp64_bhpt_crush": 1,
-    "memetic_konig_bhpt": 7,
-    "konig_crush": 3,
-    "sa_epitaxial_crush": 24,
-    "elite_bhpt_crush": 9,
+    "memetic_konig_bhpt": 9,
+    "konig_crush": 4,
+    "sa_epitaxial_crush": 27,
+    "elite_bhpt_crush": 12,
     "family_brick_melt": 12,
     "brick_factory_synth": 3
    }
   },
   "968": {
-   "trials": 148,
-   "dense_ema": 0.37718003075537493,
+   "trials": 155,
+   "dense_ema": 0.37664447839129556,
    "real_gain": 0.0,
-   "dry": 67,
-   "last_ep": 45436,
+   "dry": 74,
+   "last_ep": 47241,
    "op_dry": {
     "konig_crush": 12,
     "memetic_konig_bhpt": 8,
-    "sa_epitaxial_crush": 29,
-    "elite_bhpt_crush": 22,
-    "family_brick_melt": 13,
+    "sa_epitaxial_crush": 30,
+    "elite_bhpt_crush": 27,
+    "family_brick_melt": 14,
     "brick_factory_synth": 1
    }
   },
   "969": {
-   "trials": 62,
-   "dense_ema": 0.45557136966309664,
+   "trials": 64,
+   "dense_ema": 0.46387174590497304,
    "real_gain": 0.0,
-   "dry": 44,
-   "last_ep": 44064,
+   "dry": 46,
+   "last_ep": 47954,
    "op_dry": {
     "memetic_konig_bhpt": 5,
     "konig_crush": 8,
     "sa_epitaxial_crush": 9,
-    "elite_bhpt_crush": 17,
+    "elite_bhpt_crush": 19,
     "family_brick_melt": 5
    }
   },
   "970": {
-   "trials": 455,
-   "dense_ema": 0.4386385010447602,
+   "trials": 472,
+   "dense_ema": 0.4255496598508275,
    "real_gain": 1.0855249879940997e-05,
-   "dry": 192,
-   "last_ep": 45851,
+   "dry": 209,
+   "last_ep": 48066,
    "op_dry": {
-    "memetic_konig_bhpt": 19,
-    "sa_epitaxial_crush": 35,
-    "konig_crush": 35,
-    "elite_bhpt_crush": 70,
-    "family_brick_melt": 48,
+    "memetic_konig_bhpt": 20,
+    "sa_epitaxial_crush": 40,
+    "konig_crush": 38,
+    "elite_bhpt_crush": 74,
+    "family_brick_melt": 52,
     "brick_factory_synth": 4
    }
   },
   "971": {
-   "trials": 54,
-   "dense_ema": 0.2876811429156979,
+   "trials": 58,
+   "dense_ema": 0.26693861456792534,
    "real_gain": 0.0,
-   "dry": 12,
-   "last_ep": 45644,
+   "dry": 16,
+   "last_ep": 47219,
    "op_dry": {
     "fp64_bhpt_crush": 1,
     "sa_epitaxial_crush": 9,
-    "konig_crush": 0,
-    "memetic_konig_bhpt": 4,
-    "elite_bhpt_crush": 2,
+    "konig_crush": 1,
+    "memetic_konig_bhpt": 5,
+    "elite_bhpt_crush": 4,
     "family_brick_melt": 3
    }
   },
@@ -7154,14 +7217,14 @@
    }
   },
   "973": {
-   "trials": 37,
-   "dense_ema": 0.29081878120556237,
+   "trials": 38,
+   "dense_ema": 0.2795558783079287,
    "real_gain": 0.0,
-   "dry": 29,
-   "last_ep": 45630,
+   "dry": 30,
+   "last_ep": 46433,
    "op_dry": {
     "insert1_niche": 1,
-    "sa_epitaxial_crush": 7,
+    "sa_epitaxial_crush": 8,
     "memetic_konig_bhpt": 1,
     "konig_crush": 3,
     "elite_bhpt_crush": 6,
@@ -7169,467 +7232,469 @@
    }
   },
   "974": {
-   "trials": 47,
-   "dense_ema": 0.2973885994234202,
+   "trials": 49,
+   "dense_ema": 0.193490615599339,
    "real_gain": 0.0,
-   "dry": 18,
-   "last_ep": 44690,
+   "dry": 20,
+   "last_ep": 46430,
    "op_dry": {
     "fp64_keystone_crush": 1,
     "sa_epitaxial_crush": 7,
     "konig_crush": 1,
     "memetic_konig_bhpt": 6,
-    "elite_bhpt_crush": 3,
-    "family_brick_melt": 6,
+    "elite_bhpt_crush": 4,
+    "family_brick_melt": 7,
     "brick_factory_synth": 1
    }
   },
   "975": {
-   "trials": 155,
-   "dense_ema": 0.36215207421725965,
+   "trials": 162,
+   "dense_ema": 0.4163774771828316,
    "real_gain": 0.0,
-   "dry": 58,
-   "last_ep": 44602,
+   "dry": 65,
+   "last_ep": 47949,
    "op_dry": {
-    "memetic_konig_bhpt": 6,
+    "memetic_konig_bhpt": 7,
     "fp64_bhpt_crush": 1,
     "insert1_niche": 1,
-    "sa_epitaxial_crush": 26,
-    "konig_crush": 11,
-    "elite_bhpt_crush": 38,
-    "family_brick_melt": 14,
+    "sa_epitaxial_crush": 28,
+    "konig_crush": 13,
+    "elite_bhpt_crush": 39,
+    "family_brick_melt": 15,
     "brick_factory_synth": 2
    }
   },
   "976": {
-   "trials": 206,
-   "dense_ema": 0.3273580218159772,
+   "trials": 218,
+   "dense_ema": 0.3412085401712182,
    "real_gain": 0.0,
-   "dry": 64,
-   "last_ep": 45702,
+   "dry": 76,
+   "last_ep": 47895,
    "op_dry": {
-    "sa_epitaxial_crush": 33,
-    "konig_crush": 13,
-    "memetic_konig_bhpt": 6,
-    "elite_bhpt_crush": 34,
-    "family_brick_melt": 26,
+    "sa_epitaxial_crush": 34,
+    "konig_crush": 16,
+    "memetic_konig_bhpt": 8,
+    "elite_bhpt_crush": 36,
+    "family_brick_melt": 30,
     "brick_factory_synth": 1
    }
   },
   "977": {
-   "trials": 206,
-   "dense_ema": 0.17643088139209168,
+   "trials": 217,
+   "dense_ema": 0.16057686666374205,
    "real_gain": 0.0,
-   "dry": 57,
-   "last_ep": 45796,
+   "dry": 68,
+   "last_ep": 48082,
    "op_dry": {
     "sa_epitaxial_crush": 33,
-    "memetic_konig_bhpt": 5,
+    "memetic_konig_bhpt": 8,
     "konig_crush": 11,
-    "elite_bhpt_crush": 19,
-    "family_brick_melt": 22,
+    "elite_bhpt_crush": 23,
+    "family_brick_melt": 26,
     "brick_factory_synth": 2
    }
   },
   "978": {
-   "trials": 179,
-   "dense_ema": 0.4429165901645886,
+   "trials": 184,
+   "dense_ema": 0.4481696537688843,
    "real_gain": 6.59538246661788e-10,
-   "dry": 70,
-   "last_ep": 45586,
+   "dry": 75,
+   "last_ep": 48135,
    "op_dry": {
-    "memetic_konig_bhpt": 5,
+    "memetic_konig_bhpt": 6,
     "konig_crush": 15,
-    "sa_epitaxial_crush": 32,
-    "elite_bhpt_crush": 27,
-    "family_brick_melt": 23,
+    "sa_epitaxial_crush": 34,
+    "elite_bhpt_crush": 28,
+    "family_brick_melt": 24,
     "brick_factory_synth": 1
    }
   },
   "979": {
-   "trials": 118,
-   "dense_ema": 0.2665090795525459,
+   "trials": 120,
+   "dense_ema": 0.2900645185583507,
    "real_gain": 0.0,
-   "dry": 37,
-   "last_ep": 45705,
+   "dry": 39,
+   "last_ep": 47934,
    "op_dry": {
     "fp64_bhpt_crush": 1,
-    "konig_crush": 7,
+    "konig_crush": 8,
     "sa_epitaxial_crush": 17,
     "memetic_konig_bhpt": 4,
     "elite_bhpt_crush": 11,
-    "family_brick_melt": 13,
+    "family_brick_melt": 14,
     "brick_factory_synth": 1
    }
   },
   "980": {
-   "trials": 48,
-   "dense_ema": 0.4209639117224048,
+   "trials": 51,
+   "dense_ema": 0.35256803008610793,
    "real_gain": 0.0,
-   "dry": 28,
-   "last_ep": 45679,
+   "dry": 31,
+   "last_ep": 48114,
    "op_dry": {
     "konig_crush": 6,
     "sa_epitaxial_crush": 7,
-    "memetic_konig_bhpt": 2,
+    "memetic_konig_bhpt": 3,
     "elite_bhpt_crush": 7,
-    "family_brick_melt": 4
+    "family_brick_melt": 6
    }
   },
   "981": {
-   "trials": 436,
-   "dense_ema": 0.2666008704983903,
+   "trials": 452,
+   "dense_ema": 0.34231489089164374,
    "real_gain": 2.0377212719016625e-09,
-   "dry": 136,
-   "last_ep": 45856,
+   "dry": 152,
+   "last_ep": 48111,
    "op_dry": {
-    "sa_epitaxial_crush": 50,
-    "konig_crush": 25,
-    "memetic_konig_bhpt": 19,
-    "elite_bhpt_crush": 59,
-    "family_brick_melt": 34,
+    "sa_epitaxial_crush": 52,
+    "konig_crush": 27,
+    "memetic_konig_bhpt": 21,
+    "elite_bhpt_crush": 65,
+    "family_brick_melt": 38,
     "brick_factory_synth": 2
    }
   },
   "982": {
-   "trials": 95,
-   "dense_ema": 0.4012474726639751,
+   "trials": 97,
+   "dense_ema": 0.3563005693862169,
    "real_gain": 0.0,
-   "dry": 26,
-   "last_ep": 45654,
+   "dry": 28,
+   "last_ep": 48070,
    "op_dry": {
     "fp64_keystone_crush": 1,
-    "konig_crush": 4,
+    "konig_crush": 5,
     "memetic_konig_bhpt": 2,
     "sa_epitaxial_crush": 28,
     "elite_bhpt_crush": 9,
-    "family_brick_melt": 7
+    "family_brick_melt": 8
    }
   },
   "983": {
-   "trials": 51,
-   "dense_ema": 0.403264608079476,
+   "trials": 52,
+   "dense_ema": 0.42222741941576963,
    "real_gain": 0.0,
-   "dry": 29,
-   "last_ep": 44974,
+   "dry": 30,
+   "last_ep": 46539,
    "op_dry": {
     "sa_epitaxial_crush": 9,
     "memetic_konig_bhpt": 3,
-    "konig_crush": 8,
+    "konig_crush": 9,
     "family_brick_melt": 4,
     "elite_bhpt_crush": 6
    }
   },
   "984": {
-   "trials": 68,
-   "dense_ema": 0.15925227826379473,
+   "trials": 70,
+   "dense_ema": 0.18148795851327398,
    "real_gain": 2.83183145175829e-05,
-   "dry": 24,
-   "last_ep": 44522,
+   "dry": 26,
+   "last_ep": 47125,
    "op_dry": {
     "grain_flip_anneal": 1,
     "konig_crush": 5,
     "sa_epitaxial_crush": 14,
-    "memetic_konig_bhpt": 0,
+    "memetic_konig_bhpt": 1,
     "elite_bhpt_crush": 7,
-    "family_brick_melt": 4
+    "family_brick_melt": 5
    }
   },
   "985": {
-   "trials": 108,
-   "dense_ema": 0.289485680465718,
+   "trials": 112,
+   "dense_ema": 0.22396509088765273,
    "real_gain": 6.680918098296737e-05,
-   "dry": 34,
-   "last_ep": 45238,
+   "dry": 38,
+   "last_ep": 48013,
    "op_dry": {
     "konig_crush": 3,
     "fp64_keystone_crush": 1,
     "memetic_konig_bhpt": 2,
-    "sa_epitaxial_crush": 12,
-    "elite_bhpt_crush": 7,
-    "family_brick_melt": 9
+    "sa_epitaxial_crush": 13,
+    "elite_bhpt_crush": 8,
+    "family_brick_melt": 11
    }
   },
   "986": {
-   "trials": 130,
-   "dense_ema": 0.2586771202741408,
+   "trials": 139,
+   "dense_ema": 0.30210846003420994,
    "real_gain": 0.0,
-   "dry": 21,
-   "last_ep": 45815,
+   "dry": 30,
+   "last_ep": 48056,
    "op_dry": {
     "fp64_keystone_crush": 1,
-    "konig_crush": 4,
+    "konig_crush": 8,
     "grain_flip_anneal": 1,
-    "memetic_konig_bhpt": 6,
+    "memetic_konig_bhpt": 7,
     "sa_epitaxial_crush": 22,
-    "elite_bhpt_crush": 2,
-    "family_brick_melt": 16
+    "elite_bhpt_crush": 4,
+    "family_brick_melt": 18
    }
   },
   "987": {
-   "trials": 217,
-   "dense_ema": 0.31963367124532294,
+   "trials": 227,
+   "dense_ema": 0.3321641636940792,
    "real_gain": 0.0,
-   "dry": 80,
-   "last_ep": 45803,
+   "dry": 90,
+   "last_ep": 47851,
    "op_dry": {
-    "memetic_konig_bhpt": 11,
+    "memetic_konig_bhpt": 14,
     "sa_epitaxial_crush": 37,
-    "konig_crush": 11,
-    "elite_bhpt_crush": 30,
-    "family_brick_melt": 18,
+    "konig_crush": 13,
+    "elite_bhpt_crush": 34,
+    "family_brick_melt": 19,
     "brick_factory_synth": 1
    }
   },
   "988": {
-   "trials": 41,
-   "dense_ema": 0.38447010348419774,
+   "trials": 46,
+   "dense_ema": 0.3765856484258357,
    "real_gain": 0.0,
-   "dry": 30,
-   "last_ep": 45574,
+   "dry": 35,
+   "last_ep": 48132,
    "op_dry": {
-    "konig_crush": 6,
+    "konig_crush": 7,
     "memetic_konig_bhpt": 4,
     "sa_epitaxial_crush": 6,
-    "family_brick_melt": 4,
-    "elite_bhpt_crush": 4
+    "family_brick_melt": 5,
+    "elite_bhpt_crush": 7
    }
   },
   "989": {
-   "trials": 472,
-   "dense_ema": 0.28403147426058734,
+   "trials": 512,
+   "dense_ema": 0.3672856523482842,
    "real_gain": 2.051877962275183e-08,
-   "dry": 17,
-   "last_ep": 45853,
+   "dry": 57,
+   "last_ep": 48133,
    "op_dry": {
-    "konig_crush": 2,
-    "sa_epitaxial_crush": 59,
-    "memetic_konig_bhpt": 22,
-    "elite_bhpt_crush": 3,
-    "family_brick_melt": 49,
-    "brick_factory_synth": 6
+    "konig_crush": 5,
+    "sa_epitaxial_crush": 63,
+    "memetic_konig_bhpt": 23,
+    "elite_bhpt_crush": 25,
+    "family_brick_melt": 58,
+    "brick_factory_synth": 6,
+    "backbone_bridge_crush": 1
    }
   },
   "990": {
-   "trials": 90,
-   "dense_ema": 0.3526013081757119,
+   "trials": 93,
+   "dense_ema": 0.2711917074048586,
    "real_gain": 0.0,
-   "dry": 18,
-   "last_ep": 45657,
+   "dry": 21,
+   "last_ep": 47123,
    "op_dry": {
     "konig_crush": 4,
     "fp64_bhpt_crush": 1,
-    "sa_epitaxial_crush": 10,
+    "sa_epitaxial_crush": 11,
     "memetic_konig_bhpt": 5,
-    "elite_bhpt_crush": 3,
+    "elite_bhpt_crush": 5,
     "family_brick_melt": 6
    }
   },
   "991": {
-   "trials": 74,
-   "dense_ema": 0.18897662645109983,
+   "trials": 76,
+   "dense_ema": 0.2700660225926098,
    "real_gain": 0.0,
-   "dry": 35,
-   "last_ep": 45425,
+   "dry": 37,
+   "last_ep": 47057,
    "op_dry": {
-    "memetic_konig_bhpt": 5,
+    "memetic_konig_bhpt": 6,
     "sa_epitaxial_crush": 10,
     "konig_crush": 6,
-    "elite_bhpt_crush": 12,
+    "elite_bhpt_crush": 13,
     "family_brick_melt": 10
    }
   },
   "992": {
-   "trials": 51,
-   "dense_ema": 0.2845802654840553,
+   "trials": 54,
+   "dense_ema": 0.3467994009540063,
    "real_gain": 0.0,
-   "dry": 24,
-   "last_ep": 44700,
+   "dry": 27,
+   "last_ep": 46997,
    "op_dry": {
-    "memetic_konig_bhpt": 1,
+    "memetic_konig_bhpt": 2,
     "konig_crush": 5,
-    "sa_epitaxial_crush": 10,
-    "elite_bhpt_crush": 4,
+    "sa_epitaxial_crush": 11,
+    "elite_bhpt_crush": 5,
     "family_brick_melt": 6,
     "brick_factory_synth": 1
    }
   },
   "993": {
-   "trials": 43,
-   "dense_ema": 0.3746733230639771,
+   "trials": 45,
+   "dense_ema": 0.30697483039709295,
    "real_gain": 0.0,
-   "dry": 13,
-   "last_ep": 45023,
+   "dry": 15,
+   "last_ep": 47830,
    "op_dry": {
     "sa_epitaxial_crush": 6,
     "memetic_konig_bhpt": 4,
     "konig_crush": 1,
-    "family_brick_melt": 5,
-    "elite_bhpt_crush": 1
+    "family_brick_melt": 6,
+    "elite_bhpt_crush": 2
    }
   },
   "994": {
-   "trials": 34,
-   "dense_ema": 0.09124998691390533,
+   "trials": 39,
+   "dense_ema": 0.19044345613518948,
    "real_gain": 0.0,
-   "dry": 30,
-   "last_ep": 44401,
+   "dry": 35,
+   "last_ep": 48100,
    "op_dry": {
-    "konig_crush": 8,
+    "konig_crush": 9,
     "memetic_konig_bhpt": 5,
     "sa_epitaxial_crush": 4,
-    "elite_bhpt_crush": 4,
-    "family_brick_melt": 9
+    "elite_bhpt_crush": 6,
+    "family_brick_melt": 10,
+    "brick_factory_synth": 1
    }
   },
   "995": {
-   "trials": 43,
-   "dense_ema": 0.31486735150610157,
+   "trials": 44,
+   "dense_ema": 0.34700639536335715,
    "real_gain": 0.0,
-   "dry": 27,
-   "last_ep": 44824,
+   "dry": 28,
+   "last_ep": 46848,
    "op_dry": {
     "sa_epitaxial_crush": 3,
     "konig_crush": 3,
     "memetic_konig_bhpt": 5,
-    "elite_bhpt_crush": 8,
+    "elite_bhpt_crush": 9,
     "family_brick_melt": 4,
     "brick_factory_synth": 1
    }
   },
   "996": {
-   "trials": 48,
-   "dense_ema": 0.15576359949500365,
+   "trials": 51,
+   "dense_ema": 0.15621480123149095,
    "real_gain": 0.0,
-   "dry": 20,
-   "last_ep": 45065,
+   "dry": 23,
+   "last_ep": 48043,
    "op_dry": {
     "konig_crush": 2,
     "sa_epitaxial_crush": 7,
-    "memetic_konig_bhpt": 5,
-    "elite_bhpt_crush": 5,
+    "memetic_konig_bhpt": 6,
+    "elite_bhpt_crush": 7,
     "family_brick_melt": 7
    }
   },
   "997": {
-   "trials": 343,
-   "dense_ema": 0.3571054664824347,
+   "trials": 355,
+   "dense_ema": 0.3670799753013379,
    "real_gain": 0.0,
-   "dry": 87,
-   "last_ep": 45407,
+   "dry": 99,
+   "last_ep": 47722,
    "op_dry": {
-    "memetic_konig_bhpt": 34,
-    "sa_epitaxial_crush": 32,
+    "memetic_konig_bhpt": 35,
+    "sa_epitaxial_crush": 35,
     "konig_crush": 14,
-    "elite_bhpt_crush": 26,
-    "family_brick_melt": 11
+    "elite_bhpt_crush": 32,
+    "family_brick_melt": 13
    }
   },
   "998": {
-   "trials": 108,
-   "dense_ema": 0.13061050021796913,
+   "trials": 112,
+   "dense_ema": 0.1651413259050895,
    "real_gain": 2.92199671919194e-05,
-   "dry": 79,
-   "last_ep": 45117,
+   "dry": 83,
+   "last_ep": 47345,
    "op_dry": {
     "konig_crush": 20,
     "sa_epitaxial_crush": 15,
     "memetic_konig_bhpt": 9,
-    "elite_bhpt_crush": 20,
-    "family_brick_melt": 1,
+    "elite_bhpt_crush": 22,
+    "family_brick_melt": 3,
     "brick_factory_synth": 1
    }
   },
   "999": {
-   "trials": 338,
-   "dense_ema": 0.061744267968510604,
+   "trials": 342,
+   "dense_ema": 0.09152768692081593,
    "real_gain": 1.6569268929791774e-06,
-   "dry": 205,
-   "last_ep": 45220,
+   "dry": 209,
+   "last_ep": 47933,
    "op_dry": {
     "memetic_konig_bhpt": 32,
     "grain_flip_anneal": 1,
-    "sa_epitaxial_crush": 33,
-    "konig_crush": 37,
-    "elite_bhpt_crush": 22,
-    "family_brick_melt": 5,
+    "sa_epitaxial_crush": 34,
+    "konig_crush": 38,
+    "elite_bhpt_crush": 23,
+    "family_brick_melt": 6,
     "brick_factory_synth": 1
    }
   },
   "449": {
-   "trials": 465,
-   "dense_ema": 0.4822767851267509,
+   "trials": 476,
+   "dense_ema": 0.45544018410934467,
    "real_gain": 0.0,
-   "dry": 138,
-   "last_ep": 45629,
+   "dry": 149,
+   "last_ep": 47988,
    "op_dry": {
-    "konig_crush": 39,
+    "konig_crush": 43,
     "insert1_niche": 32,
     "memetic_konig_bhpt": 33,
-    "sa_epitaxial_crush": 36,
-    "elite_bhpt_crush": 20,
-    "family_brick_melt": 18
+    "sa_epitaxial_crush": 37,
+    "elite_bhpt_crush": 22,
+    "family_brick_melt": 22
    }
   },
   "605": {
-   "trials": 153,
-   "dense_ema": 0.33495830523350295,
+   "trials": 158,
+   "dense_ema": 0.4459186599213363,
    "real_gain": 0.0,
-   "dry": 131,
-   "last_ep": 45746,
+   "dry": 136,
+   "last_ep": 47978,
    "op_dry": {
     "sa_epitaxial_crush": 14,
     "konig_crush": 17,
     "insert1_niche": 21,
-    "memetic_konig_bhpt": 7,
-    "elite_bhpt_crush": 17,
+    "memetic_konig_bhpt": 10,
+    "elite_bhpt_crush": 19,
     "family_brick_melt": 5
    }
   },
   "762": {
-   "trials": 210,
-   "dense_ema": 0.11190282867020417,
+   "trials": 217,
+   "dense_ema": 0.17859538215843201,
    "real_gain": 2.5070858753648765e-07,
-   "dry": 201,
-   "last_ep": 45819,
+   "dry": 208,
+   "last_ep": 47956,
    "op_dry": {
-    "konig_crush": 29,
-    "memetic_konig_bhpt": 12,
+    "konig_crush": 30,
+    "memetic_konig_bhpt": 13,
     "sa_epitaxial_crush": 23,
     "insert1_niche": 30,
-    "elite_bhpt_crush": 21,
-    "family_brick_melt": 6
+    "elite_bhpt_crush": 25,
+    "family_brick_melt": 7
    }
   },
   "877": {
-   "trials": 191,
-   "dense_ema": 0.22773369045366576,
+   "trials": 194,
+   "dense_ema": 0.1921468073343872,
    "real_gain": 0.0,
-   "dry": 187,
-   "last_ep": 45821,
+   "dry": 190,
+   "last_ep": 47420,
    "op_dry": {
     "fp64_keystone_crush": 1,
     "sa_epitaxial_crush": 14,
     "memetic_konig_bhpt": 10,
-    "konig_crush": 19,
+    "konig_crush": 20,
     "insert1_niche": 17,
     "family_brick_melt": 4,
-    "elite_bhpt_crush": 18
+    "elite_bhpt_crush": 20
    }
   },
   "1000": {
-   "trials": 266,
-   "dense_ema": 0.39999735413075665,
+   "trials": 271,
+   "dense_ema": 0.46722878426822556,
    "real_gain": 0.0,
-   "dry": 244,
-   "last_ep": 45409,
+   "dry": 249,
+   "last_ep": 48084,
    "op_dry": {
-    "sa_epitaxial_crush": 20,
+    "sa_epitaxial_crush": 21,
     "memetic_konig_bhpt": 13,
     "insert1_niche": 25,
-    "konig_crush": 18,
+    "konig_crush": 19,
     "family_brick_melt": 4,
-    "elite_bhpt_crush": 25
+    "elite_bhpt_crush": 28
    }
   },
   "763": {

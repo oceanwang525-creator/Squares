@@ -75,7 +75,9 @@ def main():
                 subprocess.run(
                     [
                         'powershell.exe', '-NoProfile', '-Command',
-                        "Get-CimInstance Win32_Process -Filter \"Name='node.exe'\" | Where-Object { $_.CommandLine -like '*cpu.cjs*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }",
+                        f"Get-CimInstance Win32_Process -Filter \"Name='node.exe' AND ParentProcessId={proc.pid}\" | "
+                        "Where-Object { $_.CommandLine -like '*D:\\Square\\Squares\\.public-merge-inputs\\cpu.cjs*' } | "
+                        "ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }",
                     ],
                     creationflags=subprocess.CREATE_NO_WINDOW,
                     timeout=5,

@@ -1,5 +1,6 @@
 """Zero-console launcher for Squares Offline Solver Desktop App."""
 import subprocess
+import sys
 from pathlib import Path
 
 APP_DIR = Path(__file__).resolve().parent
@@ -13,6 +14,7 @@ subprocess.Popen(
         '-STA',
         '-WindowStyle', 'Hidden',
         '-File', str(PS1),
+        *(['-StartBoth'] if sys.argv[1:] == ['--start-both'] else []),
     ],
     cwd=str(APP_DIR.parent),
     creationflags=subprocess.CREATE_NO_WINDOW,

@@ -27,33 +27,7 @@ from merge_contact_opt import geometry, extent, contacts
 from gpu_runtime import rtc, drv, ptr, size, check, upload, download, launch
 
 
-class ThermalGuard:
-    def __init__(self, pause_c=72.0, resume_c=65.0, abort_c=81.0):
-        self.pause_c = pause_c
-        self.resume_c = resume_c
-        self.abort_c = abort_c
-        self.last = 0.0
-
-    def check(self):
-        if time.monotonic() - self.last < 2.0:
-            return
-        for attempt in range(36):
-            t = float(
-                subprocess.check_output(
-                    ['nvidia-smi', '--query-gpu=temperature.gpu', '--format=csv,noheader,nounits', '-i', '0'],
-                    timeout=7,
-                    creationflags=subprocess.CREATE_NO_WINDOW,
-                ).strip()
-            )
-            if t >= self.abort_c:
-                raise RuntimeError(f'thermal shutdown {t}')
-            if t < (self.pause_c if attempt == 0 else self.resume_c):
-                self.last = time.monotonic()
-                return
-            if attempt == 0:
-                print(f'cool {t:.1f}C', flush=True)
-            time.sleep(5)
-        raise RuntimeError('cooldown exceeded')
+from thermal_guard import ThermalGuard, gpu_guard
 
 
 def normalize_pose(p0):
@@ -220,6 +194,7 @@ def _dinic_bipartite_matching(h_i, h_j, na, nb):
 
 def _launch_smem(kernel, batches, threads, smem_bytes, *args):
     params = (ptr * len(args))(*(c.addressof(arg) for arg in args))
+    gpu_guard.check()
     check(drv.cuLaunchKernel(kernel, batches, 1, 1, threads, 1, 1, smem_bytes, None, params, None))
     check(drv.cuCtxSynchronize())
 
@@ -658,7 +633,7 @@ POSE_SPECS = [
 
 class GPUEngine:
     def __init__(self, cu_path: Path):
-        self.guard = ThermalGuard()
+        self.guard = gpu_guard
         self.guard.check()
         (
             self.k_f32, self.k_f64, self.k_ramp,
@@ -913,12 +888,15 @@ class GPUEngine:
         best_dist = top_cands[0][3] if top_cands else D4BasinSet.dist_to_tree(normalize_pose(scored[0][2]), tree_inc)
         return best_dL, inc_inf, best_inf, best_dist, top_cands, new_elites
 
-    def run_episode(self, n, op, params, gs, Ls, elites, stop_path: Path, nbr_elites=None, cross_donors=None, pre_hybrids=None, pre_family=None, pre_brick=None, brick_cat=None, brick_by_g=None, bricks_dirty=None):
+    def run_episode(self, n, op, params, gs, Ls, elites, stop_path: Path, nbr_elites=None, cross_donors=None, pre_hybrids=None, pre_family=None, pre_brick=None, brick_cat=None, brick_by_g=None, bricks_dirty=None, pre_bridge=None):
         t0 = time.monotonic()
         self.guard.check()
         p0 = normalize_pose(gs[n])
         L_n = float(Ls[n])
 
+        if op == 'backbone_bridge_crush':
+            from backbone_bridge import run_bridge
+            return run_bridge(self, p0, L_n, pre_bridge, stop_path)
         if op == 'brick_factory_synth':
             return self._run_brick_factory_op(n, p0, L_n, params, gs, Ls, elites, pre_brick, brick_cat, brick_by_g, bricks_dirty, stop_path, t0)
         if op == 'family_brick_melt':
@@ -1778,7 +1756,7 @@ class GPUEngine:
 
         # 4. Safety fallback if all 128 chains collapsed within d4 < 0.020 of p0
         if not picked:
-            picked.append(champ[int(np.argmin(best))].astype(np.float64))
+            picked.append(champ[int(np.argmin(best)), :, :3].astype(np.float64))
 
         best_dL, inc_inf, best_inf, best_dist, top_cands, new_elites = self._varL_screen(p0, L_n, picked, steps=3400)
         return best_dL, inc_inf, best_inf, best_dist, top_cands, new_elites, time.monotonic() - t0
@@ -2110,8 +2088,10 @@ class GPUEngine:
                     if len(gen2) >= 16:
                         break
                 if gen2:
-                    for li in range(n_ladders // 2, n_ladders):
-                        h2 = gen2[(li - n_ladders // 2) % len(gen2)].astype(np.float32)
+                    half_l = n_ladders // 2
+                    half_b = half_l * n_rep
+                    for li in range(half_l, n_ladders):
+                        h2 = gen2[(li - half_l) % len(gen2)].astype(np.float32)
                         for ri in range(n_rep):
                             cur[li * n_rep + ri, :, :3] = h2
                             prev[li * n_rep + ri] = 1e6
@@ -2122,7 +2102,11 @@ class GPUEngine:
                            c.c_int(n), c.c_int(150), c.c_int(300), c.c_int(1600), c.c_float(0.00018), c.c_float(1.5e-7))
                     download(d_pts, cur); download(d_err, err)
                     en = err.sum(1)
-                    win = en < best; champ[win] = cur[win]; best[win] = en[win]; prev = en.copy()
+                    win = en < best; champ[win] = cur[win]; best[win] = en[win]
+                    # Reset Gen-2 half champions so Gen-2 hybrids are never overwritten back to Gen-1 at r % 10 == 0!
+                    champ[half_b:] = cur[half_b:]
+                    best[half_b:] = en[half_b:]
+                    prev = en.copy()
                 run_rounds(20)
             else:
                 run_rounds(24)
@@ -2363,3 +2347,4 @@ class GPUEngine:
 
         best_dL, inc_inf, best_inf, best_dist, top_cands, new_elites = self._varL_screen(p0, L_n, picked, steps=3500)
         return best_dL, inc_inf, best_inf, best_dist, top_cands, new_elites, time.monotonic() - t0
+

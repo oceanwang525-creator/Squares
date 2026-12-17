@@ -2,6 +2,7 @@ from pathlib import Path
 import ctypes as c
 import os
 import numpy as np
+from thermal_guard import gpu_guard
 
 folder=Path(__file__).resolve().parent
 libdir=folder.parent/'.gpu-optimization/nvidia/cuda_nvrtc/bin'
@@ -39,6 +40,7 @@ def compile_kernel(path,name):
 def upload(array):
     assert array.flags.c_contiguous
     dev=ptr()
+    gpu_guard.check(array.nbytes)
     check(drv.cuMemAlloc_v2(c.byref(dev),size(array.nbytes)))
     check(drv.cuMemcpyHtoD_v2(dev,ptr(array.ctypes.data),size(array.nbytes)))
     return dev
@@ -48,9 +50,11 @@ def download(dev,array):
 
 def launch(kernel,batches,threads,*args):
     params=(ptr*len(args))(*(c.addressof(arg) for arg in args))
+    gpu_guard.check()
     check(drv.cuLaunchKernel(kernel,batches,1,1,threads,1,1,0,None,params,None))
     check(drv.cuCtxSynchronize())
 
+gpu_guard.check(512 * 1024 * 1024)  # context headroom
 check(drv.cuInit(0))
 context=ptr()
 check(drv.cuCtxCreate_v2(c.byref(context),0,0))

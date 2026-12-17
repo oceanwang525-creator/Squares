@@ -20,7 +20,13 @@ from pathlib import Path
 import numpy as np
 from scipy.spatial import cKDTree
 
+from topo_niche import TopoNiche
+from d4_cooldown import D4Cooldown
+
+# Keep schema 5: _load_state appends missing operator records without
+# resetting learned priors or touching any v16 D4-certified elites.
 SCHEMA_VERSION = 5
+BRIDGE_OP = 'backbone_bridge_crush'
 
 OPS = [
     'konig_crush',
@@ -32,6 +38,7 @@ OPS = [
     'fp64_bhpt_crush',
     'fp64_keystone_crush',
     'insert1_niche',
+    BRIDGE_OP,
 ]
 
 REGIMES = ['orth_or_45', 'n_300_500', 'n_500_750', 'n_750_1000', 'n_small']
@@ -53,6 +60,7 @@ def _atomic_replace(src: Path, dst: Path, retries: int = 8, delay: float = 0.05)
             time.sleep(delay)
 
 DEFAULT_PARAMS = {
+    BRIDGE_OP:             {},  # fixed, validated trust schedule; no online tuning
     'konig_crush':         {'scale': 1.0, 'rad': 1.0, 'breathe': 0.034, 'delta': 1.0},
     'memetic_konig_bhpt':  {'scale': 1.0, 'rad': 1.0, 'breathe': 0.036, 'delta': 1.0},
     'family_brick_melt':   {'scale': 1.0, 'rad': 1.0, 'breathe': 0.045, 'delta': 1.0},
@@ -91,7 +99,22 @@ def _is_diff_topo(s1, s2):
     return abs(s1[0] - s2[0]) >= 10
 
 
+def _center_pose(arr):
+    q = np.asarray(arr, dtype=np.float64).copy()
+    if len(q) == 0:
+        return q
+    from merge_contact_opt import geometry
+    corners = q[:, None, :2] + geometry(q)[1]
+    q[:, :2] -= (corners.min((0, 1)) + corners.max((0, 1))) / 2.0
+    q[:, 2] = (q[:, 2] + math.pi / 4.0) % (math.pi / 2.0) - math.pi / 4.0
+    return q
+
+
 def _basin_dist_d4(p, q):
+    if abs(p[:, 0].mean()) > 0.15 or abs(p[:, 1].mean()) > 0.15:
+        p = _center_pose(p)
+    if abs(q[:, 0].mean()) > 0.15 or abs(q[:, 1].mean()) > 0.15:
+        q = _center_pose(q)
     best = 1e9
     tq = cKDTree(q[:, :2])
     for rot in (0, 1):
@@ -128,6 +151,13 @@ class SelfLearner:
         self.rng = np.random.default_rng()
         self.urgent = deque(maxlen=256)
         self.state = self._load_state()
+        # Immutable, transport-verified topology parents are never written
+        # into slot-0, aged out by fine polishing or serialized as learner state.
+        self.topo_niche = TopoNiche(data_dir)
+        self.topology_gate = D4Cooldown()
+        self.bridge_groups = ()
+        self._bridge_dispatch = 0
+        self._bridge_position = 0
         self._last_save = time.monotonic()
 
     def _default_state(self):
@@ -327,7 +357,33 @@ class SelfLearner:
         if len(self.urgent) < 64 and (n, 'elite_bhpt_crush') not in self.urgent:
             self.urgent.append((n, 'elite_bhpt_crush'))
 
+    def configure_bridge(self, groups):
+        """Opt in only A/B-qualified groups backed by the verified pool."""
+        pool = set(self.topo_niche.groups)
+        self.bridge_groups = tuple(dict.fromkeys(
+            int(n) for n in groups if 105 <= int(n) <= 1000 and int(n) in pool))
+        self._bridge_dispatch = 0
+        self._bridge_position = 0
+        return self.bridge_groups
+
+    def admit_topology(self, n, q, delta, inf, ref=None):
+        return self.topology_gate.admit(self.state['episodes'], n, q, delta, inf, ref)
+
+    def remember_topology(self, n, q, delta, inf, ref=None):
+        self.topology_gate.remember(self.state['episodes'], n, q, delta, inf, ref)
+
     def select_episode(self, Ls, tilts, exclude_n=None):
+        # Count dispatches, not completions, because run.py prefetches the
+        # next episode before recording the current one. No double cold start.
+        if self.bridge_groups:
+            take = self._bridge_dispatch % 12 == 0
+            self._bridge_dispatch += 1
+            if take:
+                for _ in range(len(self.bridge_groups)):
+                    n = self.bridge_groups[self._bridge_position]
+                    self._bridge_position = (self._bridge_position + 1) % len(self.bridge_groups)
+                    if n != exclude_n and n in Ls and n in tilts:
+                        return n, BRIDGE_OP, self._sample_params(BRIDGE_OP), get_regime(n, Ls[n], tilts[n])
         ep = self.state['episodes']
 
         while self.urgent:
@@ -382,19 +438,34 @@ class SelfLearner:
 
         cand_ops = self.eligible_ops_for(n, Ls, tilts)
         roi = self.op_roi(cand_ops, reg=reg)
-        # v13.2 GPU-time-share bounds: regime-aware ROI with [floor, ceil] so no cold op ever hijacks >28%!
+        # v13.3 GPU-time-share bounds: recency-aware ROI + proven-winner floors + cold-dense brick cap
         time_w = np.array([roi[op][0] for op in cand_ops], dtype=float)
         floors = np.empty(len(cand_ops), dtype=float)
         ceils = np.empty(len(cand_ops), dtype=float)
+        reg_stats = self.state['op_stats'].get(reg, {})
         for i, op in enumerate(cand_ops):
             n_op_dry = min(12, rec['op_dry'].get(op, 0))
             novelty = 1.0 / (1.0 + 0.35 * n_op_dry)
             first_bhpt = 1.35 if (op == 'elite_bhpt_crush' and op not in rec['op_dry']) else 1.0
-            bf_zero = (op == 'brick_factory_synth' and sum(self.state['op_stats'][r].get(op, {}).get('real_gain', 0.0) for r in REGIMES) <= 0.0)
-            bf_cap = 0.22 if bf_zero else 1.0
+            global_gain = sum(self.state['op_stats'][r].get(op, {}).get('real_gain', 0.0) for r in REGIMES)
+            global_wins = sum(self.state['op_stats'][r].get(op, {}).get('lp_wins', 0) for r in REGIMES)
+            sr_op = reg_stats.get(op, {})
+            bf_zero = (op == 'brick_factory_synth' and global_gain <= 0.0)
+            # v17: reclaim some inactive brick share for structural trials;
+            # no redistribution when no validated bridge groups are available.
+            bf_cap = (0.10 if self.bridge_groups else 0.22) if bf_zero else 1.0
             time_w[i] *= novelty * first_bhpt * bf_cap
-            floors[i] = 0.025 if bf_zero else OP_MIN_SHARE
-            ceils[i] = 0.055 if bf_zero else OP_MAX_SHARE
+            if bf_zero:
+                floors[i] = 0.0075 if self.bridge_groups else 0.015
+                ceils[i] = 0.0175 if self.bridge_groups else 0.035
+            elif op == 'family_brick_melt':
+                low_dense = float(sr_op.get('dense_ema', 0.20)) < 0.15
+                zero_reg = sr_op.get('trials', 0) >= 400 and sr_op.get('lp_wins', 0) == 0
+                floors[i] = 0.045
+                ceils[i] = 0.10 if zero_reg else (0.14 if low_dense else 0.22)
+            else:
+                floors[i] = 0.095 if global_wins >= 15 else OP_MIN_SHARE
+                ceils[i] = OP_MAX_SHARE
         time_w = self._bound_probs(time_w, floors, ceils)
         ep_w = np.array([time_w[i] / roi[cand_ops[i]][1] for i in range(len(cand_ops))], dtype=float)
         ep_w = ep_w / max(1e-30, float(ep_w.sum()))
@@ -431,9 +502,11 @@ class SelfLearner:
             if reg_stats and op in reg_stats:
                 sr = reg_stats[op]
                 r_reg = (sr['real_gain'] + r0_reg * 600.0) / (sr['gpu_sec'] + 600.0)
-                dense_f = 0.70 + 0.75 * min(0.60, float(sr.get('dense_ema', 0.20)))
-                cold_reg = 0.45 if (sr.get('trials', 0) >= 400 and sr.get('real_gain', 0.0) <= 0.0) else 1.0
-                rate = (0.20 * r_glob + 0.80 * r_reg) * dense_f * cold_reg
+                r_ema = float(sr.get('gain_rate_ema', 0.0))
+                r_blend = 0.60 * r_reg + 0.40 * max(r_ema, 0.25 * r0_reg)
+                dense_f = 0.65 + 0.90 * min(0.60, float(sr.get('dense_ema', 0.20)))
+                cold_reg = 0.40 if (sr.get('trials', 0) >= 400 and sr.get('real_gain', 0.0) <= 0.0) else 1.0
+                rate = (0.20 * r_glob + 0.80 * r_blend) * dense_f * cold_reg
             else:
                 rate = r_glob
             avg_s = (sec[op] / trials[op]) if trials[op] >= 4 else 8.0
@@ -594,7 +667,7 @@ class SelfLearner:
             if inc_tilts is not None and inc_tilts < 5 and dL_vs_Ln > -0.000040 and dist_to_inc > 0.05 and (cand_tilts is not None and cand_tilts >= 20):
                 return True, 'near_dist'
             return False, None
-        if diff_topo and dL_vs_Ln > -0.000090 and (dL_vs_Ln > -0.000060 or inf_L < inc_inf - 4e-6):
+        if diff_topo and dL_vs_Ln > -0.000045 and (dL_vs_Ln > -0.000025 or inf_L < inc_inf - 4e-6):
             return True, 'diff_topo'
         if inf_L < inc_inf - 4e-6 and dist_to_inc > 0.030 and dL_vs_Ln > -0.000010:
             return True, 'beat_inc'
@@ -632,10 +705,10 @@ class SelfLearner:
         - Saves interleaved [tight0, topo0, tight1, topo1, ...] so load_elites()[:2] & own_el[:4] always span both.
         """
         existing = self.load_elites(n)
-        merged = existing + [(float(g), q.astype(np.float64)) for g, q in candidates if np.isfinite(q).all()]
+        merged = existing + [(float(g), _center_pose(q)) for g, q in candidates if np.isfinite(q).all()]
         merged = [(g, q) for g, q in merged if len(q) == n]
         if not merged:
-            return
+            return False
         merged.sort(key=lambda x: x[0])
 
         inc_sig = _topo_sig(inc_arr) if (inc_arr is not None and len(inc_arr) == n) else None
@@ -708,12 +781,54 @@ class SelfLearner:
         if old_arr is not None and len(old_arr) == n and _basin_dist_d4(old_arr, new_arr) > 0.055:
             diff_old = (new_sig is not None) and _is_diff_topo(_topo_sig(old_arr), new_sig)
             if float(dL) < (0.030 if diff_old else 0.0040):
-                pool.append((float(dL), old_arr.astype(np.float64)))
+                pool.append((float(dL), _center_pose(old_arr)))
         if not pool:
             self.clear_elites(n)
             return
         self.clear_elites(n)
         self.update_elites(n, pool, max_keep=max_keep, inc_arr=new_arr)
+
+    def repair_stale_elites(self, gs, Ls):
+        """Re-center uncentered elites and prune stale gap=0.0 entries that lag Ls[n] (e.g. 449/582/859)."""
+        from long_ipm import extent
+        from merge_contact_opt import contacts
+        repaired_groups = 0
+        removed_entries = 0
+        for n in sorted(list(self._elite_ns)):
+            if n not in gs or n not in Ls:
+                continue
+            els = self.load_elites(n)
+            if not els:
+                continue
+            L_n = float(Ls[n])
+            inc_arr = gs[n]
+            inc_sig = _topo_sig(inc_arr)
+            needs_fix = False
+            checked = []
+            for g, eq in els:
+                if len(eq) != n or not np.isfinite(eq).all():
+                    needs_fix = True
+                    removed_entries += 1
+                    continue
+                uncent = abs(eq[:, 0].mean()) > 0.25 or abs(eq[:, 1].mean()) > 0.25
+                qn = _center_pose(eq) if uncent else eq
+                cg = float(contacts(qn)[4].min(initial=0.0))
+                real_g = float(extent(qn)) / max(0.5, 1.0 + cg) - L_n
+                if uncent or g < real_g - 2e-5:
+                    needs_fix = True
+                diff_t = _is_diff_topo(_topo_sig(qn), inc_sig)
+                lim = 0.035 if diff_t else 0.0040
+                if real_g < lim:
+                    checked.append((real_g, qn))
+                else:
+                    needs_fix = True
+                    removed_entries += 1
+            if needs_fix:
+                repaired_groups += 1
+                self.clear_elites(n)
+                if checked:
+                    self.update_elites(n, checked, inc_arr=inc_arr)
+        return repaired_groups, removed_entries
 
     def write_cpu_targets(self, Ls, tilts):
         items = []
@@ -765,7 +880,7 @@ class SelfLearner:
         g_per_hr = new_gain / max(1e-6, tot_gpu_sec / 3600.0) if tot_gpu_sec > 1.0 else 0.0
         nov_pct = (100.0 * tot_novel / max(1, tot_tr)) if tot_tr > 0 else 0.0
         return (
-            f"[LEARNER-v13 ep={ep} lag={lag_cnt} rem_gap={rem_gap:.6f} "
+            f"[LEARNER-v17 ep={ep} lag={lag_cnt} rem_gap={rem_gap:.6f} "
             f"gain/h={g_per_hr:.5f} novel={nov_pct:.0f}% {b_str} total_gain={self.state['total_gain']:.7f}] "
             + ' | '.join(parts)
         )
