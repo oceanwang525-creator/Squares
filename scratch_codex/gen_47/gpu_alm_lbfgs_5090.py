@@ -45,6 +45,27 @@ def _center_and_L(arr: np.ndarray) -> Tuple[np.ndarray, float]:
 
 class _Workspace:
     """Persistent VRAM buffers for (dtype, B_cap, n_cap) to avoid per-call alloc churn."""
+    @staticmethod
+    def estimate_bytes(is_f64: bool, B_cap: int, n_cap: int) -> int:
+        D_cap = 3 * n_cap + 3
+        E_cap = 7 * n_cap
+        elem = 8 if is_f64 else 4
+        BD = B_cap * D_cap
+        BE = B_cap * E_cap
+        BN = B_cap * n_cap
+        sizes = (
+            6 * BD * elem,
+            2 * LBFGS_M * BD * elem,
+            2 * BE * 4,
+            2 * BE * 1,
+            2 * BE * 4 * elem,
+            BN * 16 * elem,
+            BN * MAX_DEG * 4,
+            BN * 1,
+            2 * B_cap * elem,
+        )
+        return sum(max(64, int(s)) for s in sizes)
+
     def __init__(self, is_f64: bool, B_cap: int, n_cap: int):
         self.is_f64 = is_f64
         self.B_cap = B_cap
@@ -52,36 +73,27 @@ class _Workspace:
         self.D_cap = 3 * n_cap + 3
         self.E_cap = 7 * n_cap
         elem = 8 if is_f64 else 4
-
-        def alloc(nbytes: int) -> ptr:
-            p = ptr()
-            check(drv.cuMemAlloc_v2(c.byref(p), size(max(64, int(nbytes)))))
-            return p
-
         BD = B_cap * self.D_cap
         BE = B_cap * self.E_cap
         BN = B_cap * n_cap
-        self.bufs = dict(
-            z=alloc(BD * elem),
-            z_try=alloc(BD * elem),
-            g=alloc(BD * elem),
-            g_try=alloc(BD * elem),
-            dir=alloc(BD * elem),
-            q=alloc(BD * elem),
-            s_hist=alloc(LBFGS_M * BD * elem),
-            y_hist=alloc(LBFGS_M * BD * elem),
-            edge_ij=alloc(BE * 4),
-            edge_meta=alloc(BE * 1),
-            edge_lam=alloc(BE * 4 * elem),
-            prev_ij=alloc(BE * 4),
-            prev_meta=alloc(BE * 1),
-            prev_lam=alloc(BE * 4 * elem),
-            wall_lam=alloc(BN * 16 * elem),
-            adj_edge=alloc(BN * MAX_DEG * 4),
-            adj_cnt=alloc(BN * 1),
-            out_L=alloc(B_cap * elem),
-            out_viol=alloc(B_cap * elem),
-        )
+        spec = [
+            ('z', BD * elem), ('z_try', BD * elem), ('g', BD * elem), ('g_try', BD * elem),
+            ('dir', BD * elem), ('q', BD * elem),
+            ('s_hist', LBFGS_M * BD * elem), ('y_hist', LBFGS_M * BD * elem),
+            ('edge_ij', BE * 4), ('edge_meta', BE * 1), ('edge_lam', BE * 4 * elem),
+            ('prev_ij', BE * 4), ('prev_meta', BE * 1), ('prev_lam', BE * 4 * elem),
+            ('wall_lam', BN * 16 * elem), ('adj_edge', BN * MAX_DEG * 4), ('adj_cnt', BN * 1),
+            ('out_L', B_cap * elem), ('out_viol', B_cap * elem),
+        ]
+        self.bufs = {}
+        try:
+            for name, nb in spec:
+                p = ptr()
+                check(drv.cuMemAlloc_v2(c.byref(p), size(max(64, int(nb)))))
+                self.bufs[name] = p
+        except Exception:
+            self.free()
+            raise
 
     def free(self):
         for p in self.bufs.values():
@@ -128,10 +140,14 @@ class GPUAlmLbfgsEngine:
     def _get_ws(self, is_f64: bool, B: int, n: int) -> _Workspace:
         ws = self._ws_cache.get(is_f64)
         if ws is None or ws.B_cap < B or ws.n_cap < n:
+            B_cap = max(int(B), 176 if B >= 32 else max(1, int(B)))
+            n_cap = 1024 if B >= 32 else max(32, int(n))
+            est = _Workspace.estimate_bytes(is_f64, B_cap, n_cap)
+            # Enforce VRAM capacity & temperature check BEFORE allocating GPU workspace!
+            self.thermal.check(nbytes=est)
             if ws is not None:
                 ws.free()
-            B_cap = max(B, 176)
-            n_cap = max(n, 1024)
+                self._ws_cache.pop(is_f64, None)
             ws = _Workspace(is_f64, B_cap, n_cap)
             self._ws_cache[is_f64] = ws
         return ws

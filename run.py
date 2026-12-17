@@ -759,14 +759,15 @@ def run(mode):
     if mode=='test':
         _pin_bridge_highs()
         cpu_batch((secrets.randbits(31),True,p))
-        # Verify v21 Full-Power Hyper-Engine, Dual-Axis Cloner & Gen 51 CUDA source exist (CPU-only check)
+        # Verify v21.1 Hyper-Engine, merge_cycle, scheduler, STOP queue, and CUDA compile/execution
         sys.path.insert(0,str(ROOT/'app'))
+        sys.path.insert(0,str(ROOT/'scratch_codex'/'gen_51'))
         import hyper_desktop_engine
         import seam_compiler
-        assert (ROOT/'scratch_codex'/'gen_51'/'gpu_equivariant_nematic_lp_5090.cu').is_file(),'missing Gen 51 CUDA kernel'
-        assert (ROOT/'scratch_codex'/'gen_47'/'gpu_alm_lbfgs_5090.cu').is_file(),'missing Gen 47 ALM CUDA kernel'
-        assert (ROOT/'scratch_codex'/'gen_49'/'gpu_ecmc_5090.cu').is_file(),'missing Gen 49 ECMC CUDA kernel'
-        print('CPU, Node, and v21 Hyper-Engine modules OK',flush=True)
+        import test_v21_regression
+        cpu_only=('--cpu-only' in sys.argv[2:]) or (os.environ.get('SQUARES_TEST_CPU_ONLY')=='1')
+        test_v21_regression.run_all(run_live_gpu=not cpu_only)
+        print('CPU, Node, and v21.1 Hyper-Engine + CUDA regression OK',flush=True)
         return
     if mode=='merge':
         merge_cycle.main()

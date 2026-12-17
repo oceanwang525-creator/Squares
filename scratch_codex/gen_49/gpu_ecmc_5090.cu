@@ -22,8 +22,8 @@ __device__ __forceinline__ float ec_u01(unsigned int& s) {
 }
 
 __device__ __forceinline__ int ec_cell_of(float x, float y, float org, float inv, int gdim) {
-    int cx = (int)((x - org) * inv);
-    int cy = (int)((y - org) * inv);
+    int cx = (int)floorf((x - org) * inv);
+    int cy = (int)floorf((y - org) * inv);
     cx = max(0, min(gdim - 1, cx));
     cy = max(0, min(gdim - 1, cy));
     return (cy << 4) | cx;
@@ -133,8 +133,9 @@ extern "C" __global__ void ecmc_compress_warp(
     __shared__ short  nxt[MAX_N];
     __shared__ short  prv[MAX_N];
     __shared__ short  cid_of[MAX_N];
-    __shared__ short  s_nbr[192];
+    __shared__ short  s_nbr[256];
     __shared__ int    s_ncnt;
+    __shared__ int    s_done;
 
     float* my_pos = pos_all + (size_t)b * n * 3;
     float L = L_all[b];
@@ -155,8 +156,8 @@ extern "C" __global__ void ecmc_compress_warp(
     for (int c = lane; c < NCELLS; c += 32) head[c] = -1;
     __syncwarp();
 
-    // Ensure initial box fits strictly with tiny margin + build exact gdim x gdim cell list (cell_w >= 1.425!)
-    float L_span = L + 1.2f;
+    // Ensure cell grid spans both initial L and max NPT breathe (L_tgt + 0.35), with cell_w >= 1.425!
+    float L_span = fmaxf(L, L_tgt + 0.35f) + 1.2f;
     int gdim = max(2, min(16, (int)(L_span / 1.425f)));
     float org = -0.5f * L_span;
     float inv = (float)gdim / L_span;
@@ -221,41 +222,64 @@ extern "C" __global__ void ecmc_compress_warp(
                 t_wall = __shfl_sync(0xffffffff, t_wall, 0);
                 float max_t = fminf(rem, t_wall);
 
-                // Gather 3x3 (or 5x5 if max_t > 1.0 -> cap single hop to 0.85 so 3x3 cell stencil is 100% exact!)
+                // Exact swept-AABB cell stencil for trajectory [pi -> pi + hop_cap * v] bloated by pad > sqrt(2)!
+                // Guarantees 100% zero missed collisions across cell boundaries & zero neighbor-buffer truncation.
                 float hop_cap = fminf(max_t, 0.85f);
-
-                if (lane == 0) {
-                    int cx0 = cid & 15, cy0 = cid >> 4;
-                    int cnt = 0;
-                    for (int dy = -1; dy <= 1; ++dy) {
-                        int ny = cy0 + dy;
-                        if ((unsigned int)ny >= (unsigned int)gdim) continue;
-                        for (int dx = -1; dx <= 1; ++dx) {
-                            int nx = cx0 + dx;
-                            if ((unsigned int)nx >= (unsigned int)gdim) continue;
-                            short j = head[(ny << 4) | nx];
-                            while (j >= 0) {
-                                if (j != cur_i && cnt < 192) s_nbr[cnt++] = j;
-                                j = nxt[j];
-                            }
-                        }
-                    }
-                    s_ncnt = cnt;
-                }
-                __syncwarp();
-                int cnt = s_ncnt;
-
-                // All 32 lanes compute exact ray-cast collision times in parallel!
                 float best_t = hop_cap;
                 int best_j = -1;
-                for (int k = lane; k < cnt; k += 32) {
-                    int j = (int)s_nbr[k];
-                    float4 q = pose[j];
-                    float thit = ec_pair_hit_time(pi.x, pi.y, pi.z, pi.w, q.x, q.y, q.z, q.w, vx, vy, best_t);
-                    if (thit < best_t) {
-                        best_t = thit;
-                        best_j = j;
+
+                const float pad = 1.425f;
+                float x_lo = fminf(pi.x, pi.x + hop_cap * vx) - pad;
+                float x_hi = fmaxf(pi.x, pi.x + hop_cap * vx) + pad;
+                float y_lo = fminf(pi.y, pi.y + hop_cap * vy) - pad;
+                float y_hi = fmaxf(pi.y, pi.y + hop_cap * vy) + pad;
+                int cxmin = max(0, min(gdim - 1, (int)floorf((x_lo - org) * inv)));
+                int cxmax = max(0, min(gdim - 1, (int)floorf((x_hi - org) * inv)));
+                int cymin = max(0, min(gdim - 1, (int)floorf((y_lo - org) * inv)));
+                int cymax = max(0, min(gdim - 1, (int)floorf((y_hi - org) * inv)));
+
+                int cur_cy = cymin, cur_cx = cxmin;
+                short cur_j = (lane == 0) ? head[(cur_cy << 4) | cur_cx] : (short)-1;
+                if (lane == 0) s_done = 0;
+                __syncwarp();
+
+                while (!s_done) {
+                    if (lane == 0) {
+                        int cnt = 0;
+                        while (cur_cy <= cymax && cnt < 256) {
+                            while (cur_j >= 0 && cnt < 256) {
+                                short j = cur_j;
+                                cur_j = nxt[j];
+                                if (j != cur_i) s_nbr[cnt++] = j;
+                            }
+                            if (cur_j < 0) {
+                                cur_cx++;
+                                if (cur_cx > cxmax) {
+                                    cur_cx = cxmin;
+                                    cur_cy++;
+                                }
+                                if (cur_cy <= cymax) {
+                                    cur_j = head[(cur_cy << 4) | cur_cx];
+                                }
+                            }
+                        }
+                        s_ncnt = cnt;
+                        s_done = (cur_cy > cymax) ? 1 : 0;
                     }
+                    __syncwarp();
+                    int cnt = s_ncnt;
+
+                    // All 32 lanes compute exact ray-cast collision times in parallel!
+                    for (int k = lane; k < cnt; k += 32) {
+                        int j = (int)s_nbr[k];
+                        float4 q = pose[j];
+                        float thit = ec_pair_hit_time(pi.x, pi.y, pi.z, pi.w, q.x, q.y, q.z, q.w, vx, vy, best_t);
+                        if (thit < best_t) {
+                            best_t = thit;
+                            best_j = j;
+                        }
+                    }
+                    __syncwarp();
                 }
                 // Warp-reduce argmin(best_t, best_j)
                 #pragma unroll
@@ -323,35 +347,51 @@ extern "C" __global__ void ecmc_compress_warp(
             float rad = 0.5f * (fabsf(nc) + fabsf(ns));
             int bad = (fabsf(pi.x) + rad > hL || fabsf(pi.y) + rad > hL) ? 1 : 0;
             if (!bad) {
-                if (lane == 0) {
-                    int cx0 = cid & 15, cy0 = cid >> 4;
-                    int cnt = 0;
-                    for (int dy = -1; dy <= 1; ++dy) {
-                        int ny = cy0 + dy;
-                        if ((unsigned int)ny >= (unsigned int)gdim) continue;
-                        for (int dx = -1; dx <= 1; ++dx) {
-                            int nx = cx0 + dx;
-                            if ((unsigned int)nx >= (unsigned int)gdim) continue;
-                            short j = head[(ny << 4) | nx];
-                            while (j >= 0) {
-                                if (j != i_r && cnt < 192) s_nbr[cnt++] = j;
-                                j = nxt[j];
+                const float rpad = 1.425f;
+                int cxmin = max(0, min(gdim - 1, (int)floorf((pi.x - rpad - org) * inv)));
+                int cxmax = max(0, min(gdim - 1, (int)floorf((pi.x + rpad - org) * inv)));
+                int cymin = max(0, min(gdim - 1, (int)floorf((pi.y - rpad - org) * inv)));
+                int cymax = max(0, min(gdim - 1, (int)floorf((pi.y + rpad - org) * inv)));
+                int cur_cy = cymin, cur_cx = cxmin;
+                short cur_j = (lane == 0) ? head[(cur_cy << 4) | cur_cx] : (short)-1;
+                if (lane == 0) s_done = 0;
+                __syncwarp();
+                int hit = 0;
+                while (!s_done && !bad) {
+                    if (lane == 0) {
+                        int cnt = 0;
+                        while (cur_cy <= cymax && cnt < 256) {
+                            while (cur_j >= 0 && cnt < 256) {
+                                short j = cur_j;
+                                cur_j = nxt[j];
+                                if (j != i_r) s_nbr[cnt++] = j;
+                            }
+                            if (cur_j < 0) {
+                                cur_cx++;
+                                if (cur_cx > cxmax) {
+                                    cur_cx = cxmin;
+                                    cur_cy++;
+                                }
+                                if (cur_cy <= cymax) {
+                                    cur_j = head[(cur_cy << 4) | cur_cx];
+                                }
                             }
                         }
+                        s_ncnt = cnt;
+                        s_done = (cur_cy > cymax) ? 1 : 0;
                     }
-                    s_ncnt = cnt;
-                }
-                __syncwarp();
-                int cnt = s_ncnt;
-                int hit = 0;
-                for (int k = lane; k < cnt; k += 32) {
-                    float4 q = pose[s_nbr[k]];
-                    float dx = pi.x - q.x, dy = pi.y - q.y;
-                    if (dx * dx + dy * dy < 2.0001f) {
-                        if (ec_sat_ov(dx, dy, nc, ns, q.z, q.w) > 0.0f) hit = 1;
+                    __syncwarp();
+                    int cnt = s_ncnt;
+                    for (int k = lane; k < cnt; k += 32) {
+                        float4 q = pose[s_nbr[k]];
+                        float dx = pi.x - q.x, dy = pi.y - q.y;
+                        if (dx * dx + dy * dy < 2.0001f) {
+                            if (ec_sat_ov(dx, dy, nc, ns, q.z, q.w) > 0.0f) hit = 1;
+                        }
                     }
+                    bad = (__ballot_sync(0xffffffff, hit) != 0u) ? 1 : 0;
+                    __syncwarp();
                 }
-                bad = (__ballot_sync(0xffffffff, hit) != 0u) ? 1 : 0;
             }
             if (lane == 0 && !bad) {
                 pose[i_r] = make_float4(pi.x, pi.y, nc, ns);

@@ -61,31 +61,40 @@ class GPUEquivariantNematicLpEngine:
     def _ensure_ws(self, B: int, n: int, D: int):
         if self._ws is not None and self._ws['B'] >= B and self._ws['n'] >= n and self._ws['D'] >= D:
             return self._ws
+        Bc = max(int(B), 340 if B >= 64 else max(1, int(B)))
+        nc = 1024 if B >= 64 else max(32, int(n))
+        Dc = max(int(D), 3 * nc + 1)
+        BD = Bc * Dc
+        BN = Bc * nc
+        spec = [
+            ('z', BD * 4), ('z_best', BD * 4), ('z_try', BD * 4),
+            ('g', BD * 4), ('g_try', BD * 4), ('dir', BD * 4), ('q', BD * 4),
+            ('s_hist', LBFGS_M * BD * 4), ('y_hist', LBFGS_M * BD * 4),
+            ('nbr', BN * MAX_NBR * 2), ('ncnt', BN * 1),
+            ('L_goal', Bc * 4), ('nem_mode', Bc * 4),
+            ('th1', Bc * 4), ('th2', Bc * 4), ('param', Bc * 4), ('seed', Bc * 4),
+            ('out_pose', BN * 3 * 4), ('out_E', Bc * 4), ('out_ov', Bc * 4), ('out_nbad', Bc * 4),
+        ]
+        total_bytes = sum(max(64, int(nb)) for _, nb in spec)
+        # Enforce thermal & VRAM capacity check BEFORE allocating workspace on GPU!
+        self.thermal.check(nbytes=total_bytes)
         if self._ws is not None:
             for p in self._ws['bufs'].values():
                 if p.value:
                     drv.cuMemFree_v2(p)
-        Bc = max(B, 340)
-        nc = max(n, 1024)
-        Dc = max(D, 3 * nc + 1)
-        def alloc(nb: int) -> ptr:
-            p = ptr()
-            check(drv.cuMemAlloc_v2(c.byref(p), size(max(64, int(nb)))))
-            return p
-        BD = Bc * Dc
-        BN = Bc * nc
-        self._ws = dict(
-            B=Bc, n=nc, D=Dc,
-            bufs=dict(
-                z=alloc(BD * 4), z_best=alloc(BD * 4), z_try=alloc(BD * 4),
-                g=alloc(BD * 4), g_try=alloc(BD * 4), dir=alloc(BD * 4), q=alloc(BD * 4),
-                s_hist=alloc(LBFGS_M * BD * 4), y_hist=alloc(LBFGS_M * BD * 4),
-                nbr=alloc(BN * MAX_NBR * 2), ncnt=alloc(BN * 1),
-                L_goal=alloc(Bc * 4), nem_mode=alloc(Bc * 4),
-                th1=alloc(Bc * 4), th2=alloc(Bc * 4), param=alloc(Bc * 4), seed=alloc(Bc * 4),
-                out_pose=alloc(BN * 3 * 4), out_E=alloc(Bc * 4), out_ov=alloc(Bc * 4), out_nbad=alloc(Bc * 4),
-            ),
-        )
+            self._ws = None
+        bufs = {}
+        try:
+            for name, nb in spec:
+                p = ptr()
+                check(drv.cuMemAlloc_v2(c.byref(p), size(max(64, int(nb)))))
+                bufs[name] = p
+        except Exception:
+            for p in bufs.values():
+                if p.value:
+                    drv.cuMemFree_v2(p)
+            raise
+        self._ws = dict(B=Bc, n=nc, D=Dc, bufs=bufs)
         return self._ws
 
     def run_batch(

@@ -57,6 +57,7 @@ import numpy as np
 STOP_FILES = (ROOT / 'STOP.txt', ROOT / 'STOP_CODEX.txt')
 ELITE_DIR = ROOT / '.elite_archive'
 HANDOFF_DIR = SCRATCH / 'handoff_from_cpu_session'
+PENDING_CERT_DIR = ROOT / '.pending_cert_queue'
 STATE_FILE = ROOT / '.learner_state.json'
 
 WAVE_PRIORITY_TARGETS = [
@@ -171,16 +172,16 @@ def _dual_axis_clone_job(task):
                     if ne not in Ls_book or Ln >= Ls_book[ne] - 0.00015:
                         continue
                     qu = qm if ne == ng else _drop_excess_smart(qm, ne, Ln)
-                    _, Wq, Hq = rect_bbox(qu)
+                    qu_norm, Wq, Hq = rect_bbox(qu)
                     Lq = max(float(Wq), float(Hq))
                     if Lq >= Ls_book[ne] - 0.00010:
                         continue
-                    st, ov = _per_square_sat_stress(qu, Lq)
+                    st, ov = _per_square_sat_stress(qu_norm, Lq)
                     if ov > 0.026 or int((st > 1e-4).sum()) > max(16, int(0.065 * ne)):
                         continue
                     sc = (Ls_book[ne] - Lq) / math.sqrt(ne) - 0.0018 * ov
                     if ne not in hits or sc > hits[ne][0]:
-                        hits[ne] = (sc, ne, qu, f'dax_{donor_n}_d{dm:+d}_{mtag}')
+                        hits[ne] = (sc, ne, qu_norm, f'dax_{donor_n}_d{dm:+d}_{mtag}')
         return [(ne, qu, tg) for _, ne, qu, tg in sorted(hits.values(), reverse=True)[:8]]
     except Exception:
         return []
@@ -260,12 +261,166 @@ def _pick_shell_donors(n: int, Ls: Dict[int, float], k_max: int = 6) -> List[int
     return [k for _, k in scored[:k_max]]
 
 
-def _update_learner_state(ep_delta: int, gain_delta: float):
+class _OpScheduler:
+    """Global round-robin operator scheduler with per-target no-repeat and persistent cursor."""
+    def __init__(self, ops: List[str], start_cursor: int = 0):
+        self.ops = list(ops)
+        self.cursor = max(0, int(start_cursor))
+        self.last_op: Dict[int, str] = {}
+        self.op_visits: Dict[Tuple[int, str], int] = collections.defaultdict(int)
+
+    def pick(self, nv: int) -> Tuple[str, int]:
+        k = len(self.ops)
+        op = self.ops[self.cursor % k]
+        self.cursor += 1
+        if k > 1 and self.last_op.get(nv) == op:
+            op = self.ops[self.cursor % k]
+            self.cursor += 1
+        self.last_op[nv] = op
+        turn = self.op_visits[(nv, op)]
+        self.op_visits[(nv, op)] = turn + 1
+        return op, turn
+
+
+class _FeederScheduler:
+    """Uncoupled dual-axis & oblique feeder cursors (100% target coverage, zero modular phase lock)."""
+    def __init__(self, targets: List[int], dax_idx: int = 0, oblique_idx: int = 0, turn: int = 0):
+        self.targets = list(targets)
+        self.dax_idx = max(0, int(dax_idx))
+        self.oblique_idx = max(0, int(oblique_idx))
+        self.turn = max(0, int(turn))
+
+    def next_job(self) -> Tuple[str, int]:
+        n_tgt = len(self.targets)
+        if self.turn % 2 == 0:
+            nv = self.targets[self.dax_idx % n_tgt]
+            self.dax_idx += 1
+            kind = 'dual_axis'
+        else:
+            nv = self.targets[self.oblique_idx % n_tgt]
+            self.oblique_idx += 1
+            kind = 'oblique'
+        self.turn += 1
+        return kind, nv
+
+
+def _save_pending_cert_candidates(
+    cands: List[Tuple[int, np.ndarray, str]],
+    queue_dir: Path = PENDING_CERT_DIR,
+) -> List[Path]:
+    """Atomically persist improving candidates when STOP interrupts before official dual-cert."""
+    if not cands:
+        return []
+    queue_dir.mkdir(parents=True, exist_ok=True)
+    ts_ns = time.time_ns()
+    saved: List[Path] = []
+    for idx, (rn, bq, rtag) in enumerate(cands):
+        try:
+            arr = np.asarray(bq, dtype=np.float64)
+            if arr.shape != (int(rn), 3) or not np.isfinite(arr).all():
+                continue
+            final_p = queue_dir / f'pending_{ts_ns}_{idx:03d}_n{int(rn)}.npz'
+            tmp_p = queue_dir / f'.tmp_{ts_ns}_{idx:03d}_n{int(rn)}.npz'
+            with tmp_p.open('wb') as f:
+                np.savez_compressed(f, n=np.int64(rn), q=arr, tag=np.asarray(str(rtag)))
+            os.replace(tmp_p, final_p)
+            saved.append(final_p)
+        except Exception as exc:
+            print(f'  [STOP-SAVE-ERR] n={rn}: {exc}', flush=True)
+    return saved
+
+
+def _drain_pending_cert_queue(
+    bm,
+    target_str: str,
+    queue_dir: Path = PENDING_CERT_DIR,
+    gen_tag: str = 'v21_resume',
+) -> int:
+    """Officially dual-certify any STOP-saved candidates from previous run before resuming search."""
+    if not queue_dir.exists() or _stop_requested():
+        return 0
+    files = sorted(queue_dir.glob('pending_*.npz'))
+    if not files:
+        return 0
+    from family_bricks import rect_bbox
+    best_by_n: Dict[int, Tuple[float, np.ndarray, str]] = {}
+    loaded_files: List[Path] = []
+    for fp in files:
+        try:
+            with np.load(fp, allow_pickle=False) as d:
+                rn = int(d['n'])
+                q = np.asarray(d['q'], dtype=np.float64)
+                tag = str(d['tag'].item()) if 'tag' in d else 'resume'
+            loaded_files.append(fp)
+            if rn not in bm.Ls or q.shape != (rn, 3) or not np.isfinite(q).all():
+                continue
+            qn, W, H = rect_bbox(q)
+            Lq = max(float(W), float(H))
+            if Lq < float(bm.Ls[rn]) - 1e-11:
+                if rn not in best_by_n or Lq < best_by_n[rn][0]:
+                    best_by_n[rn] = (Lq, qn, tag)
+        except Exception as exc:
+            print(f'  [RESUME-QUEUE-SKIP] {fp.name}: {exc}', flush=True)
+    if _stop_requested():
+        return 0
+    wins = 0
+    if best_by_n:
+        cands = [(rn, qn, tag) for rn, (_, qn, tag) in sorted(best_by_n.items())]
+        old_sc = float(bm.worse_score)
+        rep = bm.try_certify_and_publish(cands, gen_tag=gen_tag, cascade_lshell=True, polish_cascade=True)
+        if rep is not None:
+            wins = len(rep['wins'])
+            new_sc = float(bm.worse_score)
+            print(
+                f'>>> WIN [v21 RESUME-CERTIFIED!] score {old_sc:.12f} -> {new_sc:.12f} '
+                f'(dg={old_sc - new_sc:+.9f}) wins={rep["wins"]}',
+                flush=True,
+            )
+            _record_milestone_if_due(bm.path, target_str)
+    for fp in loaded_files:
+        try:
+            fp.unlink(missing_ok=True)
+        except Exception:
+            pass
+    return wins
+
+
+def _load_scheduler_state() -> Dict[str, int]:
+    try:
+        if STATE_FILE.exists():
+            st = json.loads(STATE_FILE.read_text(encoding='utf-8'))
+            return {
+                'op_cursor': int(st.get('op_cursor', st.get('episodes', 0))),
+                'dax_idx': int(st.get('dax_idx', 0)),
+                'oblique_idx': int(st.get('oblique_idx', 0)),
+                'feeder_turn': int(st.get('feeder_turn', 0)),
+            }
+    except Exception:
+        pass
+    return {'op_cursor': 0, 'dax_idx': 0, 'oblique_idx': 0, 'feeder_turn': 0}
+
+
+def _update_learner_state(
+    ep_delta: int,
+    gain_delta: float,
+    op_cursor: Optional[int] = None,
+    dax_idx: Optional[int] = None,
+    oblique_idx: Optional[int] = None,
+    feeder_turn: Optional[int] = None,
+):
     try:
         st = json.loads(STATE_FILE.read_text(encoding='utf-8')) if STATE_FILE.exists() else {}
         st['episodes'] = int(st.get('episodes', 0)) + ep_delta
         st['total_gain'] = float(st.get('total_gain', 0.0)) + gain_delta
         st['engine'] = 'v21_fullpower_eqnlp_dualaxis_alm_ecmc'
+        if op_cursor is not None:
+            st['op_cursor'] = int(op_cursor)
+        if dax_idx is not None:
+            st['dax_idx'] = int(dax_idx)
+        if oblique_idx is not None:
+            st['oblique_idx'] = int(oblique_idx)
+        if feeder_turn is not None:
+            st['feeder_turn'] = int(feeder_turn)
         tmp = STATE_FILE.with_suffix('.tmp')
         tmp.write_text(json.dumps(st), encoding='utf-8')
         os.replace(tmp, STATE_FILE)
@@ -334,6 +489,7 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
 
     use_oblique_feeder = (mode == 'both')
     bm = CertifiedBookManager()
+    _drain_pending_cert_queue(bm, target_str, gen_tag='v21_resume')
     if _record_milestone_if_due(bm.path, target_str):
         print(f'Already reached target <= {target_str}! Best: {bm.path.name}', flush=True)
         return bm.path
@@ -450,22 +606,32 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
         return out[:6]
 
     ops_cycle = [
-        'konig_crush',
-        'sa_epitaxial_crush',
-        'memetic_konig_bhpt',
         'equivariant_lp_dtbh',
+        'konig_crush',
         'ecmc_konig_alm',
+        'memetic_konig_bhpt',
         'deformable_asc_alm',
+        'sa_epitaxial_crush',
         'elite_bhpt_crush',
         'family_brick_melt',
     ]
+    if eq_lp_eng is None or make_orbit_batch is None:
+        ops_cycle = [op for op in ops_cycle if op != 'equivariant_lp_dtbh']
+
+    sched_state = _load_scheduler_state()
+    op_sched = _OpScheduler(ops_cycle, start_cursor=sched_state['op_cursor'])
+    feeder_sched = _FeederScheduler(
+        WAVE_PRIORITY_TARGETS,
+        dax_idx=sched_state['dax_idx'],
+        oblique_idx=sched_state['oblique_idx'],
+        turn=sched_state['feeder_turn'],
+    )
 
     wave_a_queue = collections.deque(WAVE_PRIORITY_TARGETS)
     wave_b_list = build_all_movable_targets()
     wave_b_idx = 0
     cascade_stack: List[Tuple[int, int]] = []
     in_cascade: Dict[int, int] = {}
-    n_op_idx: Dict[int, int] = collections.defaultdict(int)
     pending: List[Tuple] = []
     seam_futs: List = []
     dax_futs: List = []
@@ -477,18 +643,35 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
     gain_since_save = 0.0
     total_wins = 0
     total_gain = 0.0
-    seam_idx = 0
 
     print(
         f'Squares v21 Full-Power Desktop Hyper-Engine ready | mode={mode} | target<={target_str} | '
         f'book={bm.path.name} ({float(bm.worse_score):.12f}) | elites={el_cnt} | '
-        f'eqnlp={"ON" if eq_lp_eng is not None else "OFF"} | polish_workers={n_polish_workers} | '
-        f'feeders={"Oblique+DualAxis ON" if use_oblique_feeder else "OFF"} | 72C thermal guard ON',
+        f'eqnlp={"ON" if eq_lp_eng is not None else "OFF"} | ops={len(ops_cycle)} cursor={op_sched.cursor} | '
+        f'polish_workers={n_polish_workers} | feeders={"Oblique+DualAxis ON" if use_oblique_feeder else "OFF"} | 72C thermal guard ON',
         flush=True,
     )
 
+    def _save_state_now():
+        nonlocal ep_since_save, gain_since_save
+        _update_learner_state(
+            ep_since_save,
+            gain_since_save,
+            op_cursor=op_sched.cursor,
+            dax_idx=feeder_sched.dax_idx,
+            oblique_idx=feeder_sched.oblique_idx,
+            feeder_turn=feeder_sched.turn,
+        )
+        ep_since_save = 0
+        gain_since_save = 0.0
+
     def drain_polish(force_all: bool = False):
         nonlocal total_wins, total_gain, gain_since_save, ep_since_save
+        if force_all and _stop_requested():
+            # Cancel unstarted futures so STOP exits fast, while keeping already-running/done wins!
+            for fut, _, _ in pending:
+                if not fut.done() and not fut.running():
+                    fut.cancel()
         still = []
         ready = []
         for item in pending:
@@ -502,43 +685,52 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
             return
         cands = []
         for fut, nv, tag in ready:
+            if fut.cancelled():
+                continue
             try:
                 rn, bL, bq, rtag = fut.result()
                 if bq is not None and bL < float(bm.Ls[rn]) - 1e-9:
                     cands.append((rn, bq, rtag))
             except Exception:
                 continue
-        if cands and not _stop_requested():
-            old_sc = float(bm.worse_score)
-            rep = bm.try_certify_and_publish(cands, gen_tag='v21_hyper', cascade_lshell=True, polish_cascade=True)
-            if rep is not None:
-                new_sc = float(bm.worse_score)
-                dg = old_sc - new_sc
-                total_wins += len(rep['wins'])
-                total_gain += dg
-                gain_since_save += dg
+        if not cands:
+            return
+        if _stop_requested():
+            saved_ps = _save_pending_cert_candidates(cands)
+            if saved_ps:
                 print(
-                    f'>>> WIN [v21 CERTIFIED!] score {old_sc:.12f} -> {new_sc:.12f} '
-                    f'(dg={dg:+.9f}, cum_wins={total_wins}, cum_gain={total_gain:+.9f}) wins={rep["wins"]}',
+                    f'>>> [STOP-SAFE] Saved {len(saved_ps)} winning candidate(s) to {PENDING_CERT_DIR.name}/ '
+                    f'(groups={[rn for rn, _, _ in cands]}) for official dual-cert on next startup!',
                     flush=True,
                 )
-                _update_learner_state(ep_since_save, gain_since_save)
-                ep_since_save = 0
-                gain_since_save = 0.0
-                _record_milestone_if_due(bm.path, target_str)
-                for nw in rep['wins']:
-                    if in_cascade.get(nw, 0) < 10:
-                        in_cascade[nw] = in_cascade.get(nw, 0) + 1
-                        cascade_stack.append((nw, in_cascade[nw]))
-                    for nb in (nw + 1, nw - 1):
-                        if 50 <= nb <= 1000 and nb not in in_cascade:
-                            wave_a_queue.appendleft(nb)
-                    # Instant Gen 50B cross-shell propagation on significant wins (>0.25mm)!
-                    if seam_pool is not None and dg * math.sqrt(nw) > 0.00025 and len(dax_futs) < 3:
-                        dax_futs.append(seam_pool.submit(_dual_axis_clone_job, (nw, bm.gs[nw].copy(), dict(bm.Ls))))
+            return
+        old_sc = float(bm.worse_score)
+        rep = bm.try_certify_and_publish(cands, gen_tag='v21_hyper', cascade_lshell=True, polish_cascade=True)
+        if rep is not None:
+            new_sc = float(bm.worse_score)
+            dg = old_sc - new_sc
+            total_wins += len(rep['wins'])
+            total_gain += dg
+            gain_since_save += dg
+            print(
+                f'>>> WIN [v21 CERTIFIED!] score {old_sc:.12f} -> {new_sc:.12f} '
+                f'(dg={dg:+.9f}, cum_wins={total_wins}, cum_gain={total_gain:+.9f}) wins={rep["wins"]}',
+                flush=True,
+            )
+            _save_state_now()
+            _record_milestone_if_due(bm.path, target_str)
+            for nw in rep['wins']:
+                if in_cascade.get(nw, 0) < 10:
+                    in_cascade[nw] = in_cascade.get(nw, 0) + 1
+                    cascade_stack.append((nw, in_cascade[nw]))
+                for nb in (nw + 1, nw - 1):
+                    if 50 <= nb <= 1000 and nb not in in_cascade:
+                        wave_a_queue.appendleft(nb)
+                # Instant Gen 50B cross-shell propagation on significant wins (>0.25mm)!
+                if seam_pool is not None and dg * math.sqrt(nw) > 0.00025 and len(dax_futs) < 3:
+                    dax_futs.append(seam_pool.submit(_dual_axis_clone_job, (nw, bm.gs[nw].copy(), dict(bm.Ls))))
 
     def drain_oblique_and_handoffs():
-        nonlocal seam_idx
         # 1. Screen completed oblique-seam CPU feeder seeds on RTX 5090
         if seam_futs:
             keep_f = []
@@ -553,7 +745,7 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
                             add_elites(nv, new_el)
                             for _, qi, inf_i, _, _ in top_cands[:2]:
                                 if inf_i < Ln + 0.0009:
-                                    fut = pool.submit(_cpu_polish_job, (nv, qi, Ln, float(bm.ref.get(nv, Ln)), 'v20_oblique', 16.0))
+                                    fut = pool.submit(_cpu_polish_job, (nv, qi, Ln, float(bm.ref.get(nv, Ln)), 'v21_oblique', 16.0))
                                     pending.append((fut, nv, 'oblique'))
                             print(f'  [OBLIQUE-5090] n={nv:4d} seeds={len(q_list)} best_dL={best_dL:+.6f}', flush=True)
                     except Exception:
@@ -585,11 +777,12 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
                     keep_d.append(df)
             dax_futs[:] = keep_d
 
-        # Keep up to 2 background CPU feeder tasks queued (alternating Oblique-Seam + Gen 50B Dual-Axis Cloner!)
-        if seam_pool is not None and (len(seam_futs) + len(dax_futs)) < 2 and not _stop_requested():
-            nv = WAVE_PRIORITY_TARGETS[seam_idx % len(WAVE_PRIORITY_TARGETS)]
-            seam_idx += 1
-            if seam_idx % 3 == 0 and nv in bm.gs:
+        # Keep BOTH background CPU feeder slots queued using independent Dual-Axis & Oblique cursors (zero phase lock!)
+        attempts = 0
+        while seam_pool is not None and (len(seam_futs) + len(dax_futs)) < 2 and not _stop_requested() and attempts < 6:
+            attempts += 1
+            kind, nv = feeder_sched.next_job()
+            if kind == 'dual_axis' and nv in bm.gs:
                 dax_futs.append(seam_pool.submit(_dual_axis_clone_job, (nv, bm.gs[nv].copy(), dict(bm.Ls))))
             elif nv in bm.Ls:
                 donors = _pick_shell_donors(nv, bm.Ls, k_max=5)
@@ -632,7 +825,7 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
                 break
 
             drain_polish(force_all=False)
-            if ep_count % 12 == 0:
+            if ep_count % 6 == 0:
                 drain_oblique_and_handoffs()
 
             while len(pending) >= max_pending and not _stop_requested():
@@ -658,8 +851,7 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
             p0 = normalize_pose(bm.gs[nv])
             Ln = float(bm.Ls[nv])
             Lref = float(bm.ref.get(nv, Ln))
-            op = ops_cycle[n_op_idx[nv] % len(ops_cycle)]
-            n_op_idx[nv] += 1
+            op, op_turn = op_sched.pick(nv)
             ep_count += 1
             ep_since_save += 1
 
@@ -674,7 +866,7 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
             try:
                 if op == 'equivariant_lp_dtbh' and eq_lp_eng is not None and make_orbit_batch is not None:
                     t_eq = time.monotonic()
-                    eq_turn = (n_op_idx[nv] - 1) // len(ops_cycle)
+                    eq_turn = op_turn
                     if nv % 4 in (0, 1) and (eq_turn % 3 == 0):
                         sym = 4
                     elif eq_turn % 3 != 2:
@@ -738,16 +930,14 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
                     flush=True,
                 )
             if ep_since_save >= 10:
-                _update_learner_state(ep_since_save, gain_since_save)
-                ep_since_save = 0
-                gain_since_save = 0.0
+                _save_state_now()
     finally:
         drain_polish(force_all=True)
         pool.shutdown(wait=True, cancel_futures=True)
         if seam_pool is not None:
             seam_pool.shutdown(wait=False, cancel_futures=True)
-        if ep_since_save > 0 or gain_since_save > 0:
-            _update_learner_state(ep_since_save, gain_since_save)
+        if ep_since_save > 0 or gain_since_save > 0 or ep_count > 0:
+            _save_state_now()
         print(
             f'=== SQUARES v21 FULL-POWER HYPER-ENGINE STOPPED | eps={ep_count} wins={total_wins} '
             f'gain={total_gain:+.9f} best={bm.path.name} ===',
@@ -764,23 +954,30 @@ def run_desktop_cpu(target_str: Optional[str] = None) -> Path:
 
     from cert_publish import CertifiedBookManager
     bm = CertifiedBookManager()
+    _drain_pending_cert_queue(bm, target_str, gen_tag='v21_cpu_resume')
     cpu_total = os.cpu_count() or 8
     n_workers = max(2, min(20, int(cpu_total * 0.65)))
+    sched_state = _load_scheduler_state()
+    feeder_sched = _FeederScheduler(
+        WAVE_PRIORITY_TARGETS,
+        dax_idx=sched_state['dax_idx'],
+        oblique_idx=sched_state['oblique_idx'],
+        turn=sched_state['feeder_turn'],
+    )
 
     print(
         f'Squares v21 Pure-CPU Engine ready (0% GPU) | workers={n_workers} | target<={target_str} | book={bm.path.name}',
         flush=True,
     )
     pool = ProcessPoolExecutor(max_workers=n_workers, initializer=_worker_init)
-    idx = 0
     ep = 0
     try:
         while not _stop_requested() and float(bm.worse_score) > target_score:
-            nv = WAVE_PRIORITY_TARGETS[idx % len(WAVE_PRIORITY_TARGETS)]
-            idx += 1
+            kind, nv = feeder_sched.next_job()
             ep += 1
             cands = []
-            if ep % 3 == 0 and nv in bm.gs:
+            seeds_n = 0
+            if kind == 'dual_axis' and nv in bm.gs:
                 dax_hits = pool.submit(_dual_axis_clone_job, (nv, bm.gs[nv].copy(), dict(bm.Ls))).result()
                 futs = [
                     pool.submit(_cpu_polish_job, (ne, qu, float(bm.Ls[ne]), float(bm.ref.get(ne, bm.Ls[ne])), tg[:14], 16.0))
@@ -806,14 +1003,30 @@ def run_desktop_cpu(target_str: Optional[str] = None) -> Path:
                         rn, bL, bq, rtag = f.result()
                         if bq is not None and bL < Ln - 1e-9:
                             cands.append((rn, bq, rtag))
-            if cands and not _stop_requested():
+            if cands:
+                if _stop_requested():
+                    saved_ps = _save_pending_cert_candidates(cands)
+                    if saved_ps:
+                        print(f'>>> [STOP-SAFE] Saved {len(saved_ps)} CPU candidate(s) to {PENDING_CERT_DIR.name}/', flush=True)
+                    break
                 rep = bm.try_certify_and_publish(cands, gen_tag='v21_cpu', cascade_lshell=True, polish_cascade=True)
                 if rep is not None:
                     print(f'>>> WIN [v21-CPU CERTIFIED!] score={float(bm.worse_score):.12f} wins={rep["wins"]}', flush=True)
                     _record_milestone_if_due(bm.path, target_str)
             if ep % 5 == 0:
-                _update_learner_state(5, 0.0)
-                print(f'[v21-CPU] ep={ep} n={nv:4d} seeds={seeds_n} best={float(bm.worse_score):.9f}', flush=True)
+                _update_learner_state(
+                    5, 0.0,
+                    dax_idx=feeder_sched.dax_idx,
+                    oblique_idx=feeder_sched.oblique_idx,
+                    feeder_turn=feeder_sched.turn,
+                )
+                print(f'[v21-CPU] ep={ep} kind={kind} n={nv:4d} seeds={seeds_n} best={float(bm.worse_score):.9f}', flush=True)
     finally:
         pool.shutdown(wait=True, cancel_futures=True)
+        _update_learner_state(
+            0, 0.0,
+            dax_idx=feeder_sched.dax_idx,
+            oblique_idx=feeder_sched.oblique_idx,
+            feeder_turn=feeder_sched.turn,
+        )
     return bm.path

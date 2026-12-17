@@ -104,16 +104,23 @@ class GPUEcmcEngine:
 
         seeds_h = rng.integers(1, 0x7FFFFFFF, size=B, dtype=np.uint32)
 
+        arrays = (pos_h, L_h, L_tgt_h, th_h, P_h, seeds_h)
+        total_bytes = sum(max(64, int(a.nbytes)) for a in arrays)
+        # Enforce VRAM capacity & temperature check BEFORE any GPU allocation!
+        self.thermal.check(nbytes=total_bytes)
+
+        alloced = []
         def alloc_up(a: np.ndarray) -> ptr:
             ac = np.ascontiguousarray(a)
             p = ptr()
             check(drv.cuMemAlloc_v2(c.byref(p), size(max(64, ac.nbytes))))
+            alloced.append(p)
             check(drv.cuMemcpyHtoD_v2(p, ptr(ac.ctypes.data), size(ac.nbytes)))
             return p
 
-        d_pos = alloc_up(pos_h); d_L = alloc_up(L_h); d_Lt = alloc_up(L_tgt_h)
-        d_th = alloc_up(th_h); d_P = alloc_up(P_h); d_sd = alloc_up(seeds_h)
         try:
+            d_pos = alloc_up(pos_h); d_L = alloc_up(L_h); d_Lt = alloc_up(L_tgt_h)
+            d_th = alloc_up(th_h); d_P = alloc_up(P_h); d_sd = alloc_up(seeds_h)
             a_B = c.c_int(B); a_n = c.c_int(n)
             a_nc = c.c_int(n_cycles); a_ch = c.c_int(chains_per_cyc); a_cl = c.c_float(chain_len)
             args = (a_B, a_n, d_pos, d_L, d_Lt, d_th, d_P, d_sd, a_nc, a_ch, a_cl)
@@ -124,6 +131,7 @@ class GPUEcmcEngine:
             check(drv.cuMemcpyDtoH_v2(ptr(pos_h.ctypes.data), d_pos, size(pos_h.nbytes)))
             check(drv.cuMemcpyDtoH_v2(ptr(L_h.ctypes.data), d_L, size(L_h.nbytes)))
         finally:
-            for p in (d_pos, d_L, d_Lt, d_th, d_P, d_sd):
-                drv.cuMemFree_v2(p)
+            for p in alloced:
+                if p.value:
+                    drv.cuMemFree_v2(p)
         return pos_h.astype(np.float64), L_h.astype(np.float64)

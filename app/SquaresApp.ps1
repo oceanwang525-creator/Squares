@@ -384,15 +384,30 @@ function Get-ExternalGpuSolverPid([switch]$Force) {
     $script:LastExtCheck = $now
     $found = $null
     try {
-        $procs = Get-CimInstance Win32_Process -Filter "Name='python.exe'" -ErrorAction SilentlyContinue
+        # Exclude ONLY our own managed desktop solver process tree (NOT arbitrary processes inside $RootDir!)
+        $ownPids = @{}
+        $info = Get-SolverProcessInfo
+        if ($null -ne $info) {
+            if ($info.SupPid -gt 0) { $ownPids[[int]$info.SupPid] = $true }
+            if ($info.RunPid -gt 0) { $ownPids[[int]$info.RunPid] = $true }
+        }
+        $procs = Get-CimInstance Win32_Process -Filter "Name='python.exe' OR Name='pythonw.exe'" -ErrorAction SilentlyContinue
         foreach ($pr in $procs) {
+            $pidVal = [int]$pr.ProcessId
+            $ppidVal = [int]$pr.ParentProcessId
+            if ($ownPids.ContainsKey($pidVal) -or $ownPids.ContainsKey($ppidVal)) { continue }
             $cl = [string]$pr.CommandLine
             if (-not $cl) { continue }
-            if ($cl -match 'hyper_konig_ecmc_alm_5090\.py|world_record_assault_5090\.py|rounded_homotopy_goldmine_5090\.py|c4_c2_world_record_5090\.py') {
-                if ($cl -notlike "*$RootDir*") {
-                    $found = [int]$pr.ProcessId
-                    break
-                }
+            # Ignore pure-CPU multiprocessing spawn workers
+            if ($cl -match 'multiprocessing\.spawn') { continue }
+            # Detect ANY competing Squares GPU research or standalone solver process (even in the same $RootDir!)
+            if (
+                ($cl -match '_5090\.py\b') -or
+                ($cl -match 'gpu_(engine|alm_lbfgs|ecmc|equivariant)\w*\.py\b') -or
+                ($cl -match 'run\.py["'']?\s+(both|gpu|v18)\b')
+            ) {
+                $found = $pidVal
+                break
             }
         }
     } catch {}

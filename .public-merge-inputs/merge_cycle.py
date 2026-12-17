@@ -12,9 +12,28 @@ def read_source(path):
         def span(col):return (col+r).groupby(df.n).max()-(col-r).groupby(df.n).min()
         return raw,np.maximum(span(df.x),span(df.y))
     except (ValueError,TypeError,UnicodeError):return
+def _current_best_seed():
+    cands=[]
+    for p in root.glob('optimized-*.csv'):
+        jf=p.with_suffix('.json')
+        if not jf.exists():continue
+        try:
+            meta=json.loads(jf.read_text(encoding='utf-8'))
+            if meta.get('valid')!=[1000,1000]:continue
+            sc=[D(v) for v in meta['scores']]
+            if len(sc)!=2:continue
+            cands.append((max(sc),p))
+        except Exception:
+            continue
+    if cands:
+        cands.sort(key=lambda x:x[0])
+        return cands[0][1]
+    return root/'optimized-22.069494878855373.csv'
+
 def main():
-    seed=root/'optimized-22.069494878855373.csv'
-    blocks=split(seed.read_text())
+    seed=_current_best_seed()
+    print('merge base:',seed.name,flush=True)
+    blocks=split(seed.read_text(encoding='utf-8'))
     raw,limits=read_source(seed)
     choices={n:[] for n in range(1,1001)}
     best={};seen=set()
@@ -42,12 +61,17 @@ def main():
     version=hashlib.sha256((root/'contribution_checkout/poc/baseline/poc/src/squares/_official_metric.py').read_bytes()).hexdigest()[:12]+'-'+mp.__version__
     cachepath=folder/('checked-'+version+'.jsonl')
     for f in [root/('merge-metric-'+version+'.jsonl'),cachepath]:
-        cache.update(json.loads(line) for line in f.read_text().splitlines())
-    originals=[blocks,split(transport(seed.read_text()))]
+        if f.exists():
+            cache.update(json.loads(line) for line in f.read_text().splitlines() if line.strip())
+    originals=[blocks,split(transport(seed.read_text(encoding='utf-8')))]
     for n in choices:
         choices[n].sort()
         choices[n].append((limits[n],seed.name,blocks[n-1]))
     with ProcessPoolExecutor(max_workers=2) as pool,cachepath.open('a') as log:
+        orig_jobs={key(s):(i,s) for mode in originals for i,s in enumerate(mode,1) if key(s) not in cache}
+        for k,v in pool.map(judge,orig_jobs.values()):
+            cache[k]=v
+            log.write(json.dumps([k,v])+'\n')
         while True:
             selected=[choices[n][0] for n in range(1,1001)]
             result=header+''.join(s[2][len(header):] for s in selected)
@@ -61,10 +85,15 @@ def main():
             if not failed:break
             for n in failed:choices[n].pop(0)
     wins={n:v[1] for n,v in enumerate(selected,1) if v[1]!=seed.name}
-    scores=[str(sum(D(cache[key(s)])/D(n).sqrt()-1 for n,s in enumerate(m,1))) for m in modes]
+    orig_scores=[sum(D(cache[key(s)])/D(n).sqrt()-1 for n,s in enumerate(m,1)) for m in originals]
+    scores_d=[sum(D(cache[key(s)])/D(n).sqrt()-1 for n,s in enumerate(m,1)) for m in modes]
+    scores=[str(v) for v in scores_d]
     print('wins',len(wins),'score',scores,flush=True)
-    if wins:
-        dest=root/('optimized-'+str(round(D(scores[0]),15))+'.csv')
+    if wins and max(scores_d)<max(orig_scores):
+        worse=max(scores_d)
+        dest=root/f'optimized-{worse:.15f}.csv'
+        if dest==seed or dest.exists():
+            dest=root/f'optimized-{worse:.18f}.csv'
         assert dest != seed
         dest.write_bytes(result.encode())
         assert key(dest.read_text())==key(result)
