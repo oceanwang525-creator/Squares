@@ -394,6 +394,30 @@ def test_fix7_v213_triple_konig_and_compact():
     print(f'  [PASS] Fix #7 Gen 52 soft triple-König (hard=2->soft=3, 3-color=7 vs pair=5), compact_k_subset, rect_lift ({len(lifts)} lifts)', flush=True)
 
 
+def test_fix8_cpu_async_pipeline():
+    import io
+    import contextlib
+    import hyper_desktop_engine as hde
+
+    # 1. Worker split must stay >= (1, 1) for all n_workers (incl. n_workers=1 edge case!)
+    for nw in (1, 2, 3, 4, 8, 24, 61):
+        nf, npol = hde._cpu_pool_split(nw)
+        assert nf >= 1 and npol >= 1, f'Invalid split for {nw}: {(nf, npol)}'
+        if nw >= 2:
+            assert nf + npol == nw, f'Split sum mismatch for {nw}: {(nf, npol)}'
+
+    # 2. _log_feeder_failure must rate-limit to at most 3 lines per kind per worker
+    hde._FEEDER_FAILURES.pop('_test_kind', None)
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        for i in range(6):
+            hde._log_feeder_failure('_test_kind', RuntimeError(f'boom {i}'))
+    lines = [ln for ln in buf.getvalue().splitlines() if '[FEEDER-ERR]' in ln]
+    assert len(lines) == 3 and 'further failures suppressed' in lines[-1], f'Unexpected log lines: {lines}'
+    hde._FEEDER_FAILURES.pop('_test_kind', None)
+    print('  [PASS] Fix #8 Pure-CPU async dual-pool split (n_workers=1..61) & rate-limited _log_feeder_failure verified', flush=True)
+
+
 def run_all(run_live_gpu: bool = True):
     print('=== Squares v21.3 Regression Test Suite ===', flush=True)
     test_fix1_merge_cycle_inherits_champion()
@@ -402,6 +426,7 @@ def run_all(run_live_gpu: bool = True):
     test_fix5_stop_safe_pending_queue()
     test_fix6_cpu_polish_end_to_end()
     test_fix7_v213_triple_konig_and_compact()
+    test_fix8_cpu_async_pipeline()
     test_fix4_and_cuda_compile_exec(run_live_gpu=run_live_gpu)
     print('=== ALL v21.3 REGRESSION TESTS PASSED ===', flush=True)
 

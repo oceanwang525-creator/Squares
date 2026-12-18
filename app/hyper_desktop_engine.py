@@ -27,7 +27,7 @@ import sys
 import threading
 import time
 import warnings
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
 from decimal import Decimal as D
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
@@ -140,6 +140,32 @@ def _drop_excess_smart(q: np.ndarray, n_tgt: int, L: float) -> np.ndarray:
     return q
 
 
+_FEEDER_FAILURES = collections.Counter()
+
+
+def _log_feeder_failure(kind: str, exc: Exception):
+    """Rate-limited per-worker feeder failure logger (max 3 lines per kind per worker PID)."""
+    _FEEDER_FAILURES[kind] += 1
+    count = _FEEDER_FAILURES[kind]
+    if count <= 3:
+        suffix = ' (further failures suppressed)' if count == 3 else ''
+        print(
+            f'  [FEEDER-ERR] pid={os.getpid()} kind={kind} failures={count}: '
+            f'{type(exc).__name__}: {exc}{suffix}',
+            flush=True,
+        )
+
+
+def _cpu_pool_split(n_workers: int) -> Tuple[int, int]:
+    """Split CPU worker budget into (n_feeder_workers, n_polish_workers) safely for any n_workers >= 1."""
+    n_w = max(1, int(n_workers))
+    if n_w <= 1:
+        return (1, 1)
+    n_feed = max(1, min(4, n_w // 4))
+    n_pol = max(1, n_w - n_feed)
+    return (n_feed, n_pol)
+
+
 def _dual_axis_clone_job(task):
     """Pure-CPU worker (Gen 50B + Gen 52 compact_k_subset): 2D Dual-Axis + Half-Row Sawtooth König clone."""
     donor_n, donor_arr, Ls_book = task
@@ -191,7 +217,8 @@ def _dual_axis_clone_job(task):
                         if ne not in hits or sc > hits[ne][0]:
                             hits[ne] = (sc, ne, qu_norm, f'dax_{donor_n}_d{dm:+d}_{mtag}')
         return [(ne, qu, tg) for _, ne, qu, tg in sorted(hits.values(), reverse=True)[:8]]
-    except Exception:
+    except Exception as exc:
+        _log_feeder_failure('dual_axis', exc)
         return []
 
 
@@ -206,7 +233,8 @@ def _triple_konig_job(task):
             n, float(L_inc), donor_arrs, seconds=float(seconds), max_seeds=6, patch_size=12, seed=int(seed_v),
         )
         return (n, seeds)
-    except Exception:
+    except Exception as exc:
+        _log_feeder_failure('triple_konig', exc)
         return (n, [])
 
 
@@ -241,7 +269,8 @@ def _oblique_seam_job(task):
                     out.append((float(rank[0]), z))
         out.sort(key=lambda x: x[0])
         return (n, [z for _, z in out[:8]])
-    except Exception:
+    except Exception as exc:
+        _log_feeder_failure('oblique', exc)
         return (n, [])
 
 
@@ -1071,16 +1100,24 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
 
 
 def run_desktop_cpu(target_str: Optional[str] = None) -> Path:
-    """Pure-CPU v21.3 offline engine (0% GPU usage): Dual-Axis + Soft Triple-König + Oblique Seam + Fast Exact Polish."""
+    """Pure-CPU v21.3 pipelined offline engine (0% GPU usage): async Dual-Axis + Soft Triple-König + Oblique Seam feeders overlapped with parallel Fast Exact Polish."""
     os.environ['CUDA_VISIBLE_DEVICES'] = '-1'
     target_str = target_str or os.environ.get('SQUARES_TARGET', '22.00')
     target_score = float(target_str)
 
-    from cert_publish import CertifiedBookManager
+    from cert_publish import CertifiedBookManager, find_best_book
     bm = CertifiedBookManager()
     _drain_pending_cert_queue(bm, target_str, gen_tag='v21_cpu_resume')
     cpu_total = os.cpu_count() or 8
-    n_workers = max(2, min(24, int(cpu_total * 0.75)))
+    env_workers = os.environ.get('SQUARES_WORKERS')
+    if env_workers:
+        n_workers = max(1, min(61, int(env_workers)))
+    else:
+        n_workers = max(2, min(24, int(cpu_total * 0.75)))
+    n_feeder_workers, n_polish_workers = _cpu_pool_split(n_workers)
+    active_polish_target = n_polish_workers + min(4, n_polish_workers)
+    max_queued = max(96, 3 * n_polish_workers)
+
     sched_state = _load_scheduler_state()
     feeder_sched = _FeederScheduler(
         WAVE_PRIORITY_TARGETS,
@@ -1091,35 +1128,59 @@ def run_desktop_cpu(target_str: Optional[str] = None) -> Path:
     )
 
     print(
-        f'Squares v21.3 Pure-CPU Engine ready (0% GPU) | workers={n_workers} | target<={target_str} | book={bm.path.name}',
+        f'Squares v21.3 Pure-CPU Pipelined Engine ready (0% GPU) | '
+        f'cpu={n_polish_workers}polish+{n_feeder_workers}feeder(DualAxis+TripleKonig+Oblique) | '
+        f'target<={target_str} | book={bm.path.name}',
         flush=True,
     )
-    pool = ProcessPoolExecutor(max_workers=n_workers, initializer=_worker_init)
+    pool = ProcessPoolExecutor(max_workers=n_polish_workers, initializer=_worker_init)
+    feeder_pool = ProcessPoolExecutor(max_workers=n_feeder_workers, initializer=_worker_init)
+    feeders: Dict = {}
+    pending: Dict = {}
+    cand_queue = collections.deque()  # bounded FIFO of (task, kind); evicts oldest on overflow
+    submitted = 0
     ep = 0
     seen_errs: set = set()
-    try:
-        while not _stop_requested() and float(bm.worse_score) > target_score:
+
+    def dispatch_polish():
+        while cand_queue and len(pending) < active_polish_target and not _stop_requested():
+            task, kind = cand_queue.popleft()
+            pending[pool.submit(_cpu_polish_job, task)] = (task[0], kind)
+
+    def enqueue_seeds(kind: str, nv: int, result) -> int:
+        if kind == 'dual_axis':
+            hits = result[:6]
+            budget = 16.0
+            seeds_n = len(result)
+        else:
+            rn, seeds = result
+            tag = 'v21_cpu_triple' if kind == 'triple_konig' else 'v21_cpu_oblique'
+            hits = [(rn, q, tag) for q in seeds[:6]]
+            budget = 16.0 if kind == 'triple_konig' else 14.0
+            seeds_n = len(seeds)
+        for rn, q, tag in hits:
+            if rn not in bm.Ls:
+                continue
+            Ln = float(bm.Ls[rn])
+            task = (rn, q, Ln, float(bm.ref.get(rn, Ln)), tag[:14] if kind == 'dual_axis' else tag, budget)
+            if len(cand_queue) >= max_queued:
+                cand_queue.popleft()
+            cand_queue.append((task, kind))
+        return seeds_n
+
+    def refill_feeders():
+        nonlocal submitted
+        attempts = 0
+        while (len(feeders) < n_feeder_workers and len(cand_queue) < 2 * n_polish_workers
+               and not _stop_requested() and attempts < 12):
+            attempts += 1
             kind, nv = feeder_sched.next_job()
-            ep += 1
-            cands = []
-            seeds_n = 0
-            if kind == 'dual_axis' and nv in bm.gs:
-                dax_hits = pool.submit(_dual_axis_clone_job, (nv, bm.gs[nv].copy(), dict(bm.Ls))).result()
-                futs = [
-                    pool.submit(_cpu_polish_job, (ne, qu, float(bm.Ls[ne]), float(bm.ref.get(ne, bm.Ls[ne])), tg[:14], 16.0))
-                    for ne, qu, tg in dax_hits[:6] if ne in bm.Ls
-                ]
-                for f in futs:
-                    res = f.result()
-                    rn, bL, bq, rtag = res[0], res[1], res[2], res[3]
-                    err_s = res[4] if len(res) > 4 else ''
-                    if err_s and err_s not in seen_errs and len(seen_errs) < 5:
-                        seen_errs.add(err_s)
-                        print(f'  [CPU-POLISH-ERR] n={rn}: {err_s}', flush=True)
-                    if bq is not None and bL < float(bm.Ls[rn]) - 1e-9:
-                        cands.append((rn, bq, rtag))
-                seeds_n = len(dax_hits)
-            elif kind == 'triple_konig' and nv in bm.gs:
+            if nv not in bm.gs:
+                continue
+            if kind == 'dual_axis':
+                job = _dual_axis_clone_job
+                task = (nv, bm.gs[nv].copy(), dict(bm.Ls))
+            elif kind == 'triple_konig':
                 d_pool = []
                 for k_plus in (nv + 1, nv + 2):
                     if k_plus in bm.gs and bm.Ls[k_plus] <= bm.Ls[nv] + 0.055:
@@ -1129,63 +1190,118 @@ def run_desktop_cpu(target_str: Optional[str] = None) -> Path:
                         d_pool.append(bm.gs[k_dn].copy())
                 if len(d_pool) < 3:
                     d_pool.append(bm.gs[nv].copy())
-                if len(d_pool) >= 2:
-                    _, seeds = pool.submit(_triple_konig_job, (nv, float(bm.Ls[nv]), d_pool[:6], 2.0, int(time.time()) + ep)).result()
-                    seeds_n = len(seeds)
-                    if seeds and not _stop_requested():
-                        Ln = float(bm.Ls[nv])
-                        Lref = float(bm.ref.get(nv, Ln))
-                        futs = [pool.submit(_cpu_polish_job, (nv, q, Ln, Lref, 'v21_cpu_triple', 16.0)) for q in seeds[:6]]
-                        for f in futs:
-                            res = f.result()
-                            rn, bL, bq, rtag = res[0], res[1], res[2], res[3]
-                            err_s = res[4] if len(res) > 4 else ''
-                            if err_s and err_s not in seen_errs and len(seen_errs) < 5:
-                                seen_errs.add(err_s)
-                                print(f'  [CPU-POLISH-ERR] n={rn}: {err_s}', flush=True)
-                            if bq is not None and bL < Ln - 1e-9:
-                                cands.append((rn, bq, rtag))
+                if len(d_pool) < 2:
+                    continue
+                job = _triple_konig_job
+                task = (nv, float(bm.Ls[nv]), d_pool[:6], 2.0, int(time.time()) + submitted + 1)
             else:
                 donors = _pick_shell_donors(nv, bm.Ls, k_max=6)
                 d_arrs = [(k, bm.gs[k].copy()) for k in donors if k in bm.gs]
                 if not d_arrs:
                     continue
-                _, seeds = pool.submit(_oblique_seam_job, (nv, float(bm.Ls[nv]) - 0.0005, d_arrs, 1.0, 0.03)).result()
-                seeds_n = len(seeds)
-                if seeds and not _stop_requested():
-                    Ln = float(bm.Ls[nv])
-                    Lref = float(bm.ref.get(nv, Ln))
-                    futs = [pool.submit(_cpu_polish_job, (nv, q, Ln, Lref, 'v21_cpu_oblique', 14.0)) for q in seeds[:6]]
-                    for f in futs:
-                        res = f.result()
-                        rn, bL, bq, rtag = res[0], res[1], res[2], res[3]
-                        err_s = res[4] if len(res) > 4 else ''
-                        if err_s and err_s not in seen_errs and len(seen_errs) < 5:
-                            seen_errs.add(err_s)
-                            print(f'  [CPU-POLISH-ERR] n={rn}: {err_s}', flush=True)
-                        if bq is not None and bL < Ln - 1e-9:
-                            cands.append((rn, bq, rtag))
-            if cands:
-                if _stop_requested():
-                    saved_ps = _save_pending_cert_candidates(cands)
-                    if saved_ps:
-                        print(f'>>> [STOP-SAFE] Saved {len(saved_ps)} CPU candidate(s) to {PENDING_CERT_DIR.name}/', flush=True)
-                    break
-                rep = bm.try_certify_and_publish(cands, gen_tag='v21_cpu', cascade_lshell=True, polish_cascade=True)
-                if rep is not None:
-                    print(f'>>> WIN [v21-CPU CERTIFIED!] score={float(bm.worse_score):.12f} wins={rep["wins"]}', flush=True)
-                    _record_milestone_if_due(bm.path, target_str)
-            if ep % 5 == 0:
-                _update_learner_state(
-                    5, 0.0,
-                    dax_idx=feeder_sched.dax_idx,
-                    triple_idx=feeder_sched.triple_idx,
-                    oblique_idx=feeder_sched.oblique_idx,
-                    feeder_turn=feeder_sched.turn,
-                )
-                print(f'[v21-CPU] ep={ep} kind={kind} n={nv:4d} seeds={seeds_n} best={float(bm.worse_score):.9f}', flush=True)
+                job = _oblique_seam_job
+                task = (nv, float(bm.Ls[nv]) - 0.0005, d_arrs, 1.0, 0.03)
+            feeders[feeder_pool.submit(job, task)] = (kind, nv)
+            submitted += 1
+
+    def collect_polish(done_futs):
+        cands = []
+        for fut in done_futs:
+            nv, kind = pending.pop(fut)
+            if fut.cancelled():
+                continue
+            try:
+                res = fut.result()
+                rn, bL, bq, rtag = res[0], res[1], res[2], res[3]
+                err_s = res[4] if len(res) > 4 else ''
+                if err_s and err_s not in seen_errs and len(seen_errs) < 5:
+                    seen_errs.add(err_s)
+                    print(f'  [CPU-POLISH-ERR] n={rn}: {err_s}', flush=True)
+                if bq is not None and rn in bm.Ls and bL < float(bm.Ls[rn]) - 1e-9:
+                    cands.append((rn, bq, rtag))
+            except Exception as exc:
+                _log_feeder_failure('cpu_polish_future', exc)
+        return cands
+
+    def publish_candidates(cands):
+        if not cands:
+            return
+        if _stop_requested():
+            saved_ps = _save_pending_cert_candidates(cands)
+            if saved_ps:
+                print(f'>>> [STOP-SAFE] Saved {len(saved_ps)} CPU candidate(s) to {PENDING_CERT_DIR.name}/', flush=True)
+            return
+        rep = bm.try_certify_and_publish(cands, gen_tag='v21_cpu', cascade_lshell=True, polish_cascade=True)
+        if rep is not None:
+            print(f'>>> WIN [v21-CPU CERTIFIED!] score={float(bm.worse_score):.12f} wins={rep["wins"]}', flush=True)
+            _record_milestone_if_due(bm.path, target_str)
+            # Gen 52 exact zero-warp rectangular defect lift across k<=31 on every win
+            try:
+                from soft_triple_konig_feeder import rect_defect_lift_candidates
+                for nw in rep['wins']:
+                    lifts = rect_defect_lift_candidates(bm.gs[nw], bm.Ls, min_gain=1e-5)
+                    for nl, ql, tl in lifts[:4]:
+                        if nl in bm.Ls:
+                            Ln_l = float(bm.Ls[nl])
+                            task_l = (nl, ql, Ln_l, float(bm.ref.get(nl, Ln_l)), tl[:14], 16.0)
+                            cand_queue.appendleft((task_l, 'rect_lift'))
+            except Exception:
+                pass
+
+    try:
+        while not _stop_requested() and float(bm.worse_score) > target_score:
+            dispatch_polish()
+            refill_feeders()
+            active = set(feeders) | set(pending)
+            if not active:
+                time.sleep(0.05)
+                continue
+            done, _ = wait(active, timeout=0.05, return_when=FIRST_COMPLETED)
+            for fut in done & set(feeders):
+                kind, nv = feeders.pop(fut)
+                seeds_n = 0
+                try:
+                    result = fut.result()
+                    if not _stop_requested():
+                        seeds_n = enqueue_seeds(kind, nv, result)
+                except Exception as exc:
+                    _log_feeder_failure(kind + '_future', exc)
+                ep += 1
+                if ep % 5 == 0:
+                    _update_learner_state(
+                        5, 0.0,
+                        dax_idx=feeder_sched.dax_idx,
+                        triple_idx=feeder_sched.triple_idx,
+                        oblique_idx=feeder_sched.oblique_idx,
+                        feeder_turn=feeder_sched.turn,
+                    )
+                    print(
+                        f'[v21-CPU] ep={ep} kind={kind} n={nv:4d} seeds={seeds_n} '
+                        f'q={len(cand_queue)} pol={len(pending)}/{n_polish_workers} best={float(bm.worse_score):.9f}',
+                        flush=True,
+                    )
+                if ep % 10 == 0 and not _stop_requested():
+                    try:
+                        cur_disk_p, _, _ = find_best_book()
+                        if cur_disk_p != bm.path:
+                            bm.reload()
+                            print(f'>>> [HOT-SYNC] Reloaded newer certified book: {bm.path.name} ({float(bm.worse_score):.12f})', flush=True)
+                    except Exception:
+                        pass
+            cands = collect_polish(done & set(pending))
+            dispatch_polish()
+            refill_feeders()
+            publish_candidates(cands)
     finally:
+        cand_queue.clear()
+        for fut in list(feeders):
+            fut.cancel()
+        for fut in list(pending):
+            if not fut.running() and not fut.done():
+                fut.cancel()
         pool.shutdown(wait=True, cancel_futures=True)
+        feeder_pool.shutdown(wait=True, cancel_futures=True)
+        publish_candidates(collect_polish(list(pending)))
         _update_learner_state(
             0, 0.0,
             dax_idx=feeder_sched.dax_idx,
