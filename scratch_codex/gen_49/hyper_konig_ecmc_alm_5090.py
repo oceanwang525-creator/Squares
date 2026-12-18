@@ -69,7 +69,7 @@ def _build_hyper_engine(seed: int):
     """Lazily imports CUDA modules ONLY in the main GPU process!"""
     from scipy.spatial import cKDTree
     from family_bricks import sat_max_overlap, half_extent
-    from gpu_alm_lbfgs_5090 import GPUAlmLbfgsEngine
+    from gpu_alm_lbfgs_5090 import GPUAlmLbfgsEngine, default_top_f64, sm_count
     from gpu_ecmc_5090 import GPUEcmcEngine
     from gpu_engine import (
         GPUEngine, D4BasinSet, normalize_pose, topo_sig, _is_diff_topo,
@@ -92,6 +92,10 @@ def _build_hyper_engine(seed: int):
             super().__init__(DATA / 'packing_gpu_fire.cu')
             self.rng = np.random.default_rng(seed_v)
             self.alm = GPUAlmLbfgsEngine()
+            self.alm_top_f64 = default_top_f64(170)
+            # If the SM count was not readable yet (no current context), retry it in the first screens
+            # instead of keeping the full-batch fallback for the whole session.
+            self._alm_top_final = sm_count() > 0
             self.ecmc = GPUEcmcEngine()
 
         def _varL_screen(self, p_incumbent, L_n, cand_list, steps=3200):
@@ -119,7 +123,13 @@ def _build_hyper_engine(seed: int):
                 batch.append(qj)
                 idx_rep += 1
 
-            poses_out, L_out, v_out = self.alm.polish_two_stage(batch, top_f64=170)
+            # FP64 stage on the FP32-ranked top wave only (incumbent always pinned): A/B on 36 real
+            # batches showed the same downstream ranking as full-batch FP64 within its own run-to-run
+            # noise, at 0.38-0.43x screen time on a 66-SM card (no change on a 170-SM RTX 5090).
+            if not self._alm_top_final:
+                self.alm_top_f64 = default_top_f64(170)
+                self._alm_top_final = sm_count() > 0
+            poses_out, L_out, v_out = self.alm.polish_two_stage(batch, top_f64=self.alm_top_f64, pin=(0,))
 
             q0 = poses_out[0]
             if np.isfinite(q0).all():
@@ -128,11 +138,18 @@ def _build_hyper_engine(seed: int):
             else:
                 inc_inf = L_n
 
-            proxy = L_out[1:] + 60.0 * np.maximum(0.0, v_out[1:])
-            order = np.argsort(proxy)[:min(64, len(proxy))]
+            # Rank and exact-SAT-check only rows that actually went through FP64: on cards with fewer
+            # SMs than the 64-row screen, unpolished FP32 rows would otherwise compete in the same ranking.
+            f64_rows = getattr(self.alm, 'last_f64_rows', None)
+            if f64_rows is None:
+                rows = np.arange(1, len(batch), dtype=np.int64)
+            else:
+                rows = np.asarray([int(r) for r in f64_rows if int(r) != 0], dtype=np.int64)
+            proxy = L_out[rows] + 60.0 * np.maximum(0.0, v_out[rows])
+            order = rows[np.argsort(proxy)[:min(64, len(proxy))]]
             scored = []
             for oi in order:
-                qi = poses_out[1 + int(oi)]
+                qi = poses_out[int(oi)]
                 if not np.isfinite(qi).all():
                     continue
                 ov_i = float(sat_max_overlap(qi))

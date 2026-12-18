@@ -759,7 +759,7 @@ def run(mode):
     if mode=='test':
         _pin_bridge_highs()
         cpu_batch((secrets.randbits(31),True,p))
-        # Verify v21.1 Hyper-Engine, merge_cycle, scheduler, STOP queue, and CUDA compile/execution
+        # Verify v22 Hyper-Engine, merge_cycle, scheduler, STOP queue, NVML guard, top-K FP64, König snapshot, CUDA
         sys.path.insert(0,str(ROOT/'app'))
         sys.path.insert(0,str(ROOT/'scratch_codex'/'gen_51'))
         import hyper_desktop_engine
@@ -767,7 +767,7 @@ def run(mode):
         import test_v21_regression
         cpu_only=('--cpu-only' in sys.argv[2:]) or (os.environ.get('SQUARES_TEST_CPU_ONLY')=='1')
         test_v21_regression.run_all(run_live_gpu=not cpu_only)
-        print('CPU, Node, and v21.1 Hyper-Engine + CUDA regression OK',flush=True)
+        print('CPU, Node, and v22 Hyper-Engine + CUDA regression OK',flush=True)
         return
     if mode=='merge':
         merge_cycle.main()
@@ -785,7 +785,7 @@ def run(mode):
             from hyper_desktop_engine import run_desktop_cpu
             p=run_desktop_cpu()
         except Exception as exc:
-            print('v21 CPU engine fallback to classic CPU:',exc,flush=True)
+            print('v22 CPU engine fallback to classic CPU:',exc,flush=True)
             traceback.print_exc()
             p=run_cpu_only(p)
     elif mode=='gpu':
@@ -794,7 +794,7 @@ def run(mode):
             from hyper_desktop_engine import run_desktop_hyper
             p=run_desktop_hyper(mode='gpu')
         except Exception as exc:
-            print('v21 GPU Hyper-Engine fallback to v18 GPU:',exc,flush=True)
+            print('v22 GPU Hyper-Engine fallback to v18 GPU:',exc,flush=True)
             traceback.print_exc()
             p=run_async_self_learning(p,use_cpu_search=False)
     else:
@@ -803,7 +803,7 @@ def run(mode):
             from hyper_desktop_engine import run_desktop_hyper
             p=run_desktop_hyper(mode='both')
         except Exception as exc:
-            print('v21 Hyper-Engine fallback to v18/CPU:',exc,flush=True)
+            print('v22 Hyper-Engine fallback to v18/CPU:',exc,flush=True)
             traceback.print_exc()
             try:
                 p=run_async_self_learning(p,use_cpu_search=True)

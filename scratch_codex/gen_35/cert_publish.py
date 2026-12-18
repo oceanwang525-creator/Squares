@@ -37,6 +37,12 @@ def atomic_write(path: Path, data: bytes):
     os.replace(tmp, path)
 
 
+def _parse_block(block: str) -> np.ndarray:
+    """(x, y, angle) rows of one serialized group block (header line skipped)."""
+    lines = block.splitlines()[1:]
+    return np.array([row.split(',')[3:] for row in lines], dtype=np.float64)
+
+
 def find_best_book() -> Tuple[Path, dict, D]:
     best = None
     for jf in ROOT.glob('optimized-*.json'):
@@ -71,20 +77,19 @@ class CertifiedBookManager:
         self.reload()
 
     def reload(self):
+        # Build everything in locals and publish the new state at the end, so a reader never sees a
+        # half-filled gs/Ls dict (v21.2).
         p, m, sc = find_best_book()
         raw_bytes = p.read_bytes()
         assert hashlib.sha256(raw_bytes).hexdigest() == m['sha256'], f'SHA mismatch on {p.name}'
         raw_txt = raw_bytes.decode('utf8')
-        self.path = p
-        self.meta = m
-        self.worse_score = sc
-        self.raw_blocks = split(raw_txt)
-        self.tr_blocks = split(transport(raw_txt))
-        self.L_raw: List[D] = []
-        self.L_tr: List[D] = []
+        raw_blocks = split(raw_txt)
+        tr_blocks = split(transport(raw_txt))
+        L_raw: List[D] = []
+        L_tr: List[D] = []
         new_cache = {}
         for i in range(1, 1001):
-            for blocks, out_list in ((self.raw_blocks, self.L_raw), (self.tr_blocks, self.L_tr)):
+            for blocks, out_list in ((raw_blocks, L_raw), (tr_blocks, L_tr)):
                 b = blocks[i - 1]
                 k = key(b)
                 if k not in self.cache:
@@ -95,16 +100,52 @@ class CertifiedBookManager:
                 out_list.append(D(v))
         if new_cache:
             self._append_cache(new_cache)
-        self.gs: Dict[int, np.ndarray] = {}
-        self.Ls: Dict[int, float] = {}
+        gs: Dict[int, np.ndarray] = {}
+        Ls: Dict[int, float] = {}
         for n in range(1, 1001):
-            lines = self.raw_blocks[n - 1].splitlines()[1:]
-            arr = np.array([row.split(',')[3:] for row in lines], dtype=np.float64)
-            self.gs[n] = arr
-            self.Ls[n] = float(max(self.L_raw[n - 1], self.L_tr[n - 1]))
-        self.ref: Dict[int, float] = {
+            gs[n] = _parse_block(raw_blocks[n - 1])
+            Ls[n] = float(max(L_raw[n - 1], L_tr[n - 1]))
+        ref: Dict[int, float] = {
             int(k): float(v) for k, v in json.loads((DATA / 'leader_ref.json').read_text(encoding='utf8')).items()
         }
+        self.raw_blocks, self.tr_blocks, self.L_raw, self.L_tr = raw_blocks, tr_blocks, L_raw, L_tr
+        self.gs, self.Ls, self.ref = gs, Ls, ref
+        self.path, self.meta, self.worse_score = p, m, sc
+
+    def _refresh_after_publish(self, dest: Path, sha: str, joined: str, full_tr: List[str],
+                               wins: List[int], new_L_raw: List[D], new_L_tr: List[D]) -> bool:
+        """Adopt the book this manager just certified and wrote, without re-reading and re-transporting
+        28 MB (~1.3s saved per publish). Produces exactly the state reload() would: it only proceeds if
+        `dest` is now the best book on disk, its bytes hash to `sha`, and every changed block's cached
+        official value equals the certified one; anything else falls back to a full reload().
+        """
+        try:
+            cur_p, cur_m, cur_sc = find_best_book()
+            if cur_p != dest or cur_m.get('sha256') != sha:
+                self.reload()
+                return False
+            if hashlib.sha256(dest.read_bytes()).hexdigest() != sha or len(full_tr) != 1000:
+                self.reload()
+                return False
+            raw_blocks = split(joined)
+            gs = dict(self.gs)
+            Ls = dict(self.Ls)
+            for n in wins:
+                vr = self.cache.get(key(raw_blocks[n - 1]))
+                vt = self.cache.get(key(full_tr[n - 1]))
+                if vr is None or vt is None or D(vr) != new_L_raw[n - 1] or D(vt) != new_L_tr[n - 1]:
+                    self.reload()
+                    return False
+                gs[n] = _parse_block(raw_blocks[n - 1])
+                Ls[n] = float(max(new_L_raw[n - 1], new_L_tr[n - 1]))
+            self.raw_blocks, self.tr_blocks = raw_blocks, list(full_tr)
+            self.L_raw, self.L_tr = list(new_L_raw), list(new_L_tr)
+            self.gs, self.Ls = gs, Ls
+            self.path, self.meta, self.worse_score = cur_p, cur_m, cur_sc
+            return True
+        except Exception:
+            self.reload()
+            return False
 
     def _append_cache(self, entries: Dict[str, Optional[str]]):
         with CACHE_PATHS[1].open('a', encoding='utf8') as f:
@@ -288,7 +329,7 @@ class CertifiedBookManager:
         atomic_write(dest.with_suffix('.json'), (json.dumps(meta_out, indent=2) + '\n').encode('utf8'))
 
         old_worse = self.worse_score
-        self.reload()
+        self._refresh_after_publish(dest, sha, joined, full_tr, verified_wins, new_L_raw, new_L_tr)
         report = dict(
             book=dest.name,
             sha256=sha,

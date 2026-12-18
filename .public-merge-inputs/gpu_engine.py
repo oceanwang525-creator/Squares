@@ -1769,7 +1769,9 @@ class GPUEngine:
         p0 = normalize_pose(gs[n])
         L_n = float(Ls[n])
         own_el = [normalize_pose(e[1]) for e in (elites or []) if len(e[1]) == n]
-        gs_norm = {m: normalize_pose(arr_m) for m, arr_m in gs.items() if m != n}
+        # Only neighbours n-3..n+3 are read below; normalizing the whole book (999 poses when the
+        # caller passes the full dict, as v21 does) wasted ~0.12s per König episode.
+        gs_norm = {m: normalize_pose(gs[m]) for m in range(n - 3, n + 4) if m != n and m in gs}
         nbr_el = [normalize_pose(eq) for eq in (nbr_elites or []) if len(eq) >= n - 6]
         cross_src = [normalize_pose(cd) for cd in (cross_donors or [])]
 

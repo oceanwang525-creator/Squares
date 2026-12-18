@@ -1,4 +1,8 @@
-"""Squares v21 Full-Power Unified Offline Desktop Hyper-Engine.
+"""Squares v22 Full-Power Unified Offline Desktop Hyper-Engine.
+
+v22 = v21.1 audit hardening + v21.2 efficiency pass + live leader-gap targeting / HOT-SYNC (below);
+R&D routes that failed their same-budget A/B (LPKC lattice compiler, conveyor, window regrowth, ...)
+are deliberately NOT in production.
 
 Combines ALL verified Gen 47-51 breakthroughs into one 100% offline, STOP.txt-safe desktop engine:
   1. Gen 49/51 RTX 5090 Hyper-Engine:
@@ -15,6 +19,22 @@ Combines ALL verified Gen 47-51 breakthroughs into one 100% offline, STOP.txt-sa
      - Infeasible Corner-SQP + Exact-Hessian IPM + Sparse Corner-SOC (`run_crossover='off'` + 2ms SuperLU)
   4. Strict Official 1000x2 Dual Certification (`gen_35/cert_publish.py`):
      - Raw CSV + full 500,500-row pandas transport via `_official_metric.py` + recursive L-shell cascade.
+
+Efficiency pass (from v21.2; same search, less main-thread time per episode):
+  - ALM screen runs FP64 only on the FP32-ranked top wave (= SM count, incumbent pinned); full-batch
+    FP64 cost 3 waves on a 66-SM card. `SQUARES_ALM_TOP_F64=170` restores the old behaviour.
+  - König hybrids for the next episode are built on a prefetch thread while the GPU runs the current
+    one (used only if the target's incumbent is unchanged), and only n+-3 neighbours are normalized.
+  - GPU thermal/VRAM guard reads NVML in-process (nvidia-smi fallback) instead of a subprocess per check.
+  - After a publish, the book manager adopts the text it just certified instead of re-reading and
+    re-transporting the 28 MB CSV (falls back to a full reload on any mismatch).
+
+v22 live targeting & hot-sync:
+  - GPU targets come from the live leader gap (`_LeaderGapTargetScheduler`): 90% to n>=300 groups more
+    than 0.5 mm behind leader_ref, 5% to other lagging groups, 5% blind-spot sweep. The old wave list
+    sent ~30% of episodes to n<200 groups that already equal the literature records.
+  - HOT-SYNC every 12 episodes adopts books published by other writers (cross-machine unions etc.).
+  - The ALM screen ranks only FP64-polished rows; sm_count() no longer caches a failed first query.
 """
 from __future__ import annotations
 
@@ -23,11 +43,12 @@ import ctypes as c
 import json
 import math
 import os
+import random
 import sys
 import threading
 import time
 import warnings
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, ThreadPoolExecutor, wait
 from decimal import Decimal as D
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
@@ -134,6 +155,32 @@ def _drop_excess_smart(q: np.ndarray, n_tgt: int, L: float) -> np.ndarray:
     return q
 
 
+_FEEDER_FAILURES = collections.Counter()
+
+
+def _log_feeder_failure(kind: str, exc: Exception):
+    """Rate-limited per-worker feeder failure logger (max 3 lines per kind per worker PID)."""
+    _FEEDER_FAILURES[kind] += 1
+    count = _FEEDER_FAILURES[kind]
+    if count <= 3:
+        suffix = ' (further failures suppressed)' if count == 3 else ''
+        print(
+            f'  [FEEDER-ERR] pid={os.getpid()} kind={kind} failures={count}: '
+            f'{type(exc).__name__}: {exc}{suffix}',
+            flush=True,
+        )
+
+
+def _cpu_pool_split(n_workers: int) -> Tuple[int, int]:
+    """Split CPU worker budget into (n_feeder_workers, n_polish_workers) safely for any n_workers >= 1."""
+    n_w = max(1, int(n_workers))
+    if n_w <= 1:
+        return (1, 1)
+    n_feed = max(1, min(4, n_w // 4))
+    n_pol = max(1, n_w - n_feed)
+    return (n_feed, n_pol)
+
+
 def _dual_axis_clone_job(task):
     """Pure-CPU worker (Gen 50B — winner of n=631 -3.25mm!): 2D Dual-Axis + Half-Row Sawtooth König clone."""
     donor_n, donor_arr, Ls_book = task
@@ -183,7 +230,8 @@ def _dual_axis_clone_job(task):
                     if ne not in hits or sc > hits[ne][0]:
                         hits[ne] = (sc, ne, qu_norm, f'dax_{donor_n}_d{dm:+d}_{mtag}')
         return [(ne, qu, tg) for _, ne, qu, tg in sorted(hits.values(), reverse=True)[:8]]
-    except Exception:
+    except Exception as exc:
+        _log_feeder_failure('dual_axis', exc)
         return []
 
 
@@ -218,7 +266,8 @@ def _oblique_seam_job(task):
                     out.append((float(rank[0]), z))
         out.sort(key=lambda x: x[0])
         return (n, [z for _, z in out[:8]])
-    except Exception:
+    except Exception as exc:
+        _log_feeder_failure('oblique', exc)
         return (n, [])
 
 
@@ -304,6 +353,111 @@ class _FeederScheduler:
         return kind, nv
 
 
+class _LeaderGapTargetScheduler:
+    """GPU target selection from the LIVE leader gap (v22).
+
+    The old wave-B list put every n <= 385 into each pass regardless of gap, so ~30% of GPU episodes
+    went to n < 200 groups that already equal the literature records. Pools are now rebuilt from the
+    current book (at start, after every certified win, after every HOT-SYNC):
+      main  : n >= 300 and L_n - L_ref > 0.5 mm -- the 1-8 mm mine
+      side  : any other group still behind leader_ref (score gap (L_n - L_ref)/sqrt(n) > 2e-6)
+      sweep : everything else (ties / leads, incl. the n < 200 literature records) -- blind-spot guard
+    A 20-slot cycle gives main 18 slots and side / sweep one each (90 / 5 / 5 %); an empty pool hands
+    its slot to the next. Inside main / side, stride scheduling visits each group in proportion to
+    sqrt(score gap), so the largest gaps lead without starving the tail; sweep is plain round-robin.
+    """
+    MAIN_MIN_MM = 0.5
+    MAIN_MIN_N = 300
+    SIDE_MIN_GAP = 2e-6
+    POOLS = ('main', 'side', 'sweep')
+    CYCLE = tuple('side' if i == 9 else ('sweep' if i == 19 else 'main') for i in range(20))
+
+    def __init__(self, Ls, ref, n_min: int = 50, seed: Optional[int] = None):
+        self.n_min = int(n_min)
+        # Sweep newcomers get a random phase so restarts do not always re-sweep n=50.. first.
+        self.rng = random.Random(seed)
+        self.slot = 0
+        self.weight: Dict[str, Dict[int, float]] = {p: {} for p in self.POOLS}
+        self.pass_: Dict[str, Dict[int, float]] = {p: {} for p in self.POOLS}
+        self.vtime: Dict[str, float] = {p: 0.0 for p in self.POOLS}
+        self.picks = collections.Counter()
+        self.rebuild(Ls, ref)
+
+    def rebuild(self, Ls, ref):
+        new_w: Dict[str, Dict[int, float]] = {p: {} for p in self.POOLS}
+        for nv in range(self.n_min, 1001):
+            m = math.isqrt(nv)
+            if nv == m * m or nv not in Ls:
+                continue
+            Ln = float(Ls[nv])
+            Lr = float(ref.get(nv, Ln))
+            score_gap = (Ln - Lr) / math.sqrt(nv)
+            if nv >= self.MAIN_MIN_N and 1000.0 * (Ln - Lr) > self.MAIN_MIN_MM:
+                new_w['main'][nv] = math.sqrt(score_gap)
+            elif score_gap > self.SIDE_MIN_GAP:
+                new_w['side'][nv] = math.sqrt(score_gap)
+            else:
+                new_w['sweep'][nv] = 1.0
+        for p in self.POOLS:
+            # Keep each surviving group's stride position; newcomers join at the pool's current time
+            # (sweep newcomers spread over one round so the blind-spot sweep rotates across sessions).
+            old, base = self.pass_[p], self.vtime[p]
+            self.pass_[p] = {
+                nv: old[nv] if nv in old else (base + self.rng.random() if p == 'sweep' else base)
+                for nv in new_w[p]
+            }
+            self.weight[p] = new_w[p]
+
+    def sizes(self) -> Dict[str, int]:
+        return {p: len(self.weight[p]) for p in self.POOLS}
+
+    def _pick_from(self, pool: str) -> Optional[int]:
+        ps, ws = self.pass_[pool], self.weight[pool]
+        if not ps:
+            return None
+        nv = min(ps, key=lambda k: (ps[k], -ws[k], k))
+        self.vtime[pool] = ps[nv]
+        ps[nv] += 1.0 / ws[nv]
+        return nv
+
+    def pick(self) -> int:
+        want = self.CYCLE[self.slot % len(self.CYCLE)]
+        self.slot += 1
+        for pool in (want,) + tuple(p for p in self.POOLS if p != want):
+            nv = self._pick_from(pool)
+            if nv is not None:
+                self.picks[pool] += 1
+                return nv
+        raise RuntimeError('No movable target groups in the current book')
+
+    def feeder_targets(self, k: int = 66) -> List[int]:
+        """Largest-gap main-pool groups, for the CPU Dual-Axis / Oblique feeders."""
+        ws = self.weight['main']
+        return [nv for nv, _ in sorted(ws.items(), key=lambda kv: (-kv[1], kv[0]))][:k]
+
+
+HOT_SYNC_EVERY = 12
+
+
+def _hot_sync_book(bm, find_best_book_fn=None) -> bool:
+    """Adopt a newer certified book that another writer (cross-machine union, CPU engine, R&D
+    session) has published since `bm` last loaded it. Returns True when `bm` was reloaded."""
+    if find_best_book_fn is None:
+        from cert_publish import find_best_book as find_best_book_fn
+    try:
+        cur_p = find_best_book_fn()[0]
+    except Exception:
+        return False
+    if cur_p == bm.path:
+        return False
+    try:
+        bm.reload()  # builds state in locals first: a failed reload leaves the old book in place
+    except Exception as exc:
+        print(f'  [HOT-SYNC] reload of {getattr(cur_p, "name", cur_p)} failed, keeping {bm.path.name}: {exc}', flush=True)
+        return False
+    return True
+
+
 def _save_pending_cert_candidates(
     cands: List[Tuple[int, np.ndarray, str]],
     queue_dir: Path = PENDING_CERT_DIR,
@@ -334,7 +488,7 @@ def _drain_pending_cert_queue(
     bm,
     target_str: str,
     queue_dir: Path = PENDING_CERT_DIR,
-    gen_tag: str = 'v21_resume',
+    gen_tag: str = 'v22_resume',
 ) -> int:
     """Officially dual-certify any STOP-saved candidates from previous run before resuming search."""
     if not queue_dir.exists() or _stop_requested():
@@ -372,7 +526,7 @@ def _drain_pending_cert_queue(
             wins = len(rep['wins'])
             new_sc = float(bm.worse_score)
             print(
-                f'>>> WIN [v21 RESUME-CERTIFIED!] score {old_sc:.12f} -> {new_sc:.12f} '
+                f'>>> WIN [v22 RESUME-CERTIFIED!] score {old_sc:.12f} -> {new_sc:.12f} '
                 f'(dg={old_sc - new_sc:+.9f}) wins={rep["wins"]}',
                 flush=True,
             )
@@ -412,7 +566,7 @@ def _update_learner_state(
         st = json.loads(STATE_FILE.read_text(encoding='utf-8')) if STATE_FILE.exists() else {}
         st['episodes'] = int(st.get('episodes', 0)) + ep_delta
         st['total_gain'] = float(st.get('total_gain', 0.0)) + gain_delta
-        st['engine'] = 'v21_fullpower_eqnlp_dualaxis_alm_ecmc'
+        st['engine'] = 'v22_fullpower_leadergap_hotsync_eqnlp_dualaxis_alm_ecmc'
         if op_cursor is not None:
             st['op_cursor'] = int(op_cursor)
         if dax_idx is not None:
@@ -464,7 +618,7 @@ def _record_milestone_if_due(csv_path: Path, target_str: str) -> bool:
 
 
 def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_workers: Optional[int] = None) -> Path:
-    """Unified v21 Full-Power RTX 5090 + Gen 51 Equivariant Lp+DTBH + Gen 50B Dual-Axis Cloner + Fast Exact Polish."""
+    """Unified v22 Full-Power RTX 5090 + Gen 51 Equivariant Lp+DTBH + Gen 50B Dual-Axis Cloner + Fast Exact Polish."""
     target_str = target_str or os.environ.get('SQUARES_TARGET', '22.00')
     target_score = float(target_str)
 
@@ -489,7 +643,7 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
 
     use_oblique_feeder = (mode == 'both')
     bm = CertifiedBookManager()
-    _drain_pending_cert_queue(bm, target_str, gen_tag='v21_resume')
+    _drain_pending_cert_queue(bm, target_str, gen_tag='v22_resume')
     if _record_milestone_if_due(bm.path, target_str):
         print(f'Already reached target <= {target_str}! Best: {bm.path.name}', flush=True)
         return bm.path
@@ -512,7 +666,7 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
         eq_lp_eng = GPUEquivariantNematicLpEngine()
         make_orbit_batch = _mob
     except Exception as exc:
-        print(f'  [v21] Gen 51 Equivariant Lp engine optional skip: {exc}', flush=True)
+        print(f'  [v22] Gen 51 Equivariant Lp engine optional skip: {exc}', flush=True)
 
     # Load elites & Pareto brick catalog
     elites: Dict[int, List[Tuple[float, np.ndarray]]] = collections.defaultdict(list)
@@ -571,20 +725,12 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
     except Exception:
         pass
 
-    def build_all_movable_targets() -> List[int]:
-        ranked = []
-        for nv in range(50, 1001):
-            m = math.isqrt(nv)
-            if nv == m * m or nv not in bm.Ls:
-                continue
-            Ln = bm.Ls[nv]
-            Lref = bm.ref.get(nv, Ln)
-            gap = (Ln - Lref) / math.sqrt(nv)
-            lev = 1.0 / math.sqrt(nv)
-            if gap > 2e-6 or nv <= 385:
-                ranked.append((max(gap, 0.0) + (0.00018 * lev if nv <= 385 else 0.0), nv))
-        ranked.sort(reverse=True)
-        return [nv for _, nv in ranked]
+    # Live leader-gap targeting (v22): replaces the static WAVE_PRIORITY_TARGETS opener and the
+    # gap>2e-6-or-n<=385 wave list that spent ~30% of GPU episodes on n<200 literature records.
+    target_sched = _LeaderGapTargetScheduler(bm.Ls, bm.ref)
+
+    def feeder_target_list() -> List[int]:
+        return target_sched.feeder_targets(66) or list(WAVE_PRIORITY_TARGETS)
 
     def build_cross_donors(nv: int) -> List[np.ndarray]:
         out = []
@@ -621,15 +767,14 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
     sched_state = _load_scheduler_state()
     op_sched = _OpScheduler(ops_cycle, start_cursor=sched_state['op_cursor'])
     feeder_sched = _FeederScheduler(
-        WAVE_PRIORITY_TARGETS,
+        feeder_target_list(),
         dax_idx=sched_state['dax_idx'],
         oblique_idx=sched_state['oblique_idx'],
         turn=sched_state['feeder_turn'],
     )
 
-    wave_a_queue = collections.deque(WAVE_PRIORITY_TARGETS)
-    wave_b_list = build_all_movable_targets()
-    wave_b_idx = 0
+    # Only post-win neighbour cascades go here now; regular targets come from target_sched.
+    wave_a_queue: collections.deque = collections.deque()
     cascade_stack: List[Tuple[int, int]] = []
     in_cascade: Dict[int, int] = {}
     pending: List[Tuple] = []
@@ -644,11 +789,27 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
     total_wins = 0
     total_gain = 0.0
 
+    # v22: one-ahead CPU prefetch of König hybrids (overlaps ~0.6-0.9s of CPU prep with GPU work).
+    KONIG_OPS = ('konig_crush', 'memetic_konig_bhpt')
+    prefetch_pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix='v22-konig-prefetch')
+    prefetch_rng = np.random.default_rng(int(time.time_ns()) & 0x7FFFFFFF)
+    prefetch_hits = 0
+    prefetch_stale = 0
+    hot_syncs = 0
+    last_sync_ep = 0
+
     print(
-        f'Squares v21 Full-Power Desktop Hyper-Engine ready | mode={mode} | target<={target_str} | '
+        f'Squares v22 Full-Power Desktop Hyper-Engine ready | mode={mode} | target<={target_str} | '
         f'book={bm.path.name} ({float(bm.worse_score):.12f}) | elites={el_cnt} | '
         f'eqnlp={"ON" if eq_lp_eng is not None else "OFF"} | ops={len(ops_cycle)} cursor={op_sched.cursor} | '
-        f'polish_workers={n_polish_workers} | feeders={"Oblique+DualAxis ON" if use_oblique_feeder else "OFF"} | 72C thermal guard ON',
+        f'polish_workers={n_polish_workers} | feeders={"Oblique+DualAxis ON" if use_oblique_feeder else "OFF"} | '
+        f'alm_fp64={getattr(eng, "alm_top_f64", 170)}/170 | konig_prefetch=ON | 72C thermal guard ON',
+        flush=True,
+    )
+    _sz = target_sched.sizes()
+    print(
+        f'  [TARGETS] live leader-gap pools main={_sz["main"]} (n>=300, gap>0.5mm) side={_sz["side"]} '
+        f'sweep={_sz["sweep"]} | slot share 90/5/5% | hot-sync every {HOT_SYNC_EVERY} eps',
         flush=True,
     )
 
@@ -705,7 +866,7 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
                 )
             return
         old_sc = float(bm.worse_score)
-        rep = bm.try_certify_and_publish(cands, gen_tag='v21_hyper', cascade_lshell=True, polish_cascade=True)
+        rep = bm.try_certify_and_publish(cands, gen_tag='v22_hyper', cascade_lshell=True, polish_cascade=True)
         if rep is not None:
             new_sc = float(bm.worse_score)
             dg = old_sc - new_sc
@@ -713,12 +874,14 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
             total_gain += dg
             gain_since_save += dg
             print(
-                f'>>> WIN [v21 CERTIFIED!] score {old_sc:.12f} -> {new_sc:.12f} '
+                f'>>> WIN [v22 CERTIFIED!] score {old_sc:.12f} -> {new_sc:.12f} '
                 f'(dg={dg:+.9f}, cum_wins={total_wins}, cum_gain={total_gain:+.9f}) wins={rep["wins"]}',
                 flush=True,
             )
             _save_state_now()
             _record_milestone_if_due(bm.path, target_str)
+            target_sched.rebuild(bm.Ls, bm.ref)
+            feeder_sched.targets = feeder_target_list()
             for nw in rep['wins']:
                 if in_cascade.get(nw, 0) < 10:
                     in_cascade[nw] = in_cascade.get(nw, 0) + 1
@@ -745,7 +908,7 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
                             add_elites(nv, new_el)
                             for _, qi, inf_i, _, _ in top_cands[:2]:
                                 if inf_i < Ln + 0.0009:
-                                    fut = pool.submit(_cpu_polish_job, (nv, qi, Ln, float(bm.ref.get(nv, Ln)), 'v21_oblique', 16.0))
+                                    fut = pool.submit(_cpu_polish_job, (nv, qi, Ln, float(bm.ref.get(nv, Ln)), 'v22_oblique', 16.0))
                                     pending.append((fut, nv, 'oblique'))
                             print(f'  [OBLIQUE-5090] n={nv:4d} seeds={len(q_list)} best_dL={best_dL:+.6f}', flush=True)
                     except Exception:
@@ -816,7 +979,42 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
                 except Exception as exc:
                     print(f'  [HANDOFF-ERR] {fp.name}: {exc}', flush=True)
 
+    def select_target() -> Tuple[int, bool, int]:
+        if cascade_stack:
+            nv_s, step_s = cascade_stack.pop()
+            return nv_s, True, step_s
+        if wave_a_queue:
+            return wave_a_queue.popleft(), False, 0
+        return target_sched.pick(), False, 0
+
+    def build_inputs(nv_i: int):
+        own_i = list(elites.get(nv_i, []))
+        nbr_i = []
+        for m_nb in (nv_i - 1, nv_i + 1, nv_i - 2, nv_i + 2):
+            for _, eq in elites.get(m_nb, [])[:2]:
+                nbr_i.append(eq)
+        return own_i, nbr_i, build_cross_donors(nv_i)
+
+    def plan_episode() -> dict:
+        """Pick the next (target, op). For König ops, start the CPU-only hybrid generation now on the
+        prefetch thread so it overlaps the current episode's GPU kernels (ctypes drops the GIL while
+        the main thread waits in cuCtxSynchronize)."""
+        nv_p, casc_p, step_p = select_target()
+        op_p, turn_p = op_sched.pick(nv_p)
+        plan = {'nv': nv_p, 'is_casc': casc_p, 'casc_step': step_p, 'op': op_p, 'op_turn': turn_p, 'fut': None}
+        if op_p in KONIG_OPS and nv_p in bm.gs:
+            inputs = build_inputs(nv_p)
+            gs_snap = {m: bm.gs[m].copy() for m in range(nv_p - 3, nv_p + 4) if m in bm.gs}
+            L_snap = float(bm.Ls[nv_p])
+            plan.update(inputs=inputs, gs_snap=gs_snap, L_snap=L_snap)
+            plan['fut'] = prefetch_pool.submit(
+                eng.prepare_konig_hybrids, nv_p, gs_snap, {nv_p: L_snap},
+                inputs[0], inputs[1], inputs[2], prefetch_rng,
+            )
+        return plan
+
     stop_path = ROOT / 'STOP.txt'
+    next_plan: Optional[dict] = None
     try:
         while not _stop_requested():
             if float(bm.worse_score) <= target_score:
@@ -834,34 +1032,55 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
             if _stop_requested():
                 break
 
-            is_casc = False
-            casc_step = 0
-            if cascade_stack:
-                nv, casc_step = cascade_stack.pop()
-                is_casc = True
-            elif wave_a_queue:
-                nv = wave_a_queue.popleft()
-            else:
-                if wave_b_idx >= len(wave_b_list):
-                    wave_b_list = build_all_movable_targets()
-                    wave_b_idx = 0
-                nv = wave_b_list[wave_b_idx]
-                wave_b_idx += 1
+            # HOT-SYNC (v22): adopt books published by other writers (cross-machine unions, CPU
+            # engine, R&D sessions) instead of grinding on stale incumbents until the next own win.
+            if ep_count and ep_count % HOT_SYNC_EVERY == 0 and ep_count != last_sync_ep:
+                last_sync_ep = ep_count
+                if _hot_sync_book(bm):
+                    # The look-ahead plan and its König prefetch were built from the stale book: drop them.
+                    if next_plan is not None and next_plan.get('fut') is not None:
+                        next_plan['fut'].cancel()
+                    next_plan = None
+                    target_sched.rebuild(bm.Ls, bm.ref)
+                    feeder_sched.targets = feeder_target_list()
+                    hot_syncs += 1
+                    print(f'>>> [HOT-SYNC] Reloaded newer certified book: {bm.path.name} ({float(bm.worse_score):.12f})', flush=True)
+
+            plan = next_plan if next_plan is not None else plan_episode()
+            next_plan = None
+            nv = plan['nv']
+            is_casc = plan['is_casc']
+            casc_step = plan['casc_step']
+            op = plan['op']
+            op_turn = plan['op_turn']
 
             p0 = normalize_pose(bm.gs[nv])
             Ln = float(bm.Ls[nv])
             Lref = float(bm.ref.get(nv, Ln))
-            op, op_turn = op_sched.pick(nv)
             ep_count += 1
             ep_since_save += 1
 
-            own_el = elites.get(nv, [])
-            nbr_el = []
-            for m_nb in (nv - 1, nv + 1, nv - 2, nv + 2):
-                for _, eq in elites.get(m_nb, [])[:2]:
-                    nbr_el.append(eq)
-            cross_donors = build_cross_donors(nv)
+            pre_hyb = None
+            if plan['fut'] is not None:
+                try:
+                    hyb = plan['fut'].result()
+                except Exception:
+                    hyb = None
+                # Use the prefetched hybrids only if the incumbent they were built from is still current.
+                if hyb is not None and plan['L_snap'] == Ln and np.array_equal(plan['gs_snap'][nv], bm.gs[nv]):
+                    pre_hyb = hyb
+                    own_el, nbr_el, cross_donors = plan['inputs']
+                    prefetch_hits += 1
+                else:
+                    own_el, nbr_el, cross_donors = build_inputs(nv)
+                    prefetch_stale += 1
+            else:
+                own_el, nbr_el, cross_donors = build_inputs(nv)
             params = {'delta': 1.0, 'scale': 1.0, 'rad': 1.0, 'breathe': 0.038}
+
+            # Look ahead one episode so its König prep runs while this episode keeps the GPU busy.
+            if not _stop_requested():
+                next_plan = plan_episode()
 
             try:
                 if op == 'equivariant_lp_dtbh' and eq_lp_eng is not None and make_orbit_batch is not None:
@@ -901,7 +1120,7 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
                 else:
                     best_dL, inc_inf, best_inf, best_dist, top_cands, new_el, dt = eng.run_episode(
                         nv, op, params, bm.gs, bm.Ls, own_el, stop_path,
-                        nbr_elites=nbr_el, cross_donors=cross_donors,
+                        nbr_elites=nbr_el, cross_donors=cross_donors, pre_hybrids=pre_hyb,
                     )
             except Exception as exc:
                 print(f'  [EP-ERR] ep={ep_count} n={nv} op={op}: {exc}', flush=True)
@@ -916,7 +1135,7 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
                 gate = 0.0014 if diff_t else 0.00065
                 if inf_i < ref_base + gate:
                     bud = 18.0 if (dL_i > 1e-6 or nv >= 500) else 12.0
-                    fut = pool.submit(_cpu_polish_job, (nv, qi, Ln, Lref, f'v21_{op[:6]}', bud))
+                    fut = pool.submit(_cpu_polish_job, (nv, qi, Ln, Lref, f'v22_{op[:6]}', bud))
                     pending.append((fut, nv, op))
                     n_sub += 1
 
@@ -932,6 +1151,7 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
             if ep_since_save >= 10:
                 _save_state_now()
     finally:
+        prefetch_pool.shutdown(wait=True, cancel_futures=True)
         drain_polish(force_all=True)
         pool.shutdown(wait=True, cancel_futures=True)
         if seam_pool is not None:
@@ -939,90 +1159,185 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
         if ep_since_save > 0 or gain_since_save > 0 or ep_count > 0:
             _save_state_now()
         print(
-            f'=== SQUARES v21 FULL-POWER HYPER-ENGINE STOPPED | eps={ep_count} wins={total_wins} '
-            f'gain={total_gain:+.9f} best={bm.path.name} ===',
+            f'=== SQUARES v22 FULL-POWER HYPER-ENGINE STOPPED | eps={ep_count} wins={total_wins} '
+            f'gain={total_gain:+.9f} best={bm.path.name} | konig_prefetch hit={prefetch_hits} stale={prefetch_stale} '
+            f'| hot_sync={hot_syncs} | targets main/side/sweep={target_sched.picks["main"]}/'
+            f'{target_sched.picks["side"]}/{target_sched.picks["sweep"]} ===',
             flush=True,
         )
     return bm.path
 
 
 def run_desktop_cpu(target_str: Optional[str] = None) -> Path:
-    """Pure-CPU v21 offline engine (0% GPU usage): 2D Dual-Axis Sawtooth Cloner + Oblique Stepped Seam + Fast Exact Polish."""
+    """Pure-CPU v22 pipelined offline engine (0% GPU usage): async Dual-Axis + Oblique Seam feeders overlapped with parallel Fast Exact Polish."""
     os.environ['CUDA_VISIBLE_DEVICES'] = '-1'
     target_str = target_str or os.environ.get('SQUARES_TARGET', '22.00')
     target_score = float(target_str)
 
-    from cert_publish import CertifiedBookManager
+    from cert_publish import CertifiedBookManager, find_best_book
     bm = CertifiedBookManager()
-    _drain_pending_cert_queue(bm, target_str, gen_tag='v21_cpu_resume')
+    _drain_pending_cert_queue(bm, target_str, gen_tag='v22_cpu_resume')
     cpu_total = os.cpu_count() or 8
-    n_workers = max(2, min(20, int(cpu_total * 0.65)))
+    env_workers = os.environ.get('SQUARES_WORKERS')
+    if env_workers:
+        n_workers = max(1, min(61, int(env_workers)))
+    else:
+        n_workers = max(2, min(20, int(cpu_total * 0.65)))
+    n_feeder_workers, n_polish_workers = _cpu_pool_split(n_workers)
+    active_polish_target = n_polish_workers + min(4, n_polish_workers)
+    max_queued = max(96, 3 * n_polish_workers)
+
     sched_state = _load_scheduler_state()
+    target_sched = _LeaderGapTargetScheduler(bm.Ls, bm.ref)
+
+    def feeder_target_list() -> List[int]:
+        return target_sched.feeder_targets(66) or list(WAVE_PRIORITY_TARGETS)
+
     feeder_sched = _FeederScheduler(
-        WAVE_PRIORITY_TARGETS,
+        feeder_target_list(),
         dax_idx=sched_state['dax_idx'],
         oblique_idx=sched_state['oblique_idx'],
         turn=sched_state['feeder_turn'],
     )
 
     print(
-        f'Squares v21 Pure-CPU Engine ready (0% GPU) | workers={n_workers} | target<={target_str} | book={bm.path.name}',
+        f'Squares v22 Pure-CPU Pipelined Engine ready (0% GPU) | '
+        f'cpu={n_polish_workers}polish+{n_feeder_workers}feeder(DualAxis+Oblique) | '
+        f'target<={target_str} | book={bm.path.name}',
         flush=True,
     )
-    pool = ProcessPoolExecutor(max_workers=n_workers, initializer=_worker_init)
+    pool = ProcessPoolExecutor(max_workers=n_polish_workers, initializer=_worker_init)
+    feeder_pool = ProcessPoolExecutor(max_workers=n_feeder_workers, initializer=_worker_init)
+    feeders: Dict = {}
+    pending: Dict = {}
+    cand_queue = collections.deque()  # bounded FIFO of (task, kind); evicts oldest on overflow
     ep = 0
-    try:
-        while not _stop_requested() and float(bm.worse_score) > target_score:
+
+    def dispatch_polish():
+        while cand_queue and len(pending) < active_polish_target and not _stop_requested():
+            task, kind = cand_queue.popleft()
+            pending[pool.submit(_cpu_polish_job, task)] = (task[0], kind)
+
+    def enqueue_seeds(kind: str, nv: int, result) -> int:
+        if kind == 'dual_axis':
+            hits = result[:6]
+            budget = 16.0
+            seeds_n = len(result)
+        else:
+            rn, seeds = result
+            hits = [(rn, q, 'v22_cpu_oblique') for q in seeds[:6]]
+            budget = 14.0
+            seeds_n = len(seeds)
+        for rn, q, tag in hits:
+            if rn not in bm.Ls:
+                continue
+            Ln = float(bm.Ls[rn])
+            task = (rn, q, Ln, float(bm.ref.get(rn, Ln)), tag[:14] if kind == 'dual_axis' else tag, budget)
+            if len(cand_queue) >= max_queued:
+                cand_queue.popleft()
+            cand_queue.append((task, kind))
+        return seeds_n
+
+    def refill_feeders():
+        attempts = 0
+        while (len(feeders) < n_feeder_workers and len(cand_queue) < 2 * n_polish_workers
+               and not _stop_requested() and attempts < 12):
+            attempts += 1
             kind, nv = feeder_sched.next_job()
-            ep += 1
-            cands = []
-            seeds_n = 0
-            if kind == 'dual_axis' and nv in bm.gs:
-                dax_hits = pool.submit(_dual_axis_clone_job, (nv, bm.gs[nv].copy(), dict(bm.Ls))).result()
-                futs = [
-                    pool.submit(_cpu_polish_job, (ne, qu, float(bm.Ls[ne]), float(bm.ref.get(ne, bm.Ls[ne])), tg[:14], 16.0))
-                    for ne, qu, tg in dax_hits[:6] if ne in bm.Ls
-                ]
-                for f in futs:
-                    rn, bL, bq, rtag = f.result()
-                    if bq is not None and bL < float(bm.Ls[rn]) - 1e-9:
-                        cands.append((rn, bq, rtag))
-                seeds_n = len(dax_hits)
+            if nv not in bm.gs:
+                continue
+            if kind == 'dual_axis':
+                job = _dual_axis_clone_job
+                task = (nv, bm.gs[nv].copy(), dict(bm.Ls))
             else:
                 donors = _pick_shell_donors(nv, bm.Ls, k_max=6)
                 d_arrs = [(k, bm.gs[k].copy()) for k in donors if k in bm.gs]
                 if not d_arrs:
                     continue
-                _, seeds = pool.submit(_oblique_seam_job, (nv, float(bm.Ls[nv]) - 0.0005, d_arrs, 1.0, 0.03)).result()
-                seeds_n = len(seeds)
-                if seeds and not _stop_requested():
-                    Ln = float(bm.Ls[nv])
-                    Lref = float(bm.ref.get(nv, Ln))
-                    futs = [pool.submit(_cpu_polish_job, (nv, q, Ln, Lref, 'v21_cpu_oblique', 14.0)) for q in seeds[:6]]
-                    for f in futs:
-                        rn, bL, bq, rtag = f.result()
-                        if bq is not None and bL < Ln - 1e-9:
-                            cands.append((rn, bq, rtag))
-            if cands:
-                if _stop_requested():
-                    saved_ps = _save_pending_cert_candidates(cands)
-                    if saved_ps:
-                        print(f'>>> [STOP-SAFE] Saved {len(saved_ps)} CPU candidate(s) to {PENDING_CERT_DIR.name}/', flush=True)
-                    break
-                rep = bm.try_certify_and_publish(cands, gen_tag='v21_cpu', cascade_lshell=True, polish_cascade=True)
-                if rep is not None:
-                    print(f'>>> WIN [v21-CPU CERTIFIED!] score={float(bm.worse_score):.12f} wins={rep["wins"]}', flush=True)
-                    _record_milestone_if_due(bm.path, target_str)
-            if ep % 5 == 0:
-                _update_learner_state(
-                    5, 0.0,
-                    dax_idx=feeder_sched.dax_idx,
-                    oblique_idx=feeder_sched.oblique_idx,
-                    feeder_turn=feeder_sched.turn,
-                )
-                print(f'[v21-CPU] ep={ep} kind={kind} n={nv:4d} seeds={seeds_n} best={float(bm.worse_score):.9f}', flush=True)
+                job = _oblique_seam_job
+                task = (nv, float(bm.Ls[nv]) - 0.0005, d_arrs, 1.0, 0.03)
+            feeders[feeder_pool.submit(job, task)] = (kind, nv)
+
+    def collect_polish(done_futs):
+        cands = []
+        for fut in done_futs:
+            nv, kind = pending.pop(fut)
+            if fut.cancelled():
+                continue
+            try:
+                res = fut.result()
+                rn, bL, bq, rtag = res[0], res[1], res[2], res[3]
+                if bq is not None and rn in bm.Ls and bL < float(bm.Ls[rn]) - 1e-9:
+                    cands.append((rn, bq, rtag))
+            except Exception as exc:
+                _log_feeder_failure('cpu_polish_future', exc)
+        return cands
+
+    def publish_candidates(cands):
+        if not cands:
+            return
+        if _stop_requested():
+            saved_ps = _save_pending_cert_candidates(cands)
+            if saved_ps:
+                print(f'>>> [STOP-SAFE] Saved {len(saved_ps)} CPU candidate(s) to {PENDING_CERT_DIR.name}/', flush=True)
+            return
+        rep = bm.try_certify_and_publish(cands, gen_tag='v22_cpu', cascade_lshell=True, polish_cascade=True)
+        if rep is not None:
+            print(f'>>> WIN [v22-CPU CERTIFIED!] score={float(bm.worse_score):.12f} wins={rep["wins"]}', flush=True)
+            _record_milestone_if_due(bm.path, target_str)
+            target_sched.rebuild(bm.Ls, bm.ref)
+            feeder_sched.targets = feeder_target_list()
+
+    try:
+        while not _stop_requested() and float(bm.worse_score) > target_score:
+            dispatch_polish()
+            refill_feeders()
+            active = set(feeders) | set(pending)
+            if not active:
+                time.sleep(0.05)
+                continue
+            done, _ = wait(active, timeout=0.05, return_when=FIRST_COMPLETED)
+            for fut in done & set(feeders):
+                kind, nv = feeders.pop(fut)
+                seeds_n = 0
+                try:
+                    result = fut.result()
+                    if not _stop_requested():
+                        seeds_n = enqueue_seeds(kind, nv, result)
+                except Exception as exc:
+                    _log_feeder_failure(kind + '_future', exc)
+                ep += 1
+                if ep % 5 == 0:
+                    _update_learner_state(
+                        5, 0.0,
+                        dax_idx=feeder_sched.dax_idx,
+                        oblique_idx=feeder_sched.oblique_idx,
+                        feeder_turn=feeder_sched.turn,
+                    )
+                    print(
+                        f'[v22-CPU] ep={ep} kind={kind} n={nv:4d} seeds={seeds_n} '
+                        f'q={len(cand_queue)} pol={len(pending)}/{n_polish_workers} best={float(bm.worse_score):.9f}',
+                        flush=True,
+                    )
+                if ep % 10 == 0 and not _stop_requested():
+                    if _hot_sync_book(bm, find_best_book):
+                        target_sched.rebuild(bm.Ls, bm.ref)
+                        feeder_sched.targets = feeder_target_list()
+                        print(f'>>> [HOT-SYNC] Reloaded newer certified book: {bm.path.name} ({float(bm.worse_score):.12f})', flush=True)
+            cands = collect_polish(done & set(pending))
+            dispatch_polish()
+            refill_feeders()
+            publish_candidates(cands)
     finally:
+        cand_queue.clear()
+        for fut in list(feeders):
+            fut.cancel()
+        for fut in list(pending):
+            if not fut.running() and not fut.done():
+                fut.cancel()
         pool.shutdown(wait=True, cancel_futures=True)
+        feeder_pool.shutdown(wait=True, cancel_futures=True)
+        publish_candidates(collect_polish(list(pending)))
         _update_learner_state(
             0, 0.0,
             dax_idx=feeder_sched.dax_idx,
