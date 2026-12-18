@@ -21,3 +21,5 @@ app/runner.lock
 *.local_bak
 *.log
 app/v23_overnight.json
+app/ff_bridge.exe
+results/ff_trials/

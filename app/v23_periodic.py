@@ -192,7 +192,7 @@ def _index(q):
     return cKDTree(q[:, :2]), q[:, 2], np.sort(np.linalg.norm(q[:, :2], axis=1))
 
 
-def _same(q, index, threshold=.045):
+def _same(q, index, threshold=.045, *, angle_threshold=.045):
     tree, angles, radii = index
     xy = q[:, :2]
     if np.max(np.abs(np.sort(np.linalg.norm(xy, axis=1)) - radii)) > threshold:
@@ -205,7 +205,7 @@ def _same(q, index, threshold=.045):
             d, idx = tree.query(p * flip)
             if d.max() <= threshold:
                 delta = sign * flip[0] * flip[1] * q[:, 2] - angles[idx]
-                if np.abs((delta + math.pi / 4) % (math.pi / 2) - math.pi / 4).max() <= .045:
+                if np.abs((delta + math.pi / 4) % (math.pi / 2) - math.pi / 4).max() <= angle_threshold:
                     return True
     return False
 

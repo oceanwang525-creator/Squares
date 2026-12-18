@@ -1,5 +1,5 @@
 ﻿param([switch]$StartBoth)
-# Squares Offline Solver Desktop App v23.1 (Native Windows WPF, 100% Offline)
+# Squares Offline Solver Desktop App v23.2 (Native Windows WPF, 100% Offline)
 # Requires Windows PowerShell 5.1+ (.NET Framework WPF, built into Windows)
 
 Add-Type -AssemblyName PresentationFramework
@@ -13,7 +13,7 @@ $mutex = New-Object System.Threading.Mutex($true, 'Local\SquaresOfflineSolverApp
 if (-not $createdNew) {
     [System.Windows.MessageBox]::Show(
         "Squares 离线求解器已经在运行中，请查看任务栏窗口。",
-        "Squares 离线求解器 v23.1",
+        "Squares 离线求解器 v23.2",
         [System.Windows.MessageBoxButton]::OK,
         [System.Windows.MessageBoxImage]::Information
     ) | Out-Null
@@ -36,7 +36,7 @@ $IconFile    = Join-Path $AppDir 'squares_app.ico'
 $BaselineVal = [decimal]'22.05866761924274449502929513'
 $OvernightFile = Join-Path $AppDir 'v23_overnight.json'
 $AltStopFile = Join-Path $RootDir 'STOP_CODEX.txt'
-$RouteNames = [ordered]@{ periodic = '周期拼接'; cut = '加权切分'; replay = '再搜索'; seam = '接缝' }
+$RouteNames = [ordered]@{ periodic = '周期拼接'; seam = '接缝'; forge = 'FF'; cut = '加权切分'; replay = '再搜索' }
 
 # Load persisted settings
 $savedMode   = 'both'
@@ -58,7 +58,7 @@ function Save-AppSettings([string]$mode, [string]$target) {
 [xml]$xaml = @"
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Squares 离线求解器 v23.1"
+        Title="Squares 离线求解器 v23.2"
         Width="960" Height="700" MinWidth="860" MinHeight="600"
         WindowStartupLocation="CenterScreen"
         Background="#0D1117" Foreground="#E6EDF3"
@@ -174,7 +174,7 @@ function Save-AppSettings([string]$mode, [string]$target) {
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <TextBlock Text="Squares 离线求解器" FontSize="22" FontWeight="Bold" Foreground="#F0F6FC"/>
                     <Border Background="#1F6FEB" CornerRadius="5" Padding="7,2" Margin="10,4,0,2" VerticalAlignment="Center">
-                        <TextBlock Text="v23.1" FontSize="11" FontWeight="SemiBold" Foreground="#FFFFFF"/>
+                        <TextBlock Text="v23.2" FontSize="11" FontWeight="SemiBold" Foreground="#FFFFFF"/>
                     </Border>
                 </StackPanel>
                 <TextBlock Text="周期拼接、加权切分与接缝搜索 · GPU 筛选 · CPU 精修 · 双认证"
@@ -351,7 +351,7 @@ $LogBox          = $window.FindName('LogBox')
 $FooterText      = $window.FindName('FooterText')
 $WorkDirText     = $window.FindName('WorkDirText')
 if ($WorkDirText) { $WorkDirText.Text = "工作目录: $RootDir" }
-if ($FooterText)  { $FooterText.Text  = "v23.1 就绪 · 每降低 0.001 自动双认证备份到 $ResultsDir" }
+if ($FooterText)  { $FooterText.Text  = "v23.2 就绪 · 每降低 0.001 自动双认证备份到 $ResultsDir" }
 
 # Restore mode/target
 $TargetInput.Text = $savedTarget
@@ -423,10 +423,24 @@ function Update-RouteSummary([string]$chunk) {
         $line = $lines[$i]
         if ($line -match '^========== \[.*启动') {
             $script:LastStats = $script:LastQueue = $script:LastRoute = ''
+            $RoutesText.ToolTip = '日志文件 app\solver_live.log'
         } elseif ($line -match '^ep=(\d+).*\bq=(\d+)\+(\d+)') {
             $script:LastQueue = '第 {0} 轮 · 已提交 {1} · 等待 {2}' -f $Matches[1], $Matches[2], $Matches[3]
-        } elseif ($line -match '^\s*\[V23-(periodic|cut|replay|seam)\].*?\bn=\s*(\d+)') {
+        } elseif ($line -match '^\s*\[V23-(periodic|cut|replay|seam|forge)\].*?\bn=\s*(\d+)') {
             $script:LastRoute = '{0} n={1}' -f $RouteNames[$Matches[1]], $Matches[2]
+        } elseif ($line -match '^\s*\[FF-YIELD\]\s+(\{.*\})$') {
+            try {
+                $summary = $Matches[1] | ConvertFrom-Json -ErrorAction Stop
+                $tips = foreach ($key in $RouteNames.Keys) {
+                    $row = $summary.$key
+                    if ($row -and $row[0] -gt 0) {
+                        '{0}    {1} 批    {2:N2} 秒    降分 {3:N5} × 10⁻⁶' -f $RouteNames[$key], $row[0], $row[1], $row[2]
+                    }
+                }
+                if ($tips) {
+                    $RoutesText.ToolTip = (@('近一小时 · 估算资源耗时和直接双认证降分') + $tips) -join [Environment]::NewLine
+                }
+            } catch { }
         } elseif ($line -match '^\s*\[V23-STATS\]') {
             $items = foreach ($key in $RouteNames.Keys) {
                 $seeds = [regex]::Match($line, $key + '_seeds[^0-9]+(\d+)')
@@ -725,7 +739,7 @@ function Start-Solver([switch]$FromShortcut) {
     if ($null -ne $extPid -and $mode -ne 'cpu') {
         if ($FromShortcut) {
             $FooterText.Text = "检测到外部 RTX 5090 研究引擎 (PID=$extPid) 正在运行，已自动跳过重复占用显卡"
-            $LogBox.AppendText("`r`n[v23.1 安全保护] 检测到后台 RTX 5090 研究引擎 (PID=$extPid) 正在运行；已避免双开冲突。可随时点击「🔄 同步研究板」查看最新成绩，或切换「仅 CPU 模式」。`r`n")
+            $LogBox.AppendText("`r`n[v23.2 安全保护] 检测到后台 RTX 5090 研究引擎 (PID=$extPid) 正在运行；已避免双开冲突。可随时点击「🔄 同步研究板」查看最新成绩，或切换「仅 CPU 模式」。`r`n")
             if ($ChkAutoScroll.IsChecked) { $LogBox.ScrollToEnd() }
             return
         }
@@ -762,7 +776,7 @@ function Start-Solver([switch]$FromShortcut) {
     $psi.CreateNoWindow = $true
     [void][System.Diagnostics.Process]::Start($psi)
 
-    $FooterText.Text = "正在启动 v23.1 离线求解器 (mode=$mode, target=$tgtStr) · 可随时点击「安全停止」释放显卡"
+    $FooterText.Text = "正在启动 v23.2 离线求解器 (mode=$mode, target=$tgtStr) · 可随时点击「安全停止」释放显卡"
     Set-BadgeStyle "● 正在启动..." "#11243A" "#1F6FEB" "#58A6FF"
     $BtnStart.IsEnabled = $false
     $BtnStop.IsEnabled  = $true
@@ -800,7 +814,7 @@ $window.Add_Closing({
     if ($null -ne $info -and $BtnStop.IsEnabled) {
         $res = [System.Windows.MessageBox]::Show(
             "求解器正在后台计算中！`n`n点击「是」：先安全停止求解器并释放显卡，然后关闭窗口（去打游戏选这个）`n点击「否」：仅关闭窗口，求解器继续在后台挂机计算`n点击「取消」：留在当前窗口",
-            "Squares 离线求解器 v23.1",
+            "Squares 离线求解器 v23.2",
             [System.Windows.MessageBoxButton]::YesNoCancel,
             [System.Windows.MessageBoxImage]::Question
         )
@@ -832,7 +846,7 @@ $timer.Add_Tick({
 
 $skipAutoStart = Test-BlockShortcutStart
 if (-not (Test-Path $LogFile)) {
-    $LogBox.Text = "[Squares 离线求解器 v23.1] 点击「开始离线计算」启动搜索。点击「安全停止」保存进度并退出。`r`n"
+    $LogBox.Text = "[Squares 离线求解器 v23.2] 点击「开始离线计算」启动搜索。点击「安全停止」保存进度并退出。`r`n"
 } else {
     Tail-SolverLog
 }

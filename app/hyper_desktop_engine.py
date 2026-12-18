@@ -6,8 +6,8 @@ Combines ALL verified Gen 47-51 breakthroughs into one 100% offline, STOP.txt-sa
      - Gen 51 C4/C2/C1-Equivariant Nematic-Pinned L_p Superellipse + GPU Defect-Teleport Basin-Hopping (`gen_51/gpu_equivariant_nematic_lp_5090.cu`)
      - Rejection-Free Event-Chain MC (`gen_49/gpu_ecmc_5090.cu`)
      - Deformable-Cell Anisotropic Shear Cycling (ASC)
-     - K枚nig SCC + Epitaxial + Memetic BHPT + Elite BHPT + Live Pareto Brick Factory (13,877 bricks)
-     - Strict 72掳C hardware thermal guard (`thermal_guard.gpu_guard`)
+     - König SCC + Epitaxial + Memetic BHPT + Elite BHPT + Live Pareto Brick Factory (13,877 bricks)
+     - Strict 72°C hardware thermal guard (`thermal_guard.gpu_guard`)
   2. Gen 50B 2D Dual-Axis + Half-Row Sawtooth Cloner (produced -3.25mm world-record win on n=631!)
      + Domain-Aware Oblique-Lattice Stepped Seam (`oblique_seam/seam_compiler.py`), with automatic
      post-win cross-shell propagation across dm=-10..+10!
@@ -168,7 +168,7 @@ def _cpu_pool_split(n_workers: int) -> Tuple[int, int]:
 
 
 def _dual_axis_clone_job(task):
-    """Pure-CPU worker (Gen 50B + Gen 52 compact_k_subset): 2D Dual-Axis + Half-Row Sawtooth K枚nig clone."""
+    """Pure-CPU worker (Gen 50B + Gen 52 compact_k_subset): 2D Dual-Axis + Half-Row Sawtooth König clone."""
     donor_n, donor_arr, Ls_book = task
     if _stop_requested():
         return []
@@ -224,7 +224,7 @@ def _dual_axis_clone_job(task):
 
 
 def _triple_konig_job(task):
-    """Pure-CPU worker (Gen 52): Soft-tolerance 3-donor joint K枚nig + dual-contact SAT snap + compact_k_subset."""
+    """Pure-CPU worker (Gen 52): Soft-tolerance 3-donor joint König + dual-contact SAT snap + compact_k_subset."""
     n, L_inc, donor_arrs, seconds, seed_v = task
     if _stop_requested():
         return (n, [])
@@ -237,6 +237,11 @@ def _triple_konig_job(task):
     except Exception as exc:
         _log_feeder_failure('triple_konig', exc)
         return (n, [])
+
+
+def _timed_polish(task):
+    t0 = time.monotonic()
+    return _cpu_polish_job(task), time.monotonic()-t0
 
 
 def _cpu_polish_job(task):
@@ -632,7 +637,7 @@ def _record_milestone_if_due(csv_path: Path, target_str: str) -> bool:
 
 
 def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_workers: Optional[int] = None) -> Path:
-    """Unified v23.1 Full-Power RTX 5090 + Gen 51 Equivariant Lp+DTBH + Gen 50B Dual-Axis Cloner + Fast Exact Polish."""
+    """Unified v23.2 Full-Power RTX 5090 + Gen 51 Equivariant Lp+DTBH + Gen 50B Dual-Axis Cloner + Fast Exact Polish."""
     target_str = target_str or os.environ.get('SQUARES_TARGET', '22.00')
     target_score = float(target_str)
 
@@ -772,9 +777,14 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
         ops_cycle = [op for op in ops_cycle if op != 'equivariant_lp_dtbh']
 
     from v23_search import shortlist
-    from v231_search import AdaptivePlan, generate, polish_limit
+    from v231_search import AdaptivePlan, timed_generate, forge_source, polish_limit
+    from ff_policy import ClosedLayouts
+    closed = ClosedLayouts()
+    timings = {}
+    ff_source = forge_source() if seam_pool is not None else None
     targets = _LeaderGapTargetScheduler(bm.Ls, bm.ref)
-    plan = AdaptivePlan(ROOT / 'app' / 'solver_live.log')
+    plan = AdaptivePlan(ROOT / 'app' / 'solver_live.log', source=ff_source)
+    print(f'[FF] optional CPU operators available={plan.policy.forge}',flush=True)
     followup = set()
     # Seed propagation with this night's actual, dual-certified improvements.
     # Only the recent lineage of the selected book can supply donors.
@@ -795,7 +805,7 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
         if donor in bm.Ls:
             plan.win(donor, bm.Ls, targets.weight['main'])
 
-    print(f'[V23.1] stalled periodic groups={sum(v >= 2 for v in plan.failed.values())}', flush=True)
+    print(f'[V23.2] stalled periodic groups={sum(v >= 2 for v in plan.failed.values())}', flush=True)
     macro_pending = None
     sched_state = _load_scheduler_state()
     op_sched = _OpScheduler(ops_cycle, start_cursor=sched_state['op_cursor'])
@@ -816,7 +826,7 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
     cascade_stack: List[Tuple[int, int]] = []
     in_cascade: Dict[int, int] = {}
     pending: List[Tuple] = []
-    cand_queue: List[Tuple[float, int, Tuple, str]] = []  # priority-sorted (score_key, seq, task, kind)
+    cand_queue: List[Tuple[float, int, Tuple, str, float]] = []  # priority-sorted (score_key, seq, task, kind, estimate)
     cand_seq = 0
     seam_futs: List = []
     dax_futs: List = []
@@ -834,7 +844,7 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
     total_gain = 0.0
 
     print(
-        f'Squares v23.1 Adaptive Seam Hyper-Engine ready | mode={mode} | target<={target_str} | '
+        f'Squares v23.2 Adaptive Geometry Hyper-Engine ready | mode={mode} | target<={target_str} | '
         f'book={bm.path.name} ({float(bm.worse_score):.12f}) | elites={el_cnt} | '
         f'eqnlp={"ON(B=680)" if eq_lp_eng is not None else "OFF"} | alm=B170 pinned FP64 | ecmc=B680 | '
         f'ops={len(ops_cycle)} cursor={op_sched.cursor} | '
@@ -845,27 +855,33 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
     def dispatch_polish():
         """Keep ALL CPU polish workers 100% saturated with highest-priority candidates without blocking GPU!"""
         while len(pending) < active_target and cand_queue and not _stop_requested():
-            _, _, task, kind = cand_queue.pop(0)
+            _, _, task, kind, estimate = cand_queue.pop(0)
             if task[2] != bm.Ls[task[0]]:
                 task = (task[0], task[1], bm.Ls[task[0]], *task[3:])
             plan.stats['dispatched_' + kind] += 1
-            fut = pool.submit(_cpu_polish_job, task)
+            fut = pool.submit(_timed_polish, task)
+            timings[fut] = (task[1],task[2],estimate)
             pending.append((fut, task[0], kind))
 
     def enqueue_polish(nv: int, qi: np.ndarray, Ln: float, Lref: float, tag: str, budget: float, kind: str, inf_i: float, diff_t: bool = False):
         nonlocal cand_seq
+        if kind != 'replay' and closed.duplicate(nv, Ln, inf_i, qi):
+            plan.stats['skip_closed'] += 1
+            return False
         cand_seq += 1
         # Lower prio runs first: larger expected score drop (Ln - inf_i)/sqrt(n) + bonus for novel topology
         prio = -((Ln - inf_i) / math.sqrt(nv) + (0.00006 / math.sqrt(nv) if diff_t else 0.0))
         if kind in ('periodic', 'seam') and diff_t:
             prio -= .00045 / math.sqrt(nv)
         task = (nv, qi, Ln, Lref, tag, budget)
-        cand_queue.append((prio, cand_seq, task, kind))
+        cand_queue.append((prio, cand_seq, task, kind, inf_i))
         cand_queue.sort(key=lambda x: (x[0], x[1]))
         if len(cand_queue) > max_queued:
             plan.stats['dropped_' + cand_queue[-1][3]] += 1
-            del cand_queue[max_queued:]
+            if cand_queue.pop()[1] == cand_seq:
+                return False
         dispatch_polish()
+        return True
 
     def _save_state_now():
         nonlocal ep_since_save, gain_since_save
@@ -902,16 +918,20 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
             return
         cands = []
         for fut, nv, tag in ready:
+            inp, base, proxy = timings.pop(fut)
             if fut.cancelled():
                 continue
             try:
-                res = fut.result()
+                res, spent = fut.result()
+                plan.policy.record(tag, seconds=spent/n_polish_workers)
                 rn, bL, bq, rtag = res[0], res[1], res[2], res[3]
                 err_s = res[4] if len(res) > 4 else ''
                 if err_s and err_s not in seen_worker_errs and len(seen_worker_errs) < 8:
                     seen_worker_errs.add(err_s)
                     print(f'  [POLISH-WORKER-ERR] n={rn} tag={rtag}: {err_s}', flush=True)
-                if bq is not None and tag in ('cut', 'periodic', 'seam') and bL < bm.Ls[rn] + .002:
+                if not err_s and bq is not None and np.isfinite(bL) and bL >= base:
+                    closed.add(nv,base,proxy,inp)
+                if bq is not None and tag in ('cut', 'periodic', 'seam', 'forge') and bL < bm.Ls[rn] + .002:
                     from scipy.spatial import cKDTree
                     tree = cKDTree(normalize_pose(bm.gs[rn])[:, :2])
                     dist = D4BasinSet.dist_to_tree(normalize_pose(bq), tree)
@@ -938,7 +958,7 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
                 )
             return
         old_sc = float(bm.worse_score)
-        rep = bm.try_certify_and_publish(cands, gen_tag='v231_hyper', cascade_lshell=True, polish_cascade=True)
+        rep = bm.try_certify_and_publish(cands, gen_tag='v232_hyper', cascade_lshell=True, polish_cascade=True)
         if rep is not None:
             new_sc = float(bm.worse_score)
             dg = old_sc - new_sc
@@ -954,6 +974,7 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
             _save_state_now()
             _record_milestone_if_due(bm.path, target_str)
             for nw in rep['wins']:
+                plan.policy.credit(bm.meta, rep, nw)
                 # Attribute a batch to each certified group separately.
                 gain = min(map(float, bm.meta.get('gains', {}).get(str(nw), [0.]))) * math.sqrt(nw)
                 if gain > .00005:
@@ -986,25 +1007,37 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
             if not fut.done():
                 return
             macro_pending = None
-            qs = fut.result()
+            try:
+                qs, gen_seconds = fut.result()
+            except Exception as exc:
+                if route != 'forge':
+                    raise
+                plan.policy.forge = False
+                print(f'[FF] optional generators disabled: {exc}', flush=True)
+                return
+            plan.policy.record(route, seconds=gen_seconds/n_feeder_workers, pull=True)
             chosen = []
+            admitted = 0
             if qs and not _stop_requested():
                 L = float(bm.Ls[nv])
                 out = eng.run_deformable_asc_episode(
                     nv, normalize_pose(bm.gs[nv]), L, [], stop_path, macro=qs)
+                plan.policy.record(route, seconds=out[-1])
                 add_elites(nv, out[5])
-                chosen = shortlist(out[4], L)
+                chosen = shortlist(out[4], L, limit=len(out[4]))
                 for _, qi, side, dist, _ in chosen:
-                    enqueue_polish(nv, qi, L, float(bm.ref.get(nv, L)),
-                                   'v23_' + route, 20., route, side, diff_t=dist >= .08)
+                    if admitted >= 2:
+                        break
+                    admitted += int(enqueue_polish(nv, qi, L, float(bm.ref.get(nv, L)),
+                                   'v23_' + route, 20., route, side, diff_t=dist >= .08))
                 print(f'[V23-{route}] n={nv} seeds={len(qs)} dL={out[0]:+.7f} '
-                      f'polish={len(chosen)} time={out[-1]:.2f}s', flush=True)
-            plan.remember(route, nv, qs, len(chosen))
+                      f'polish={admitted} time={out[-1]:.2f}s', flush=True)
+            plan.remember(route, nv, qs, admitted)
         if not _stop_requested():
             main = targets.weight['main'] or targets.weight['side'] or targets.weight['sweep']
             route, nv, parent = plan.pick(main, bm.Ls, bm.ref)
             args = plan.prepare(route, nv, bm, elites, parent)
-            fut = seam_pool.submit(generate, route, nv, bm.Ls[nv], *args, time.time_ns())
+            fut = seam_pool.submit(timed_generate, route, nv, bm.Ls[nv], *args, time.time_ns())
             macro_pending = (route, nv, fut)
 
     def drain_oblique_and_handoffs():
@@ -1052,7 +1085,7 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
                     keep_d.append(df)
             dax_futs[:] = keep_d
 
-        # 1c. Screen completed Gen 52 Soft Triple-K枚nig + Dual-Contact Snap seeds on RTX 5090!
+        # 1c. Screen completed Gen 52 Soft Triple-König + Dual-Contact Snap seeds on RTX 5090!
         if triple_futs:
             keep_t = []
             for tf in triple_futs:
@@ -1109,9 +1142,9 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
                     continue
                 processed_handoffs.add(fp.name)
                 try:
-                    d = np.load(fp)
-                    nv = int(d['n'])
-                    arrs = d['arrs']
+                    with np.load(fp, allow_pickle=False) as d:
+                        nv = int(d['n'])
+                        arrs = d['arrs']
                     if arrs.ndim == 2:
                         arrs = arrs[None, :, :]
                     cand_list = [arrs[i] for i in range(len(arrs)) if arrs[i].shape == (nv, 3)]
@@ -1143,12 +1176,14 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
                     macro_pending[2].cancel()
                     macro_pending = None
                 plan.parents.clear()
+                closed.clear()
                 print(f'[HOT-SYNC] {bm.path.name}', flush=True)
             if len(cand_queue) < 30 or ep_count % 2 == 0:
                 step_geometry()
             if ep_count % 9 == 0:
                 drain_oblique_and_handoffs()
             if ep_count and ep_count % 50 == 0:
+                print('[FF-YIELD] ' + json.dumps(plan.policy.summary()), flush=True)
                 print(f'[V23-STATS] targets={dict(targets.picks)} geometry={dict(plan.stats)}', flush=True)
             if _stop_requested():
                 break
@@ -1245,8 +1280,8 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
                 gate = 0.0014 if diff_t else 0.00065
                 if inf_i < ref_base + gate:
                     bud = 18.0 if (dL_i > 1e-6 or nv >= 500) else 12.0
-                    enqueue_polish(nv, qi, Ln, Lref, f'v23_{op}', bud, op, inf_i, diff_t=diff_t)
-                    n_sub += 1
+                    if enqueue_polish(nv, qi, Ln, Lref, f'v23_{op}', bud, op, inf_i, diff_t=diff_t):
+                        n_sub += 1
 
             if is_casc and casc_step < 6 and (best_dL > -0.00015 or n_sub > 0):
                 cascade_stack.append((nv, casc_step + 1))
@@ -1268,7 +1303,7 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
         if ep_since_save > 0 or gain_since_save > 0 or ep_count > 0:
             _save_state_now()
         print(
-            f'=== SQUARES v23.1 HYPER-ENGINE STOPPED | eps={ep_count} wins={total_wins} '
+            f'=== SQUARES v23.2 HYPER-ENGINE STOPPED | eps={ep_count} wins={total_wins} '
             f'gain={total_gain:+.9f} best={bm.path.name} ===',
             flush=True,
         )
@@ -1276,7 +1311,7 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
 
 
 def run_desktop_cpu(target_str: Optional[str] = None) -> Path:
-    """Pure-CPU v21.3 pipelined offline engine (0% GPU usage): async Dual-Axis + Soft Triple-K枚nig + Oblique Seam feeders overlapped with parallel Fast Exact Polish."""
+    """Pure-CPU v21.3 pipelined offline engine (0% GPU usage): async Dual-Axis + Soft Triple-König + Oblique Seam feeders overlapped with parallel Fast Exact Polish."""
     os.environ['CUDA_VISIBLE_DEVICES'] = '-1'
     target_str = target_str or os.environ.get('SQUARES_TARGET', '22.00')
     target_score = float(target_str)

@@ -1,6 +1,10 @@
 """Adaptive periodic search and bounded sharing of successful layouts."""
 from collections import Counter, deque
 import re
+import os
+import time
+from pathlib import Path
+from ff_policy import YieldPolicy
 
 import numpy as np
 from v23_periodic import periodic_donor_ids, generate_periodic
@@ -8,8 +12,11 @@ from v23_search import SearchPlan, build_seeds, parents_for
 
 
 class AdaptivePlan(SearchPlan):
-    def __init__(self, history=None):
+    def __init__(self, history=None, source=None):
         super().__init__()
+        self.source = source
+        self.policy = YieldPolicy(forge=bool(source))
+        self.seam_gate = Counter()
         self.failed = Counter()
         self.recent = {}
         self.promoted = deque(maxlen=32)
@@ -29,6 +36,7 @@ class AdaptivePlan(SearchPlan):
                             self.observe(nv, int(match[3]))
                         else:
                             self.seam_visits[nv] += 1
+                            self.seam_gate[nv] += int(match[3])
 
     def observe(self, n, polished):
         self.failed[n] = 0 if polished else self.failed[n]+1
@@ -52,10 +60,22 @@ class AdaptivePlan(SearchPlan):
                 if n in targets:
                     self.stats['propagated'] += 1
                     return 'periodic', n, donor
+        # Reserve the previous replay slots for cost-aware exploration.
         if self.turn % 10 == 0:
             live = [k for k,(side,_) in self.parents.items()
                     if k in targets and Ls[k] <= side < Ls[k]+.002 and
                     self.turn - self.last_replay.get(k, -100) >= 80]
+            arm = self.policy.choose(bool(live))
+            if arm == 'forge':
+                key = lambda k: (self.visits[arm,k], self.failed[k]<2,
+                                 bool(self.seam_gate[k]), not self.seam_visits[k], -targets[k], k)
+                n = min(targets,key=key)
+                self.visits[arm,n] += 1
+                return arm, n, None
+            if arm in ('periodic','seam','cut'):
+                n = min(targets,key=lambda k: (self.visits[arm,k],-targets[k],k))
+                self.visits[arm,n] += 1
+                return arm, n, None
             if live:
                 n = min(live, key=lambda k: (self.parents[k][0]-Ls[k]) /
                         max(.0005, Ls[k]-ref.get(k,Ls[k])))
@@ -74,6 +94,16 @@ class AdaptivePlan(SearchPlan):
         return route, n, None
 
     def prepare(self, route, n, bm, elites, parent):
+        if route == 'forge':
+            k = int(np.ceil(np.sqrt(n)))
+            s = n - (k-1)**2
+            ids = {n+i for i in range(-2,4)}
+            for m in (k-2,k,k+1):
+                ids.update(m*m+s+i for i in (-1,0,1))
+            gs = {m:bm.gs[m] for m in ids if m in bm.gs}
+            Ls = {m:bm.Ls[m] for m in gs}
+            parents = [bm.gs[n]] + [q for gap,q in elites.get(n,[]) if gap <= .006][:5]
+            return (self.source,gs,Ls,parents), (), False
         if route not in ('periodic', 'seam'):
             return parents_for(route, n, bm, elites, parent), (), False
         if route == 'seam':
@@ -107,6 +137,8 @@ class AdaptivePlan(SearchPlan):
         return donors, old, explore
 
     def remember(self, route, n, qs, polished):
+        if route == 'seam':
+            self.seam_gate[n] += polished
         if route == 'periodic':
             self.observe(n, polished)
             if qs:
@@ -133,3 +165,21 @@ def polish_limit(queue, op, cascade):
     if op in ('equivariant_lp_dtbh', 'family_brick_melt', 'ecmc_konig_alm'):
         return 1 if queue >= 20 else 2
     return 2 if queue >= 20 else 3
+
+
+def forge_source():
+    default = Path(__file__).resolve().parents[2] / 'Square' / '.external' / 'familyforge'
+    path = os.environ.get('SQUARES_FAMILYFORGE',str(default))
+    return path if path and (Path(path)/'python/familyforge/motif_miner.py').is_file() else None
+
+
+def timed_generate(route,n,L,donors,old,explore,seed):
+    start = time.monotonic()
+    if route == 'forge':
+        from ff_py_bridge import PyBridge
+        from ff_fusion import construct
+        path,gs,Ls,parents = donors
+        qs = construct(PyBridge(path,gs,Ls),n,L,parents,seed)
+    else:
+        qs = generate(route,n,L,donors,old,explore,seed)
+    return qs, time.monotonic()-start

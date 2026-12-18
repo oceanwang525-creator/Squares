@@ -153,7 +153,7 @@ def session(hours, log, prior=None):
             fields = dict(baseline=baseline, deadline=timestamp(now + duration))
         deadline = time.monotonic() + duration
         update(state, **fields)
-        print(f"\n========== [{timestamp()}] 启动离线求解器 v23.1 both {duration/3600:.3f}h {baseline['file']} ==========", flush=True)
+        print(f"\n========== [{timestamp()}] 启动离线求解器 v23.2 both {duration/3600:.3f}h {baseline['file']} ==========", flush=True)
         proc = subprocess.Popen(
             [str(ROOT / "runtime/python.exe"), "-I", "-B", "-X", "utf8", "-u", str(ROOT / "run.py"), "both"],
             cwd=ROOT, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT,

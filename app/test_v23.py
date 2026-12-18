@@ -1,6 +1,7 @@
 """Run from the isolated runtime via run.py test [--cpu-only]."""
 import unittest
 import numpy as np
+import test_ff_fusion
 import test_v231_seam
 import test_v23_cut
 import test_v23_periodic
@@ -77,6 +78,7 @@ def run_all():
     loader = unittest.defaultTestLoader
     suite = unittest.TestSuite([loader.loadTestsFromModule(test_v23_cut),
                                 loader.loadTestsFromModule(test_v231_seam),
+                                loader.loadTestsFromModule(test_ff_fusion),
                                 loader.loadTestsFromModule(test_v23_periodic),
                                 loader.loadTestsFromTestCase(SearchTest)])
     if not unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful():
