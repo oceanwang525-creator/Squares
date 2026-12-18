@@ -1,0 +1,94 @@
+[
+ {
+  "n": 303,
+  "crystals": 6,
+  "raw_best_mm": -6.777826864006187,
+  "direct": 1,
+  "hybrids": 1,
+  "alm_mm": 20.268597714721892,
+  "d4": 0.7669301853811183,
+  "gain_mm": -22.313578385194432,
+  "verdict": "STOP-LOSS"
+ },
+ {
+  "n": 401,
+  "crystals": 3,
+  "verdict": "no seeds"
+ },
+ {
+  "n": 530,
+  "crystals": 1,
+  "raw_best_mm": 12.41039641545072,
+  "direct": 1,
+  "hybrids": 0,
+  "alm_mm": 12.422436568808592,
+  "d4": 0.8478994187014982,
+  "gain_mm": -12.41039641552888,
+  "verdict": "STOP-LOSS"
+ },
+ {
+  "n": 602,
+  "crystals": 12,
+  "raw_best_mm": -29.908071150938298,
+  "direct": 7,
+  "hybrids": 51,
+  "alm_mm": 4.988903234991682,
+  "d4": 0.758685652689417,
+  "gain_mm": -5.418742600468818,
+  "verdict": "STOP-LOSS"
+ },
+ {
+  "n": 635,
+  "crystals": 2,
+  "verdict": "no seeds"
+ },
+ {
+  "n": 740,
+  "crystals": 2,
+  "raw_best_mm": 6.134167566795412,
+  "direct": 1,
+  "hybrids": 0,
+  "alm_mm": 28.17599464010101,
+  "d4": 0.9000522082039756,
+  "gain_mm": NaN,
+  "verdict": "STOP-LOSS"
+ },
+ {
+  "n": 795,
+  "crystals": 4,
+  "raw_best_mm": -7.827979182433609,
+  "direct": 1,
+  "hybrids": 5,
+  "alm_mm": 2.030811866170268,
+  "d4": 0.2995726369037381,
+  "gain_mm": -1.2117155403679192,
+  "verdict": "STOP-LOSS"
+ },
+ {
+  "n": 853,
+  "crystals": 4,
+  "verdict": "no seeds"
+ },
+ {
+  "n": 913,
+  "crystals": 2,
+  "raw_best_mm": -10.29214178643656,
+  "direct": 1,
+  "hybrids": 1,
+  "alm_mm": 7.2616031084571375,
+  "d4": 0.8507309852365523,
+  "gain_mm": -7.232995438421597,
+  "verdict": "STOP-LOSS"
+ },
+ {
+  "n": 975,
+  "crystals": 5,
+  "raw_best_mm": -16.954784832510228,
+  "direct": 1,
+  "hybrids": 0,
+  "alm_mm": 28.186576741560998,
+  "d4": 0.8562693060468176,
+  "gain_mm": NaN,
+  "verdict": "STOP-LOSS"
+ }
+]

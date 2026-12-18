@@ -1,0 +1,77 @@
+[
+ {
+  "n": 303,
+  "verdict": "no variants"
+ },
+ {
+  "n": 401,
+  "verdict": "no variants"
+ },
+ {
+  "n": 530,
+  "verdict": "no variants"
+ },
+ {
+  "n": 602,
+  "variants": 3,
+  "alm_mm": 29.41278514742862,
+  "d4": 0.2676504820145261,
+  "any_best_mm": 29.41278514742862,
+  "gain_mm": NaN,
+  "verdict": "STOP-LOSS"
+ },
+ {
+  "n": 635,
+  "variants": 4,
+  "alm_mm": 0.020754147133317247,
+  "d4": 0.14076314525347833,
+  "any_best_mm": 0.020754147133317247,
+  "gain_mm": -9.947598300641403e-11,
+  "verdict": "CONTINUE"
+ },
+ {
+  "n": 740,
+  "variants": 4,
+  "alm_mm": 7.939647319457066,
+  "d4": 0.27775162792532665,
+  "any_best_mm": 7.939647319457066,
+  "gain_mm": -8.02469050749366,
+  "verdict": "STOP-LOSS"
+ },
+ {
+  "n": 795,
+  "variants": 6,
+  "alm_mm": 4.478777089527597,
+  "d4": 0.7991285728431354,
+  "any_best_mm": 4.478777089527597,
+  "gain_mm": -4.498818342085542,
+  "verdict": "STOP-LOSS"
+ },
+ {
+  "n": 853,
+  "variants": 2,
+  "alm_mm": 13.298353233491156,
+  "d4": 0.2012028315301035,
+  "any_best_mm": 13.298353233491156,
+  "gain_mm": NaN,
+  "verdict": "STOP-LOSS"
+ },
+ {
+  "n": 913,
+  "variants": 6,
+  "alm_mm": 10.560919309444472,
+  "d4": 0.33356063410079323,
+  "any_best_mm": 10.560919309444472,
+  "gain_mm": NaN,
+  "verdict": "STOP-LOSS"
+ },
+ {
+  "n": 975,
+  "variants": 4,
+  "alm_mm": 6.389516388470184,
+  "d4": 0.8096754474328488,
+  "any_best_mm": 6.389516388470184,
+  "gain_mm": NaN,
+  "verdict": "STOP-LOSS"
+ }
+]

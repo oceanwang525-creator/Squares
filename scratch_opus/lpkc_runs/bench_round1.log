@@ -1,0 +1,10 @@
+n=303 rigid L*-L_inc: tol0=77.0mm tol.02=62.5mm skel=18 | ALM best(d4>0.1)=+61.34mm d4=0.779 | exact gain=-59.7281mm | compile 22s gpu 0s total 29s | STOP-LOSS
+n=401 rigid L*-L_inc: tol0=71.0mm tol.02=66.0mm skel=11 | ALM best(d4>0.1)=+67.03mm d4=0.697 | exact gain=+nanmm | compile 25s gpu 0s total 33s | STOP-LOSS
+n=530 rigid L*-L_inc: tol0=76.0mm tol.02=72.0mm skel=15 | ALM best(d4>0.1)=+63.74mm d4=0.702 | exact gain=+nanmm | compile 28s gpu 1s total 37s | STOP-LOSS
+n=602: no rigid skeleton reaches n below the next integer side (23s) -> STOP-LOSS
+n=635 rigid L*-L_inc: tol0=92.1mm tol.02=87.6mm skel=48 | ALM best(d4>0.1)=+72.87mm d4=0.873 | exact gain=+nanmm | compile 36s gpu 1s total 45s | STOP-LOSS
+n=740 rigid L*-L_inc: tol0=78.0mm tol.02=76.0mm skel=48 | ALM best(d4>0.1)=+57.76mm d4=0.848 | exact gain=+nanmm | compile 34s gpu 1s total 43s | STOP-LOSS
+n=795 rigid L*-L_inc: tol0=77.0mm tol.02=70.0mm skel=48 | ALM best(d4>0.1)=+52.49mm d4=0.783 | exact gain=+nanmm | compile 39s gpu 1s total 48s | STOP-LOSS
+n=853 rigid L*-L_inc: tol0=78.0mm tol.02=73.0mm skel=48 | ALM best(d4>0.1)=+58.28mm d4=0.772 | exact gain=+nanmm | compile 37s gpu 1s total 46s | STOP-LOSS
+n=913 rigid L*-L_inc: tol0=76.0mm tol.02=76.0mm skel=48 | ALM best(d4>0.1)=+56.58mm d4=0.851 | exact gain=+nanmm | compile 39s gpu 1s total 48s | STOP-LOSS
+n=975 rigid L*-L_inc: tol0=76.0mm tol.02=75.0mm skel=48 | ALM best(d4>0.1)=+52.06mm d4=0.864 | exact gain=+nanmm | compile 44s gpu 1s total 53s | STOP-LOSS

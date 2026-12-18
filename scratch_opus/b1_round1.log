@@ -1,0 +1,11 @@
+wide periodic bank (+30mm) built in 6.3s: 303:6, 401:3, 530:1, 602:12, 635:2, 740:2, 795:4, 853:4, 913:2, 975:5
+n=303 crystals=6 (best raw -6.8mm iexc-2 from 377) direct=1 hybrids=1 | ALM best(d4>0.1)=+20.27mm d4=0.767 | exact gain=-22.3136mm | 5s | STOP-LOSS
+n=401: 3 crystals but no count-n seed -> STOP-LOSS
+n=530 crystals=1 (best raw +12.4mm ach1+2 from 443) direct=1 hybrids=0 | ALM best(d4>0.1)=+12.42mm d4=0.848 | exact gain=-12.4104mm | 4s | STOP-LOSS
+n=602 crystals=12 (best raw -29.9mm iexc-1 from 651) direct=7 hybrids=51 | ALM best(d4>0.1)=+4.99mm d4=0.759 | exact gain=-5.4187mm | 8s | STOP-LOSS
+n=635: 2 crystals but no count-n seed -> STOP-LOSS
+n=740 crystals=2 (best raw +6.1mm iexc-2 from 854) direct=1 hybrids=0 | ALM best(d4>0.1)=+28.18mm d4=0.900 | exact gain=+nanmm | 9s | STOP-LOSS
+n=795 crystals=4 (best raw -7.8mm ach1+1 from 739) direct=1 hybrids=5 | ALM best(d4>0.1)=+2.03mm d4=0.300 | exact gain=-1.2117mm | 18s | STOP-LOSS
+n=853: 4 crystals but no count-n seed -> STOP-LOSS
+n=913 crystals=2 (best raw -10.3mm iexc-1 from 974) direct=1 hybrids=1 | ALM best(d4>0.1)=+7.26mm d4=0.851 | exact gain=-7.2330mm | 10s | STOP-LOSS
+n=975 crystals=5 (best raw -17.0mm ach1+1 from 912) direct=1 hybrids=0 | ALM best(d4>0.1)=+28.19mm d4=0.856 | exact gain=+nanmm | 9s | STOP-LOSS

@@ -1,0 +1,183 @@
+B1-full: 170 main-mine targets on optimized-22.058833541865876.csv; periodic bank (+30mm) covers 162 in 6.8s
+n= 303 gap=5.87mm crystals=6 seeds=1+11 | ALM best(d4>0.1)=+15.78mm d4=0.790 | exact=-15.8560mm | 4s | STOP-LOSS
+n= 401 gap=6.09mm crystals=3 seeds=0 | STOP-LOSS (0s)
+n= 341 gap=5.30mm crystals=5 seeds=2+32 | ALM best(d4>0.1)=+9.99mm d4=0.818 | exact=-10.7912mm | 3s | STOP-LOSS
+n= 602 gap=6.59mm crystals=12 seeds=7+56 | ALM best(d4>0.1)=+4.94mm d4=0.759 | exact=-5.9142mm | 7s | STOP-LOSS
+n= 853 gap=7.47mm crystals=4 seeds=0+5 | ALM best(d4>0.1)=+6.78mm d4=0.730 | exact=-7.2625mm | 10s | STOP-LOSS
+n= 636 gap=6.42mm crystals=6 seeds=3+22 | ALM best(d4>0.1)=+16.47mm d4=0.738 | exact=+nanmm | 9s | STOP-LOSS
+n= 530 gap=5.83mm crystals=1 seeds=1+0 | ALM best(d4>0.1)=+12.43mm d4=0.848 | exact=-12.4104mm | 5s | STOP-LOSS
+n= 449 gap=5.16mm crystals=4 seeds=0+1 | ALM best(d4>0.1)=+17.64mm d4=0.850 | exact=-17.9170mm | 6s | STOP-LOSS
+  [HOT-SYNC] now on optimized-22.058833375798153.csv
+n= 582 gap=5.40mm crystals=6 seeds=0 | STOP-LOSS (0s)
+n= 643 gap=5.67mm crystals=13 seeds=4+3 | ALM best(d4>0.1)=+5.99mm d4=0.807 | exact=-5.9729mm | 7s | STOP-LOSS
+n= 997 gap=6.89mm crystals=4 seeds=3+56 | ALM best(d4>0.1)=+11.99mm d4=0.809 | exact=+nanmm | 10s | STOP-LOSS
+n= 585 gap=5.01mm crystals=1 seeds=0 | STOP-LOSS (0s)
+n= 637 gap=5.18mm crystals=9 seeds=3+13 | ALM best(d4>0.1)=+7.34mm d4=0.747 | exact=-7.9011mm | 9s | STOP-LOSS
+D:\Square\Squares\.public-merge-inputs\gpu_engine.py:613: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  res = linprog(
+n= 653 gap=5.17mm crystals=9 seeds=5+56 | ALM best(d4>0.1)=+0.94mm d4=0.781 | exact=-0.1599mm chain=-0.1599mm | 38s | near
+n= 789 gap=5.65mm crystals=6 seeds=4+18 | ALM best(d4>0.1)=+1.05mm d4=0.692 | exact=-0.9625mm chain=-0.9625mm | 41s | near
+n= 989 gap=6.30mm crystals=9 seeds=3+40 | ALM best(d4>0.1)=+2.28mm d4=0.879 | exact=+4.4162mm chain=+4.4162mm | 45s | WIN
+  [CERT-WIN] n= 989 (v22_b1full) L: 31.880763378 -> 31.876347174 (dL=+0.004416204, score_gain=+0.000140427)
+=== PUBLISHED optimized-22.058692948672156.csv | wins=[989] | gain=+0.000140427 | worse=22.05869294867215696326459537 ===
+    CERT: {'book': 'optimized-22.058692948672156.csv', 'wins': '[989]', 'new_tr': '22.05869294867215696326459537', 'total_gain': '0.00014042712599637681795542'}
+D:\Square\Squares\.public-merge-inputs\gpu_engine.py:613: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  res = linprog(
+n= 640 gap=5.04mm crystals=18 seeds=9+10 | ALM best(d4>0.1)=+2.48mm d4=0.267 | exact=-0.0108mm chain=-0.0108mm | 35s | near
+n= 461 gap=4.20mm crystals=6 seeds=2+4 | ALM best(d4>0.1)=+0.19mm d4=0.216 | exact=+0.0000mm chain=+0.0000mm | 30s | near
+n= 371 gap=3.75mm crystals=15 seeds=7+9 | ALM best(d4>0.1)=+5.07mm d4=0.806 | exact=-5.4319mm | 3s | STOP-LOSS
+n= 338 gap=3.47mm crystals=7 seeds=1+9 | ALM best(d4>0.1)=+3.35mm d4=0.814 | exact=-3.4911mm | 2s | STOP-LOSS
+n= 553 gap=4.39mm crystals=13 seeds=7+50 | ALM best(d4>0.1)=+9.50mm d4=0.772 | exact=-10.7467mm | 6s | STOP-LOSS
+n= 800 gap=5.07mm crystals=14 seeds=10+37 | ALM best(d4>0.1)=+6.12mm d4=0.771 | exact=-6.3537mm | 9s | STOP-LOSS
+n= 759 gap=4.87mm crystals=11 seeds=6+56 | ALM best(d4>0.1)=+8.73mm d4=0.641 | exact=+nanmm | 9s | STOP-LOSS
+n= 687 gap=4.62mm crystals=2 seeds=1+2 | ALM best(d4>0.1)=+21.51mm d4=0.758 | exact=+nanmm | 9s | STOP-LOSS
+n= 703 gap=4.62mm crystals=8 seeds=2+34 | ALM best(d4>0.1)=+7.46mm d4=0.408 | exact=-7.7781mm | 9s | STOP-LOSS
+n= 919 gap=5.23mm crystals=15 seeds=8+9 | ALM best(d4>0.1)=+2.86mm d4=0.815 | exact=+nanmm | 9s | STOP-LOSS
+n= 635 gap=4.29mm crystals=2 seeds=0 | STOP-LOSS (0s)
+n= 698 gap=4.40mm crystals=13 seeds=6+16 | ALM best(d4>0.1)=+9.50mm d4=0.766 | exact=-9.9265mm | 9s | STOP-LOSS
+n= 795 gap=4.69mm crystals=4 seeds=1+15 | ALM best(d4>0.1)=+2.06mm d4=0.307 | exact=-0.0001mm chain=-0.0001mm | 41s | near
+n= 758 gap=4.57mm crystals=9 seeds=4+55 | ALM best(d4>0.1)=+0.91mm d4=0.409 | exact=-0.4334mm chain=-0.4334mm | 40s | near
+n= 796 gap=4.60mm crystals=6 seeds=2+3 | ALM best(d4>0.1)=+22.24mm d4=0.759 | exact=+nanmm | 9s | STOP-LOSS
+n= 970 gap=5.01mm crystals=8 seeds=4+21 | ALM best(d4>0.1)=+2.79mm d4=0.795 | exact=+nanmm | 10s | STOP-LOSS
+n= 856 gap=4.69mm crystals=11 seeds=3+13 | ALM best(d4>0.1)=+11.80mm d4=0.750 | exact=+nanmm | 9s | STOP-LOSS
+n= 751 gap=4.39mm crystals=10 seeds=4+11 | ALM best(d4>0.1)=+11.71mm d4=0.850 | exact=+nanmm | 9s | STOP-LOSS
+n= 416 gap=3.16mm crystals=10 seeds=1+14 | ALM best(d4>0.1)=+20.92mm d4=0.752 | exact=-21.4463mm | 6s | STOP-LOSS
+n= 304 gap=2.67mm crystals=4 seeds=1+12 | ALM best(d4>0.1)=+23.15mm d4=0.632 | exact=-22.9538mm | 4s | STOP-LOSS
+n= 417 gap=3.07mm crystals=10 seeds=2+2 | ALM best(d4>0.1)=+5.39mm d4=0.754 | exact=-5.4200mm | 3s | STOP-LOSS
+n= 976 gap=4.64mm crystals=5 seeds=2+10 | ALM best(d4>0.1)=+6.59mm d4=0.797 | exact=+nanmm | 9s | STOP-LOSS
+n= 634 gap=3.67mm crystals=2 seeds=0+4 | ALM best(d4>0.1)=+15.15mm d4=0.788 | exact=-16.3390mm | 9s | STOP-LOSS
+n= 966 gap=4.37mm crystals=2 seeds=2+2 | ALM best(d4>0.1)=+25.71mm d4=0.690 | exact=+nanmm | 9s | STOP-LOSS
+n= 977 gap=4.37mm crystals=2 seeds=1+7 | ALM best(d4>0.1)=+6.66mm d4=0.764 | exact=+nanmm | 9s | STOP-LOSS
+n= 502 gap=3.13mm crystals=7 seeds=4+25 | ALM best(d4>0.1)=+2.40mm d4=0.813 | exact=-2.1366mm | 14s | STOP-LOSS
+n= 459 gap=2.91mm crystals=12 seeds=3+18 | ALM best(d4>0.1)=+6.62mm d4=0.815 | exact=-6.4493mm | 4s | STOP-LOSS
+n= 462 gap=2.88mm crystals=6 seeds=3+56 | ALM best(d4>0.1)=+7.29mm d4=0.865 | exact=-7.6237mm | 6s | STOP-LOSS
+n= 411 gap=2.71mm crystals=13 seeds=4+4 | ALM best(d4>0.1)=+12.82mm d4=0.783 | exact=-13.8955mm | 4s | STOP-LOSS
+n= 749 gap=3.63mm crystals=14 seeds=4+3 | ALM best(d4>0.1)=+8.31mm d4=0.818 | exact=-9.3898mm | 9s | STOP-LOSS
+n= 650 gap=3.38mm crystals=8 seeds=1+12 | ALM best(d4>0.1)=+11.35mm d4=0.866 | exact=-12.7916mm | 9s | STOP-LOSS
+n= 448 gap=2.72mm crystals=5 seeds=1+4 | ALM best(d4>0.1)=+3.38mm d4=0.765 | exact=-3.4107mm | 3s | STOP-LOSS
+n= 552 gap=2.95mm crystals=8 seeds=3+21 | ALM best(d4>0.1)=+7.74mm d4=0.447 | exact=-7.9371mm | 6s | STOP-LOSS
+n= 786 gap=3.50mm crystals=0 seeds=0 | STOP-LOSS (0s)
+n= 918 gap=3.72mm crystals=12 seeds=9+36 | ALM best(d4>0.1)=+6.65mm d4=0.768 | exact=+nanmm | 10s | STOP-LOSS
+n= 903 gap=3.58mm crystals=0 seeds=0 | STOP-LOSS (0s)
+n= 921 gap=3.60mm crystals=13 seeds=5+12 | ALM best(d4>0.1)=+3.08mm d4=0.768 | exact=-3.3002mm | 9s | STOP-LOSS
+n= 547 gap=2.73mm crystals=11 seeds=2+14 | ALM best(d4>0.1)=+1.00mm d4=0.246 | exact=-0.7108mm chain=-0.7108mm | 33s | near
+n= 601 gap=2.81mm crystals=5 seeds=4+56 | ALM best(d4>0.1)=+3.23mm d4=0.842 | exact=-3.5443mm | 6s | STOP-LOSS
+n= 785 gap=3.14mm crystals=0 seeds=0 | STOP-LOSS (0s)
+n= 457 gap=2.39mm crystals=14 seeds=2+0 | ALM best(d4>0.1)=+11.18mm d4=0.822 | exact=-11.1745mm | 4s | STOP-LOSS
+n= 875 gap=3.28mm crystals=8 seeds=5+56 | ALM best(d4>0.1)=+1.04mm d4=0.559 | exact=-0.0155mm chain=-0.0155mm | 44s | near
+n= 587 gap=2.64mm crystals=9 seeds=4+29 | ALM best(d4>0.1)=+11.90mm d4=0.823 | exact=-12.2086mm | 7s | STOP-LOSS
+n= 685 gap=2.82mm crystals=3 seeds=0+4 | ALM best(d4>0.1)=+5.76mm d4=0.809 | exact=-5.8984mm | 7s | STOP-LOSS
+n= 904 gap=3.21mm crystals=0 seeds=0 | STOP-LOSS (0s)
+n= 923 gap=3.21mm crystals=12 seeds=6+25 | ALM best(d4>0.1)=+7.57mm d4=0.205 | exact=+nanmm | 10s | STOP-LOSS
+n= 370 gap=2.02mm crystals=10 seeds=4+25 | ALM best(d4>0.1)=+6.85mm d4=0.748 | exact=-6.8506mm | 3s | STOP-LOSS
+n= 740 gap=2.83mm crystals=2 seeds=1+2 | ALM best(d4>0.1)=+28.17mm d4=0.900 | exact=+nanmm | 9s | STOP-LOSS
+n= 752 gap=2.79mm crystals=12 seeds=7+31 | ALM best(d4>0.1)=+5.93mm d4=0.766 | exact=-5.4397mm | 8s | STOP-LOSS
+n= 627 gap=2.54mm crystals=1 seeds=0 | STOP-LOSS (0s)
+n= 405 gap=2.03mm crystals=4 seeds=1+9 | ALM best(d4>0.1)=+20.57mm d4=0.705 | exact=-20.8999mm | 5s | STOP-LOSS
+n= 975 gap=3.15mm crystals=5 seeds=1+3 | ALM best(d4>0.1)=+27.94mm d4=0.856 | exact=+nanmm | 9s | STOP-LOSS
+n= 790 gap=2.83mm crystals=5 seeds=2+15 | ALM best(d4>0.1)=+2.71mm d4=0.714 | exact=-3.1376mm | 8s | STOP-LOSS
+n= 410 gap=2.04mm crystals=11 seeds=6+23 | ALM best(d4>0.1)=+0.57mm d4=0.504 | exact=-0.1861mm chain=-0.1861mm | 27s | near
+n= 590 gap=2.43mm crystals=15 seeds=7+9 | ALM best(d4>0.1)=+7.13mm d4=0.742 | exact=-7.2228mm | 6s | STOP-LOSS
+n= 419 gap=2.00mm crystals=5 seeds=1+4 | ALM best(d4>0.1)=+22.55mm d4=0.667 | exact=-24.7636mm | 7s | STOP-LOSS
+n= 965 gap=3.02mm crystals=1 seeds=0 | STOP-LOSS (0s)
+n= 342 gap=1.79mm crystals=11 seeds=5+56 | ALM best(d4>0.1)=+1.22mm d4=0.688 | exact=-0.4963mm chain=-0.4963mm | 26s | near
+n= 738 gap=2.51mm crystals=3 seeds=0 | STOP-LOSS (0s)
+n= 492 gap=2.04mm crystals=3 seeds=0 | STOP-LOSS (0s)
+n= 704 gap=2.43mm crystals=12 seeds=7+34 | ALM best(d4>0.1)=+12.63mm d4=0.843 | exact=+nanmm | 9s | STOP-LOSS
+n= 642 gap=2.29mm crystals=16 seeds=3+1 | ALM best(d4>0.1)=+4.67mm d4=0.738 | exact=-4.5679mm | 7s | STOP-LOSS
+n= 762 gap=2.44mm crystals=6 seeds=1+56 | ALM best(d4>0.1)=+1.51mm d4=0.802 | exact=-1.5057mm chain=-1.5057mm | 32s | near
+n= 753 gap=2.42mm crystals=15 seeds=7+33 | ALM best(d4>0.1)=+0.82mm d4=0.698 | exact=-0.1782mm chain=-0.1782mm | 39s | near
+n= 794 gap=2.43mm crystals=5 seeds=1+15 | ALM best(d4>0.1)=+10.44mm d4=0.781 | exact=+nanmm | 9s | STOP-LOSS
+n= 697 gap=2.23mm crystals=11 seeds=3+12 | ALM best(d4>0.1)=+11.70mm d4=0.827 | exact=-12.0311mm | 10s | STOP-LOSS
+n= 844 gap=2.44mm crystals=0 seeds=0 | STOP-LOSS (0s)
+n= 551 gap=1.96mm crystals=8 seeds=3+20 | ALM best(d4>0.1)=+3.46mm d4=0.531 | exact=-3.4042mm | 6s | STOP-LOSS
+n= 539 gap=1.93mm crystals=3 seeds=3+13 | ALM best(d4>0.1)=+4.48mm d4=0.727 | exact=-4.4447mm | 5s | STOP-LOSS
+n= 644 gap=2.08mm crystals=10 seeds=5+22 | ALM best(d4>0.1)=+13.20mm d4=0.764 | exact=-14.0194mm | 10s | STOP-LOSS
+n= 458 gap=1.69mm crystals=13 seeds=2+2 | ALM best(d4>0.1)=+6.81mm d4=0.824 | exact=-6.7943mm | 3s | STOP-LOSS
+n= 655 gap=1.99mm crystals=5 seeds=0+56 | ALM best(d4>0.1)=+2.80mm d4=0.851 | exact=-2.8022mm | 3s | STOP-LOSS
+n= 816 gap=2.10mm crystals=12 seeds=7+56 | ALM best(d4>0.1)=+1.42mm d4=0.486 | exact=-0.0569mm chain=-0.0569mm | 44s | near
+n= 934 gap=2.24mm crystals=7 seeds=3+56 | ALM best(d4>0.1)=+13.53mm d4=0.786 | exact=+nanmm | 10s | STOP-LOSS
+n= 797 gap=2.04mm crystals=9 seeds=3+19 | ALM best(d4>0.1)=+3.01mm d4=0.785 | exact=-2.9769mm | 9s | STOP-LOSS
+n= 873 gap=2.04mm crystals=12 seeds=4+20 | ALM best(d4>0.1)=+14.36mm d4=0.778 | exact=+nanmm | 9s | STOP-LOSS
+n= 409 gap=1.40mm crystals=7 seeds=2+16 | ALM best(d4>0.1)=+19.10mm d4=0.748 | exact=-19.0505mm | 5s | STOP-LOSS
+n= 852 gap=2.01mm crystals=6 seeds=1+8 | ALM best(d4>0.1)=+3.75mm d4=0.779 | exact=-3.5534mm | 9s | STOP-LOSS
+n= 999 gap=2.04mm crystals=3 seeds=2+56 | ALM best(d4>0.1)=+6.22mm d4=0.799 | exact=-6.2159mm | 10s | STOP-LOSS
+n= 808 gap=1.83mm crystals=12 seeds=7+29 | ALM best(d4>0.1)=+0.71mm d4=0.798 | exact=-0.2400mm chain=-0.2400mm | 38s | near
+n= 555 gap=1.50mm crystals=10 seeds=4+56 | ALM best(d4>0.1)=+2.18mm d4=0.220 | exact=-1.3631mm chain=-1.3631mm | 32s | near
+n= 495 gap=1.40mm crystals=10 seeds=3+15 | ALM best(d4>0.1)=+6.55mm d4=0.811 | exact=-6.7009mm | 5s | STOP-LOSS
+n= 849 gap=1.79mm crystals=9 seeds=2+11 | ALM best(d4>0.1)=+8.20mm d4=0.720 | exact=+nanmm | 9s | STOP-LOSS
+n= 859 gap=1.77mm crystals=13 seeds=5+17 | ALM best(d4>0.1)=+6.14mm d4=0.785 | exact=-6.1776mm | 10s | STOP-LOSS
+n= 689 gap=1.55mm crystals=6 seeds=3+23 | ALM best(d4>0.1)=+0.28mm d4=0.737 | exact=-0.2316mm chain=-0.2316mm | 31s | near
+n= 910 gap=1.72mm crystals=5 seeds=1+5 | ALM best(d4>0.1)=+12.91mm d4=0.797 | exact=+nanmm | 9s | STOP-LOSS
+n= 412 gap=1.14mm crystals=15 seeds=4+2 | ALM best(d4>0.1)=+4.00mm d4=0.795 | exact=-3.9322mm | 4s | STOP-LOSS
+n= 677 gap=1.42mm crystals=2 seeds=1+5 | ALM best(d4>0.1)=+5.93mm d4=0.716 | exact=-5.6450mm | 6s | STOP-LOSS
+n= 705 gap=1.43mm crystals=12 seeds=6+56 | ALM best(d4>0.1)=+0.37mm d4=0.111 | exact=-0.0017mm chain=-0.0017mm | 37s | near
+n= 538 gap=1.21mm crystals=1 seeds=1+2 | ALM best(d4>0.1)=+24.94mm d4=0.713 | exact=-25.8965mm | 8s | STOP-LOSS
+n= 748 gap=1.42mm crystals=14 seeds=3+15 | ALM best(d4>0.1)=+9.80mm d4=0.717 | exact=-9.8738mm | 10s | STOP-LOSS
+n= 877 gap=1.53mm crystals=5 seeds=1+56 | ALM best(d4>0.1)=+1.13mm d4=0.797 | exact=-1.1349mm chain=-1.1349mm | 36s | near
+n= 654 gap=1.28mm crystals=9 seeds=2+56 | ALM best(d4>0.1)=+1.00mm d4=0.802 | exact=-0.0100mm chain=-0.0100mm | 34s | near
+n= 339 gap=0.92mm crystals=5 seeds=1+8 | ALM best(d4>0.1)=+8.19mm d4=0.820 | exact=-8.0876mm | 3s | STOP-LOSS
+n= 865 gap=1.46mm crystals=11 seeds=4+12 | ALM best(d4>0.1)=+0.36mm d4=0.320 | exact=-0.0025mm chain=-0.0025mm | 46s | near
+n= 986 gap=1.53mm crystals=8 seeds=3+29 | ALM best(d4>0.1)=+11.83mm d4=0.763 | exact=+nanmm | 2s | STOP-LOSS
+  [HOT-SYNC] now on optimized-22.058692866027327.csv
+n= 377 gap=0.94mm crystals=5 seeds=1+16 | ALM best(d4>0.1)=+9.09mm d4=0.815 | exact=-9.0857mm | 1s | STOP-LOSS
+n= 678 gap=1.25mm crystals=2 seeds=0 | STOP-LOSS (0s)
+n= 504 gap=1.07mm crystals=10 seeds=2+4 | ALM best(d4>0.1)=+7.71mm d4=0.528 | exact=-7.7085mm | 1s | STOP-LOSS
+n= 378 gap=0.92mm crystals=3 seeds=0+5 | ALM best(d4>0.1)=+9.22mm d4=0.809 | exact=+nanmm | 0s | STOP-LOSS
+n= 542 gap=1.09mm crystals=13 seeds=6+18 | ALM best(d4>0.1)=+4.10mm d4=0.756 | exact=+nanmm | 1s | STOP-LOSS
+n= 731 gap=1.24mm crystals=0 seeds=0 | STOP-LOSS (0s)
+n= 630 gap=1.13mm crystals=3 seeds=2+3 | ALM best(d4>0.1)=+2.40mm d4=0.688 | exact=-2.3967mm | 11s | STOP-LOSS
+n= 694 gap=1.18mm crystals=11 seeds=3+4 | ALM best(d4>0.1)=+11.41mm d4=0.742 | exact=-11.4365mm | 9s | STOP-LOSS
+n= 913 gap=1.33mm crystals=2 seeds=1+5 | ALM best(d4>0.1)=+7.28mm d4=0.849 | exact=-7.2520mm | 9s | STOP-LOSS
+n= 604 gap=1.06mm crystals=7 seeds=1+56 | ALM best(d4>0.1)=+8.89mm d4=0.845 | exact=-8.8898mm | 4s | STOP-LOSS
+n= 920 gap=1.30mm crystals=15 seeds=6+3 | ALM best(d4>0.1)=+5.51mm d4=0.796 | exact=-5.6751mm | 9s | STOP-LOSS
+n= 639 gap=1.07mm crystals=19 seeds=9+16 | ALM best(d4>0.1)=+7.51mm d4=0.770 | exact=-7.8465mm | 6s | STOP-LOSS
+n= 793 gap=1.19mm crystals=4 seeds=0+4 | ALM best(d4>0.1)=+22.88mm d4=0.674 | exact=+nanmm | 9s | STOP-LOSS
+D:\Square\Squares\.public-merge-inputs\gpu_engine.py:613: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  res = linprog(
+n= 754 gap=1.12mm crystals=16 seeds=7+9 | ALM best(d4>0.1)=+0.94mm d4=0.730 | exact=-0.6530mm chain=-0.6530mm | 37s | near
+n= 818 gap=1.14mm crystals=7 seeds=1+56 | ALM best(d4>0.1)=+5.99mm d4=0.800 | exact=-5.9870mm | 4s | STOP-LOSS
+n= 577 gap=0.96mm crystals=2 seeds=0 | STOP-LOSS (0s)
+n= 589 gap=0.95mm crystals=17 seeds=9+10 | ALM best(d4>0.1)=+11.64mm d4=0.792 | exact=-11.9263mm | 6s | STOP-LOSS
+n= 761 gap=1.05mm crystals=8 seeds=3+56 | ALM best(d4>0.1)=+1.40mm d4=0.216 | exact=-0.8920mm chain=-0.8920mm | 37s | near
+n= 842 gap=1.10mm crystals=0 seeds=0 | STOP-LOSS (0s)
+n= 381 gap=0.70mm crystals=9 seeds=5+56 | ALM best(d4>0.1)=+2.22mm d4=0.310 | exact=+0.3499mm chain=+0.3499mm | 33s | near
+n= 413 gap=0.73mm crystals=13 seeds=2+0 | ALM best(d4>0.1)=+9.81mm d4=0.781 | exact=-9.9278mm | 4s | STOP-LOSS
+n= 901 gap=1.07mm crystals=0 seeds=0 | STOP-LOSS (0s)
+n= 605 gap=0.87mm crystals=5 seeds=0+56 | ALM best(d4>0.1)=+0.00mm d4=1.000 | exact=-0.0000mm chain=-0.0000mm | 31s | near
+n= 962 gap=1.08mm crystals=1 seeds=1+16 | ALM best(d4>0.1)=+8.36mm d4=0.821 | exact=+nanmm | 10s | STOP-LOSS
+n= 683 gap=0.90mm crystals=9 seeds=2+6 | ALM best(d4>0.1)=+5.05mm d4=0.695 | exact=-4.8977mm | 7s | STOP-LOSS
+n= 510 gap=0.77mm crystals=6 seeds=2+56 | ALM best(d4>0.1)=+2.87mm d4=0.797 | exact=-2.8726mm | 2s | STOP-LOSS
+n= 979 gap=1.04mm crystals=10 seeds=8+46 | ALM best(d4>0.1)=+5.96mm d4=0.768 | exact=+nanmm | 10s | STOP-LOSS
+n= 450 gap=0.70mm crystals=4 seeds=2+4 | ALM best(d4>0.1)=+15.09mm d4=0.732 | exact=-15.5070mm | 4s | STOP-LOSS
+n= 814 gap=0.89mm crystals=8 seeds=1+30 | ALM best(d4>0.1)=+14.33mm d4=0.740 | exact=+nanmm | 9s | STOP-LOSS
+n= 490 gap=0.69mm crystals=8 seeds=2+3 | ALM best(d4>0.1)=+19.98mm d4=0.695 | exact=-19.9694mm | 5s | STOP-LOSS
+n= 652 gap=0.80mm crystals=9 seeds=7+56 | ALM best(d4>0.1)=+4.72mm d4=0.460 | exact=-4.6974mm | 7s | STOP-LOSS
+n= 735 gap=0.83mm crystals=7 seeds=2+5 | ALM best(d4>0.1)=+6.79mm d4=0.692 | exact=-6.8001mm | 9s | STOP-LOSS
+n= 578 gap=0.74mm crystals=2 seeds=0 | STOP-LOSS (0s)
+n= 866 gap=0.90mm crystals=12 seeds=5+11 | ALM best(d4>0.1)=+5.01mm d4=0.846 | exact=-4.8211mm | 9s | STOP-LOSS
+n= 707 gap=0.79mm crystals=6 seeds=0+56 | ALM best(d4>0.1)=+7.89mm d4=0.789 | exact=-7.8889mm | 4s | STOP-LOSS
+n= 736 gap=0.81mm crystals=12 seeds=3+2 | ALM best(d4>0.1)=+9.66mm d4=0.747 | exact=-10.3116mm | 10s | STOP-LOSS
+n= 850 gap=0.85mm crystals=6 seeds=2+6 | ALM best(d4>0.1)=+7.18mm d4=0.701 | exact=-7.2739mm | 11s | STOP-LOSS
+n= 452 gap=0.59mm crystals=11 seeds=4+18 | ALM best(d4>0.1)=+0.22mm d4=0.263 | exact=-0.0009mm chain=-0.0009mm | 27s | near
+n= 701 gap=0.72mm crystals=13 seeds=4+12 | ALM best(d4>0.1)=+1.53mm d4=0.849 | exact=-1.3162mm chain=-1.3162mm | 36s | near
+n= 641 gap=0.67mm crystals=17 seeds=5+2 | ALM best(d4>0.1)=+14.90mm d4=0.774 | exact=-15.2160mm | 8s | STOP-LOSS
+n= 407 gap=0.53mm crystals=4 seeds=1+2 | ALM best(d4>0.1)=+0.93mm d4=0.785 | exact=-0.9316mm chain=-0.9316mm | 20s | near
+n= 588 gap=0.64mm crystals=14 seeds=7+9 | ALM best(d4>0.1)=+11.02mm d4=0.843 | exact=-11.7620mm | 7s | STOP-LOSS
+n= 626 gap=0.64mm crystals=1 seeds=0 | STOP-LOSS (0s)
+n= 508 gap=0.57mm crystals=11 seeds=6+56 | ALM best(d4>0.1)=+2.69mm d4=0.848 | exact=-2.6544mm | 4s | STOP-LOSS
+n= 693 gap=0.66mm crystals=13 seeds=3+3 | ALM best(d4>0.1)=+15.33mm d4=0.794 | exact=-16.6710mm | 9s | STOP-LOSS
+n= 422 gap=0.50mm crystals=11 seeds=4+56 | ALM best(d4>0.1)=+2.70mm d4=0.322 | exact=-2.6291mm | 4s | STOP-LOSS
+n= 541 gap=0.56mm crystals=14 seeds=7+11 | ALM best(d4>0.1)=+14.89mm d4=0.785 | exact=-15.6500mm | 6s | STOP-LOSS
+n= 801 gap=0.67mm crystals=12 seeds=5+23 | ALM best(d4>0.1)=+3.62mm d4=0.761 | exact=-3.5174mm | 7s | STOP-LOSS
+n= 799 gap=0.66mm crystals=9 seeds=6+44 | ALM best(d4>0.1)=+5.03mm d4=0.755 | exact=-4.5310mm | 10s | STOP-LOSS
+n= 982 gap=0.71mm crystals=10 seeds=5+17 | ALM best(d4>0.1)=+9.02mm d4=0.796 | exact=+nanmm | 10s | STOP-LOSS
+n= 593 gap=0.55mm crystals=10 seeds=1+9 | ALM best(d4>0.1)=+23.80mm d4=0.730 | exact=+nanmm | 9s | STOP-LOSS
+n= 743 gap=0.61mm crystals=9 seeds=6+36 | ALM best(d4>0.1)=+7.00mm d4=0.841 | exact=-6.8139mm | 10s | STOP-LOSS
+n= 928 gap=0.66mm crystals=14 seeds=7+29 | ALM best(d4>0.1)=+0.95mm d4=0.272 | exact=-0.0529mm chain=-0.0529mm | 43s | near
+n= 690 gap=0.56mm crystals=11 seeds=5+17 | ALM best(d4>0.1)=+8.69mm d4=0.776 | exact=-8.9260mm | 8s | STOP-LOSS
+n= 861 gap=0.59mm crystals=9 seeds=2+10 | ALM best(d4>0.1)=+14.32mm d4=0.803 | exact=+nanmm | 9s | STOP-LOSS
+n= 792 gap=0.54mm crystals=5 seeds=2+7 | ALM best(d4>0.1)=+9.18mm d4=0.727 | exact=-9.3077mm | 9s | STOP-LOSS
+n= 998 gap=0.57mm crystals=4 seeds=2+56 | ALM best(d4>0.1)=+18.30mm d4=0.748 | exact=+nanmm | 10s | STOP-LOSS
+n= 851 gap=0.52mm crystals=6 seeds=2+15 | ALM best(d4>0.1)=+9.31mm d4=0.668 | exact=-9.4037mm | 10s | STOP-LOSS
+=== B1-full done: 170 targets in 1917s | near-miss=29 | strict gains=[(989, 4.4162042707220905), (381, 0.34987383087425883)] ===

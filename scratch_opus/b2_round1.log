@@ -1,0 +1,10 @@
+n=303: no valid conveyor variant -> STOP-LOSS
+n=401: no valid conveyor variant -> STOP-LOSS
+n=530: no valid conveyor variant -> STOP-LOSS
+n=602 doms=[(85, -20.4, 'x'), (82, 20.5, 'y')] variants=3 | ALM best(d4>0.1)=+29.41mm d4=0.268 (any-d4 best +29.41mm) | exact gain=+nanmm | 10s | STOP-LOSS
+n=635 doms=[(160, 21.7, 'x'), (56, 29.9, 'y')] variants=4 | ALM best(d4>0.1)=+0.02mm d4=0.141 (any-d4 best +0.02mm) | exact gain=-0.0000mm | 9s | CONTINUE
+n=740 doms=[(160, 21.5, 'x'), (38, 35.2, 'y')] variants=4 | ALM best(d4>0.1)=+7.94mm d4=0.278 (any-d4 best +7.94mm) | exact gain=-8.0247mm | 9s | STOP-LOSS
+n=795 doms=[(150, 21.6, 'x'), (102, -23.9, 'y')] variants=6 | ALM best(d4>0.1)=+4.48mm d4=0.799 (any-d4 best +4.48mm) | exact gain=-4.4988mm | 9s | STOP-LOSS
+n=853 doms=[(148, 22.0, 'x'), (116, -24.4, 'y')] variants=2 | ALM best(d4>0.1)=+13.30mm d4=0.201 (any-d4 best +13.30mm) | exact gain=+nanmm | 9s | STOP-LOSS
+n=913 doms=[(159, 21.7, 'y'), (149, -21.9, 'x')] variants=6 | ALM best(d4>0.1)=+10.56mm d4=0.334 (any-d4 best +10.56mm) | exact gain=+nanmm | 9s | STOP-LOSS
+n=975 doms=[(162, -21.6, 'y'), (160, 21.5, 'x')] variants=4 | ALM best(d4>0.1)=+6.39mm d4=0.810 (any-d4 best +6.39mm) | exact gain=+nanmm | 9s | STOP-LOSS

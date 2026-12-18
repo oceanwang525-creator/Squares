@@ -1,0 +1,26 @@
+Parallel workers: 24
+Verified 1000 x 2: optimized-22.058834297479326.csv 22.05883429747932635490098583 22.05883429747932682100119631
+round 0 [ 505, 1 ]
+=== Squares v21.2 Regression Test Suite ===
+  [PASS] Fix #1 merge_cycle inherits champion: optimized-22.058834297479326.csv (22.058834297479327)
+  [PASS] Fix #2 scheduler (8/8 ops), feeder (66/66 dual_axis+oblique), translation-invariant bbox
+  [PASS] Fix #3 GPU pre-alloc thermal.check(nbytes) & SquaresApp.ps1 same-repo mutex verified
+>>> WIN [v21 RESUME-CERTIFIED!] score 22.061400000000 -> 22.061300000000 (dg=+0.000100000) wins=[16]
+  [PASS] Fix #5 STOP-safe atomic .pending_cert_queue/ save & resume-certify verified
+  [PASS] v21.2 NVML telemetry: 37C/2513MiB vs smi 37.4C/2513MiB, 0.002 ms/read
+  [CERT-WIN] n=  60 (v212test) L: 8.000014000 -> 8.000000000 (dL=+0.000014000, score_gain=+0.000001807)
+=== PUBLISHED optimized-22.058834297479328.csv | wins=[60] | gain=+0.000001807 | worse=22.05883429747932862839342455 ===
+  [PASS] v21.2 publish fast-refresh == full reload (n=60 win certified in temp book dir)
+  [PASS] v21.2 fix _cpu_pool_split boundaries (n<=1, 2..64)
+  [HOT-SYNC] reload of optimized-C.csv failed, keeping optimized-A.csv: SHA mismatch
+  [PASS] v21.2 fix HOT-SYNC reload path (adopt / ignore / keep-on-failure, wired in both engines)
+  [PASS] v21.2 fix live leader-gap targeting: n<200 zero-gap share 1.2% (old wave list 27.1%), main mine 90.0% over 2000 picks (pools main/side/sweep=170/48/709)
+  [PASS] CUDA NVRTC PTX compile verified: gpu_alm_lbfgs_5090.cu, gpu_ecmc_5090.cu, gpu_equivariant_nematic_lp_5090.cu
+  [PASS] Fix #3a runtime pre-alloc guard blocked before cuMemAlloc_v2 (requested 40912 bytes)
+  [PASS] Fix #4 ECMC swept-AABB exactness verified (2-cell counterexample max_ov=-3.82e-02, n=64 max_ov=-1.94e-06)
+  [PASS] Gen 51 CUDA live micro-batch verified (n=25 B=8 min_ov=0.00047)
+  [PASS] Gen 47 ALM-LBFGS FP64 live micro-batch verified (n=25 B=4 min_viol=5.27e-11)
+  [PASS] v21.2 pinned top-K FP64 (SMs=66, default=66), König n+-3 snapshot == full book (23 hybrids, n=60)
+  [PASS] v21.2 fix sm_count(): first failure not cached, retry cached (46 SMs -> top-K 46)
+=== ALL v21.2 REGRESSION TESTS PASSED ===
+CPU, Node, and v21.2 Hyper-Engine + CUDA regression OK
