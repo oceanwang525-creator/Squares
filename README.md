@@ -8,11 +8,11 @@ $$\sum_{n=1}^{1000} \left(\frac{L(n)}{\sqrt{n}} - 1\right)$$
 
 | Metric | Value |
 | :--- | :--- |
-| **Champion CSV** | `optimized-22.060791750682059.csv` |
-| **Raw Official Score** | `22.06079175068205866575269524` |
-| **Full 500,500-row Pandas Transport Score (Worse)** | **`22.06079175068205921710135014`** |
+| **Champion CSV** | `optimized-22.058857613083907.csv` |
+| **Raw Official Score** | `22.05885761308390683453710449` |
+| **Full 500,500-row Pandas Transport Score (Worse)** | **`22.05885761308390730063731499`** |
 | **Validation** | `Verified 1000 x 2` (`valid == [1000, 1000]`) |
-| **SHA-256** | `b7d2a22708f97f38064c6ae8dcc4b4c85d506c7a82da5bafe25bade5595108e0` |
+| **SHA-256** | `daffb87f179592b2f0b69584270bd60c6b3a0a322206b8183c4e46562bfd197a` |
 
 ## Quickstart (Windows 10/11 x64)
 
@@ -26,7 +26,7 @@ $$\sum_{n=1}^{1000} \left(\frac{L(n)}{\sqrt{n}} - 1\right)$$
 
 | Path | Purpose |
 | :--- | :--- |
-| `optimized-22.060791750682059.csv/.json` | Latest official `1000 x 2` dual-certified champion packing |
+| `optimized-22.058857613083907.csv/.json` | Latest official `1000 x 2` dual-certified champion packing |
 | `optimized-22.062675578005231.csv/.json` | Cryptographic anchor book required by `TopoNiche` (`gen40`) |
 | `run.py` | Main solver CLI (`test`, `merge`, `cpu`, `gpu`, `both`, `v18`, `soc`) |
 | `app/` | Desktop WPF UI (`SquaresApp.ps1`), v21.3 Hyper-Engine (`hyper_desktop_engine.py`), worker supervisor & sync helpers |
