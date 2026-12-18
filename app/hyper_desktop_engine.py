@@ -1,4 +1,4 @@
-"""Squares v21 Full-Power Unified Offline Desktop Hyper-Engine.
+"""Squares v23 Full-Power Unified Offline Desktop Hyper-Engine.
 
 Combines ALL verified Gen 47-51 breakthroughs into one 100% offline, STOP.txt-safe desktop engine:
   1. Gen 49/51 RTX 5090 Hyper-Engine:
@@ -22,6 +22,7 @@ import collections
 import ctypes as c
 import json
 import math
+import random
 import os
 import sys
 import threading
@@ -362,6 +363,111 @@ class _FeederScheduler:
         return kind, nv
 
 
+class _LeaderGapTargetScheduler:
+    """GPU target selection from the LIVE leader gap (v22).
+
+    The old wave-B list put every n <= 385 into each pass regardless of gap, so ~30% of GPU episodes
+    went to n < 200 groups that already equal the literature records. Pools are now rebuilt from the
+    current book (at start, after every certified win, after every HOT-SYNC):
+      main  : n >= 300 and L_n - L_ref > 0.5 mm -- the 1-8 mm mine
+      side  : any other group still behind leader_ref (score gap (L_n - L_ref)/sqrt(n) > 2e-6)
+      sweep : everything else (ties / leads, incl. the n < 200 literature records) -- blind-spot guard
+    A 20-slot cycle gives main 18 slots and side / sweep one each (90 / 5 / 5 %); an empty pool hands
+    its slot to the next. Inside main / side, stride scheduling visits each group in proportion to
+    sqrt(score gap), so the largest gaps lead without starving the tail; sweep is plain round-robin.
+    """
+    MAIN_MIN_MM = 0.5
+    MAIN_MIN_N = 300
+    SIDE_MIN_GAP = 2e-6
+    POOLS = ('main', 'side', 'sweep')
+    CYCLE = tuple('side' if i == 9 else ('sweep' if i == 19 else 'main') for i in range(20))
+
+    def __init__(self, Ls, ref, n_min: int = 50, seed: Optional[int] = None):
+        self.n_min = int(n_min)
+        # Sweep newcomers get a random phase so restarts do not always re-sweep n=50.. first.
+        self.rng = random.Random(seed)
+        self.slot = 0
+        self.weight: Dict[str, Dict[int, float]] = {p: {} for p in self.POOLS}
+        self.pass_: Dict[str, Dict[int, float]] = {p: {} for p in self.POOLS}
+        self.vtime: Dict[str, float] = {p: 0.0 for p in self.POOLS}
+        self.picks = collections.Counter()
+        self.rebuild(Ls, ref)
+
+    def rebuild(self, Ls, ref):
+        new_w: Dict[str, Dict[int, float]] = {p: {} for p in self.POOLS}
+        for nv in range(self.n_min, 1001):
+            m = math.isqrt(nv)
+            if nv == m * m or nv not in Ls:
+                continue
+            Ln = float(Ls[nv])
+            Lr = float(ref.get(nv, Ln))
+            score_gap = (Ln - Lr) / math.sqrt(nv)
+            if nv >= self.MAIN_MIN_N and 1000.0 * (Ln - Lr) > self.MAIN_MIN_MM:
+                new_w['main'][nv] = math.sqrt(score_gap)
+            elif score_gap > self.SIDE_MIN_GAP:
+                new_w['side'][nv] = math.sqrt(score_gap)
+            else:
+                new_w['sweep'][nv] = 1.0
+        for p in self.POOLS:
+            # Keep each surviving group's stride position; newcomers join at the pool's current time
+            # (sweep newcomers spread over one round so the blind-spot sweep rotates across sessions).
+            old, base = self.pass_[p], self.vtime[p]
+            self.pass_[p] = {
+                nv: old[nv] if nv in old else (base + self.rng.random() if p == 'sweep' else base)
+                for nv in new_w[p]
+            }
+            self.weight[p] = new_w[p]
+
+    def sizes(self) -> Dict[str, int]:
+        return {p: len(self.weight[p]) for p in self.POOLS}
+
+    def _pick_from(self, pool: str) -> Optional[int]:
+        ps, ws = self.pass_[pool], self.weight[pool]
+        if not ps:
+            return None
+        nv = min(ps, key=lambda k: (ps[k], -ws[k], k))
+        self.vtime[pool] = ps[nv]
+        ps[nv] += 1.0 / ws[nv]
+        return nv
+
+    def pick(self) -> int:
+        want = self.CYCLE[self.slot % len(self.CYCLE)]
+        self.slot += 1
+        for pool in (want,) + tuple(p for p in self.POOLS if p != want):
+            nv = self._pick_from(pool)
+            if nv is not None:
+                self.picks[pool] += 1
+                return nv
+        raise RuntimeError('No movable target groups in the current book')
+
+    def feeder_targets(self, k: int = 66) -> List[int]:
+        """Largest-gap main-pool groups, for the CPU Dual-Axis / Oblique feeders."""
+        ws = self.weight['main']
+        return [nv for nv, _ in sorted(ws.items(), key=lambda kv: (-kv[1], kv[0]))][:k]
+
+
+HOT_SYNC_EVERY = 12
+
+
+def _hot_sync_book(bm, find_best_book_fn=None) -> bool:
+    """Adopt a newer certified book that another writer (cross-machine union, CPU engine, R&D
+    session) has published since `bm` last loaded it. Returns True when `bm` was reloaded."""
+    if find_best_book_fn is None:
+        from cert_publish import find_best_book as find_best_book_fn
+    try:
+        cur_p = find_best_book_fn()[0]
+    except Exception:
+        return False
+    if cur_p == bm.path:
+        return False
+    try:
+        bm.reload()  # builds state in locals first: a failed reload leaves the old book in place
+    except Exception as exc:
+        print(f'  [HOT-SYNC] reload of {getattr(cur_p, "name", cur_p)} failed, keeping {bm.path.name}: {exc}', flush=True)
+        return False
+    return True
+
+
 def _save_pending_cert_candidates(
     cands: List[Tuple[int, np.ndarray, str]],
     queue_dir: Path = PENDING_CERT_DIR,
@@ -472,7 +578,7 @@ def _update_learner_state(
         st = json.loads(STATE_FILE.read_text(encoding='utf-8')) if STATE_FILE.exists() else {}
         st['episodes'] = int(st.get('episodes', 0)) + ep_delta
         st['total_gain'] = float(st.get('total_gain', 0.0)) + gain_delta
-        st['engine'] = 'v21.3_fullsat_eqnlp_triplekonig_dualaxis_alm_ecmc'
+        st['engine'] = 'v23_periodic_contact_cut'
         if op_cursor is not None:
             st['op_cursor'] = int(op_cursor)
         if dax_idx is not None:
@@ -634,21 +740,6 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
     except Exception:
         pass
 
-    def build_all_movable_targets() -> List[int]:
-        ranked = []
-        for nv in range(50, 1001):
-            m = math.isqrt(nv)
-            if nv == m * m or nv not in bm.Ls:
-                continue
-            Ln = bm.Ls[nv]
-            Lref = bm.ref.get(nv, Ln)
-            gap = (Ln - Lref) / math.sqrt(nv)
-            lev = 1.0 / math.sqrt(nv)
-            if gap > 2e-6 or nv <= 385:
-                ranked.append((max(gap, 0.0) + (0.00018 * lev if nv <= 385 else 0.0), nv))
-        ranked.sort(reverse=True)
-        return [nv for _, nv in ranked]
-
     def build_cross_donors(nv: int) -> List[np.ndarray]:
         out = []
         Ln = bm.Ls[nv]
@@ -685,19 +776,26 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
     if eq_lp_eng is None or make_orbit_batch is None:
         ops_cycle = [op for op in ops_cycle if op != 'equivariant_lp_dtbh']
 
+    from v23_search import SearchPlan, build_seeds, parents_for, shortlist
+    targets = _LeaderGapTargetScheduler(bm.Ls, bm.ref)
+    plan = SearchPlan()
+    macro_pending = None
     sched_state = _load_scheduler_state()
     op_sched = _OpScheduler(ops_cycle, start_cursor=sched_state['op_cursor'])
     feeder_sched = _FeederScheduler(
-        WAVE_PRIORITY_TARGETS,
+        targets.feeder_targets() or WAVE_PRIORITY_TARGETS,
         dax_idx=sched_state['dax_idx'],
         triple_idx=sched_state['triple_idx'],
         oblique_idx=sched_state['oblique_idx'],
         turn=sched_state['feeder_turn'],
     )
 
-    wave_a_queue = collections.deque(WAVE_PRIORITY_TARGETS)
-    wave_b_list = build_all_movable_targets()
-    wave_b_idx = 0
+    def refresh_targets():
+        targets.rebuild(bm.Ls, bm.ref)
+        feeder_sched.targets = targets.feeder_targets() or WAVE_PRIORITY_TARGETS
+
+    print(f'[TARGETS] {targets.sizes()}', flush=True)
+    wave_a_queue = collections.deque()
     cascade_stack: List[Tuple[int, int]] = []
     in_cascade: Dict[int, int] = {}
     pending: List[Tuple] = []
@@ -712,15 +810,16 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
     seen_worker_errs: set = set()
 
     ep_count = 0
+    error_streak = 0
     ep_since_save = 0
     gain_since_save = 0.0
     total_wins = 0
     total_gain = 0.0
 
     print(
-        f'Squares v21.3 Full-Saturation Hyper-Engine ready | mode={mode} | target<={target_str} | '
+        f'Squares v23 Periodic + Contact Cut Hyper-Engine ready | mode={mode} | target<={target_str} | '
         f'book={bm.path.name} ({float(bm.worse_score):.12f}) | elites={el_cnt} | '
-        f'eqnlp={"ON(B=680)" if eq_lp_eng is not None else "OFF"} | alm=B510->340 | ecmc=B680 | '
+        f'eqnlp={"ON(B=680)" if eq_lp_eng is not None else "OFF"} | alm=B170 pinned FP64 | ecmc=B680 | '
         f'ops={len(ops_cycle)} cursor={op_sched.cursor} | '
         f'cpu={n_polish_workers}polish+{n_feeder_workers}feeder(DualAxis+TripleKonig+Oblique) | zero-stall queue ON | 72C guard ON',
         flush=True,
@@ -789,6 +888,11 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
                 if err_s and err_s not in seen_worker_errs and len(seen_worker_errs) < 8:
                     seen_worker_errs.add(err_s)
                     print(f'  [POLISH-WORKER-ERR] n={rn} tag={rtag}: {err_s}', flush=True)
+                if bq is not None and tag in ('cut', 'periodic') and bL < bm.Ls[rn] + .002:
+                    from scipy.spatial import cKDTree
+                    tree = cKDTree(normalize_pose(bm.gs[rn])[:, :2])
+                    dist = D4BasinSet.dist_to_tree(normalize_pose(bq), tree)
+                    plan.offer(rn, bL, bq, bm.Ls[rn], dist)
                 if bq is not None and bL < float(bm.Ls[rn]) - 1e-9:
                     cands.append((rn, bq, rtag))
             except Exception as exc:
@@ -811,7 +915,7 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
                 )
             return
         old_sc = float(bm.worse_score)
-        rep = bm.try_certify_and_publish(cands, gen_tag='v21_hyper', cascade_lshell=True, polish_cascade=True)
+        rep = bm.try_certify_and_publish(cands, gen_tag='v23_hyper', cascade_lshell=True, polish_cascade=True)
         if rep is not None:
             new_sc = float(bm.worse_score)
             dg = old_sc - new_sc
@@ -819,10 +923,11 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
             total_gain += dg
             gain_since_save += dg
             print(
-                f'>>> WIN [v21 CERTIFIED!] score {old_sc:.12f} -> {new_sc:.12f} '
+                f'>>> WIN [v23 CERTIFIED!] score {old_sc:.12f} -> {new_sc:.12f} '
                 f'(dg={dg:+.9f}, cum_wins={total_wins}, cum_gain={total_gain:+.9f}) wins={rep["wins"]}',
                 flush=True,
             )
+            refresh_targets()
             _save_state_now()
             _record_milestone_if_due(bm.path, target_str)
             for nw in rep['wins']:
@@ -843,6 +948,37 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
                         print(f'  [RECT-LIFT] n={nw} -> n={n_lift} L_lift={L_lift:.6f} vs {float(bm.Ls[n_lift]):.6f}', flush=True)
                 except Exception:
                     pass
+
+    def step_geometry():
+        nonlocal macro_pending
+        if seam_pool is None or _stop_requested():
+            return
+        if macro_pending is not None:
+            route, nv, fut = macro_pending
+            if not fut.done():
+                return
+            macro_pending = None
+            qs = fut.result()
+            plan.stats[route + '_jobs'] += 1
+            plan.stats[route + '_seeds'] += len(qs)
+            if qs and not _stop_requested():
+                L = float(bm.Ls[nv])
+                out = eng.run_deformable_asc_episode(
+                    nv, normalize_pose(bm.gs[nv]), L, [], stop_path, macro=qs)
+                add_elites(nv, out[5])
+                chosen = shortlist(out[4], L)
+                for _, qi, side, dist, _ in chosen:
+                    enqueue_polish(nv, qi, L, float(bm.ref.get(nv, L)),
+                                   'v23_' + route, 20., route, side, diff_t=dist >= .08)
+                plan.stats[route + '_polish'] += len(chosen)
+                print(f'[V23-{route}] n={nv} seeds={len(qs)} dL={out[0]:+.7f} '
+                      f'polish={len(chosen)} time={out[-1]:.2f}s', flush=True)
+        if not _stop_requested():
+            main = targets.weight['main'] or targets.weight['side'] or targets.weight['sweep']
+            route, nv, parent = plan.pick(main, bm.Ls, bm.ref)
+            donors = parents_for(route, nv, bm, elites, parent)
+            fut = seam_pool.submit(build_seeds, route, nv, bm.Ls[nv], donors, time.time_ns())
+            macro_pending = (route, nv, fut)
 
     def drain_oblique_and_handoffs():
         # 1. Screen completed oblique-seam CPU feeder seeds on RTX 5090
@@ -913,7 +1049,7 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
 
         # Keep ALL background CPU feeder slots saturated using 3 independent cursors (DualAxis + TripleKonig + Oblique)!
         attempts = 0
-        while seam_pool is not None and (len(seam_futs) + len(dax_futs) + len(triple_futs)) < n_feeder_workers and not _stop_requested() and attempts < 12:
+        while seam_pool is not None and (len(seam_futs) + len(dax_futs) + len(triple_futs)) < n_feeder_workers - 1 and not _stop_requested() and attempts < 12:
             attempts += 1
             kind, nv = feeder_sched.next_job()
             if kind == 'dual_axis' and nv in bm.gs:
@@ -974,16 +1110,19 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
 
             drain_polish(force_all=False)
             dispatch_polish()
-            if ep_count % 4 == 0:
+            if ep_count and ep_count % HOT_SYNC_EVERY == 0 and _hot_sync_book(bm):
+                refresh_targets()
+                if macro_pending:
+                    macro_pending[2].cancel()
+                    macro_pending = None
+                plan.parents.clear()
+                print(f'[HOT-SYNC] {bm.path.name}', flush=True)
+            if ep_count % 2 == 0:
+                step_geometry()
+            if ep_count % 6 == 0:
                 drain_oblique_and_handoffs()
-            if ep_count > 0 and ep_count % 25 == 0:
-                try:
-                    cur_disk_p, _, _ = find_best_book()
-                    if cur_disk_p != bm.path:
-                        bm.reload()
-                        print(f'>>> [HOT-SYNC] Reloaded newer certified book: {bm.path.name} ({float(bm.worse_score):.12f})', flush=True)
-                except Exception:
-                    pass
+            if ep_count and ep_count % 50 == 0:
+                print(f'[V23-STATS] targets={dict(targets.picks)} geometry={dict(plan.stats)}', flush=True)
             if _stop_requested():
                 break
 
@@ -995,11 +1134,7 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
             elif wave_a_queue:
                 nv = wave_a_queue.popleft()
             else:
-                if wave_b_idx >= len(wave_b_list):
-                    wave_b_list = build_all_movable_targets()
-                    wave_b_idx = 0
-                nv = wave_b_list[wave_b_idx]
-                wave_b_idx += 1
+                nv = targets.pick()
 
             p0 = normalize_pose(bm.gs[nv])
             Ln = float(bm.Ls[nv])
@@ -1058,18 +1193,22 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
                     )
             except Exception as exc:
                 print(f'  [EP-ERR] ep={ep_count} n={nv} op={op}: {exc}', flush=True)
+                error_streak += 1
+                if error_streak >= 4:
+                    raise
                 continue
 
+            error_streak = 0
             add_elites(nv, new_el)
             n_sub = 0
             inc_topo = topo_sig(p0)
-            ref_base = max(Ln, inc_inf)
+            ref_base = min(Ln + .00035, max(Ln, inc_inf))
             for dL_i, qi, inf_i, _, _ in top_cands[:4]:
                 diff_t = _is_diff_topo(topo_sig(qi), inc_topo)
                 gate = 0.0014 if diff_t else 0.00065
                 if inf_i < ref_base + gate:
                     bud = 18.0 if (dL_i > 1e-6 or nv >= 500) else 12.0
-                    enqueue_polish(nv, qi, Ln, Lref, f'v21_{op[:6]}', bud, op, inf_i, diff_t=diff_t)
+                    enqueue_polish(nv, qi, Ln, Lref, f'v23_{op}', bud, op, inf_i, diff_t=diff_t)
                     n_sub += 1
 
             if is_casc and casc_step < 6 and (best_dL > -0.00015 or n_sub > 0):
@@ -1092,7 +1231,7 @@ def run_desktop_hyper(mode: str = 'both', target_str: Optional[str] = None, max_
         if ep_since_save > 0 or gain_since_save > 0 or ep_count > 0:
             _save_state_now()
         print(
-            f'=== SQUARES v21.3 FULL-SATURATION HYPER-ENGINE STOPPED | eps={ep_count} wins={total_wins} '
+            f'=== SQUARES v23 HYPER-ENGINE STOPPED | eps={ep_count} wins={total_wins} '
             f'gain={total_gain:+.9f} best={bm.path.name} ===',
             flush=True,
         )
@@ -1281,13 +1420,8 @@ def run_desktop_cpu(target_str: Optional[str] = None) -> Path:
                         flush=True,
                     )
                 if ep % 10 == 0 and not _stop_requested():
-                    try:
-                        cur_disk_p, _, _ = find_best_book()
-                        if cur_disk_p != bm.path:
-                            bm.reload()
-                            print(f'>>> [HOT-SYNC] Reloaded newer certified book: {bm.path.name} ({float(bm.worse_score):.12f})', flush=True)
-                    except Exception:
-                        pass
+                    if _hot_sync_book(bm, find_best_book):
+                        print(f'>>> [HOT-SYNC] {bm.path.name}', flush=True)
             cands = collect_polish(done & set(pending))
             dispatch_polish()
             refill_feeders()

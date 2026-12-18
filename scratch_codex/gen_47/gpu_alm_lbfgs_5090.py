@@ -10,6 +10,7 @@ Usage:
 from __future__ import annotations
 import ctypes as c
 import math
+import os
 import sys
 import time
 from pathlib import Path
@@ -30,6 +31,47 @@ from family_bricks import half_extent, sat_max_overlap
 CU_PATH = HERE / 'gpu_alm_lbfgs_5090.cu'
 MAX_DEG = 24
 LBFGS_M = 8
+
+
+_SM_COUNT: Optional[int] = None
+
+
+def sm_count() -> int:
+    """Streaming-multiprocessor count of the current CUDA device (0 if unknown).
+
+    Only a positive answer is cached: a query made before the CUDA context exists fails, and caching
+    that 0 used to lock every later default_top_f64() into the full-batch fallback for the session.
+    """
+    global _SM_COUNT
+    if _SM_COUNT:
+        return _SM_COUNT
+    try:
+        dev = c.c_int()
+        check(drv.cuCtxGetDevice(c.byref(dev)))
+        val = c.c_int()
+        check(drv.cuDeviceGetAttribute(c.byref(val), 16, dev))  # CU_DEVICE_ATTRIBUTE_MULTIPROCESSOR_COUNT
+        sms = int(val.value)
+    except Exception:
+        return 0
+    if sms > 0:
+        _SM_COUNT = sms
+    return max(0, sms)
+
+
+def default_top_f64(batch: int = 170) -> int:
+    """FP64 survivors for `polish_two_stage`: one block per SM, i.e. a single kernel wave.
+
+    The FP64 ALM kernel is latency-bound per block, so FP64 time is set by the number of waves:
+    on an RTX 5090 (170 SMs) the whole B=170 batch is one wave, but on a 66-SM card it is three.
+    Override with SQUARES_ALM_TOP_F64 (e.g. 170 restores full-batch FP64 everywhere).
+    """
+    env = os.environ.get('SQUARES_ALM_TOP_F64', '').strip()
+    if env.isdigit() and int(env) > 0:
+        return min(int(batch), int(env))
+    sms = sm_count()
+    if sms <= 0:
+        return int(batch)
+    return max(32, min(int(batch), sms))
 
 
 def _center_and_L(arr: np.ndarray) -> Tuple[np.ndarray, float]:
@@ -108,6 +150,7 @@ class GPUAlmLbfgsEngine:
         self.thermal = gpu_guard
         self.thermal.check()
         self._ws_cache: Dict[bool, _Workspace] = {}
+        self.last_f64_rows: Optional[np.ndarray] = None
         self._compile()
 
     def _compile(self):
@@ -140,12 +183,8 @@ class GPUAlmLbfgsEngine:
     def _get_ws(self, is_f64: bool, B: int, n: int) -> _Workspace:
         ws = self._ws_cache.get(is_f64)
         if ws is None or ws.B_cap < B or ws.n_cap < n:
-            if B >= 32:
-                B_cap = max(int(B), 340 if is_f64 else 510)
-                n_cap = 1024
-            else:
-                B_cap = max(1, int(B))
-                n_cap = max(32, int(n))
+            B_cap = max(int(B), 176 if B >= 32 else max(1, int(B)))
+            n_cap = 1024 if B >= 32 else max(32, int(n))
             est = _Workspace.estimate_bytes(is_f64, B_cap, n_cap)
             # Enforce VRAM capacity & temperature check BEFORE allocating GPU workspace!
             self.thermal.check(nbytes=est)
@@ -232,10 +271,12 @@ class GPUAlmLbfgsEngine:
         check(drv.cuMemcpyDtoH_v2(ptr(out_v.ctypes.data), bmap['out_viol'], size(out_v.nbytes)))
 
         poses = np.empty((B, n, 3), dtype=np.float64)
-        out_z64 = out_z.astype(np.float64, copy=False)
-        poses[:, :, 0] = out_z64[:, :n] - out_z64[:, 3 * n:3 * n + 1]
-        poses[:, :, 1] = out_z64[:, n:2 * n] - out_z64[:, 3 * n + 1:3 * n + 2]
-        poses[:, :, 2] = out_z64[:, 2 * n:3 * n]
+        for b in range(B):
+            ox = float(out_z[b, 3 * n])
+            oy = float(out_z[b, 3 * n + 1])
+            poses[b, :, 0] = out_z[b, :n].astype(np.float64) - ox
+            poses[b, :, 1] = out_z[b, n:2 * n].astype(np.float64) - oy
+            poses[b, :, 2] = out_z[b, 2 * n:3 * n].astype(np.float64)
         return poses, out_L.astype(np.float64), out_v.astype(np.float64)
 
     def polish_batch_f32(
@@ -269,17 +310,32 @@ class GPUAlmLbfgsEngine:
         pos_list: List[np.ndarray],
         L_init: Optional[np.ndarray] = None,
         top_f64: int = 170,
+        pin: Tuple[int, ...] = (),
     ) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
-        """Fast FP32 screen across full batch -> exact FP64 ALM-LBFGS on top_f64 survivors."""
+        """Fast FP32 screen across full batch -> exact FP64 ALM-LBFGS on top_f64 survivors.
+
+        `pin` lists batch indices that always join the FP64 stage (e.g. the incumbent at 0), whatever
+        their FP32 rank. Rows outside the FP64 set keep their FP32 result.
+        After the call `self.last_f64_rows` holds the batch indices that went through FP64 (sorted),
+        so callers can rank and exact-check only FP64-polished rows.
+        """
         p1, L1, v1 = self.polish_batch_f32(pos_list, L_init=L_init)
-        # Rank by feasible-adjusted side length L1 + 20 * max(0, v1)
+        # Rank by feasible-adjusted side length L1 + 20 * max(0, v1). The FP32 stage is deliberately
+        # lenient on violation (FP64 still has to clean it up); the final screen uses its own weight.
         score = L1 + 20.0 * np.maximum(0.0, v1)
         B = len(pos_list)
         if B <= top_f64:
             p2, L2, v2 = self.polish_batch_f64([p1[b] for b in range(B)], L_init=L1)
+            self.last_f64_rows = np.arange(B, dtype=np.int64)
             return p2, L2, v2
-        idx = np.argsort(score)[:top_f64]
+        if pin:
+            pinned = list(dict.fromkeys(int(i) for i in pin if 0 <= int(i) < B))
+            rest = [int(b) for b in np.argsort(score) if int(b) not in pinned]
+            idx = np.asarray(pinned + rest[:max(0, top_f64 - len(pinned))], dtype=np.int64)
+        else:
+            idx = np.argsort(score)[:top_f64]
         p2, L2, v2 = self.polish_batch_f64([p1[b] for b in idx], L_init=L1[idx])
+        self.last_f64_rows = np.sort(np.asarray(idx, dtype=np.int64))
         p_out = p1.copy()
         L_out = L1.copy()
         v_out = v1.copy()

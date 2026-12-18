@@ -418,8 +418,322 @@ def test_fix8_cpu_async_pipeline():
     print('  [PASS] Fix #8 Pure-CPU async dual-pool split (n_workers=1..61) & rate-limited _log_feeder_failure verified', flush=True)
 
 
+def test_v212_thermal_nvml_telemetry():
+    """v21.2: in-process NVML telemetry matches nvidia-smi; injection and fallback paths still work."""
+    import subprocess
+    from thermal_guard import ThermalGuard, _NvmlReader
+
+    # Injected readers are untouched by the NVML default.
+    g_fake = ThermalGuard(read=lambda: (40.0, 100.0), stopping=lambda: False)
+    g_fake.check()
+    assert g_fake._used == 100.0
+
+    # Any NVML failure falls back to nvidia-smi (here: a stubbed _smi).
+    g_fb = ThermalGuard(stopping=lambda: False)
+    g_fb._nvml_failed = True
+    g_fb._smi = lambda: (51.0, 1234.0)
+    assert g_fb._default_read() == (51.0, 1234.0)
+
+    try:
+        nv = _NvmlReader(0)
+    except Exception as exc:
+        print(f'  [SKIP] NVML unavailable ({exc}); guard uses nvidia-smi', flush=True)
+        return
+    t_n, m_n = nv()
+    out = subprocess.check_output(
+        ['nvidia-smi', '--query-gpu=temperature.gpu,memory.used', '--format=csv,noheader,nounits', '-i', '0'],
+        timeout=5.0, creationflags=subprocess.CREATE_NO_WINDOW).decode('ascii').strip().split(',')
+    t_s, m_s = float(out[0]), float(out[1])
+    assert abs(t_n - t_s) <= 2.0, f'NVML temp {t_n} vs nvidia-smi {t_s}'
+    assert abs(m_n - m_s) <= 256.0, f'NVML memory.used {m_n:.0f} vs nvidia-smi {m_s:.0f} MiB'
+    t0 = time.perf_counter()
+    for _ in range(50):
+        nv()
+    dt_ms = (time.perf_counter() - t0) * 20.0
+    print(f'  [PASS] v21.2 NVML telemetry: {t_n:.0f}C/{m_n:.0f}MiB vs smi {t_s:.1f}C/{m_s:.0f}MiB, {dt_ms:.3f} ms/read', flush=True)
+
+
+def test_v212_two_stage_topk_and_konig_snapshot():
+    """v21.2 (GPU process): pinned top-K FP64 selection, SM-sized default, and König snapshot equivalence."""
+    import gpu_alm_lbfgs_5090 as galm
+    from gpu_alm_lbfgs_5090 import GPUAlmLbfgsEngine, default_top_f64, sm_count
+
+    # 1. Selection logic with fake stages: FP32 scores 0..B-1 reversed, so index 0 ranks last.
+    B, n = 10, 4
+    eng = GPUAlmLbfgsEngine.__new__(GPUAlmLbfgsEngine)
+    L1 = np.arange(B, 0, -1, dtype=np.float64)
+    sent = {}
+    eng.polish_batch_f32 = lambda pos, L_init=None: (np.zeros((B, n, 3)), L1.copy(), np.zeros(B))
+    def _f64(pos, L_init=None):
+        sent['L'] = np.asarray(L_init).copy()
+        k = len(pos)
+        return np.ones((k, n, 3)), np.asarray(L_init) - 0.5, np.full(k, -1.0)
+    eng.polish_batch_f64 = _f64
+    p_out, L_out, v_out = eng.polish_two_stage([np.zeros((n, 3))] * B, top_f64=3, pin=(0,))
+    idx = [int(np.where(L1 == x)[0][0]) for x in sent['L']]
+    assert idx[0] == 0 and sorted(idx[1:]) == [8, 9], f'pinned/top-K FP64 set wrong: {idx}'
+    assert L_out[0] == L1[0] - 0.5 and L_out[5] == L1[5] and np.all(p_out[5] == 0.0)
+    # v21.2 fix: the screen ranks only rows that really went through FP64.
+    assert eng.last_f64_rows.tolist() == [0, 8, 9], f'last_f64_rows wrong: {eng.last_f64_rows}'
+    eng.polish_two_stage([np.zeros((n, 3))] * B, top_f64=3)
+    idx_nopin = sorted(int(np.where(L1 == x)[0][0]) for x in sent['L'])
+    assert idx_nopin == [7, 8, 9], f'pin=() must keep legacy argsort selection: {idx_nopin}'
+    eng.polish_two_stage([np.zeros((n, 3))] * B, top_f64=B)
+    assert eng.last_f64_rows.tolist() == list(range(B)), 'full-batch FP64 must report every row'
+
+    # 2. Default width = one SM wave, clamped to [32, B]; env override honoured.
+    old_env = os.environ.pop('SQUARES_ALM_TOP_F64', None)
+    try:
+        sms = sm_count()
+        assert default_top_f64(170) == (max(32, min(170, sms)) if sms > 0 else 170)
+        os.environ['SQUARES_ALM_TOP_F64'] = '48'
+        assert default_top_f64(170) == 48
+        os.environ['SQUARES_ALM_TOP_F64'] = '999'
+        assert default_top_f64(170) == 170
+    finally:
+        os.environ.pop('SQUARES_ALM_TOP_F64', None)
+        if old_env is not None:
+            os.environ['SQUARES_ALM_TOP_F64'] = old_env
+
+    # 3. König hybrids from an n+-3 snapshot are identical to those from the full book (same RNG seed).
+    from cert_publish import find_best_book
+    from score_union import split
+    from gpu_engine import GPUEngine, normalize_pose
+    blocks = split(find_best_book()[0].read_text(encoding='utf8'))
+    gs = {}
+    for m in range(52, 69):
+        rows = blocks[m - 1].splitlines()[1:]
+        gs[m] = np.array([r.split(',')[3:] for r in rows], dtype=np.float64)
+    from merge_contact_opt import extent
+    nk = 60
+    Lk = float(extent(gs[nk]))
+    snap = {m: gs[m].copy() for m in range(nk - 3, nk + 4)}
+    h_full = GPUEngine.prepare_konig_hybrids(None, nk, gs, {nk: Lk}, [], [], [], rng=np.random.default_rng(7))
+    h_snap = GPUEngine.prepare_konig_hybrids(None, nk, snap, {nk: Lk}, [], [], [], rng=np.random.default_rng(7))
+    assert len(h_full) == len(h_snap) and all(np.array_equal(a, b) for a, b in zip(h_full, h_snap)), \
+        'König hybrids differ between full book and n+-3 snapshot!'
+    print(f'  [PASS] v21.2 pinned top-K FP64 (SMs={sm_count()}, default={default_top_f64(170)}), '
+          f'König n+-3 snapshot == full book ({len(h_full)} hybrids, n={nk})', flush=True)
+
+
+def test_v212_publish_refresh_equivalence():
+    """v21.2: a real certify+publish in a temp book dir; the fast post-publish refresh must leave the
+    manager in exactly the state a full reload() produces (and must actually take the fast path)."""
+    import shutil
+    import json
+    import hashlib
+    from decimal import Decimal as D
+    import cert_publish as cp
+    from score_union import split, transport, key, judge, header
+
+    real = (cp.ROOT, cp.DATA, cp.CACHE_PATHS)
+    best_p, _, _ = cp.find_best_book()
+    with tempfile.TemporaryDirectory() as td:
+        troot = Path(td)
+        tdata = troot / '.public-merge-inputs'
+        tdata.mkdir()
+        shutil.copy2(cp.DATA / 'leader_ref.json', tdata / 'leader_ref.json')
+        tcache = (troot / cp.CACHE_PATHS[0].name, tdata / cp.CACHE_PATHS[1].name)
+        for src, dst in zip(cp.CACHE_PATHS, tcache):
+            if src.exists():
+                shutil.copy2(src, dst)
+        cp.ROOT, cp.DATA, cp.CACHE_PATHS = troot, tdata, tcache
+        try:
+            # 1. A valid but worse book: group nk inflated by 2e-6, every other block byte-identical.
+            nk = 60
+            blocks = split(best_p.read_text(encoding='utf8'))
+            orig = cp._parse_block(blocks[nk - 1])
+            worse = orig.copy()
+            worse[:, :2] *= 1.0 + 2e-6
+            blocks[nk - 1] = cp._serialize(worse)
+            joined = header + ''.join(b[len(header):] for b in blocks)
+            tr = split(transport(joined))
+            cache = {}
+            for f in tcache:
+                if f.exists():
+                    cache.update(json.loads(ln) for ln in f.read_text(encoding='utf8').splitlines() if ln.strip())
+            sums = []
+            for mode in (split(joined), tr):
+                s = D(0)
+                for i, b in enumerate(mode, 1):
+                    v = cache.get(key(b))
+                    if v is None:
+                        v = judge((i, b))[1]
+                    assert v is not None, f'test book invalid at n={i}'
+                    s += D(v) / D(i).sqrt() - 1
+                sums.append(s)
+            payload = joined.encode('utf8')
+            wpath = troot / f'optimized-{sums[0].quantize(D("0.000000000000001"))}.csv'
+            wpath.write_bytes(payload)
+            wpath.with_suffix('.json').write_text(json.dumps(dict(
+                scores=[str(s) for s in sums], valid=[1000, 1000],
+                sha256=hashlib.sha256(payload).hexdigest())), encoding='utf8')
+
+            # 2. Certify the original arrangement of nk as a win; count full reloads during publish.
+            bm = cp.CertifiedBookManager()
+            assert bm.path == wpath
+            full_reloads = []
+            orig_reload = bm.reload
+            bm.reload = lambda: (full_reloads.append(1), orig_reload())[1]
+            rep = bm.try_certify_and_publish([(nk, orig, 'v212test')], gen_tag='v212test',
+                                             cascade_lshell=False, polish_cascade=False)
+            assert rep is not None and rep['wins'] == [nk], f'expected a certified win on n={nk}: {rep}'
+            assert not full_reloads, 'publish fell back to a full reload() instead of the fast refresh'
+
+            # 3. Fast-refreshed state == independent full reload.
+            ref_bm = cp.CertifiedBookManager()
+            assert bm.path == ref_bm.path and bm.meta == ref_bm.meta and bm.worse_score == ref_bm.worse_score
+            assert bm.raw_blocks == ref_bm.raw_blocks and bm.tr_blocks == ref_bm.tr_blocks
+            assert bm.L_raw == ref_bm.L_raw and bm.L_tr == ref_bm.L_tr
+            assert bm.Ls == ref_bm.Ls and bm.ref == ref_bm.ref
+            assert all(np.array_equal(bm.gs[i], ref_bm.gs[i]) for i in range(1, 1001))
+        finally:
+            cp.ROOT, cp.DATA, cp.CACHE_PATHS = real
+    print(f'  [PASS] v21.2 publish fast-refresh == full reload (n={nk} win certified in temp book dir)', flush=True)
+
+
+def test_v212_fix_cpu_pool_split():
+    """_cpu_pool_split: n<=1 -> (1, 1); n>=2 -> exactly n workers, 1..4 feeders, >=1 polisher."""
+    import hyper_desktop_engine as hde
+    for n_w in (-3, 0, 1):
+        assert hde._cpu_pool_split(n_w) == (1, 1), (n_w, hde._cpu_pool_split(n_w))
+    for n_w in range(2, 65):
+        f, p = hde._cpu_pool_split(n_w)
+        assert 1 <= f <= 4 and p >= 1 and f + p == n_w, (n_w, f, p)
+    assert hde._cpu_pool_split(7) == (1, 6) and hde._cpu_pool_split(20) == (4, 16)
+    print('  [PASS] v22 _cpu_pool_split boundaries (n<=1, 2..64)', flush=True)
+
+
+def test_v212_fix_hot_sync():
+    """HOT-SYNC: adopt a different best book, ignore same/unreadable, keep the old book on a failed reload;
+    both engines must actually call it."""
+    import inspect
+    import hyper_desktop_engine as hde
+
+    class _BM:
+        def __init__(self):
+            self.path = Path('optimized-A.csv')
+            self.reloads = 0
+
+        def reload(self):
+            self.reloads += 1
+            self.path = Path('optimized-B.csv')
+
+    bm = _BM()
+    assert hde._hot_sync_book(bm, lambda: (Path('optimized-A.csv'), {}, 1)) is False and bm.reloads == 0
+    assert hde._hot_sync_book(bm, lambda: (Path('optimized-B.csv'), {}, 0)) is True
+    assert bm.reloads == 1 and bm.path == Path('optimized-B.csv')
+
+    def _mid_write():
+        raise RuntimeError('book being written')
+    assert hde._hot_sync_book(bm, _mid_write) is False and bm.reloads == 1
+
+    class _BadBM(_BM):
+        def reload(self):
+            raise AssertionError('SHA mismatch')
+    bad = _BadBM()
+    assert hde._hot_sync_book(bad, lambda: (Path('optimized-C.csv'), {}, 0)) is False
+    assert bad.path == Path('optimized-A.csv')
+
+    src_hyper = inspect.getsource(hde.run_desktop_hyper)
+    src_cpu = inspect.getsource(hde.run_desktop_cpu)
+    assert '_hot_sync_book(bm)' in src_hyper and 'HOT_SYNC_EVERY' in src_hyper, 'run_desktop_hyper lost HOT-SYNC'
+    assert "macro_pending = None" in src_hyper.split('_hot_sync_book(bm)')[1][:600], 'HOT-SYNC must drop the stale look-ahead plan'
+    assert '_hot_sync_book(bm, find_best_book)' in src_cpu, 'run_desktop_cpu lost HOT-SYNC'
+    print('  [PASS] v22 HOT-SYNC reload path (adopt / ignore / keep-on-failure, wired in both engines)', flush=True)
+
+
+def test_v212_fix_target_scheduler():
+    """Live leader-gap targeting: on the real book, n<200 zero-gap groups get <=5% of picks (old wave list:
+    ~22% per pass) and the n>=300 / gap>0.5mm mine gets >=85%; pools follow rebuilds."""
+    import hyper_desktop_engine as hde
+    import cert_publish as cp
+
+    bm = cp.CertifiedBookManager()
+    score_gap = lambda n: (bm.Ls[n] - bm.ref[n]) / math.sqrt(n)
+    gap_mm = lambda n: 1000.0 * (bm.Ls[n] - bm.ref[n])
+
+    # Old v21 wave-B list, kept here only as the contrast this fix removes.
+    old = [nv for nv in range(50, 1001) if nv != math.isqrt(nv) ** 2 and (score_gap(nv) > 2e-6 or nv <= 385)]
+    old_small = sum(1 for nv in old if nv < 200 and score_gap(nv) <= 1e-5) / len(old)
+
+    sched = hde._LeaderGapTargetScheduler(bm.Ls, bm.ref)
+    main_set = set(sched.weight['main'])
+    assert main_set and all(nv >= 300 and gap_mm(nv) > 0.5 for nv in main_set)
+    assert not any(nv < 200 and score_gap(nv) <= 1e-5 for nv in sched.weight['side'])
+    N = 2000
+    picks = [sched.pick() for _ in range(N)]
+    small = sum(1 for nv in picks if nv < 200 and score_gap(nv) <= 1e-5) / N
+    main = sum(1 for nv in picks if nv in main_set) / N
+    assert small <= 0.05, f'n<200 zero-gap share {small:.3f} > 5%'
+    assert main >= 0.85, f'main-mine share {main:.3f} < 85%'
+    assert main_set <= set(picks), 'some main-pool group was never visited in 2000 picks'
+    top = max(main_set, key=lambda nv: sched.weight['main'][nv])
+    low = min(main_set, key=lambda nv: sched.weight['main'][nv])
+    assert picks.count(top) > picks.count(low), 'larger leader gap must get more visits'
+    feed = sched.feeder_targets(66)
+    assert 0 < len(feed) <= 66 and set(feed) <= main_set
+
+    # Rebuild after a win / HOT-SYNC: a closed gap leaves the main pool, a new gap joins it.
+    Ls = {n: math.sqrt(n) + 0.6 for n in range(50, 1001)}
+    ref = dict(Ls)
+    ref[853] = Ls[853] - 0.0075
+    ref[602] = Ls[602] - 0.0066
+    ref[150] = Ls[150] - 0.0010
+    s2 = hde._LeaderGapTargetScheduler(Ls, ref)
+    assert set(s2.weight['main']) == {602, 853} and set(s2.weight['side']) == {150}
+    for _ in range(40):
+        s2.pick()
+    Ls2 = dict(Ls)
+    Ls2[853] = ref[853]
+    ref[700] = Ls2[700] - 0.003
+    s2.rebuild(Ls2, ref)
+    assert set(s2.weight['main']) == {602, 700} and 853 in s2.weight['sweep']
+    nxt = [s2.pick() for _ in range(20)]
+    assert 700 in nxt, 'a group that joins the main pool must be visited promptly'
+    print(f'  [PASS] v22 live leader-gap targeting: n<200 zero-gap share {100*small:.1f}% '
+          f'(old wave list {100*old_small:.1f}%), main mine {100*main:.1f}% over {N} picks '
+          f'(pools main/side/sweep={len(main_set)}/{len(sched.weight["side"])}/{len(sched.weight["sweep"])})', flush=True)
+
+
+def test_v212_fix_sm_count_retry():
+    """GPU process: a failed first SM-count query (no current CUDA context) must not be cached as 0."""
+    import gpu_alm_lbfgs_5090 as galm
+    saved = (galm._SM_COUNT, galm.drv, galm.check)
+    calls = {'n': 0}
+
+    class _FakeDrv:
+        def cuCtxGetDevice(self, ref):
+            calls['n'] += 1
+            if calls['n'] == 1:
+                return 201  # CUDA_ERROR_INVALID_CONTEXT
+            ref._obj.value = 0
+            return 0
+
+        def cuDeviceGetAttribute(self, ref, attr, dev):
+            assert attr == 16
+            ref._obj.value = 46
+            return 0
+
+    def _check(status):
+        if status:
+            raise RuntimeError(status)
+
+    old_env = os.environ.pop('SQUARES_ALM_TOP_F64', None)
+    try:
+        galm._SM_COUNT, galm.drv, galm.check = None, _FakeDrv(), _check
+        assert galm.sm_count() == 0 and galm._SM_COUNT is None, 'failed query was cached'
+        assert galm.default_top_f64(170) == 46, 'second query must retry and succeed'
+        assert galm._SM_COUNT == 46 and galm.sm_count() == 46 and calls['n'] == 2, 'positive count not cached'
+    finally:
+        galm._SM_COUNT, galm.drv, galm.check = saved
+        if old_env is not None:
+            os.environ['SQUARES_ALM_TOP_F64'] = old_env
+    print('  [PASS] v22 sm_count(): first failure not cached, retry cached (46 SMs -> top-K 46)', flush=True)
+
+
 def run_all(run_live_gpu: bool = True):
-    print('=== Squares v21.3 Regression Test Suite ===', flush=True)
+    print('=== Squares v23 Regression Test Suite ===', flush=True)
     test_fix1_merge_cycle_inherits_champion()
     test_fix2_scheduler_and_translation_invariance()
     test_fix3_gpu_guard_contracts_cpu()
@@ -427,8 +741,16 @@ def run_all(run_live_gpu: bool = True):
     test_fix6_cpu_polish_end_to_end()
     test_fix7_v213_triple_konig_and_compact()
     test_fix8_cpu_async_pipeline()
+    test_v212_publish_refresh_equivalence()
+    test_v212_fix_cpu_pool_split()
+    test_v212_fix_hot_sync()
+    test_v212_fix_target_scheduler()
+    if run_live_gpu:
+        test_v212_thermal_nvml_telemetry()
+        test_v212_fix_sm_count_retry()
+        test_v212_two_stage_topk_and_konig_snapshot()
     test_fix4_and_cuda_compile_exec(run_live_gpu=run_live_gpu)
-    print('=== ALL v21.3 REGRESSION TESTS PASSED ===', flush=True)
+    print('=== ALL v23 CORE REGRESSION TESTS PASSED ===', flush=True)
 
 
 if __name__ == '__main__':
