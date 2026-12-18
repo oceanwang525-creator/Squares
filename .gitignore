@@ -1,1 +1,22 @@
-# Everything in this folder is tracked (private repo). Files over 100 MB go through Git LFS (see .gitattributes).
+# Python bytecode & caches (excluding bundled runtime/.cert-runtime/.optimization-deps)
+/__pycache__/
+app/__pycache__/
+.public-merge-inputs/__pycache__/
+scratch_codex/**/__pycache__/
+scratch_opus/**/__pycache__/
+*.py[cod]
+
+# Live runtime state, logs, locks & stop signals
+run.lock
+STOP*.txt
+.learner_state.json
+.learner_state.tmp
+.pending_cert_queue/
+app/solver.pid
+app/solver_live.log
+app/runner.lock
+.public-merge-inputs/run-*.jsonl
+*.tmp
+*.partial
+*.local_bak
+*.log

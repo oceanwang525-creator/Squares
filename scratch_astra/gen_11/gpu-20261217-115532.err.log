@@ -1,8 +1,0 @@
-Traceback (most recent call last):
-  File "D:\Square\Squares\scratch_astra\gen_11\gpu\bench.py", line 123, in <module>
-    elif sys.argv[1]=='gpu':gpu(spec)
-                            ^^^^^^^^^
-  File "D:\Square\Squares\scratch_astra\gen_11\gpu\bench.py", line 77, in gpu
-    assert Path(gpu_engine.__file__).resolve().parent==D
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError

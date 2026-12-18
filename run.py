@@ -202,6 +202,7 @@ def milestone(p):
     log=OUTPUT/'history.json'
     history=json.loads(log.read_text()) if log.exists() else [start]
     base=ROOT/history[-1]
+    if not base.exists() or not base.with_suffix('.json').exists():base=p
     delta=min(a-b for a,b in zip(scores(base),scores(p)))
     target_val=D(os.environ.get('SQUARES_TARGET','22.00'))
     done=max(scores(p))<=target_val

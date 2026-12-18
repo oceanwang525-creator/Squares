@@ -1,1 +1,0 @@
-{"processed": 78, "expected": 78, "wave_boards": 17, "adaptive_boards": 7, "adaptive_lanes": 44, "raw_valid": 78, "raw_better": ["wave1-341-14", "pair341-3", "wave1-449-old-12", "wave1-341-old-13", "wave1-449-13"], "accepted": 1189, "expired": 6, "unchanged": 0, "failed_lp": 26, "rms_above_04": ["pair499-4", "pair641-1", "wave1-641-old-9", "pair641-0", "wave1-499-27"]}
