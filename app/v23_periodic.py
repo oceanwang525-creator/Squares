@@ -210,7 +210,8 @@ def _same(q, index, threshold=.045):
     return False
 
 
-def generate_periodic(n_target, L_inc, donors, *, seconds=0.5, max_seeds=4, seed=2026):
+def generate_periodic(n_target, L_inc, donors, *, seconds=0.5, max_seeds=4, seed=2026,
+                      previous=(), explore=False):
     """Build direct and recombined periodic seeds. Donor 0 is the incumbent.
 
     The time limit is soft at the granularity of a single merge. The
@@ -244,7 +245,9 @@ def generate_periodic(n_target, L_inc, donors, *, seconds=0.5, max_seeds=4, seed
         if result is not None:
             scored.append(result)
 
-    for variant in (0, 1, 2):
+    # Revisits spend their budget on a new seam order and noninteger shifts.
+    # Keep one deterministic pass to exploit the new donor list.
+    for variant in ((2, 1, 0) if explore else (0, 1, 2)):
         if variant:
             rng.shuffle(sources)
         for q, side, d in sources:
@@ -274,10 +277,26 @@ def generate_periodic(n_target, L_inc, donors, *, seconds=0.5, max_seeds=4, seed
                     b[:, 2] *= -1
                 consider(_independent(b, a, .025, n, require_both=True))
     result = []
-    for _, q in sorted(scored, key=lambda item: item[0]):
-        if not any(_same(q, tree) for tree in seen):
-            result.append(q)
-            seen.append(_index(q))
-            if len(result) >= max_seeds:
-                break
+    previous_idx = [_index(q) for q in previous]
+    ranked = sorted(scored, key=lambda item: item[0])
+    # Reserve one third of a revisit for lower-ranked, geometrically distinct
+    # candidates. Preserve the best few and retain fallback seeds if exhausted.
+    if explore:
+        head = max(1, 2 * max_seeds // 3)
+        tail = ranked[head:]
+        rng.shuffle(tail)
+        ranked = ranked[:head] + tail
+    fallback = []
+    for _, q in ranked:
+        if any(_same(q, tree) for tree in seen):
+            continue
+        seen.append(_index(q))
+        if any(_same(q, tree) for tree in previous_idx):
+            fallback.append(q)
+            continue
+        result.append(q)
+        if len(result) >= max_seeds:
+            break
+    if not result and fallback:
+        result = fallback[:2]
     return result

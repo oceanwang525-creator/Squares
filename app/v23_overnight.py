@@ -108,17 +108,35 @@ def finish(run, state, reason):
         run.verified(path)
         state["final"] = final
         state["gain"] = str(Decimal(state["baseline"]["worse"]) - Decimal(final["worse"]))
+        if "segment_baseline" in state:
+            state["segment_gain"] = str(Decimal(state["segment_baseline"]["worse"]) - Decimal(final["worse"]))
         if Decimal(state["gain"]) < 0 or (reason == "target" and Decimal(final["worse"]) > Decimal(TARGET)):
             raise RuntimeError("Unexpected early exit or baseline regression")
         state["pending_files"] = len(list((ROOT / ".pending_cert_queue").glob("pending_*.npz")))
         return "completed"
 
 
-def session(hours, log):
+def resume_window(status, current, now):
+    """Retain the original clock and gain attribution across a controlled upgrade."""
+    if status.get('status') != 'manual_stop' or status.get('solver_exit') != 0:
+        raise ValueError('Only a clean stop can resume')
+    deadline = datetime.datetime.fromisoformat(status['deadline'])
+    if deadline.tzinfo is None or deadline.timestamp() <= now:
+        raise ValueError('Overnight session expired')
+    original = status['baseline']
+    if Decimal(current['worse']) > Decimal(original['worse']):
+        raise ValueError('Baseline regression')
+    return deadline.timestamp() - now, dict(
+        baseline=original, segment_baseline=current, started=status['started'],
+        deadline=status['deadline'], hours=status['hours'], resumed=timestamp(now))
+
+
+def session(hours, log, prior=None):
     state = dict(status="starting", supervisor_pid=os.getpid(), hours=hours, target=TARGET, started=timestamp())
     proc = None
     try:
-        update(state)
+        if not prior:
+            update(state)
         if STOP.exists() or ALT_STOP.exists():
             update(state, status="manual_stop", ended=timestamp())
             return 0
@@ -127,9 +145,15 @@ def session(hours, log):
         sys.path.insert(0, str(ROOT))
         import run
         baseline = book(run.best())
-        print(f"\n========== [{timestamp()}] 启动离线求解器 v23 both {hours}h {baseline['file']} ==========", flush=True)
-        deadline = time.monotonic() + hours * 3600
-        update(state, baseline=baseline, deadline=timestamp(time.time() + hours * 3600))
+        now = time.time()
+        if prior:
+            duration, fields = resume_window(prior, baseline, now)
+        else:
+            duration = hours * 3600
+            fields = dict(baseline=baseline, deadline=timestamp(now + duration))
+        deadline = time.monotonic() + duration
+        update(state, **fields)
+        print(f"\n========== [{timestamp()}] 启动离线求解器 v23.1 both {duration/3600:.3f}h {baseline['file']} ==========", flush=True)
         proc = subprocess.Popen(
             [str(ROOT / "runtime/python.exe"), "-I", "-B", "-X", "utf8", "-u", str(ROOT / "run.py"), "both"],
             cwd=ROOT, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT,
@@ -156,15 +180,23 @@ def session(hours, log):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--hours", type=float, default=8)
-    hours = parser.parse_args().hours
+    parser.add_argument("--resume-night", action="store_true")
+    args = parser.parse_args()
+    hours = args.hours
     if not math.isfinite(hours) or hours <= 0:
         parser.error("--hours must be finite and positive")
     with (APP / "runner.lock").open("a+b") as guard:
         guard.seek(0)
         msvcrt.locking(guard.fileno(), msvcrt.LK_NBLCK, 1)
+        prior = None
+        if args.resume_night:
+            prior = json.loads(STATUS.read_bytes())
+            if STOP.exists() or ALT_STOP.exists():
+                parser.error("stop marker active")
+            resume_window(prior, prior["baseline"], time.time())
         with LOG.open("a", encoding="utf8", errors="replace") as log:
             with contextlib.redirect_stdout(log), contextlib.redirect_stderr(log):
-                return session(hours, log)
+                return session(hours, log, prior)
 
 
 if __name__ == "__main__":

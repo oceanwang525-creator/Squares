@@ -1,6 +1,7 @@
 """Run from the isolated runtime via run.py test [--cpu-only]."""
 import unittest
 import numpy as np
+import test_v231_seam
 import test_v23_cut
 import test_v23_periodic
 from v23_search import SearchPlan, shortlist, parents_for, build_seeds
@@ -25,6 +26,39 @@ class SearchTest(unittest.TestCase):
                       (0,None,25.004,.4,0),(0,None,24.999,.01,0)]
         self.assertEqual(shortlist(candidates,25.),[candidates[3],candidates[1]])
 
+    def test_resume_window(self):
+        from v23_overnight import resume_window
+        prev = dict(status="manual_stop", solver_exit=0, started="2026-12-17T22:49:54-07:00",
+                    deadline="2026-12-18T06:49:56-07:00", hours=8, baseline={"worse":"22.1"})
+        import datetime
+        stop = datetime.datetime.fromisoformat(prev["deadline"]).timestamp()
+        seconds, fields = resume_window(prev, {"worse":"22.0"}, stop-4312)
+        self.assertEqual(seconds,4312)
+        self.assertEqual(fields["baseline"],prev["baseline"])
+        self.assertEqual(fields["deadline"],prev["deadline"])
+        with self.assertRaises(ValueError):
+            resume_window(prev,prev["baseline"],stop)
+        with self.assertRaises(ValueError):
+            resume_window(dict(prev,solver_exit=2),prev["baseline"],stop-1)
+
+    def test_adaptive(self):
+        from v231_search import AdaptivePlan, polish_limit
+        plan = AdaptivePlan()
+        L = {731:27.5242,786:28.5251}
+        ref = {k:v-.003 for k,v in L.items()}
+        main = {731:.01,786:.02}
+        plan.observe(731,0)
+        plan.observe(731,0)
+        self.assertEqual(plan.pick(main,L,ref)[:2],('seam',731))
+        plan.win(731,L,main)
+        self.assertIn((786,731),plan.promoted)
+        self.assertEqual(plan.failed[731],0)
+        for _ in range(2):
+            plan.pick(main,L,ref)
+        self.assertEqual(plan.pick(main,L,ref),('periodic',786,731))
+        self.assertEqual(polish_limit(40,'equivariant_lp_dtbh',False),1)
+        self.assertEqual(polish_limit(40,'equivariant_lp_dtbh',True),4)
+
     def test_real_shapes(self):
         from cert_publish import CertifiedBookManager
         bm = CertifiedBookManager()
@@ -42,6 +76,7 @@ class SearchTest(unittest.TestCase):
 def run_all():
     loader = unittest.defaultTestLoader
     suite = unittest.TestSuite([loader.loadTestsFromModule(test_v23_cut),
+                                loader.loadTestsFromModule(test_v231_seam),
                                 loader.loadTestsFromModule(test_v23_periodic),
                                 loader.loadTestsFromTestCase(SearchTest)])
     if not unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful():

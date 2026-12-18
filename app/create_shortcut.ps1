@@ -7,7 +7,7 @@ $sc.TargetPath       = Join-Path $repoRoot 'runtime\pythonw.exe'
 $sc.Arguments        = '-I -B -X utf8 -u "' + (Join-Path $repoRoot 'app\launch_app.pyw') + '" --start-both'
 $sc.WorkingDirectory = $repoRoot
 $sc.IconLocation     = (Join-Path $repoRoot 'app\squares_app.ico') + ',0'
-$sc.Description      = 'Squares 离线 GPU+CPU (v21) · RTX 5090 FP64 ALM-LBFGS + 等变 Lp 缺陷瞬移 + 双轴锯齿克隆 + ECMC + 20 核 Fast Exact SOC'
+$sc.Description      = 'Squares 离线求解器 v23.1 · RTX 5090 + CPU · 周期拼接、加权切分、接缝搜索和双认证'
 $sc.Save()
 Write-Output ("Created shortcut: " + $lnkPath)
 Get-Item $lnkPath | Select-Object FullName, Length, LastWriteTime
